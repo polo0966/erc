@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERC — EcoDelta Running Crew</title>
+<style>
+  :root { --bg: #0F1419; --card: #171E26; --text: #F4F7FA; --muted: #96A4B3; --accent: #C4FF3E; --accent-ink: #0F1419; --border: rgba(255,255,255,0.10); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }
+  .badge { display: inline-block; background: rgba(196,255,62,0.14); color: var(--accent); border: 1px solid rgba(196,255,62,0.35); padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  h1 { font-size: 38px; line-height: 1.2; margin: 16px 0 12px; letter-spacing: -0.02em; }
+  p.lead { font-size: 17px; color: var(--muted); margin: 0 0 32px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 24px 0 36px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--accent); }
+  .card p { margin: 0; font-size: 14px; color: var(--muted); }
+  .cta { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 800; padding: 12px 20px; border-radius: 12px; margin-right: 10px; font-size: 14px; }
+  .cta.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Busan, South Korea · Community Running Crew</span>
+    <h1>ERC — EcoDelta Running Crew</h1>
+    <p class="lead">
+      A non-commercial community running crew app for EcoDelta City runners in Busan (approx. 70–100 members).
+      Automatically tracks group mileage, weekly regular runs, race calendars, shoe durability, and recovery insights.
+    </p>
+    <div>
+      <a class="cta" href="privacy.html">Privacy Policy (개인정보처리방침)</a>
+      <a class="cta ghost" href="mailto:polo0966@naver.com">Contact Crew Admin</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Garmin &amp; Health Sync</h3>
+        <p>Automatically imports member-consented running activities (distance, duration, pace, heart rate) via Garmin Connect, Apple Health, and Health Connect.</p>
+      </div>
+      <div class="card">
+        <h3>Crew Mileage Leaderboard</h3>
+        <p>Weekly, monthly, and annual running mileage rankings that encourage consistent group training across all pace levels.</p>
+      </div>
+      <div class="card">
+        <h3>Group Runs &amp; Races</h3>
+        <p>Wednesday 20:00 EcoDelta City regular run pacing groups, weather cancellation notices, and a regional/major marathon race calendar.</p>
+      </div>
+    </div>
+
+    <footer>
+      <div>© 2026 ERC (EcoDelta Running Crew) · Operated by Hyunjun Lee, Gangseo-gu, Busan, Republic of Korea</div>
+      <div><a href="privacy.html">Privacy Policy</a> · <a href="mailto:polo0966@naver.com">polo0966@naver.com</a></div>
+    </footer>
+  </div>
+</body>
+</html>
