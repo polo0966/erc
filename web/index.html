@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ERC 에코러닝크루</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0E0F12">
+<meta name="theme-color" content="#0A0A0B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ERC">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
 /*
@@ -22,29 +26,31 @@
   Chosen: #1 Night Eco-Delta Riverfront Track Scoreboard (fits ERC's Wed 20:00 night group run and runners checking pace, D-day, and registration status at a glance).
   Light mode mirrors morning concrete track (#F3F5F2) with crisp dark ink (#10171D) and bold emerald-lime (#166534 / #22C55E).
 */
+/* ERC · Mono + Signal Orange (#FF4D1C) — 2026-12-25 redesign */
 :root {
-  --bg: #0E0F12;
-  --surface: #17191E;
-  --surface-2: #1F2229;
+  --bg: #0A0A0B;
+  --surface: #141416;
+  --surface-2: #1D1D21;
   --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(242, 184, 167, 0.42);
-  --text: #F5F1EA;
-  --muted: #8E949E;
-  --peach: #F2B8A7;
-  --grey: #8E949E;
-  --accent: #F2B8A7;
-  --accent-ink: #121212;
-  --accent-soft: rgba(242, 184, 167, 0.14);
-  --open: #6EE7B7;
-  --open-soft: rgba(110, 231, 183, 0.14);
-  --soon: #93C5FD;
-  --soon-soft: rgba(147, 197, 253, 0.14);
-  --closed: #FDA4AF;
-  --closed-soft: rgba(253, 164, 175, 0.13);
-  --tentative: #FCD34D;
-  --tentative-soft: rgba(252, 211, 77, 0.14);
-  --nav-bg: rgba(23, 25, 30, 0.92);
-  --nav-solid: #17191E;
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #F5F5F4;
+  --muted: #8E8E93;
+  --peach: #FF5A2A;
+  --grey: #8E8E93;
+  --accent: #FF5A2A;
+  --accent-ink: #FFFFFF;
+  --accent-text: #FF7A52;
+  --accent-soft: rgba(255, 90, 42, 0.14);
+  --open: #34D399;
+  --open-soft: rgba(52, 211, 153, 0.14);
+  --soon: #60A5FA;
+  --soon-soft: rgba(96, 165, 250, 0.14);
+  --closed: #F87171;
+  --closed-soft: rgba(248, 113, 113, 0.13);
+  --tentative: #FBBF24;
+  --tentative-soft: rgba(251, 191, 36, 0.14);
+  --nav-bg: rgba(20, 20, 22, 0.94);
+  --nav-solid: #141416;
   --shadow: none;
   --orb-1: transparent;
   --orb-2: transparent;
@@ -52,24 +58,25 @@
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #F5F1EA;
+    --bg: #F6F6F4;
     --surface: #FFFFFF;
-    --surface-2: #EFEAE1;
-    --border: rgba(18, 18, 18, 0.07);
-    --border-strong: rgba(18, 18, 18, 0.22);
-    --text: #121212;
-    --muted: #6E737A;
-    --peach: #DF947D;
-    --grey: #8A9099;
-    --accent: #121212;
-    --accent-ink: #F5F1EA;
-    --accent-soft: rgba(242, 184, 167, 0.30);
-    --open: #047857;
-    --open-soft: rgba(4, 120, 87, 0.10);
-    --soon: #1D4ED8;
-    --soon-soft: rgba(29, 78, 216, 0.09);
-    --closed: #BE123C;
-    --closed-soft: rgba(190, 18, 60, 0.09);
+    --surface-2: #EFEFEC;
+    --border: rgba(17, 17, 17, 0.08);
+    --border-strong: rgba(17, 17, 17, 0.18);
+    --text: #111111;
+    --muted: #6B6B68;
+    --peach: #FF4D1C;
+    --grey: #6B6B68;
+    --accent: #FF4D1C;
+    --accent-ink: #FFFFFF;
+    --accent-text: #C43A0E;
+    --accent-soft: rgba(255, 77, 28, 0.10);
+    --open: #059669;
+    --open-soft: rgba(5, 150, 105, 0.10);
+    --soon: #2563EB;
+    --soon-soft: rgba(37, 99, 235, 0.09);
+    --closed: #DC2626;
+    --closed-soft: rgba(220, 38, 38, 0.09);
     --tentative: #B45309;
     --tentative-soft: rgba(180, 83, 9, 0.10);
     --nav-bg: rgba(255, 255, 255, 0.94);
@@ -81,24 +88,25 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #F5F1EA;
+  --bg: #F6F6F4;
   --surface: #FFFFFF;
-  --surface-2: #EFEAE1;
-  --border: rgba(18, 18, 18, 0.07);
-  --border-strong: rgba(18, 18, 18, 0.22);
-  --text: #121212;
-  --muted: #6E737A;
-  --peach: #DF947D;
-  --grey: #8A9099;
-  --accent: #121212;
-  --accent-ink: #F5F1EA;
-  --accent-soft: rgba(242, 184, 167, 0.30);
-  --open: #047857;
-  --open-soft: rgba(4, 120, 87, 0.10);
-  --soon: #1D4ED8;
-  --soon-soft: rgba(29, 78, 216, 0.09);
-  --closed: #BE123C;
-  --closed-soft: rgba(190, 18, 60, 0.09);
+  --surface-2: #EFEFEC;
+  --border: rgba(17, 17, 17, 0.08);
+  --border-strong: rgba(17, 17, 17, 0.18);
+  --text: #111111;
+  --muted: #6B6B68;
+  --peach: #FF4D1C;
+  --grey: #6B6B68;
+  --accent: #FF4D1C;
+  --accent-ink: #FFFFFF;
+  --accent-text: #C43A0E;
+  --accent-soft: rgba(255, 77, 28, 0.10);
+  --open: #059669;
+  --open-soft: rgba(5, 150, 105, 0.10);
+  --soon: #2563EB;
+  --soon-soft: rgba(37, 99, 235, 0.09);
+  --closed: #DC2626;
+  --closed-soft: rgba(220, 38, 38, 0.09);
   --tentative: #B45309;
   --tentative-soft: rgba(180, 83, 9, 0.10);
   --nav-bg: rgba(255, 255, 255, 0.94);
@@ -864,6 +872,318 @@ body.logged-out .auth-gate { display: flex; }
 .support-kind-row { margin-bottom: 10px; width: 100%; }
 .support-kind-row .seg-btn { flex: 1; }
 .settings-ver { text-align: center; font-size: 11px; color: var(--muted); margin-top: 14px; line-height: 1.6; }
+
+/* =====================================================================
+   ERC · Mono + Signal Orange redesign (2026-12-25)
+   · 8pt spacing rhythm, 14~16px radii, 1px hairline borders
+   · tabular numerals, line icons (1.75px stroke)
+   ===================================================================== */
+html, body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.num, .month-head h2, .log-km, .lb-rank, .lb-km, .feed-stat .d, .crew-badge span, .sport-chip .sf, .cal-month-lbl, .vdot-hero .big, .mom-box .val, .pmc-box .v, .route-stat .v { font-family: "Barlow Condensed", "Pretendard Variable", Pretendard, -apple-system, sans-serif; }
+body { background: var(--bg); }
+
+/* Hero header */
+.hero {
+  background: var(--bg);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-inner { gap: 12px; }
+.brand { gap: 10px; }
+.brand-mark { height: 34px; }
+.brand h1 { white-space: nowrap; font-size: 20px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; }
+.brand p { white-space: nowrap; font-size: 11.5px; }
+.brand p span { white-space: nowrap; }
+.theme-btn {
+  width: 40px; height: 40px; padding: 0; font-size: 0; line-height: 1;
+  color: var(--text); background: var(--surface); border: 1px solid var(--border);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .15s ease, transform .1s ease;
+}
+.theme-btn:active { transform: scale(0.94); }
+.theme-btn svg { width: 20px; height: 20px; display: block; }
+.hero-right { gap: 8px; }
+.crew-badge { white-space: nowrap; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.crew-badge span { color: var(--accent-text); }
+
+/* Icons */
+.ico-svg { width: 18px; height: 18px; display: inline-block; vertical-align: -4px; flex-shrink: 0; }
+.ico-16 { width: 16px; height: 16px; vertical-align: -3px; }
+.ico-20 { width: 20px; height: 20px; vertical-align: -5px; }
+.ico-wrap { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* Cards: hairline borders, 14~16px radius, no nested shadows */
+.card { border-radius: 16px; padding: 18px 16px; margin-bottom: 12px; box-shadow: none; }
+.card h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
+.card p.desc { font-size: 12.5px; line-height: 1.55; margin: 0 0 14px; }
+.kpi { border-radius: 14px; box-shadow: none; background: var(--surface); padding: 12px 8px; }
+.kpi .val { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.kpi .lbl { font-size: 11px; margin-top: 3px; }
+.race-card { border-radius: 16px; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: 1px solid var(--border); }
+.race-card.joined { border-color: var(--accent); box-shadow: none; }
+.race-card.major { background: var(--surface); }
+.race-note { border-radius: 12px; padding: 9px 11px; font-size: 12px; }
+.log-card { border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
+.prof-card { background: var(--surface-2); border-radius: 16px; }
+
+/* Numerals: tabular everywhere */
+.kpi .val, .lb-km, .lb-rank, .log-km, .feed-stat .d, .pace-count .c, #vote-hc-num,
+.shoe-km, .cal-cell .d, .cal-cell .k, .month-head h2, .cal-month-lbl, .vdot-hero .big,
+.pmc-box .v, .mom-box .val, .route-stat .v, .log-date, .pred-box .t, .zone-pace,
+.rh-value .n, .rh-total, .sp-big, #sp-big, #sp-time-val, .vote-hc-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Segmented controls / chips */
+.seg-toggle { border-radius: 12px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); }
+.seg-btn { border-radius: 9px; min-height: 38px; }
+.seg-btn.active { background: var(--accent); color: var(--accent-ink); }
+.chip { border-radius: 999px; }
+.chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.sub-chip { border-radius: 999px; }
+.sub-chip.active { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
+
+/* Rank hero block */
+.rank-hero { padding: 18px 18px 16px; margin-bottom: 10px; }
+.rh-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rh-label { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
+.rh-period { font-size: 11px; font-weight: 800; color: var(--accent-text); background: var(--accent-soft); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+.rh-value { display: flex; align-items: baseline; gap: 6px; margin-top: 10px; }
+.rh-value .n { font-size: 48px; font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; color: var(--text); }
+.rh-value .u { font-size: 15px; font-weight: 800; color: var(--muted); letter-spacing: 0.01em; }
+.rh-bar { height: 4px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 16px 0 10px; }
+.rh-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width .3s ease; }
+.rh-summary { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.rh-summary b { color: var(--text); font-weight: 800; }
+.rh-summary .sep { opacity: 0.35; }
+
+/* Empty state CTA */
+.empty-line { font-size: 13px; color: var(--muted); text-align: center; margin: 2px 0 14px; line-height: 1.55; }
+.empty-cta-btn {
+  width: 100%; min-height: 48px; border-radius: 14px; border: none;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 14px; font-weight: 800; font-family: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.empty-cta-btn:active { transform: scale(0.98); }
+.empty-cta-btn svg { width: 18px; height: 18px; }
+.lb-empty { padding: 18px 8px 10px; }
+
+/* Leaderboard */
+.lb-row { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; padding: 11px 8px; }
+.lb-rank { font-size: 18px; font-weight: 800; letter-spacing: 0.02em; color: var(--muted); }
+.lb-row.top3 .lb-rank { color: var(--accent); }
+.lb-name { font-size: 14px; font-weight: 700; }
+.lb-bar { height: 4px; background: var(--surface-2); }
+.lb-km { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.lb-row.me { background: var(--accent-soft); border-radius: 0 12px 12px 0; border-left: 3px solid var(--accent); padding-left: 5px; }
+.lb-sync { font-size: 11px; margin-top: 1px; }
+
+/* Bottom nav: line icons, active = signal orange + dot */
+.bottom-nav {
+  background: var(--nav-solid);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  padding: 4px;
+  border-radius: 26px;
+}
+.nav-btn { min-height: 56px; gap: 2px; color: var(--muted); font-size: 11px; font-weight: 700; border-radius: 22px; }
+.nav-btn .ico { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; font-size: 0; }
+.nav-btn .ico svg { width: 22px; height: 22px; display: block; }
+.nav-btn .nav-dot { width: 4px; height: 4px; border-radius: 999px; background: transparent; margin-top: 1px; }
+.nav-btn.active { color: var(--accent); background: transparent; box-shadow: none; }
+.nav-btn.active .nav-dot { background: var(--accent); }
+.nav-btn.active .ico svg { stroke-width: 1.75; }
+
+/* Buttons */
+.primary-btn { border-radius: 14px; letter-spacing: -0.01em; }
+.act-btn, .mini-btn, .rain-toggle, .cal-nav-btn { border-radius: 12px; }
+.act-btn { background: var(--surface-2); border-color: transparent; }
+.act-btn.is-joined { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.act-btn.is-star { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+.rsvp-btn { border-radius: 14px; background: var(--surface-2); border-color: transparent; gap: 6px; }
+.rsvp-btn svg { width: 18px; height: 18px; }
+.rsvp-btn.going.active { background: var(--open-soft); border-color: var(--open); color: var(--open); }
+.rsvp-btn.absent.active { background: var(--closed-soft); border-color: var(--closed); color: var(--closed); }
+.rsvp-btn.undecided.active { background: var(--tentative-soft); border-color: var(--tentative); color: var(--tentative); }
+.pain-chip { border-radius: 999px; }
+.pain-chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+.pace-row { border-radius: 14px; background: var(--surface-2); border-color: var(--border); }
+.pace-row.selected { background: var(--accent-soft); border-color: var(--accent); }
+.pace-count .c { color: var(--accent-text); white-space: nowrap; }
+.pace-count .t, .pace-sub { white-space: nowrap; }
+.pace-label { white-space: nowrap; }
+#vote-hc-num { white-space: nowrap; font-size: 34px; letter-spacing: -0.02em; }
+#vote-headcount-bar { background: var(--surface-2) !important; border: 1px solid var(--border) !important; }
+.pill-switch { background: var(--surface-2); }
+.pill-switch.on { background: var(--accent); border-color: var(--accent); }
+.pill-switch.on::after { left: 20px; background: #FFFFFF; }
+
+/* Calendar: every cell locked to 46px (Dec 1~5 first row bug) */
+.cal-grid { grid-auto-rows: 46px; gap: 4px; }
+.cal-cell, .cal-cell.empty {
+  height: 46px; min-height: 46px; max-height: 46px;
+  box-sizing: border-box; padding: 0; margin: 0;
+  border-radius: 11px; line-height: 1; font: inherit; font-size: 12px;
+  -webkit-appearance: none; appearance: none;
+}
+.cal-cell { background: var(--surface-2); border: 1px solid transparent; }
+.cal-cell.empty { background: transparent; border: 1px solid transparent; }
+.cal-cell .d { line-height: 1; }
+.cal-cell .k { line-height: 1; }
+.cal-cell.has-run { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.cal-cell.today { border-color: var(--accent); }
+.cal-cell.sel { outline: 2px solid var(--text); outline-offset: -1px; }
+.bar-fill { background: var(--border); }
+.bar-fill.has-run { background: var(--accent); }
+.bar-chart { border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+
+/* Log list (wave removed → clean editorial distance bar) */
+.log-wave { display: none; }
+.log-bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.log-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.log-pill { background: var(--accent-soft); color: var(--accent-text); }
+:root[data-theme="light"] .log-pill { color: var(--accent-text); }
+.log-share-btn { border-color: var(--border); }
+.log-km { font-size: 24px; letter-spacing: -0.02em; }
+
+/* VDOT / PMC / MOM / route */
+.vdot-hero { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; }
+.vdot-hero .big { color: var(--accent); letter-spacing: -0.02em; }
+.pmc-box, .mom-box, .stat-box, .zone-row, .pred-box, .plan-row, .multi-entry, .sport-chip, .shoe-card { border-radius: 14px; background: var(--surface-2); }
+.route-svg-wrap { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; }
+.recap-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; }
+.chal-bar > i { background: var(--accent); }
+.recap-podium .podium-item { background: var(--surface); border: 1px solid var(--border); }
+.podium-item .rk { color: var(--accent); font-weight: 800; letter-spacing: 0.04em; }
+.fer-badge, .fee-badge { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+
+/* Share preview (editorial orange, no wave) */
+.share-preview {
+  border-radius: 18px; padding: 20px 18px;
+  border: 1px solid var(--border);
+  background: #111113;
+  color: #F5F5F4;
+}
+.share-preview.sail { background: #F6F6F4; color: #111111; border-color: rgba(17,17,17,0.08); }
+.share-preview .sp-big { font-size: 46px; font-weight: 800; line-height: 0.95; color: var(--accent); letter-spacing: -0.03em; }
+.share-preview.sail .sp-big { color: #FF4D1C; }
+.share-preview .sp-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 12px; margin-top: 14px; border-top: 1px solid rgba(128,128,128,0.25); }
+.share-preview .sp-metrics .lbl { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; opacity: 0.55; }
+.share-preview .sp-metrics .val { font-size: 18px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.share-preview .sp-route { width: 100%; height: 54px; display: block; margin: 12px 0 4px; }
+.share-preview .sp-wordmark { font-size: 11px; font-weight: 900; letter-spacing: 0.18em; opacity: 0.55; }
+
+/* Sheets & settings rows */
+.sheet-backdrop { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.sheet {
+  border-radius: 24px;
+  background: var(--nav-bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+.sheet-head { margin-bottom: 16px; }
+.sheet-head h2, .sheet-title { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+.sheet-close { border-color: var(--border); background: var(--surface-2); color: var(--text); font-size: 18px; line-height: 1; }
+.sheet-sec { font-size: 11px; font-weight: 800; letter-spacing: 0.02em; color: var(--muted); margin: 16px 4px 8px; }
+.sheet-group { border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.sheet-group-lbl { padding: 11px 14px 9px; font-size: 12px; font-weight: 800; color: var(--muted); border-bottom: 1px solid var(--border); }
+.sheet-row { padding: 13px 14px; gap: 12px; }
+.sheet-row .l { display: flex; align-items: center; gap: 12px; min-width: 0; font-weight: 700; }
+.sheet-row .rico { width: 20px; height: 20px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); }
+.sheet-row .rico svg { width: 20px; height: 20px; display: block; }
+.sheet-row .lbl-wrap { min-width: 0; }
+.sheet-row .row-sub { display: block; margin-top: 1px; font-size: 11px; line-height: 1.4; }
+.avatar { background: var(--surface); color: var(--accent-text); border: 1px solid var(--border); box-shadow: none; }
+.login-account { border-radius: 16px; }
+.settings-ver { line-height: 1.7; }
+
+/* Document viewer (fetch + inline render, no iframe) */
+.doc-sheet { height: 86vh; max-height: 86vh; }
+.doc-body {
+  flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  border-top: 1px solid var(--border); padding: 16px 2px 24px;
+  font-size: 14px; line-height: 1.7; color: var(--text);
+}
+.doc-body .wrap { padding: 0; max-width: none; }
+.doc-body .topbar { display: none !important; }
+.doc-body h1 { font-size: 22px; margin: 2px 0 6px; letter-spacing: -0.03em; }
+.doc-body h2 { font-size: 16px; margin: 24px 0 8px; color: var(--accent-text); letter-spacing: -0.02em; }
+.doc-body h3 { font-size: 14px; margin: 14px 0 4px; }
+.doc-body p, .doc-body li { color: var(--muted); font-size: 13.5px; }
+.doc-body p { margin: 6px 0; }
+.doc-body ul, .doc-body ol { padding-left: 20px; margin: 6px 0; }
+.doc-body li { margin: 3px 0; }
+.doc-body a { color: var(--accent-text); }
+.doc-body .meta { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+.doc-body .box, .doc-body .summary { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+.doc-body .steps { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; margin: 8px 0; font-size: 13px; }
+.doc-body .steps b { color: var(--accent-text); }
+.doc-body .toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 12px 0; }
+.doc-body .toc a { text-decoration: none; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 700; display: block; }
+.doc-body .toc a span { color: var(--accent-text); margin-right: 6px; font-weight: 800; }
+.doc-body .pill { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); margin-left: 6px; }
+.doc-body .pill.soon { background: var(--soon-soft); color: var(--soon); }
+.doc-body .pill.ok { background: var(--open-soft); color: var(--open); }
+.doc-body hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+.doc-body .foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.doc-body .foot a { font-size: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--border); background: var(--surface-2); padding: 8px 12px; border-radius: 999px; }
+.doc-body kbd { font-family: inherit; font-size: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; }
+.doc-loading { padding: 40px 12px; text-align: center; color: var(--muted); font-size: 13px; }
+.doc-open-link { border-color: var(--border); background: var(--surface-2); color: var(--accent-text); }
+
+/* Support forms */
+.field input, .field select { border-radius: 12px; }
+.field textarea { border-radius: 12px; }
+.support-meta { border-radius: 12px; }
+
+/* Toast */
+.toast { border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22); }
+
+/* Sticker sheet */
+#sticker-sheet .sheet { max-width: 520px; }
+#sticker-sheet input { font-family: inherit; width: 100%; min-width: 0; box-sizing: border-box; }
+#sticker-sheet label { min-width: 0; }
+#stk-preview {
+  border-radius: 16px; overflow: hidden; border: 1px solid var(--border);
+  background: repeating-conic-gradient(#2a2a2e 0% 25%, #1b1b1f 0% 50%) 0 0/18px 18px;
+  display: flex; justify-content: center; align-items: center; padding: 12px; margin-bottom: 12px;
+  transition: background .2s ease;
+}
+#stk-preview.light-bg { background: repeating-conic-gradient(#d8dde4 0% 25%, #f4f6f9 0% 50%) 0 0/18px 18px; }
+#stk-preview canvas { width: 100%; max-width: 260px; height: auto; display: block; }
+#sticker-sheet .seg-btn { min-height: 36px; }
+.lsd-when { font-size: 13px; font-weight: 700; color: var(--text); margin: 12px 0 6px; letter-spacing: -0.01em; }
+#stk-download { color: #FFFFFF !important; border-radius: 14px; }
+.stk-color-btn { border-radius: 10px; }
+
+/* Auth gate polish */
+.auth-gate { background: var(--bg); }
+.auth-gate-card { max-width: 330px; }
+.auth-gate-logo { height: 76px; margin-bottom: 20px; }
+.auth-gate-title { font-size: 28px; letter-spacing: -0.04em; }
+.auth-gate-en { margin-top: 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.auth-gate-desc { margin-top: 22px; font-size: 13px; }
+.auth-gate .auth-stack { margin-top: 24px; }
+.auth-gate .auth-btn { border-radius: 14px; }
+.auth-btn { border-radius: 14px; }
+.auth-btn.kakao, .auth-btn.apple, .auth-btn.google { box-shadow: none; }
+
+/* Misc */
+.garmin-cta-wrap { margin-bottom: 12px; }
+#garmin-rank-row { border-radius: 14px; background: var(--surface); border: 1px solid var(--border); padding: 13px 14px; }
+#garmin-rank-row .garmin-label { display: inline-flex; align-items: center; gap: 8px; }
+#garmin-rank-row .garmin-label svg { width: 18px; height: 18px; flex-shrink: 0; }
+.logout-mini { display: none !important; }
+.footer-link { border-radius: 14px; color: var(--accent-text); }
+.empty { font-size: 13px; }
+.month-head h2 { letter-spacing: -0.02em; }
+.race-title { font-size: 15px; letter-spacing: -0.015em; }
+select, input { font-family: inherit; }
 </style>
 </head>
 <body class="auth-pending">
@@ -883,7 +1203,7 @@ body.logged-out .auth-gate { display: flex; }
     <p class="auth-gate-en">ERC EcoDelta Running Crew</p>
     <p class="auth-gate-desc">크루원 전용 · 로그인 후 이용할 수 있어요</p>
     <div class="auth-stack">
-      <button id="gate-kakao-btn" class="auth-btn kakao" type="button">💬 카카오로 1초 시작하기</button>
+      <button id="gate-kakao-btn" class="auth-btn kakao" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>카카오로 1초 시작하기</button>
       <button id="gate-apple-btn" class="auth-btn apple" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.43c.07.98-.29 1.94-.87 2.67-.59.74-1.55 1.31-2.49 1.24-.09-.98.34-1.98.92-2.64.66-.78 1.71-1.36 2.44-1.27zM19.6 17.01c-.55 1.27-.81 1.83-1.52 2.95-.99 1.56-2.38 3.5-4.11 3.51-1.54.02-1.93-1-4.02-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.04-3.33-2.76-4.36-3.05-9.48-.53-11.73 1.05-.93 2.38-1.48 3.62-1.48 1.64 0 2.68 1.01 4.04 1.01 1.32 0 2.12-1.01 4.02-1.01 1.44 0 2.96.78 4.05 2.13-3.55 1.95-2.98 7.04 1.56 7.95z"/></svg>Apple로 계속하기</button>
       <button id="gate-google-btn" class="auth-btn google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google로 계속하기</button>
     </div>
@@ -905,8 +1225,8 @@ body.logged-out .auth-gate { display: flex; }
       </div>
     </div>
     <div class="hero-right">
-      <button id="hero-auth-btn" class="theme-btn hero-auth" type="button" aria-label="카카오 로그인">카카오 로그인</button>
-      <button id="profile-btn" class="theme-btn" type="button" aria-label="설정" title="설정">⚙️</button>
+      <button id="hero-notif-btn" class="theme-btn" type="button" aria-label="알림 설정" title="알림 설정"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></button>
+      <button id="profile-btn" class="theme-btn" type="button" aria-label="설정" title="설정"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
     </div>
   </div>
 </header>
@@ -958,7 +1278,7 @@ body.logged-out .auth-gate { display: flex; }
   <!-- TAB 2: REGULAR RUN & PACING -->
   <section id="panel-run" class="panel">
     <div class="card">
-      <div id="vote-headcount-bar" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(242,184,167,0.22),rgba(153,159,166,0.12));border:1px solid var(--border-strong);margin-bottom:12px;">
+      <div id="vote-headcount-bar" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px;">
         <div>
           <div style="font-size:12px;font-weight:700;color:var(--muted);" id="vote-hc-label">총 참가인원</div>
           <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="vote-hc-sub">내 투표 상태: 미정</div>
@@ -973,7 +1293,7 @@ body.logged-out .auth-gate { display: flex; }
       <div id="run-wed-pane">
       <div id="rain-banner" class="rain-banner">
         <div>
-          <div class="t" id="rain-title">☀️ 정기런 정상 진행</div>
+          <div class="t" id="rain-title">정기런 정상 진행</div>
           <div class="s" id="run-schedule-line">일요일 저녁 오픈 → <strong>수요일 19:30 마감</strong> → <strong>20:00 수자인 버스정류장</strong> 집결</div>
         </div>
         <button id="rain-toggle-btn" class="rain-toggle" type="button">우천 취소</button>
@@ -982,9 +1302,9 @@ body.logged-out .auth-gate { display: flex; }
       <p class="desc"><strong>일요일 저녁 오픈 · 수요일 19:30 투표 마감 · 20:00 출발!</strong><br>먼저 <strong>참석 여부</strong>를 눌러 주세요.</p>
       <div id="run-sync-note" class="notice" style="margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);text-align:left;"></div>
       <div class="rsvp-row" id="rsvp-row">
-        <button class="rsvp-btn going" data-rsvp="going" type="button">✅ 참석</button>
-        <button class="rsvp-btn absent" data-rsvp="absent" type="button">❌ 불참</button>
-        <button class="rsvp-btn undecided" data-rsvp="undecided" type="button">🤔 미정</button>
+        <button class="rsvp-btn going" data-rsvp="going" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>참석</button>
+        <button class="rsvp-btn absent" data-rsvp="absent" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>불참</button>
+        <button class="rsvp-btn undecided" data-rsvp="undecided" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>미정</button>
       </div>
       <div class="sub-head">페이싱 그룹 (선택 · 안 골라도 돼요)</div>
       <div class="pace-list" id="pace-list"></div>
@@ -993,11 +1313,8 @@ body.logged-out .auth-gate { display: flex; }
       <div id="run-lsd-pane" style="display:none;">
         <h2 id="lsd-heading">토요일 06:00 모닝 LSD 투표</h2>
         <p class="desc"><strong>매주 토요일 오전 6:00 출발</strong> 기준이에요.<br>먼저 <strong>참석 여부</strong>를 눌러 주세요.</p>
-        <div class="sub-head">요일 · 코스</div>
-        <div class="pain-grid" id="lsd-day-row" style="margin-top:6px;">
-          <button type="button" class="pain-chip" data-lsdday="sat" id="lsd-sat-btn">토요일</button>
-          <button type="button" class="pain-chip" data-lsdday="sun" id="lsd-sun-btn">일요일</button>
-        </div>
+        <div class="lsd-when" id="lsd-when-line">매주 토요일 오전 6:00 · 수자인 버스정류장</div>
+        <div class="sub-head">코스</div>
         <div class="pain-grid" id="lsd-spot-row" style="margin-top:6px;">
           <button type="button" class="pain-chip" data-lsdspot="수자인">수자인</button>
           <button type="button" class="pain-chip" data-lsdspot="맥도생태공원">맥도</button>
@@ -1006,9 +1323,9 @@ body.logged-out .auth-gate { display: flex; }
           <button type="button" class="pain-chip" data-lsdspot="을숙도">을숙도</button>
         </div>
         <div class="rsvp-row" id="lsd-rsvp-row" style="margin-top:14px;">
-          <button class="rsvp-btn going" data-rsvp="going" type="button">✅ 참석</button>
-          <button class="rsvp-btn absent" data-rsvp="absent" type="button">❌ 불참</button>
-          <button class="rsvp-btn undecided" data-rsvp="undecided" type="button">🤔 미정</button>
+          <button class="rsvp-btn going" data-rsvp="going" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>참석</button>
+          <button class="rsvp-btn absent" data-rsvp="absent" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>불참</button>
+          <button class="rsvp-btn undecided" data-rsvp="undecided" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>미정</button>
         </div>
         <div class="sub-head">목표 거리 (선택)</div>
         <div class="pain-grid" id="lsd-dist-row" style="margin-top:6px;">
@@ -1023,13 +1340,14 @@ body.logged-out .auth-gate { display: flex; }
           <button type="button" class="pain-chip" data-lsdpace="600">6:00</button>
           <button type="button" class="pain-chip" data-lsdpace="630">6:30</button>
           <button type="button" class="pain-chip" data-lsdpace="700">7:00</button>
+          <button type="button" class="pain-chip" data-lsdpace="730">7:30</button>
         </div>
       </div>
     </div>
 
     <div class="card">
       <h2>나만 보는 몸 상태 기록</h2>
-      <p class="desc">🔒 <strong>본인만 보는 비공개 기록</strong>이에요. 크루원·운영진에게 공유되지 않아요.</p>
+      <p class="desc"><svg class="ico-svg ico-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <strong>본인만 보는 비공개 기록</strong>이에요. 크루원·운영진에게 공유되지 않아요.</p>
       <div class="pain-grid" id="pain-grid"></div>
       <div class="race-note" id="pain-note" style="margin-top:10px;">현재 체크된 통증 부위가 없어요. 편안하게 달리세요!</div>
     </div>
@@ -1205,7 +1523,7 @@ body.logged-out .auth-gate { display: flex; }
         </div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px;">
           <label for="cal-proof-file" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:10px;border:1px dashed var(--border-strong);background:var(--surface);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;">
-            📷 인증샷 첨부 (UI 미리보기)
+            <svg class="ico-svg ico-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> 인증샷 첨부 (UI 미리 보기)
           </label>
           <input id="cal-proof-file" type="file" accept="image/*" style="display:none;">
           <div id="cal-proof-preview" style="display:none;align-items:center;gap:10px;padding:8px;border-radius:10px;background:var(--surface);border:1px solid var(--border);">
@@ -1285,23 +1603,18 @@ body.logged-out .auth-gate { display: flex; }
         </div>
       </div>
       <div class="share-preview" id="share-preview">
-        <div class="sp-top"><span>ERC</span><span id="sp-date">2026.12.24</span></div>
-        <div style="font-family:'Barlow Condensed',Pretendard,sans-serif;font-style:italic;font-weight:800;font-size:28px;line-height:0.98;margin-top:12px;">
-          <div>RUN HARD,</div>
-          <div style="color:#F2B8A7;">FEEL FREE</div>
+        <div class="sp-top"><span id="sp-title-top">오늘의 러닝</span><span id="sp-date">2026.12.24</span></div>
+        <div class="sp-main" style="display:flex;align-items:baseline;gap:8px;margin:14px 0 6px;">
+          <div class="sp-big num" id="sp-big">0.00</div>
+          <div style="font-size:16px;font-weight:800;opacity:0.7;">km</div>
         </div>
-        <svg viewBox="0 0 360 64" style="width:100%;height:56px;margin:10px 0 6px;display:block;" aria-hidden="true">
-          <path d="M0 32 H56 L66 32 L74 20 L82 44 L92 10 L102 54 L110 32 H156 L166 32 L174 22 L182 42 L192 12 L202 52 L210 32 H256 L266 32 L274 22 L282 40 L292 16 L302 48 L310 32 H360" fill="none" stroke="#F2B8A7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-        </svg>
-        <div class="sp-main" style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;">
-          <div class="sp-big num" id="sp-big" style="font-size:44px;">0.00 km</div>
-          <div style="text-align:right;">
-            <div style="font-size:10px;opacity:0.6;font-weight:700;">TIME</div>
-            <div class="num" id="sp-time-val" style="font-size:22px;font-weight:800;">-</div>
-          </div>
+        <div class="sp-sub" id="sp-sub" style="font-size:12px;opacity:0.7;margin-top:2px;">오늘의 러닝</div>
+        <div class="sp-metrics">
+          <div><div class="lbl">PACE</div><div class="val" id="sp-pace">-</div></div>
+          <div><div class="lbl">TIME</div><div class="val" id="sp-time-val">-</div></div>
+          <div><div class="lbl">KCAL</div><div class="val" id="sp-kcal">-</div></div>
         </div>
-        <div class="sp-sub" id="sp-sub" style="font-size:12px;opacity:0.75;margin-top:4px;">오늘의 러닝</div>
-        <div class="sp-foot" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.12);"><span id="sp-pace">PACE -</span><span id="sp-kcal">KCAL -</span></div>
+        <div class="sp-wordmark" style="margin-top:12px;">ERC · ECO DELTA RUNNING CREW</div>
       </div>
       <div class="share-btns">
         <button class="act-btn" id="sp-theme-btn" type="button">테마 전환</button>
@@ -1313,10 +1626,21 @@ body.logged-out .auth-gate { display: flex; }
     </div>
 
     <div id="rsub-lb">
+    <!-- 히어로: 이번 달 ERC 누적 거리 -->
+    <div class="card rank-hero" id="rank-hero">
+      <div class="rh-top">
+        <span class="rh-label">이번 달 ERC 누적 거리</span>
+        <span class="rh-period" id="rh-period">12월</span>
+      </div>
+      <div class="rh-value"><span class="n" id="rh-total">0.00</span><span class="u">km</span></div>
+      <div class="rh-bar" aria-hidden="true"><i id="rh-bar-fill" style="width:0%"></i></div>
+      <div class="rh-summary" id="rh-summary">불러오는 중…</div>
+    </div>
+
     <!-- 가민 커넥트 자동 연동 CTA: 아직 연동 전일 때만 표시 -->
     <div id="garmin-cta-wrap" class="garmin-cta-wrap">
       <div id="garmin-rank-row" role="button" tabindex="0" style="display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;">
-        <span id="garmin-rank-text" style="font-size:13px;font-weight:700;">⌚ 가민 커넥트 자동 연동하기 ›</span>
+        <span id="garmin-rank-text" class="garmin-label" style="font-size:13px;font-weight:700;"><svg class="ico-svg ico-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg><span>가민 커넥트 자동 연동하기 ›</span></span>
       </div>
     </div>
 
@@ -1337,11 +1661,10 @@ body.logged-out .auth-gate { display: flex; }
     <div class="card" id="live-card">
       <div class="card-head-row">
         <h2>내 러닝 기록</h2>
-        <button id="run-logout-btn" class="mini-btn logout-mini" type="button" style="display:none;">로그아웃</button>
       </div>
       <p class="desc" id="live-desc">로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.</p>
       <div id="live-login-box">
-        <button id="rank-kakao-btn" class="auth-btn kakao" type="button">💬 카카오로 1초 시작하기</button>
+        <button id="rank-kakao-btn" class="auth-btn kakao" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>카카오로 1초 시작하기</button>
         <div class="rank-auth-row">
           <button id="rank-apple-btn" class="auth-btn apple" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.43c.07.98-.29 1.94-.87 2.67-.59.74-1.55 1.31-2.49 1.24-.09-.98.34-1.98.92-2.64.66-.78 1.71-1.36 2.44-1.27zM19.6 17.01c-.55 1.27-.81 1.83-1.52 2.95-.99 1.56-2.38 3.5-4.11 3.51-1.54.02-1.93-1-4.02-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.04-3.33-2.76-4.36-3.05-9.48-.53-11.73 1.05-.93 2.38-1.48 3.62-1.48 1.64 0 2.68 1.01 4.04 1.01 1.32 0 2.12-1.01 4.02-1.01 1.44 0 2.96.78 4.05 2.13-3.55 1.95-2.98 7.04 1.56 7.95z"/></svg>Apple</button>
           <button id="rank-google-btn" class="auth-btn google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google</button>
@@ -1367,7 +1690,7 @@ body.logged-out .auth-gate { display: flex; }
       <div class="recap-card" id="recap-box"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="feed-card" style="display:none;">
       <h2>최근 러닝 피드</h2>
       <div id="garmin-feed"></div>
     </div>
@@ -1392,42 +1715,44 @@ body.logged-out .auth-gate { display: flex; }
     </div>
     <div class="sheet-sec">운동 자동 연동</div>
     <div class="sheet-group">
-      <div class="sheet-row" id="apple-health-row" style="cursor:pointer;"><span class="l">Apple 건강 (HealthKit)<br><span style="font-size:11px;color:var(--muted);font-weight:500;">iPhone 앱에서 러닝 기록 불러오기</span></span><span class="r ok" id="apple-health-status">앱 연동 예정</span></div>
-      <div class="sheet-row"><span class="l">Health Connect (삼성헬스)</span><span class="r ok">앱 연동 예정</span></div>
-      <div class="sheet-row" id="garmin-row" style="cursor:pointer;"><span class="l">Garmin Connect™<br><span style="font-size:11px;color:var(--muted);font-weight:500;">가민 러닝 자동 불러오기 · 연결/해제</span></span><span class="r ok" id="garmin-status">로그인 후 연동</span></div>
-      <div class="sheet-row"><span class="l">Polar AccessLink</span><span class="r ok">키 발급 완료</span></div>
-      <div class="sheet-row"><span class="l">Suunto Cloud API</span><span class="r wait">심사 중</span></div>
-      <div class="sheet-row"><span class="l">COROS Partner API</span><span class="r wait">회신 대기</span></div>
-      <div class="sheet-row"><span class="l">Strava · Zepp</span><span class="r wait">추후 연동</span></div>
+      <div class="sheet-row" id="apple-health-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span class="lbl-wrap">Apple 건강 (HealthKit)<span class="row-sub">iPhone 앱에서 러닝 불러오기</span></span></span><span class="r ok" id="apple-health-status">앱 연동 예정</span></div>
+      <div class="sheet-row" id="garmin-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg></span><span class="lbl-wrap">Garmin Connect™<span class="row-sub">가민 러닝 자동 불러오기</span></span></span><span class="r ok" id="garmin-status">로그인 후 연동</span></div>
+      <div class="sheet-row" id="strava-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span><span class="lbl-wrap">Strava<span class="row-sub">Strava 러닝 자동 불러오기</span></span></span><span class="r wait" id="strava-status">로그인 후 연동</span></div>
+    </div>
+    <div class="sheet-sec">연동 준비 중</div>
+    <div class="sheet-group">
+      <div class="sheet-row"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span class="lbl-wrap">Health Connect (삼성헬스)</span></span><span class="r ok">앱 연동 예정</span></div>
+      <div class="sheet-row"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span><span class="lbl-wrap">Polar AccessLink</span></span><span class="r ok">키 발급 완료</span></div>
+      <div class="sheet-row"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span><span class="lbl-wrap">Suunto Cloud API</span></span><span class="r wait">심사 중</span></div>
+      <div class="sheet-row"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span><span class="lbl-wrap">COROS Partner API</span></span><span class="r wait">회신 대기</span></div>
     </div>
     <div class="sheet-sec">앱 설정</div>
     <div class="sheet-group">
-      <div class="sheet-row"><span class="l">베타 기능 신청하기<br><span style="font-size:11px;color:var(--muted);font-weight:500;">새 기능 먼저 써 보기 · 클럽 훈련</span></span><span class="r">›</span></div>
-      <div class="sheet-row" id="dark-mode-row" style="cursor:pointer;"><span class="l">다크 모드<br><span id="dark-mode-label" style="font-size:11px;color:var(--muted);font-weight:500;">화면 테마 전환</span></span><span id="dark-mode-switch" class="pill-switch" role="switch" aria-checked="false" aria-label="다크 모드 전환"></span></div>
-      <div class="sheet-row" id="notif-row" style="cursor:pointer;"><span class="l">알림 설정<br><span style="font-size:11px;color:var(--muted);font-weight:500;">푸시 · 정기런 · 댓글 · 문의 답변</span></span><span class="r" id="notif-row-status">›</span></div>
-      <div class="sheet-row"><span class="l">아침 날씨 알림<br><span style="font-size:11px;color:var(--muted);font-weight:500;">집 근처 미세먼지 · 기온 · 풍속</span></span><span class="pill-switch on"></span></div>
-      <div class="sheet-row" id="open-sticker-row" style="cursor:pointer;"><span class="l">인증 카드 (투명 스티커)<br><span style="font-size:11px;color:var(--muted);font-weight:500;">거리·페이스·GPX 코스 라인 투명 PNG</span></span><span class="r ok">열기 ›</span></div>
-      <div class="sheet-row"><span class="l">운동 후 카톡 공유 창<br><span style="font-size:11px;color:var(--muted);font-weight:500;">기록을 올린 뒤 공유 창을 자동으로 띄워요</span></span><span class="pill-switch on"></span></div>
+      <div class="sheet-row"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></span><span class="lbl-wrap">베타 기능 신청하기<span class="row-sub">새 기능 먼저 써 보기 · 클럽 훈련</span></span></span><span class="r">›</span></div>
+      <div class="sheet-row" id="dark-mode-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="lbl-wrap">다크 모드<span class="row-sub"><span id="dark-mode-label">화면 테마 전환</span></span></span></span><span id="dark-mode-switch" class="pill-switch" role="switch" aria-checked="false" aria-label="다크 모드 전환"></span></div>
+      <div class="sheet-row" id="notif-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></span><span class="lbl-wrap">알림 설정<span class="row-sub">푸시 · 정기런 · 댓글 · 문의 답변</span></span></span><span class="r" id="notif-row-status">›</span></div>
+      <div class="sheet-row"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="lbl-wrap">아침 날씨 알림<span class="row-sub">집 근처 미세먼지 · 기온 · 풍속</span></span></span><span class="pill-switch on"></span></div>
+      <div class="sheet-row" id="open-sticker-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><span class="lbl-wrap">인증 카드 (투명 스티커)<span class="row-sub">거리·페이스·심박·GPX 코스 라인 투명 PNG</span></span></span><span class="r ok">열기 ›</span></div>
+      <div class="sheet-row"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></span><span class="lbl-wrap">운동 후 카톡 공유 창<span class="row-sub">기록을 올린 뒤 공유 창을 자동으로 띄워요</span></span></span><span class="pill-switch on"></span></div>
     </div>
     <div class="sheet-sec">내 기록 · 멤버</div>
     <div class="sheet-group">
-      <div class="sheet-row"><span class="l">개인 기록 병합 신청</span><span class="r">›</span></div>
-      <div class="sheet-row"><span class="l">위치 공유<br><span style="font-size:11px;color:var(--muted);font-weight:500;">운동 중 크루 멤버에게 내 위치 보이기 · 모바일 앱 출시 후</span></span><span class="r wait">준비 중</span></div>
-      <div class="sheet-row"><span class="l">차단한 멤버 관리</span><span class="r">›</span></div>
+      <div class="sheet-row"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></span><span class="lbl-wrap">개인 기록 병합 신청</span></span><span class="r">›</span></div>
+      <div class="sheet-row"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></span><span class="lbl-wrap">차단한 멤버 관리</span></span><span class="r">›</span></div>
     </div>
     <div class="sheet-sec">도움말 · 정보</div>
     <div class="sheet-group">
-      <div class="sheet-row" id="guide-row" style="cursor:pointer;"><span class="l">사용 설명</span><span class="r">›</span></div>
-      <div class="sheet-row" id="inquiry-row" style="cursor:pointer;"><span class="l">문의하기<br><span style="font-size:11px;color:var(--muted);font-weight:500;">1:1 문의 · 답변은 이메일·알림으로</span></span><span class="r">›</span></div>
-      <div class="sheet-row" id="feedback-row" style="cursor:pointer;"><span class="l">수정 요청 / 버그 제보</span><span class="r">›</span></div>
-      <div class="sheet-row" id="privacy-row" style="cursor:pointer;"><span class="l">개인정보 처리방침</span><span class="r">›</span></div>
-      <div class="sheet-row" id="location-row" style="cursor:pointer;"><span class="l">위치정보 이용약관</span><span class="r">›</span></div>
+      <div class="sheet-row" id="guide-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="lbl-wrap">사용 설명</span></span><span class="r">›</span></div>
+      <div class="sheet-row" id="inquiry-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="lbl-wrap">문의하기<span class="row-sub">1:1 문의 · 답변은 이메일·알림으로</span></span></span><span class="r">›</span></div>
+      <div class="sheet-row" id="feedback-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></span><span class="lbl-wrap">수정 요청 / 버그 제보</span></span><span class="r">›</span></div>
+      <div class="sheet-row" id="privacy-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="lbl-wrap">개인정보 처리방침</span></span><span class="r">›</span></div>
+      <div class="sheet-row" id="location-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span><span class="lbl-wrap">위치정보 이용약관</span></span><span class="r">›</span></div>
     </div>
     <div class="sheet-sec">계정</div>
     <div class="sheet-group">
-      <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l" id="auth-row-label">카카오 로그인</span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
-      <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l">로그아웃</span><span class="r" id="logout-row-status">›</span></div>
-      <div class="sheet-row" id="delete-account-row" style="cursor:pointer;"><span class="l" style="color:var(--closed);">회원 탈퇴<br><span style="font-size:11px;color:var(--muted);font-weight:500;">계정과 모든 기록·연동을 영구 삭제</span></span><span class="r" style="color:var(--closed);">›</span></div>
+      <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lbl-wrap" id="auth-row-label">카카오 로그인</span></span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
+      <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span><span class="lbl-wrap">로그아웃</span></span><span class="r" id="logout-row-status">›</span></div>
+      <div class="sheet-row" id="delete-account-row" style="cursor:pointer;"><span class="l"><span class="rico" style="color:var(--closed);"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></span><span class="lbl-wrap" style="color:var(--closed);">회원 탈퇴<span class="row-sub">계정과 모든 기록·연동을 영구 삭제</span></span></span><span class="r" style="color:var(--closed);">›</span></div>
     </div>
     <div class="settings-ver">ERC 에코러닝크루 · v2026.12.25<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
     <button id="open-signup-btn" type="button" style="display:none;">가입 · 로그인 화면 미리보기</button>
@@ -1441,8 +1766,8 @@ body.logged-out .auth-gate { display: flex; }
       <h2>투명 인증 스티커</h2>
       <button id="sticker-close" class="sheet-close" type="button" aria-label="닫기">×</button>
     </div>
-    <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border-strong);background:repeating-conic-gradient(#d8dde4 0% 25%,#f4f6f9 0% 50%) 0 0/18px 18px;display:flex;justify-content:center;align-items:center;padding:12px;margin-bottom:12px;">
-      <canvas id="sticker-canvas" width="720" height="900" style="width:100%;max-width:260px;height:auto;display:block;"></canvas>
+    <div id="stk-preview">
+      <canvas id="sticker-canvas" width="720" height="900"></canvas>
     </div>
     <div class="sheet-group" style="padding:12px;display:grid;gap:8px;">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -1457,23 +1782,23 @@ body.logged-out .auth-gate { display: flex; }
         <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">날짜 · 코스
           <input id="stk-meta" type="text" value="" placeholder="날짜 · 코스 (예: 오늘 · 에코델타시티)" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit;">
         </label>
-        <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">심박 / 고도 (선택)
-          <input id="stk-hr" type="text" value="" placeholder="예: 148 bpm · +42m" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit;">
+        <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">심박 (선택)
+          <input id="stk-hr" type="text" value="" placeholder="예: 148 bpm" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit;">
         </label>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
         <button type="button" class="seg-btn active" data-stk-color="white" style="flex:1;padding:8px;font-size:12px;">화이트</button>
         <button type="button" class="seg-btn" data-stk-color="black" style="flex:1;padding:8px;font-size:12px;">블랙</button>
-        <button type="button" class="seg-btn" data-stk-color="peach" style="flex:1;padding:8px;font-size:12px;">피치</button>
+        <button type="button" class="seg-btn" data-stk-color="orange" style="flex:1;padding:8px;font-size:12px;">오렌지</button>
       </div>
       <label style="margin-top:2px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;border:1px dashed var(--border-strong);cursor:pointer;font-size:12px;">
-        <span>GPX 파일 불러오기 (코스 라인)</span>
-        <span id="stk-gpx-status" style="color:var(--peach);font-weight:700;">선택</span>
+        <span>GPX 파일 불러오기 (코스 라인 · 오렌지 실루엣)</span>
+        <span id="stk-gpx-status" style="color:var(--accent-text);font-weight:700;">선택</span>
         <input id="stk-gpx" type="file" accept=".gpx,application/gpx+xml,text/xml" style="display:none;">
       </label>
       <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);">
         <span>* GPX가 없으면 기본 샘플 코스 라인으로 보여줘요.</span>
-        <button id="stk-route-toggle" type="button" style="border:none;background:none;color:var(--peach);font-size:11px;font-weight:700;cursor:pointer;padding:0;">코스 숨기기</button>
+        <button id="stk-route-toggle" type="button" style="border:none;background:none;color:var(--accent-text);font-size:11px;font-weight:700;cursor:pointer;padding:0;">코스 숨기기</button>
       </div>
     </div>
     <a id="stk-download" download="erc-sticker.png" style="display:block;text-align:center;margin-top:12px;padding:13px;border-radius:14px;background:var(--accent);color:#121212;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer;">투명 PNG 저장 / 인스타 공유</a>
@@ -1493,7 +1818,7 @@ body.logged-out .auth-gate { display: flex; }
       <div style="font-size:20px;font-weight:800;letter-spacing:-0.3px;">ERC 에코러닝크루</div>
       <div style="font-size:12px;color:var(--muted);margin-top:4px;">에코델타시티 러닝 크루 전용 앱</div>
       <div class="auth-stack" style="margin-top:16px;">
-        <button id="kakao-login-btn" class="auth-btn kakao" type="button">💬 카카오로 1초 시작하기</button>
+        <button id="kakao-login-btn" class="auth-btn kakao" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>카카오로 1초 시작하기</button>
         <button id="apple-login-btn" class="auth-btn apple" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.43c.07.98-.29 1.94-.87 2.67-.59.74-1.55 1.31-2.49 1.24-.09-.98.34-1.98.92-2.64.66-.78 1.71-1.36 2.44-1.27zM19.6 17.01c-.55 1.27-.81 1.83-1.52 2.95-.99 1.56-2.38 3.5-4.11 3.51-1.54.02-1.93-1-4.02-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.04-3.33-2.76-4.36-3.05-9.48-.53-11.73 1.05-.93 2.38-1.48 3.62-1.48 1.64 0 2.68 1.01 4.04 1.01 1.32 0 2.12-1.01 4.02-1.01 1.44 0 2.96.78 4.05 2.13-3.55 1.95-2.98 7.04 1.56 7.95z"/></svg>Apple로 계속하기</button>
         <button id="google-login-btn" class="auth-btn google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google로 계속하기</button>
       </div>
@@ -1536,7 +1861,7 @@ body.logged-out .auth-gate { display: flex; }
     <div class="sheet-sec">알림 종류</div>
     <div class="sheet-group">
       <div class="sheet-row" data-notif="garmin_sync" style="cursor:pointer;">
-        <span class="l">가민 활동 자동 연동 완료<br><span class="row-sub">가민 러닝이 랭킹에 반영되면</span></span>
+        <span class="l">러닝 자동 연동 완료 (가민·Strava)<br><span class="row-sub">가민·Strava 러닝이 랭킹에 반영되면</span></span>
         <span class="pill-switch" id="notif-sw-garmin_sync" role="switch" aria-checked="true" aria-label="가민 활동 자동 연동 완료 알림"></span>
       </div>
       <div class="sheet-row" data-notif="regular_run_reminders" style="cursor:pointer;">
@@ -1593,7 +1918,7 @@ body.logged-out .auth-gate { display: flex; }
         <button id="doc-close" class="sheet-close" type="button" aria-label="닫기">×</button>
       </div>
     </div>
-    <iframe id="doc-frame" class="doc-frame" title="문서 내용" src="about:blank"></iframe>
+    <div id="doc-content" class="doc-body" tabindex="0"><div class="doc-loading">문서를 불러오는 중…</div></div>
   </div>
 </div>
 
@@ -1605,8 +1930,8 @@ body.logged-out .auth-gate { display: flex; }
       <button id="support-close" class="sheet-close" type="button" aria-label="닫기">×</button>
     </div>
     <div id="support-kind-row" class="seg-toggle support-kind-row" style="display:none;">
-      <button class="seg-btn active" type="button" data-support-kind="bug">🐛 버그 제보</button>
-      <button class="seg-btn" type="button" data-support-kind="feature">✏️ 수정 요청</button>
+      <button class="seg-btn active" type="button" data-support-kind="bug"><svg class="ico-svg ico-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg> 버그 제보</button>
+      <button class="seg-btn" type="button" data-support-kind="feature"><svg class="ico-svg ico-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> 수정 요청</button>
     </div>
     <p id="support-desc" class="support-desc">궁금한 점이나 불편한 점을 남겨 주세요.</p>
     <div class="field" style="margin-top:10px;">
@@ -1631,11 +1956,11 @@ body.logged-out .auth-gate { display: flex; }
 
 <nav class="bottom-nav">
   <div class="bottom-nav-inner">
-    <button class="nav-btn active" data-tab="rank"><span class="ico">🏆</span><span>랭킹</span></button>
-    <button class="nav-btn" data-tab="run"><span class="ico">🏃</span><span>정기런</span></button>
-    <button class="nav-btn" data-tab="pace"><span class="ico">⏱️</span><span>페이스</span></button>
-    <button class="nav-btn" data-tab="calendar"><span class="ico">📅</span><span>대회</span></button>
-    <button class="nav-btn" data-tab="gear"><span class="ico">👟</span><span>기어</span></button>
+    <button class="nav-btn active" data-tab="rank" type="button"><span class="ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><span>랭킹</span><span class="nav-dot"></span></button>
+    <button class="nav-btn" data-tab="run" type="button"><span class="ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>정기런</span><span class="nav-dot"></span></button>
+    <button class="nav-btn" data-tab="pace" type="button"><span class="ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg></span><span>페이스</span><span class="nav-dot"></span></button>
+    <button class="nav-btn" data-tab="calendar" type="button"><span class="ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span><span>대회</span><span class="nav-dot"></span></button>
+    <button class="nav-btn" data-tab="gear" type="button"><span class="ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg></span><span>기어</span><span class="nav-dot"></span></button>
   </div>
 </nav>
 
@@ -1709,7 +2034,8 @@ const PACE_GROUPS = [
   { id: "g530", label: "5:30", desc: "빠른 크루 페이싱 · 5:30 목표", base: 0 },
   { id: "g600", label: "6:00", desc: "안정 유산소 · 대화 가능", base: 0 },
   { id: "g630", label: "6:30", desc: "편안한 크루 페이싱", base: 0 },
-  { id: "g700", label: "7:00", desc: "입문 · 신입 환영 조깅", base: 0 }
+  { id: "g700", label: "7:00", desc: "입문 · 신입 환영 조깅", base: 0 },
+  { id: "g730", label: "7:30", desc: "천천히 · 처음 뛰는 분 환영", base: 0 }
 ];
 
 const DOW = ["일","월","화","수","목","금","토"];
@@ -1724,6 +2050,36 @@ let activeRegion = "all";
 let activeStatus = "all";
 let activeTab = sessionStorage.getItem("erc_ui_tab") || "rank";
 let searchQuery = "";
+
+// 설정 시트에서 연 하위 시트는 닫을 때(X·배경 탭) 설정으로 복귀한다.
+const subSheetReturn = new Set();
+const SUB_SHEETS = ["signup-sheet", "notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet", "sticker-sheet"];
+function openSubSheet(id) {
+  const prof = document.getElementById("profile-sheet");
+  if (prof && prof.classList.contains("open")) subSheetReturn.add(id);
+  if (prof) prof.classList.remove("open");
+  const el = document.getElementById(id);
+  if (el) el.classList.add("open");
+}
+function closeSubSheet(id, noReturn) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove("open");
+  const back = !noReturn && subSheetReturn.has(id);
+  subSheetReturn.delete(id);
+  if (back) {
+    const prof = document.getElementById("profile-sheet");
+    if (prof) prof.classList.add("open");
+  }
+}
+function closeAllSubSheets() {
+  subSheetReturn.clear();
+  SUB_SHEETS.forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove("open"); });
+}
+function closeSettingsSheet() {
+  subSheetReturn.clear();
+  const prof = document.getElementById("profile-sheet");
+  if (prof) prof.classList.remove("open");
+}
 
 function lsGet(k, fallback = "") {
   try { const v = localStorage.getItem(k); return v === null ? fallback : v; } catch { return fallback; }
@@ -1878,8 +2234,33 @@ function liveRankRows(mode) {
   }));
 }
 
+const MONTHLY_CREW_GOAL = 500;
+function renderRankHero() {
+  const now = new Date();
+  const rows = (liveState.monthly || []).map(r => Object.assign({}, r, { km: Number(r.total_km) || 0 }));
+  const total = rows.reduce((a, r) => a + r.km, 0);
+  const period = document.getElementById("rh-period");
+  const totEl = document.getElementById("rh-total");
+  const fill = document.getElementById("rh-bar-fill");
+  const sum = document.getElementById("rh-summary");
+  if (period) period.textContent = `${now.getFullYear()}.${pad2(now.getMonth() + 1)}`;
+  if (totEl) totEl.textContent = total.toFixed(2);
+  const pct = Math.max(0, Math.min(100, (total / MONTHLY_CREW_GOAL) * 100));
+  if (fill) fill.style.width = pct.toFixed(1) + "%";
+  if (!sum) return;
+  if (!sb) { sum.textContent = "온라인 연결 후 누적 거리를 불러와요"; return; }
+  if (!liveState.loaded) { sum.textContent = "불러오는 중…"; return; }
+  const sorted = rows.slice().sort((a, b) => b.km - a.km);
+  const myIdx = authState.user ? sorted.findIndex(r => r.user_id === authState.user.id) : -1;
+  const myRank = (myIdx >= 0 && sorted[myIdx].km > 0) ? `${myIdx + 1}위` : "-";
+  const wkRow = authState.user ? (liveState.weekly || []).find(r => r.user_id === authState.user.id) : null;
+  const wkKm = wkRow ? Number(wkRow.total_km) || 0 : 0;
+  sum.innerHTML = `<span>내 순위 <b>${myRank}</b></span><span class="sep">·</span><span>이번 주 <b>${wkKm.toFixed(1)} km</b></span><span class="sep">·</span><span>월간 목표 ${MONTHLY_CREW_GOAL} km의 <b>${pct.toFixed(0)}%</b></span>`;
+}
+
 function renderRank() {
   const now = new Date();
+  renderRankHero();
   const periodLabel = lbMode === "month" ? `${now.getMonth() + 1}월` : "이번 주";
   const rows = liveRankRows(lbMode);
   const hasFeed = liveState.loaded && liveState.feed.length > 0;
@@ -1889,29 +2270,50 @@ function renderRank() {
   if (mBtn) mBtn.textContent = `${now.getMonth() + 1}월 누적`;
   if (wBtn) wBtn.textContent = `이번 주 (${weekRangeLabel(now)})`;
   const lbDesc = document.getElementById("lb-desc");
+  const isEmptyLoaded = !!(sb && liveState.loaded && !liveState.error && !rows.length);
   if (lbDesc) {
+    lbDesc.style.display = isEmptyLoaded ? "none" : "";
     if (!sb) lbDesc.textContent = "온라인 연결 후 실시간 순위표를 불러와요";
     else if (liveState.error) lbDesc.textContent = "순위표를 불러오지 못했어요: " + liveState.error;
-    else if (!liveState.loaded) lbDesc.textContent = "실시간 순위표를 불러오는 중…";
-    else if (!rows.length) lbDesc.textContent = `${periodLabel} 기록 없음 · 가민 연동 또는 기록 추가로 순위가 채워져요`;
-    else lbDesc.textContent = `실시간 집계 · ${rows.length}명 · ${periodLabel}`;
+    else if (!liveState.loaded) lbDesc.textContent = "불러오는 중…";
+    else if (!rows.length) lbDesc.textContent = "";
+    else lbDesc.textContent = `${periodLabel} · ${rows.length}명 실시간 집계`;
   }
 
   const lbList = document.getElementById("lb-list");
   if (!rows.length) {
-    const emptyMsg = !sb
-      ? "온라인 연결 후 실시간 순위표를 불러올 수 있어요."
-      : !liveState.loaded
-      ? "순위표를 불러오는 중이에요…"
-      : `<strong style="color:var(--text);">${periodLabel}에 올라온 러닝 기록이 아직 없어요.</strong><br>${lbMode === "month" ? "가민 커넥트를 연동하거나 기록을 직접 추가하면" : "이번 주 기록을 올리면"} 이곳에 크루 순위가 실시간으로 표시돼요.`;
-    lbList.innerHTML = `<div class="empty lb-empty">${emptyMsg}</div>`;
+    if (!sb) {
+      lbList.innerHTML = `<div class="empty lb-empty">온라인 연결 후 실시간 순위표를 불러올 수 있어요.</div>`;
+    } else if (!liveState.loaded) {
+      lbList.innerHTML = `<div class="empty lb-empty">불러오는 중…</div>`;
+    } else if (liveState.error) {
+      lbList.innerHTML = "";
+    } else {
+      const connected = garminState.connected && !garminState.reconnectRequired;
+      lbList.innerHTML = `<div class="empty lb-empty">
+        <div class="empty-line">${lbMode === "month" ? `${periodLabel}에 올라온 러닝 기록이 아직 없어요.` : "이번 주 기록이 아직 없어요."}</div>
+        <button class="empty-cta-btn" type="button" id="rank-empty-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg>${connected ? "첫 기록 올리기" : "가민 연동하고 첫 기록 올리기"}</button>
+      </div>`;
+      const ctaBtn = document.getElementById("rank-empty-cta");
+      if (ctaBtn) ctaBtn.addEventListener("click", () => {
+        if (garminState.connected) {
+          const box = document.getElementById("manual-log-box");
+          const tg = document.getElementById("log-toggle-btn");
+          if (box && box.hidden && tg) tg.click();
+          const lc = document.getElementById("live-card");
+          if (lc) lc.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          onGarminRowClick();
+        }
+      });
+    }
   } else {
     const maxKm = Math.max(...rows.map(r => r.km), 1);
     lbList.innerHTML = rows.map((r, i) => {
       const pct = Math.max(2, Math.round((r.km / maxKm) * 100));
       const cls = ["lb-row", i < 3 ? "top3" : "", r.me ? "me" : ""].filter(Boolean).join(" ");
       return `<div class="${cls}">
-      <div class="lb-rank">${i + 1}</div>
+      <div class="lb-rank">${String(i + 1).padStart(2, "0")}</div>
       <div class="lb-name-wrap">
         <div class="lb-name">${escapeHtml(r.name)}${r.me ? `<span class="lb-me-tag">나</span>` : ""}</div>
         <div class="lb-bar"><i style="width:${r.km > 0 ? pct : 0}%"></i></div>
@@ -1925,6 +2327,8 @@ function renderRank() {
   }
 
   const feedEl = document.getElementById("garmin-feed");
+  const feedCard = document.getElementById("feed-card");
+  if (feedCard) feedCard.style.display = hasFeed ? "" : "none";
   if (hasFeed) {
     feedEl.innerHTML = liveState.feed.map(r => {
       const pf = Array.isArray(r.profiles) ? r.profiles[0] : r.profiles;
@@ -1934,7 +2338,7 @@ function renderRank() {
       return `<div class="feed-item">
         <div class="feed-main">
           <div class="feed-title">${escapeHtml(nm)} · ${escapeHtml(r.notes || "러닝")}</div>
-          <div class="feed-sub">${escapeHtml(r.run_date || "")}${r.source ? " · " + escapeHtml(r.source === "garmin" ? "가민 커넥트" : r.source) : ""}</div>
+          <div class="feed-sub">${escapeHtml(r.run_date || "")}${r.source ? " · " + escapeHtml(r.source === "garmin" ? "가민 커넥트" : r.source === "strava" ? "Strava" : r.source) : ""}</div>
         </div>
         <div class="feed-stat">
           <div class="d">${Number(r.distance_km).toFixed(2)} km</div>
@@ -1943,9 +2347,11 @@ function renderRank() {
       </div>`;
     }).join("");
   } else {
-    feedEl.innerHTML = `<div class="empty" style="padding:22px 12px;">아직 올라온 러닝 기록이 없어요.<br>가민 커넥트를 연동하거나 기록을 추가하면 여기에 표시돼요.</div>`;
+    feedEl.innerHTML = "";
   }
 
+  const ctaWrap = document.getElementById("garmin-cta-wrap");
+  if (ctaWrap) ctaWrap.style.display = isEmptyLoaded ? "none" : "";
   renderLiveCard();
 }
 
@@ -2005,15 +2411,12 @@ function renderRun() {
   document.getElementById("run-wed-pane").style.display = runMode === "wed" ? "" : "none";
   document.getElementById("run-lsd-pane").style.display = runMode === "lsd" ? "" : "none";
 
+  // 주말 LSD는 매주 토요일 06:00 모닝 LSD 전용 (일요일 선택 제거)
   const wk = nextWeekendDates();
-  document.getElementById("lsd-sat-btn").textContent = wk.sat;
-  document.getElementById("lsd-sun-btn").textContent = wk.sun;
-  const lsdDay = lsGet("erc_lsd_day", "sat");
-  document.getElementById("lsd-heading").textContent = `${lsdDay === "sun" ? wk.sun : wk.sat} 06:00 모닝 LSD 투표`;
-  document.querySelectorAll("[data-lsdday]").forEach(btn => {
-    btn.classList.toggle("on", btn.dataset.lsdday === lsdDay);
-    btn.onclick = () => { lsSet("erc_lsd_day", btn.dataset.lsdday); renderRun(); };
-  });
+  try { if (lsGet("erc_lsd_day", "sat") !== "sat") lsDel("erc_lsd_day"); } catch {}
+  document.getElementById("lsd-heading").textContent = `${wk.sat} 06:00 모닝 LSD 투표`;
+  const lsdWhen = document.getElementById("lsd-when-line");
+  if (lsdWhen) lsdWhen.textContent = `다음 모닝 LSD · ${wk.sat} 06:00 · 수자인 집결`;
   const lsdSpot = lsGet("erc_lsd_spot", "맥도생태공원");
   document.querySelectorAll("[data-lsdspot]").forEach(btn => {
     btn.classList.toggle("on", btn.dataset.lsdspot === lsdSpot);
@@ -2060,7 +2463,7 @@ function renderRun() {
   const rTitle = document.getElementById("rain-title");
   const rBtn = document.getElementById("rain-toggle-btn");
   banner.classList.toggle("canceled", canceled);
-  rTitle.textContent = canceled ? `🌧️ ${runLabel} 우천 취소됨` : `☀️ ${runLabel} 정상 진행`;
+  rTitle.textContent = canceled ? `${runLabel} 우천 취소됨` : `${runLabel} 정상 진행`;
   rBtn.textContent = canceled ? "정상 전환" : "우천 취소";
 
   // Private personal pain check (never shared with crew/admins)
@@ -2137,10 +2540,10 @@ function renderRun() {
     const lsdCount = lsdRsvp === "going" ? 1 : 0;
     const lsdPaceLabel = lsdPace ? `${lsdPace[0]}:${lsdPace.slice(1)}` : "";
     const shortSpot = lsdSpot.replace("생태공원", "");
-    document.getElementById("vote-hc-label").textContent = `${lsdDay === "sun" ? wk.sun : wk.sat} 모닝 LSD · 총 참가인원`;
+    document.getElementById("vote-hc-label").textContent = `${wk.sat} 모닝 LSD · 총 참가인원`;
     document.getElementById("vote-hc-sub").textContent = `내 상태: ${lsdRsvpLabel}${lsdDist ? " · " + lsdDist : ""}`;
     document.getElementById("vote-hc-num").textContent = `${lsdCount}명`;
-    document.getElementById("run-summary-heading").textContent = `${lsdDay === "sun" ? wk.sun : wk.sat} 모닝 LSD 현황`;
+    document.getElementById("run-summary-heading").textContent = `${wk.sat} 모닝 LSD 현황`;
     document.getElementById("run-total-count").textContent = lsdCount;
     document.getElementById("run-my-group").textContent = lsdRsvp === "absent" ? "불참" : (lsdPaceLabel || lsdDist || lsdRsvpLabel);
     document.getElementById("run-summary-time").textContent = "06:00";
@@ -2388,8 +2791,8 @@ document.querySelectorAll(".seg-btn[data-lb]").forEach(btn => {
 // Profile / More preview sheet toggle
 const profSheet = document.getElementById("profile-sheet");
 document.getElementById("profile-btn").addEventListener("click", () => profSheet.classList.add("open"));
-document.getElementById("profile-close").addEventListener("click", () => profSheet.classList.remove("open"));
-profSheet.addEventListener("click", e => { if (e.target === profSheet) profSheet.classList.remove("open"); });
+document.getElementById("profile-close").addEventListener("click", () => closeSettingsSheet());
+profSheet.addEventListener("click", e => { if (e.target === profSheet) closeSettingsSheet(); });
 
 // Dark / Light Theme Switch inside Settings
 const darkModeRow = document.getElementById("dark-mode-row");
@@ -2529,18 +2932,7 @@ function renderWorkoutList() {
         <span class="log-km num">${r.km.toFixed(2)}km</span>
         <span class="log-date">${dateShort}</span>
       </div>
-      <div class="log-wave" aria-hidden="true">
-        <svg viewBox="0 0 360 76" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="wg-${r.d}" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#999FA6" stop-opacity="0.35"/>
-              <stop offset="50%" stop-color="#F2B8A7" stop-opacity="1"/>
-              <stop offset="100%" stop-color="#F5F1EA" stop-opacity="0.45"/>
-            </linearGradient>
-          </defs>
-          <path d="M0 38 H56 L66 38 L74 26 L82 52 L92 14 L102 62 L110 38 H156 L166 38 L174 28 L182 50 L192 16 L202 60 L210 38 H256 L266 38 L274 28 L282 48 L292 20 L302 56 L310 38 H360" fill="none" stroke="url(#wg-${r.d})" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-        </svg>
-      </div>
+      <div class="log-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(4, Math.round((r.km / 30) * 100)))}%"></i></div>
       <div class="log-foot">
         <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${noteText}</span>
         <button class="log-share-btn" type="button" data-sharekey="${r.key}" data-sharekm="${r.km}" data-shared="${dateShort}" data-sharenote="${(r.note || "").replace(/"/g, "&quot;")}">인증</button>
@@ -2742,16 +3134,16 @@ function renderDestinationViz() {
       <span class="city">${d.to} 도착</span>
     </div>
     <svg viewBox="0 0 320 64" width="100%" height="64" role="img" aria-label="${d.from}에서 ${d.to} 도달률 ${pct.toFixed(1)}%">
-      <path d="M 24 42 Q 160 2 296 42" fill="none" stroke="rgba(153,159,166,0.35)" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
-      <path d="M 24 42 Q 160 2 296 42" fill="none" stroke="#F2B8A7" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(pct / 100) * 290} 400"/>
-      <circle cx="24" cy="42" r="5" fill="#999FA6"/>
-      <circle cx="296" cy="42" r="5" fill="rgba(153,159,166,0.55)" stroke="#F2B8A7" stroke-width="1.5"/>
-      <circle cx="${xPos.toFixed(1)}" cy="${yPos.toFixed(1)}" r="8" fill="#F2B8A7"/>
-      <circle cx="${xPos.toFixed(1)}" cy="${yPos.toFixed(1)}" r="13" fill="rgba(242,184,167,0.28)"/>
+      <path d="M 24 42 Q 160 2 296 42" fill="none" stroke="rgba(142,142,147,0.4)" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <path d="M 24 42 Q 160 2 296 42" fill="none" stroke="#FF4D1C" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(pct / 100) * 290} 400"/>
+      <circle cx="24" cy="42" r="5" fill="#8E8E93"/>
+      <circle cx="296" cy="42" r="5" fill="rgba(142,142,147,0.55)" stroke="#FF4D1C" stroke-width="1.5"/>
+      <circle cx="${xPos.toFixed(1)}" cy="${yPos.toFixed(1)}" r="8" fill="#FF4D1C"/>
+      <circle cx="${xPos.toFixed(1)}" cy="${yPos.toFixed(1)}" r="13" fill="rgba(255,77,28,0.22)"/>
     </svg>
     <div class="route-stats">
       <div class="route-stat"><div class="v num">${totalKm.toFixed(0)} km</div><div class="l">크루 누적${multiSum > 0 ? "(+" + multiSum.toFixed(0) + ")" : ""}</div></div>
-      <div class="route-stat"><div class="v num">${pct.toFixed(1)}%</div><div class="l">${totalKm >= d.km ? "도착 완료 🎉" : "도달률"}</div></div>
+      <div class="route-stat"><div class="v num">${pct.toFixed(1)}%</div><div class="l">${totalKm >= d.km ? "도착 완료" : "도달률"}</div></div>
       <div class="route-stat"><div class="v num">${totalKm >= d.km ? "0 km" : remain.toFixed(0) + " km"}</div><div class="l">남은 거리</div></div>
     </div>`;
 }
@@ -2816,9 +3208,11 @@ function renderRecap() {
     .filter(r => r.km > 0)
     .sort((a, b) => b.km - a.km);
   if (!rows.length) {
-    box.innerHTML = `<div style="font-size:13px;color:var(--muted);line-height:1.6;text-align:center;padding:10px 4px;">아직 이번 달에 집계된 기록이 없어요.<br>가민 커넥트를 연동하거나 기록을 추가하면 결산이 자동으로 채워져요.</div>`;
+    box.innerHTML = "";
+    if (box.parentElement) box.parentElement.style.display = "none";
     return;
   }
+  if (box.parentElement) box.parentElement.style.display = "";
   const total = rows.reduce((s, r) => s + r.km, 0);
   const top3 = rows.slice(0, 3);
   const myIdx = authState.user ? rows.findIndex(r => r.userId === authState.user.id) : -1;
@@ -2830,7 +3224,7 @@ function renderRecap() {
     </div>
     <div class="recap-podium">
       ${top3.map((r, i) => `<div class="podium-item">
-        <div class="rk">${i === 0 ? "🥇 1위" : i === 1 ? "🥈 2위" : "🥉 3위"}</div>
+        <div class="rk">${String(i + 1).padStart(2, "0")}</div>
         <div class="nm">${escapeHtml(r.name)}</div>
         <div class="km num">${r.km.toFixed(1)}km</div>
       </div>`).join("")}
@@ -2878,14 +3272,16 @@ function updateShareCard() {
   const km = kmRaw === "" ? 0 : (Number(kmRaw) || 0);
   const timeVal = document.getElementById("sp-time-in").value.trim();
   const kcalVal = document.getElementById("sp-kcal-in").value.trim();
+  const paceVal = document.getElementById("sp-pace-in").value.trim();
   const note = document.getElementById("sp-note-in").value.trim();
-  document.getElementById("sp-big").textContent = `${km.toFixed(2)} km`;
+  document.getElementById("sp-big").textContent = km.toFixed(2);
   document.getElementById("sp-time-val").textContent = timeVal || "-";
+  const tTop = document.getElementById("sp-title-top");
+  if (tTop) tTop.textContent = t;
   const myName = (authState.profile && (authState.profile.nickname || authState.profile.display_name)) || (authState.user && authState.user.user_metadata && (authState.user.user_metadata.name || authState.user.user_metadata.nickname)) || "";
-  document.getElementById("sp-sub").textContent = note ? `${t} · ${note}` : (myName ? `${t} · ${myName}` : t);
-  const p = document.getElementById("sp-pace-in").value.trim();
-  document.getElementById("sp-pace").textContent = p ? `PACE ${p}` : "PACE -";
-  document.getElementById("sp-kcal").textContent = kcalVal ? `KCAL ${kcalVal}` : "KCAL -";
+  document.getElementById("sp-sub").textContent = note ? note : (myName ? myName : "ERC 에코러닝크루");
+  document.getElementById("sp-pace").textContent = paceVal || "-";
+  document.getElementById("sp-kcal").textContent = kcalVal || "-";
 }
 ["sp-title", "sp-km", "sp-time-in", "sp-pace-in", "sp-kcal-in", "sp-note-in"].forEach(id => {
   document.getElementById(id).addEventListener("input", updateShareCard);
@@ -2911,6 +3307,7 @@ document.getElementById("sp-copy-btn").addEventListener("click", () => {
   box.textContent = txt;
   box.style.display = "block";
 });
+// ERC editorial poster (1080×1920) — no wave graphic
 document.getElementById("sp-save-btn").addEventListener("click", () => {
   const t = document.getElementById("sp-title").value.trim() || "오늘의 러닝";
   const km = (Number(document.getElementById("sp-km").value) || 0).toFixed(2);
@@ -2920,91 +3317,86 @@ document.getElementById("sp-save-btn").addEventListener("click", () => {
   const note = document.getElementById("sp-note-in").value.trim();
   const dateStr = document.getElementById("sp-date").textContent || "";
   const isSail = spTheme === "sail";
+  const ink = isSail ? "#111111" : "#F5F5F4";
+  const mute = isSail ? "#6B6B68" : "#8E8E93";
+  const accent = isSail ? "#FF4D1C" : "#FF5A2A";
+  const hair = isSail ? "rgba(17,17,17,0.10)" : "rgba(255,255,255,0.10)";
   const c = document.createElement("canvas");
   c.width = 1080;
   c.height = 1920;
   const ctx = c.getContext("2d");
-  // Background
-  ctx.fillStyle = isSail ? "#F5F1EA" : "#0A0B10";
+  ctx.fillStyle = isSail ? "#F6F6F4" : "#0A0A0B";
   ctx.fillRect(0, 0, 1080, 1920);
-  // Subtle grid
-  ctx.strokeStyle = isSail ? "rgba(18,18,18,0.04)" : "rgba(255,255,255,0.03)";
-  ctx.lineWidth = 2;
-  for (let x = 0; x < 1080; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1920); ctx.stroke(); }
-  for (let y = 0; y < 1920; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); }
-  // Gradient frame
-  const fg = ctx.createLinearGradient(0, 0, 1080, 1920);
-  fg.addColorStop(0, "#999FA6");
-  fg.addColorStop(0.5, "#F2B8A7");
-  fg.addColorStop(1, isSail ? "#121212" : "#F5F1EA");
-  ctx.strokeStyle = fg;
-  ctx.lineWidth = 5;
-  ctx.strokeRect(56, 56, 968, 1808);
-  // Top row
-  ctx.fillStyle = isSail ? "#121212" : "#F5F1EA";
-  ctx.font = "800 42px Pretendard, -apple-system, sans-serif";
-  ctx.fillText("ERC", 120, 200);
-  ctx.fillStyle = isSail ? "#6E737A" : "#A8AEB5";
-  ctx.font = "600 30px Pretendard, -apple-system, sans-serif";
-  ctx.textAlign = "right";
-  ctx.fillText(note ? note.slice(0, 18) : "EcoDelta Running Crew", 960, 196);
-  // Date + slogan
+
+  const M = 96; // margin
+  ctx.textBaseline = "alphabetic";
+  // Top row: wordmark + date
+  ctx.fillStyle = ink;
+  ctx.font = "900 40px Pretendard, -apple-system, sans-serif";
   ctx.textAlign = "left";
-  ctx.fillStyle = isSail ? "#6E737A" : "#A8AEB5";
-  ctx.font = "600 32px Pretendard, -apple-system, sans-serif";
-  ctx.fillText(`${dateStr} · ${t}`, 120, 400);
-  ctx.fillStyle = isSail ? "#121212" : "#F5F1EA";
-  ctx.font = "italic 800 116px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
-  ctx.fillText("RUN HARD,", 120, 540);
-  ctx.fillStyle = "#F2B8A7";
-  ctx.fillText("FEEL FREE", 120, 665);
-  // Center pulse wave
-  const wg = ctx.createLinearGradient(120, 0, 960, 0);
-  wg.addColorStop(0, "#999FA6");
-  wg.addColorStop(0.5, "#F2B8A7");
-  wg.addColorStop(1, isSail ? "#121212" : "#F5F1EA");
-  ctx.strokeStyle = wg;
-  ctx.lineWidth = 7;
-  ctx.lineJoin = "round";
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  const wy = 960;
-  const pts = [[120,0],[240,0],[275,-50],[305,70],[340,-130],[375,110],[405,0],[500,0],[535,-45],[565,65],[600,-120],[635,105],[665,0],[760,0],[795,-40],[825,60],[860,-105],[895,95],[925,0],[960,0]];
-  pts.forEach(([px, dy], i) => { if (i === 0) ctx.moveTo(px, wy + dy); else ctx.lineTo(px, wy + dy); });
-  ctx.stroke();
-  // Bottom stats
-  ctx.fillStyle = "#F2B8A7";
-  ctx.font = "italic 800 168px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
-  ctx.fillText(km, 120, 1340);
-  const kmW = ctx.measureText(km).width;
-  ctx.fillStyle = isSail ? "#121212" : "#F5F1EA";
-  ctx.font = "italic 800 68px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
-  ctx.fillText("km", 136 + kmW, 1340);
+  ctx.fillText("ERC", M, 168);
+  ctx.fillStyle = mute;
+  ctx.font = "700 26px Pretendard, -apple-system, sans-serif";
   ctx.textAlign = "right";
-  ctx.fillStyle = isSail ? "#6E737A" : "#8E949E";
+  ctx.fillText(dateStr, 1080 - M, 164);
+
+  // Label + title
+  ctx.textAlign = "left";
+  ctx.fillStyle = mute;
   ctx.font = "700 28px Pretendard, -apple-system, sans-serif";
-  ctx.fillText("TIME", 960, 1240);
-  ctx.fillStyle = isSail ? "#121212" : "#F5F1EA";
-  ctx.font = "italic 800 84px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
-  ctx.fillText(tm, 960, 1340);
-  // Divider
-  ctx.strokeStyle = isSail ? "rgba(18,18,18,0.14)" : "rgba(242,184,167,0.3)";
-  ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(120, 1410); ctx.lineTo(960, 1410); ctx.stroke();
-  // PACE / CALORIES
-  ctx.textAlign = "left";
-  ctx.fillStyle = isSail ? "#6E737A" : "#8E949E";
-  ctx.font = "700 26px Pretendard, -apple-system, sans-serif";
-  ctx.fillText("PACE", 120, 1480);
-  ctx.fillStyle = isSail ? "#121212" : "#F5F1EA";
-  ctx.font = "italic 800 58px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
-  ctx.fillText(p, 120, 1550);
-  ctx.fillStyle = isSail ? "#6E737A" : "#8E949E";
-  ctx.font = "700 26px Pretendard, -apple-system, sans-serif";
-  ctx.fillText("CALORIES", 460, 1480);
-  ctx.fillStyle = isSail ? "#121212" : "#F5F1EA";
-  ctx.font = "italic 800 58px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
-  ctx.fillText(kcal === "-" ? "-" : `${kcal} kcal`, 460, 1550);
+  ctx.fillText("TODAY'S RUN", M, 340);
+  ctx.fillStyle = ink;
+  ctx.font = "800 64px Pretendard, -apple-system, sans-serif";
+  ctx.fillText(t.slice(0, 14), M, 420);
+
+  // Huge distance
+  ctx.fillStyle = accent;
+  ctx.font = "800 330px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+  ctx.fillText(km, M - 8, 800);
+  const kmW = ctx.measureText(km).width;
+  ctx.fillStyle = ink;
+  ctx.font = "800 96px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+  ctx.fillText("km", M + kmW + 16, 800);
+
+  // Hairline
+  ctx.strokeStyle = hair;
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(M, 900); ctx.lineTo(1080 - M, 900); ctx.stroke();
+
+  // 3-column metrics: PACE / TIME / KCAL
+  const cols = [
+    ["PACE", p],
+    ["TIME", tm],
+    ["KCAL", kcal === "-" ? "-" : kcal],
+  ];
+  const colW = (1080 - M * 2) / 3;
+  cols.forEach(([label, val], i) => {
+    const x = M + colW * i;
+    ctx.fillStyle = mute;
+    ctx.font = "800 24px Pretendard, -apple-system, sans-serif";
+    ctx.fillText(label, x, 1000);
+    ctx.fillStyle = ink;
+    ctx.font = "800 72px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+    ctx.fillText(val, x, 1086);
+  });
+
+  // Note
+  if (note) {
+    ctx.fillStyle = mute;
+    ctx.font = "600 30px Pretendard, -apple-system, sans-serif";
+    ctx.fillText(note.slice(0, 32), M, 1220);
+  }
+
+  // Orange signal bar + bottom wordmark
+  ctx.fillStyle = accent;
+  ctx.fillRect(M, 1640, 120, 6);
+  ctx.fillStyle = ink;
+  ctx.font = "900 54px Pretendard, -apple-system, sans-serif";
+  ctx.fillText("ERC", M, 1756);
+  ctx.fillStyle = mute;
+  ctx.font = "700 24px Pretendard, -apple-system, sans-serif";
+  ctx.fillText("ECO DELTA RUNNING CREW", M, 1806);
+
   c.toBlob(blob => {
     if (!blob) return;
     const url = URL.createObjectURL(blob);
@@ -3120,12 +3512,9 @@ document.querySelectorAll("#plan-tabs .chip").forEach(btn => {
   const sheet = document.getElementById("signup-sheet");
   const prof = document.getElementById("profile-sheet");
   if (!openBtn || !sheet) return;
-  openBtn.addEventListener("click", () => {
-    if (prof) prof.classList.remove("open");
-    sheet.classList.add("open");
-  });
-  closeBtn.addEventListener("click", () => sheet.classList.remove("open"));
-  sheet.addEventListener("click", e => { if (e.target === sheet) sheet.classList.remove("open"); });
+  openBtn.addEventListener("click", () => openSubSheet("signup-sheet"));
+  closeBtn.addEventListener("click", () => closeSubSheet("signup-sheet"));
+  sheet.addEventListener("click", e => { if (e.target === sheet) closeSubSheet("signup-sheet"); });
 })();
 
 function setRankSub(sub) {
@@ -3202,14 +3591,10 @@ function showLoginMsg(text) {
   });
 }
 function openLoginSheet() {
-  const prof = document.getElementById("profile-sheet");
-  const sheet = document.getElementById("signup-sheet");
-  if (prof) prof.classList.remove("open");
-  if (sheet) sheet.classList.add("open");
+  openSubSheet("signup-sheet");
 }
-function closeLoginSheet() {
-  const sheet = document.getElementById("signup-sheet");
-  if (sheet) sheet.classList.remove("open");
+function closeLoginSheet(noReturn) {
+  closeSubSheet("signup-sheet", noReturn);
 }
 
 let signOutInFlight = false;
@@ -3344,10 +3729,9 @@ async function signOutNow() {
   liveState.rsvps = []; liveState.raceMap = {};
   liveState.monthly = []; liveState.weekly = []; liveState.feed = []; liveState.loaded = false; liveState.error = "";
   garminState.connected = false; garminState.connectedAt = null; garminState.lastSyncedAt = null;
-  const prof = document.getElementById("profile-sheet");
-  if (prof) prof.classList.remove("open");
-  closeLoginSheet();
-  closeExtraSheets();
+  stravaState.connected = false; stravaState.reconnectRequired = false;
+  closeAllSubSheets();
+  closeSettingsSheet();
   resetNotificationState();
   cleanAuthUrl();
   setAuthGate("logged-out");
@@ -3403,8 +3787,12 @@ function renderLiveCard() {
   const nm = (p && (p.nickname || p.display_name)) || meta.name || meta.full_name || meta.nickname || "";
   if (!sb) { desc.textContent = "Supabase 연결을 불러오지 못했어요. 인터넷 연결 후 다시 시도해 주세요."; return; }
   if (liveState.error) { desc.textContent = "실시간 데이터를 불러오지 못했어요: " + liveState.error; return; }
-  if (u) desc.textContent = `${nm || "크루원"}님 로그인됨 · 가민 연동이나 기록 추가로 랭킹에 바로 반영돼요.`;
-  else desc.textContent = "로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.";
+  if (u) {
+    const my = (liveState.monthly || []).find(r => r.user_id === u.id);
+    const myKm = my ? Number(my.total_km) || 0 : 0;
+    const myRuns = my ? Number(my.run_count) || 0 : 0;
+    desc.textContent = `${nm || "크루원"}님 · 이번 달 ${myKm.toFixed(1)} km · ${myRuns}회`;
+  } else desc.textContent = "로그인하면 내 러닝 기록이 랭킹에 반영돼요.";
 }
 
 function renderAuthUI() {
@@ -3417,7 +3805,7 @@ function renderAuthUI() {
   const el = id => document.getElementById(id);
   const setT = (id, t) => { const x = el(id); if (x) x.textContent = t; };
   const chip = el("hero-auth-btn");
-  if (chip) chip.textContent = u ? `👤 ${name || "내 계정"}` : "로그인";
+  if (chip) chip.textContent = u ? (name || "내 계정") : "로그인";
   const av = el("prof-avatar");
   if (av) {
     if (u && avatarUrl) av.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
@@ -3444,12 +3832,11 @@ function renderAuthUI() {
   if (loginBox) loginBox.style.display = u ? "none" : "";
   const runForm = el("live-run-form");
   if (runForm) runForm.style.display = u ? "" : "none";
-  const logoutBtn = el("run-logout-btn");
-  if (logoutBtn) logoutBtn.style.display = u ? "" : "none";
   const dateEl = el("run-date");
   if (dateEl && !dateEl.value) dateEl.value = localDateStr(new Date());
   renderLiveCard();
   renderGarminRow();
+  renderStravaRow();
   renderAppleHealthRow();
   syncAuthGate();
 }
@@ -3660,17 +4047,21 @@ function renderGarminRow() {
     statusEl.classList.remove("ok", "wait");
     if (!loggedIn) { statusEl.textContent = "로그인 후 연동"; statusEl.classList.add("wait"); }
     else if (connected && garminState.reconnectRequired) { statusEl.textContent = "재연동 필요 ›"; statusEl.classList.add("wait"); }
-    else if (connected) { statusEl.textContent = "연동됨 · 연결 해제"; statusEl.classList.add("ok"); }
+    else if (connected) { statusEl.textContent = "연동됨 · 해제"; statusEl.classList.add("ok"); }
     else { statusEl.textContent = garminState.busy ? "연결 중..." : "연결하기 ›"; statusEl.classList.add("ok"); }
   }
   if (rankText) {
-    if (!loggedIn) rankText.textContent = "⌚ 가민 커넥트 자동 연동하기 ›";
-    else if (connected && garminState.reconnectRequired) rankText.textContent = "⌚ 가민 커넥트 재연동이 필요해요 ›";
-    else if (connected) rankText.textContent = "⌚ 가민 커넥트 연동됨 · 러닝 기록 자동 반영 중";
-    else rankText.textContent = garminState.busy ? "⌚ 가민 승인 화면으로 이동 중..." : "⌚ 가민 커넥트 자동 연동하기 ›";
+    const watchSvg = `<svg class="ico-svg ico-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg>`;
+    let label;
+    if (!loggedIn) label = "가민 커넥트 자동 연동하기 ›";
+    else if (connected && garminState.reconnectRequired) label = "가민 커넥트 재연동이 필요해요 ›";
+    else if (connected) label = "가민 커넥트 연동됨 · 러닝 기록 자동 반영 중";
+    else label = garminState.busy ? "가민 승인 화면으로 이동 중..." : "가민 커넥트 자동 연동하기 ›";
+    rankText.innerHTML = `${watchSvg}<span>${label}</span>`;
   }
   const cta = document.getElementById("garmin-cta-wrap");
-  if (cta) cta.style.display = (connected && !garminState.reconnectRequired) ? "none" : "";
+  const emptyLoaded = !!(sb && liveState.loaded && !liveState.error && (liveState.monthly || []).length === 0);
+  if (cta) cta.style.display = (emptyLoaded || (connected && !garminState.reconnectRequired)) ? "none" : "";
 }
 
 // 가민 토큰 만료 점검 · 임박 시 자동 갱신 (응답에는 토큰 값이 없음)
@@ -3797,6 +4188,110 @@ function handleGarminReturn() {
   else if (result === "error") showToast("가민 연동을 완료하지 못했어요. 다시 시도해 주세요.", 5000);
 }
 
+// =====================================================================
+// Strava OAuth 2.0 자동 연동 (Supabase Edge Functions)
+// =====================================================================
+const stravaState = { connected: false, connectedAt: null, lastSyncedAt: null, status: "active", busy: false, reconnectRequired: false };
+function renderStravaRow() {
+  const statusEl = document.getElementById("strava-status");
+  if (!statusEl) return;
+  const loggedIn = !!(authState.user && sb);
+  statusEl.classList.remove("ok", "wait");
+  if (!loggedIn) { statusEl.textContent = "로그인 후 연동"; statusEl.classList.add("wait"); }
+  else if (stravaState.connected && stravaState.reconnectRequired) { statusEl.textContent = "재연동 필요 ›"; statusEl.classList.add("wait"); }
+  else if (stravaState.connected) { statusEl.textContent = "연동됨 · 해제"; statusEl.classList.add("ok"); }
+  else { statusEl.textContent = stravaState.busy ? "연결 중..." : "연결하기 ›"; statusEl.classList.add("ok"); }
+}
+async function loadStravaStatus() {
+  if (!sb || !authState.user) {
+    stravaState.connected = false; stravaState.connectedAt = null; stravaState.lastSyncedAt = null;
+    stravaState.status = "active"; stravaState.reconnectRequired = false;
+    renderStravaRow(); return;
+  }
+  try {
+    const { data, error } = await sb.from("strava_connection_status")
+      .select("user_id,connected_at,last_synced_at,status,expires_at").maybeSingle();
+    if (!error && data) {
+      stravaState.connected = true;
+      stravaState.connectedAt = data.connected_at || null;
+      stravaState.lastSyncedAt = data.last_synced_at || null;
+      stravaState.status = data.status || "active";
+    } else {
+      stravaState.connected = false;
+    }
+  } catch (e) {}
+  stravaState.reconnectRequired = stravaState.connected && stravaState.status === "reconnect_required";
+  if (stravaState.reconnectRequired) showToast("Strava 인증이 만료됐어요. 다시 연동해 주세요.", 4500);
+  renderStravaRow();
+}
+async function startStravaConnect() {
+  if (!sb || !authState.user) { openLoginSheet(); return; }
+  if (stravaState.busy) return;
+  stravaState.busy = true; renderStravaRow();
+  try {
+    const jwt = await getAccessToken();
+    if (!jwt) { stravaState.busy = false; renderStravaRow(); openLoginSheet(); return; }
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/strava-auth-start`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${jwt}`, "apikey": SUPABASE_PUBLISHABLE_KEY },
+      body: JSON.stringify({ redirect_after: window.location.origin + window.location.pathname })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data && data.url) { window.location.href = data.url; return; }
+    if (res.status === 401) { stravaState.busy = false; renderStravaRow(); openLoginSheet(); return; }
+    if (res.status === 503 || (data && (data.error === "strava_not_configured" || data.error === "not_configured"))) {
+      showToast("Strava API 키 등록 후 활성화됩니다", 4500);
+      stravaState.busy = false; renderStravaRow(); return;
+    }
+    showToast("Strava 연동을 시작하지 못했어요. 잠시 후 다시 시도해 주세요.");
+  } catch (e) {
+    showToast("Strava 연동을 시작하지 못했어요. 인터넷 연결을 확인해 주세요.");
+  }
+  stravaState.busy = false; renderStravaRow();
+}
+async function disconnectStrava() {
+  if (!sb || !authState.user || stravaState.busy) return;
+  stravaState.busy = true; renderStravaRow();
+  try {
+    const jwt = await getAccessToken();
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/strava-disconnect`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${jwt}`, "apikey": SUPABASE_PUBLISHABLE_KEY },
+      body: "{}"
+    });
+    if (!res.ok) throw new Error("disconnect " + res.status);
+    stravaState.connected = false; stravaState.connectedAt = null; stravaState.lastSyncedAt = null;
+    stravaState.status = "active"; stravaState.reconnectRequired = false;
+    showToast("Strava 연동을 해제했어요.");
+  } catch (e) {
+    showToast("연동 해제에 실패했어요. 잠시 후 다시 시도해 주세요.");
+  }
+  stravaState.busy = false; renderStravaRow();
+}
+function onStravaRowClick() {
+  if (!authState.user || !sb) { openLoginSheet(); return; }
+  if (stravaState.busy) return;
+  if (stravaState.connected && !stravaState.reconnectRequired) {
+    if (window.confirm("Strava 연동을 해제할까요?\n이미 올라온 러닝 기록은 그대로 남아요.")) disconnectStrava();
+  } else {
+    startStravaConnect();
+  }
+}
+function handleStravaReturn() {
+  let result = "";
+  try {
+    const url = new URL(window.location.href);
+    result = url.searchParams.get("strava") || "";
+    if (result) {
+      url.searchParams.delete("strava");
+      url.searchParams.delete("reason");
+      window.history.replaceState(null, "", url.pathname + (url.search ? url.search : "") + url.hash);
+    }
+  } catch (e) {}
+  if (result === "connected") showToast("Strava 연동이 완료됐어요! 이제 새 러닝부터 자동으로 올라와요.", 5000);
+  else if (result === "error") showToast("Strava 연동을 완료하지 못했어요. 다시 시도해 주세요.", 5000);
+}
+
 async function initSupabase() {
   renderAuthUI();
   if (!sb) {
@@ -3814,6 +4309,7 @@ async function initSupabase() {
     } catch (e) { console.warn("getSession threw", e); }
     handleAuthRedirectMessage();
     handleGarminReturn();
+    handleStravaReturn();
     authState.user = session && session.user ? session.user : null;
     authState.ready = true;
     if (authState.user) {
@@ -3824,6 +4320,7 @@ async function initSupabase() {
     if (authState.user) {
       await refreshAllLiveData();
       await loadGarminStatus();
+      await loadStravaStatus();
       await loadNotificationPrefs();
       renderAuthUI();
     }
@@ -3835,8 +4332,9 @@ async function initSupabase() {
       if (event === "SIGNED_OUT" || !next) {
         authState.profile = null; liveState.raceMap = {}; liveState.rsvps = [];
         garminState.connected = false;
+        stravaState.connected = false; stravaState.reconnectRequired = false;
         resetNotificationState();
-        renderGarminRow();
+        renderGarminRow(); renderStravaRow();
         renderAuthUI(); renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary();
         return;
       }
@@ -3845,6 +4343,7 @@ async function initSupabase() {
         loadProfile(next).then(async () => {
           await refreshAllLiveData();
           await loadGarminStatus();
+          await loadStravaStatus();
           await loadNotificationPrefs();
           renderAuthUI(); renderRank(); renderRun(); renderCalendar();
         });
@@ -3861,9 +4360,10 @@ async function initSupabase() {
 
 (function bindAuthControls() {
   const on = (id, fn) => { const x = document.getElementById(id); if (x) x.addEventListener("click", fn); };
-  on("hero-auth-btn", () => {
-    if (authState.user) { const p = document.getElementById("profile-sheet"); if (p) p.classList.add("open"); }
-    else openLoginSheet();
+  on("hero-notif-btn", () => {
+    if (!authState.user) { openLoginSheet(); return; }
+    openSubSheet("notif-sheet");
+    if (typeof renderNotifUI === "function") renderNotifUI();
   });
   on("gate-kakao-btn", signInWithKakao);
   on("auth-row", openLoginSheet);
@@ -3885,10 +4385,10 @@ async function initSupabase() {
   });
   on("logout-row", () => { if (authState.user) signOutNow(); else openLoginSheet(); });
   on("sheet-logout-btn", signOutNow);
-  on("run-logout-btn", signOutNow);
   on("run-save-btn", saveRunFromForm);
   on("garmin-row", onGarminRowClick);
   on("garmin-rank-row", onGarminRowClick);
+  on("strava-row", onStravaRowClick);
   const sheet = document.getElementById("signup-sheet");
   if (sheet) sheet.addEventListener("click", e => { if (e.target === sheet) closeLoginSheet(); });
   document.querySelectorAll('a[href^="prompt:"]').forEach(a => a.addEventListener("click", e => e.preventDefault()));
@@ -4261,37 +4761,71 @@ async function toggleNotifKey(key) {
   if (!saved.ok) showToast("알림 설정 저장에 문제가 있어요. 이 기기에만 저장했어요.", 4000);
 }
 
-// ---------- 도움말·정보 문서 뷰어 ----------
+// ---------- 도움말·정보 문서 뷰어 (fetch + 안전 파싱 → 인라인 렌더, iframe 없음) ----------
 const DOC_PAGES = {
   guide: { title: "사용 설명", href: "guide.html" },
   privacy: { title: "개인정보 처리방침", href: "privacy.html" },
   location: { title: "위치정보 이용약관", href: "location-terms.html" }
 };
-function closeExtraSheets() {
-  ["notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet"].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.classList.remove("open");
+let docLoadSeq = 0;
+function closeExtraSheets() { closeAllSubSheets(); }
+function docContentEl() { return document.getElementById("doc-content"); }
+(function bindDocAnchorDelegation() {
+  const box = docContentEl();
+  if (!box) return;
+  box.addEventListener("click", e => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || !box.contains(a)) return;
+    e.preventDefault();
+    const id = (a.getAttribute("href") || "").slice(1);
+    if (!id) return;
+    let target = null;
+    try { target = box.querySelector("#" + CSS.escape(id)); } catch (_) { target = document.getElementById(id); }
+    if (target && box.contains(target)) target.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-}
-function openDocSheet(key) {
+})();
+async function openDocSheet(key) {
   const doc = DOC_PAGES[key];
   if (!doc) return;
-  const prof = document.getElementById("profile-sheet");
-  if (prof) prof.classList.remove("open");
   const title = document.getElementById("doc-title");
   const link = document.getElementById("doc-open-link");
-  const frame = document.getElementById("doc-frame");
+  const box = docContentEl();
   if (title) title.textContent = doc.title;
   if (link) link.href = doc.href;
-  if (frame) frame.src = doc.href;
-  const sheet = document.getElementById("doc-sheet");
-  if (sheet) sheet.classList.add("open");
+  openSubSheet("doc-sheet");
+  const seq = ++docLoadSeq;
+  if (box) box.innerHTML = `<div class="doc-loading">문서를 불러오는 중…</div>`;
+  try {
+    const res = await fetch(`${doc.href}?v=${encodeURIComponent(ERC_APP_VERSION)}`, { cache: "no-store", credentials: "same-origin" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const html = await res.text();
+    if (seq !== docLoadSeq) return;
+    const parsed = new DOMParser().parseFromString(html, "text/html");
+    const root = parsed.querySelector(".wrap") || parsed.querySelector("main") || parsed.querySelector("article") || parsed.body;
+    if (!root) throw new Error("empty doc");
+    root.querySelectorAll("script,style,iframe,link,meta,noscript,img").forEach(el => el.remove());
+    root.querySelectorAll("*").forEach(el => {
+      Array.from(el.attributes).forEach(attr => {
+        if (/^on/i.test(attr.name) || /^\s*(javascript|data|vbscript):/i.test(attr.value)) el.removeAttribute(attr.name);
+      });
+    });
+    root.querySelectorAll('a[href]').forEach(a => {
+      const href = a.getAttribute("href") || "";
+      if (!href.startsWith("#")) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener"); }
+    });
+    if (box) {
+      box.innerHTML = "";
+      box.appendChild(document.importNode(root, true));
+      box.scrollTop = 0;
+    }
+  } catch (e) {
+    if (seq !== docLoadSeq) return;
+    if (box) box.innerHTML = `<div class="doc-loading">문서를 불러오지 못했어요. 위의 <strong>새 탭 ↗</strong>으로 열어 주세요.</div>`;
+  }
 }
 function closeDocSheet() {
-  const sheet = document.getElementById("doc-sheet");
-  if (sheet) sheet.classList.remove("open");
-  const frame = document.getElementById("doc-frame");
-  if (frame) frame.src = "about:blank";
+  docLoadSeq++;
+  closeSubSheet("doc-sheet");
 }
 
 // ---------- 문의하기 · 수정 요청 / 버그 제보 ----------
@@ -4317,8 +4851,7 @@ function collectDeviceInfo() {
 function openSupportSheet(mode) {
   supportState.mode = mode === "feedback" ? "feedback" : "inquiry";
   supportState.kind = "bug";
-  const prof = document.getElementById("profile-sheet");
-  if (prof) prof.classList.remove("open");
+  openSubSheet("support-sheet");
   const sheet = document.getElementById("support-sheet");
   const title = document.getElementById("support-title");
   const kindRow = document.getElementById("support-kind-row");
@@ -4353,8 +4886,7 @@ function openSupportSheet(mode) {
   if (sheet) sheet.classList.add("open");
 }
 function closeSupportSheet() {
-  const sheet = document.getElementById("support-sheet");
-  if (sheet) sheet.classList.remove("open");
+  closeSubSheet("support-sheet");
 }
 async function submitSupportTicket() {
   if (supportState.busy) return;
@@ -4422,8 +4954,7 @@ function updateDeleteAccountButton() {
 }
 function openDeleteAccountSheet() {
   if (!authState.user) { openLoginSheet(); return; }
-  const prof = document.getElementById("profile-sheet");
-  if (prof) prof.classList.remove("open");
+  openSubSheet("delete-account-sheet");
   const input = document.getElementById("delete-account-confirm-input");
   const msg = document.getElementById("delete-account-msg");
   if (input) input.value = "";
@@ -4435,8 +4966,7 @@ function openDeleteAccountSheet() {
 }
 function closeDeleteAccountSheet() {
   if (deleteAccountState.busy) return;
-  const sheet = document.getElementById("delete-account-sheet");
-  if (sheet) sheet.classList.remove("open");
+  closeSubSheet("delete-account-sheet");
 }
 async function confirmDeleteAccount() {
   const input = document.getElementById("delete-account-confirm-input");
@@ -4462,8 +4992,8 @@ async function confirmDeleteAccount() {
       ["erc_notif_prefs_v1", "erc_healthkit_connected", "erc_healthkit_last_sync"].forEach(k => localStorage.removeItem(k));
     } catch (e) {}
     deleteAccountState.busy = false;
-    const sheet = document.getElementById("delete-account-sheet");
-    if (sheet) sheet.classList.remove("open");
+    closeAllSubSheets();
+    closeSettingsSheet();
     await signOutNow();
     clearSupabaseAuthStorage();
     cleanAuthUrl();
@@ -4487,13 +5017,10 @@ async function confirmDeleteAccount() {
   on("rank-apple-btn", signInWithApple);
   on("rank-google-btn", signInWithGoogle);
   on("notif-row", () => {
-    const prof = document.getElementById("profile-sheet");
-    if (prof) prof.classList.remove("open");
-    const s = document.getElementById("notif-sheet");
-    if (s) s.classList.add("open");
+    openSubSheet("notif-sheet");
     renderNotifUI();
   });
-  on("notif-close", () => { const s = document.getElementById("notif-sheet"); if (s) s.classList.remove("open"); });
+  on("notif-close", () => closeSubSheet("notif-sheet"));
   on("notif-master-row", toggleNotifMaster);
   document.querySelectorAll("[data-notif]").forEach(row => {
     row.addEventListener("click", () => toggleNotifKey(row.dataset.notif));
@@ -4522,7 +5049,12 @@ async function confirmDeleteAccount() {
   ["notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.addEventListener("click", e => {
-      if (e.target === el) { if (id === "doc-sheet") closeDocSheet(); else if (id === "delete-account-sheet") closeDeleteAccountSheet(); else el.classList.remove("open"); }
+      if (e.target === el) {
+        if (id === "doc-sheet") closeDocSheet();
+        else if (id === "delete-account-sheet") closeDeleteAccountSheet();
+        else if (id === "support-sheet") closeSupportSheet();
+        else closeSubSheet(id);
+      }
     });
   });
 })();
@@ -4552,11 +5084,12 @@ renderGear();
 renderVDOT();
 resetNotificationState();
 renderAppleHealthRow();
+renderStravaRow();
 if (ERC_IS_NATIVE) setupNativePush();
 registerServiceWorker();
 initSupabase();
 
-// === ERC Transparent Story Sticker Generator (with optional GPX route line) ===
+// === ERC Transparent Story Sticker — Editorial Signal Orange (no wave) ===
 (function() {
   const sheet = document.getElementById("sticker-sheet");
   const openRow = document.getElementById("open-sticker-row");
@@ -4577,101 +5110,136 @@ initSupabase();
   let colorMode = "white";
   let showRoute = true;
   let routePoints = [
-    [0.08,0.68],[0.14,0.52],[0.24,0.40],[0.38,0.34],[0.52,0.42],
-    [0.64,0.28],[0.78,0.22],[0.88,0.36],[0.82,0.58],[0.68,0.72],
-    [0.50,0.78],[0.32,0.72],[0.20,0.80],[0.08,0.68]
+    [0.06,0.70],[0.12,0.48],[0.22,0.34],[0.36,0.28],[0.50,0.40],
+    [0.62,0.24],[0.76,0.18],[0.90,0.32],[0.84,0.58],[0.70,0.76],
+    [0.52,0.84],[0.34,0.74],[0.20,0.86],[0.06,0.70]
   ];
-  const logoWhite = new Image(); logoWhite.src = "erc-logo-white.png";
-  const logoBlack = new Image(); logoBlack.src = "erc-logo-black.png";
-  logoWhite.onload = draw;
-  logoBlack.onload = draw;
 
   function calcPace(dist, timeStr) {
     const d = parseFloat(dist);
-    if (!d || d <= 0) return "-:-- /km";
+    if (!d || d <= 0) return "-:--";
     const parts = (timeStr || "").trim().split(":").map(Number);
     let sec = 0;
     if (parts.length === 3) sec = parts[0]*3600 + parts[1]*60 + parts[2];
     else if (parts.length === 2) sec = parts[0]*60 + parts[1];
-    else return "-:-- /km";
-    if (!sec || sec <= 0) return "-:-- /km";
+    else return "-:--";
+    if (!sec || sec <= 0) return "-:--";
     const ps = Math.round(sec / d);
-    return Math.floor(ps / 60) + ":" + String(ps % 60).padStart(2, "0") + " /km";
+    return Math.floor(ps / 60) + ":" + String(ps % 60).padStart(2, "0");
   }
+
+  function setSpacing(v) { try { ctx.letterSpacing = v; } catch (_) {} }
 
   function draw() {
     const W = canvas.width, H = canvas.height;
     ctx.clearRect(0, 0, W, H);
-    const fg = colorMode === "black" ? "#111111" : (colorMode === "peach" ? "#F2B8A7" : "#FFFFFF");
-    const sub = colorMode === "black" ? "rgba(17,17,17,0.78)" : (colorMode === "peach" ? "rgba(242,184,167,0.88)" : "rgba(255,255,255,0.85)");
+    const fg = colorMode === "black" ? "#111111" : (colorMode === "orange" ? "#FF4D1C" : "#FFFFFF");
+    const sub = colorMode === "black" ? "rgba(17,17,17,0.62)" : (colorMode === "orange" ? "rgba(255,77,28,0.82)" : "rgba(255,255,255,0.72)");
+    const hair = colorMode === "black" ? "rgba(17,17,17,0.16)" : (colorMode === "orange" ? "rgba(255,77,28,0.28)" : "rgba(255,255,255,0.22)");
+    const accent = colorMode === "orange" ? "#FFFFFF" : "#FF4D1C";
+    const M = 56;
+    ctx.textBaseline = "alphabetic";
+    ctx.textAlign = "left";
 
-    // Route polyline (Strava-style clean outline)
+    // 1) Route silhouette — GPX upload → signal orange line
     if (showRoute && routePoints.length >= 2) {
-      const rx = 120, ry = 80, rw = W - 240, rh = 300;
+      const rx = M, ry = 104, rw = W - M * 2, rh = 250;
+      let minX = 1, maxX = 0, minY = 1, maxY = 0;
+      routePoints.forEach(pt => { minX = Math.min(minX, pt[0]); maxX = Math.max(maxX, pt[0]); minY = Math.min(minY, pt[1]); maxY = Math.max(maxY, pt[1]); });
+      const sx = (maxX - minX) > 0 ? rw / (maxX - minX) : 1;
+      const sy = (maxY - minY) > 0 ? rh / (maxY - minY) : 1;
+      const s = Math.min(sx, sy);
+      const ox = rx + (rw - (maxX - minX) * s) / 2;
+      const oy = ry + (rh - (maxY - minY) * s) / 2;
+      const toXY = pt => [ox + (pt[0] - minX) * s, oy + (pt[1] - minY) * s];
       ctx.save();
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
-      ctx.strokeStyle = fg;
-      ctx.lineWidth = 10;
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 11;
       ctx.beginPath();
       routePoints.forEach((pt, idx) => {
-        const px = rx + pt[0] * rw;
-        const py = ry + pt[1] * rh;
+        const [px, py] = toXY(pt);
         if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       });
       ctx.stroke();
-      // Start dot
-      ctx.fillStyle = fg;
-      ctx.beginPath();
-      ctx.arc(rx + routePoints[0][0]*rw, ry + routePoints[0][1]*rh, 11, 0, Math.PI*2);
-      ctx.fill();
+      const [sx0, sy0] = toXY(routePoints[0]);
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(sx0, sy0, 11, 0, Math.PI * 2); ctx.fill();
+      const inner = colorMode === "orange" ? "#FF4D1C" : (colorMode === "black" ? "#111111" : "#FFFFFF");
+      ctx.fillStyle = inner;
+      ctx.beginPath(); ctx.arc(sx0, sy0, 4.5, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
-    const baseY = showRoute ? 470 : 300;
-    ctx.textAlign = "center";
+    // 2) Top label + meta (date · course)
+    setSpacing("3px");
     ctx.fillStyle = sub;
-    ctx.font = "600 28px Pretendard, sans-serif";
-    ctx.fillText("DISTANCE", W/2, baseY);
+    ctx.font = "800 15px Pretendard, -apple-system, sans-serif";
+    ctx.fillText("ECO DELTA RUNNING CREW", M, 62);
+    setSpacing("0px");
+    const metaTxt = (metaEl.value || "").trim();
+    if (metaTxt) {
+      ctx.textAlign = "right";
+      ctx.fillStyle = fg;
+      ctx.font = "700 20px Pretendard, -apple-system, sans-serif";
+      ctx.fillText(metaTxt.slice(0, 26), W - M, 64);
+      ctx.textAlign = "left";
+    }
 
-    ctx.fillStyle = fg;
-    ctx.font = "900 120px 'Barlow Condensed', Pretendard, sans-serif";
+    // 3) Huge bold fixed-width distance number
     const dVal = (parseFloat(distEl.value) || 0).toFixed(2);
-    ctx.fillText(dVal + " km", W/2, baseY + 112);
-
-    // Pace + Time row
-    const pace = calcPace(distEl.value, timeEl.value);
-    ctx.font = "600 24px Pretendard, sans-serif";
-    ctx.fillStyle = sub;
-    ctx.fillText("PACE", W*0.30, baseY + 188);
-    ctx.fillText("TIME", W*0.70, baseY + 188);
-
-    ctx.font = "800 56px 'Barlow Condensed', Pretendard, sans-serif";
+    let size = 268;
+    ctx.font = `900 ${size}px 'Barlow Condensed', Pretendard, -apple-system, sans-serif`;
+    const kmFont = 62;
+    const measure = () => ctx.measureText(dVal).width + 14 + (kmFont * 1.25);
+    while (size > 120 && measure() > (W - M * 2)) {
+      size -= 8;
+      ctx.font = `900 ${size}px 'Barlow Condensed', Pretendard, -apple-system, sans-serif`;
+    }
+    const baseY = showRoute ? 640 : 520;
     ctx.fillStyle = fg;
-    ctx.fillText(pace, W*0.30, baseY + 244);
-    ctx.fillText((timeEl.value || "-:--").trim(), W*0.70, baseY + 244);
+    ctx.font = `900 ${size}px 'Barlow Condensed', Pretendard, -apple-system, sans-serif`;
+    setSpacing("-4px");
+    ctx.fillText(dVal, M - 4, baseY);
+    const dW = ctx.measureText(dVal).width;
+    setSpacing("0px");
+    ctx.font = `800 ${kmFont}px 'Barlow Condensed', Pretendard, -apple-system, sans-serif`;
+    ctx.fillStyle = sub;
+    ctx.fillText("km", M + dW + 12, baseY);
 
-    // Extra meta (HR / elevation / date)
-    let my = baseY + 305;
-    if ((hrEl.value || "").trim()) {
-      ctx.font = "600 26px Pretendard, sans-serif";
-      ctx.fillStyle = sub;
-      ctx.fillText(hrEl.value.trim(), W/2, my);
-      my += 42;
-    }
-    if ((metaEl.value || "").trim()) {
-      ctx.font = "600 24px Pretendard, sans-serif";
-      ctx.fillStyle = sub;
-      ctx.fillText(metaEl.value.trim(), W/2, my);
-    }
+    // 4) Hairline divider
+    const divY = baseY + 44;
+    ctx.strokeStyle = hair;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(M, divY); ctx.lineTo(W - M, divY); ctx.stroke();
 
-    // Transparent cutout ERC Logo at bottom
-    const logo = colorMode === "black" ? logoBlack : logoWhite;
-    if (logo.complete && logo.naturalWidth > 0) {
-      const lh = 76;
-      const lw = lh * (logo.naturalWidth / logo.naturalHeight);
-      ctx.drawImage(logo, (W - lw)/2, H - 108, lw, lh);
-    }
+    // 5) 3-column metrics: PACE / TIME / HR
+    const pace = calcPace(distEl.value, timeEl.value);
+    const timeTxt = (timeEl.value || "").trim() || "-:--";
+    const hrTxt = (hrEl.value || "").trim() || "-";
+    const cols = [["PACE /KM", pace], ["TIME", timeTxt], ["HEART RATE", hrTxt.slice(0, 14)]];
+    const colW = (W - M * 2) / 3;
+    cols.forEach(([label, val], i) => {
+      const x = M + colW * i;
+      setSpacing("1.5px");
+      ctx.fillStyle = sub;
+      ctx.font = "800 14px Pretendard, -apple-system, sans-serif";
+      ctx.fillText(label, x, divY + 38);
+      setSpacing("0px");
+      ctx.fillStyle = fg;
+      ctx.font = "800 42px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+      ctx.fillText(val, x, divY + 86);
+    });
+
+    // 6) Bottom ERC transparent wordmark
+    setSpacing("10px");
+    ctx.textAlign = "center";
+    ctx.fillStyle = fg;
+    ctx.font = "900 46px Pretendard, -apple-system, sans-serif";
+    ctx.fillText("ERC", W / 2 + 5, H - 30);
+    setSpacing("0px");
+    ctx.textAlign = "left";
 
     try {
       dlLink.href = canvas.toDataURL("image/png");
@@ -4695,28 +5263,33 @@ initSupabase();
     for (let i = 0; i < raw.length; i += step) {
       const x = (raw[i][1] - minLon + offX) / span;
       const y = 1 - (raw[i][0] - minLat + offY) / span;
-      norm.push([0.06 + x * 0.88, 0.06 + y * 0.88]);
+      norm.push([x, y]);
     }
     return norm;
   }
 
   if (openRow) openRow.addEventListener("click", () => {
-    const prof = document.getElementById("profile-sheet");
-    if (prof) prof.classList.remove("open");
-    sheet.classList.add("open");
+    if (typeof openSubSheet === "function") openSubSheet("sticker-sheet"); else sheet.classList.add("open");
     draw();
   });
-  closeBtn.addEventListener("click", () => sheet.classList.remove("open"));
-  sheet.addEventListener("click", e => { if (e.target === sheet) sheet.classList.remove("open"); });
+  closeBtn.addEventListener("click", () => {
+    if (typeof closeSubSheet === "function") closeSubSheet("sticker-sheet"); else sheet.classList.remove("open");
+  });
+  sheet.addEventListener("click", e => {
+    if (e.target === sheet) { if (typeof closeSubSheet === "function") closeSubSheet("sticker-sheet"); else sheet.classList.remove("open"); }
+  });
 
   [distEl, timeEl, metaEl, hrEl].forEach(el => el.addEventListener("input", draw));
+  const previewWrap = document.getElementById("stk-preview");
   document.querySelectorAll("[data-stk-color]").forEach(btn => {
     btn.addEventListener("click", () => {
       colorMode = btn.dataset.stkColor;
       document.querySelectorAll("[data-stk-color]").forEach(b => b.classList.toggle("active", b === btn));
+      if (previewWrap) previewWrap.classList.toggle("light-bg", colorMode === "black");
       draw();
     });
   });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());
   routeToggle.addEventListener("click", () => {
     showRoute = !showRoute;
     routeToggle.textContent = showRoute ? "코스 숨기기" : "코스 보이기";
@@ -4740,6 +5313,7 @@ initSupabase();
     };
     reader.readAsText(file);
   });
+  draw();
 })();
 </script>
 </body>

@@ -608,3 +608,39 @@ create policy "native_push_tokens_own_delete" on public.native_push_tokens
 revoke all on public.native_push_tokens from anon;
 grant select, insert, update, delete on public.native_push_tokens to authenticated;
 grant select, insert, update, delete on public.native_push_tokens to service_role;
+
+-- =====================================================================
+-- 15. Strava OAuth 2.0 + 웹훅 자동 연동 (2026-12-25 추가)
+--     ※ 상세 마이그레이션: supabase/migrations/2026-12-25_strava_oauth.sql
+-- =====================================================================
+create table if not exists public.strava_connections (
+  user_id uuid primary key references public.profiles(id) on delete cascade,
+  athlete_id bigint not null unique,
+  access_token text not null,
+  refresh_token text not null,
+  expires_at timestamptz not null,
+  scope text,
+  status text not null default 'active' check (status in ('active', 'reconnect_required')),
+  connected_at timestamptz not null default now(),
+  last_synced_at timestamptz,
+  last_refresh_at timestamptz,
+  last_refresh_error text,
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_strava_connections_athlete on public.strava_connections (athlete_id);
+
+drop trigger if exists strava_connections_touch_updated_at on public.strava_connections;
+create trigger strava_connections_touch_updated_at
+  before update on public.strava_connections
+  for each row execute function public.touch_updated_at();
+
+alter table public.strava_connections enable row level security;
+revoke all on public.strava_connections from anon, authenticated, public;
+grant select, insert, update, delete on public.strava_connections to service_role;
+
+create or replace view public.strava_connection_status as
+select user_id, connected_at, last_synced_at, status, expires_at, scope
+from public.strava_connections
+where user_id = auth.uid();
+revoke all on public.strava_connection_status from anon, public;
+grant select on public.strava_connection_status to authenticated, service_role;

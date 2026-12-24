@@ -2,8 +2,10 @@
  * - PWA(홈 화면 추가) 지원
  * - 웹 푸시 수신(push) · 알림 클릭(notificationclick) 처리
  * - 같은 출처 파일은 네트워크 우선(항상 최신) + 오프라인 시 캐시 폴백
+ * - 독립 정적 문서(guide.html / privacy.html / location-terms.html)는
+ *   절대 index.html로 fallback 하지 않는다 (인앱 문서 뷰어 인셉션 방지)
  */
-const CACHE_NAME = "erc-shell-v2026-12-25b";
+const CACHE_NAME = "erc-shell-v2026-12-25c";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -16,6 +18,7 @@ const APP_SHELL = [
   "./icon-192.png",
   "./icon-512.png"
 ];
+const STATIC_DOCS = ["guide.html", "privacy.html", "location-terms.html"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -42,19 +45,35 @@ self.addEventListener("fetch", event => {
   const scopePath = new URL(self.registration.scope).pathname;
   if (!url.pathname.startsWith(scopePath)) return;
 
-  event.respondWith(
-    fetch(req)
-      .then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, copy)).catch(() => {});
-        }
-        return res;
-      })
-      .catch(() =>
-        caches.match(req).then(hit => hit || caches.match("./index.html"))
-      )
-  );
+  const isDoc = STATIC_DOCS.some(name => url.pathname === scopePath + name || url.pathname.endsWith("/" + name));
+  const isAppShell = url.pathname === scopePath || url.pathname === scopePath + "index.html" || url.pathname === scopePath + "index.html/";
+  const isNav = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
+
+  event.respondWith((async () => {
+    try {
+      const res = await fetch(req);
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(req, copy)).catch(() => {});
+      }
+      return res;
+    } catch (e) {
+      const hit = await caches.match(req);
+      if (hit) return hit;
+      // 앱 셸(index.html) 요청만 index.html 캐시로 폴백
+      if (!isDoc && (isAppShell || (isNav && !isDoc && !STATIC_DOCS.some(n => url.pathname.endsWith(n)) && url.pathname === scopePath))) {
+        const shell = await caches.match("./index.html");
+        if (shell) return shell;
+      }
+      if (isDoc || isNav) {
+        return new Response("<!DOCTYPE html><meta charset=\"utf-8\"><title>오프라인</title><p style=\"font-family:sans-serif;padding:24px;line-height:1.6\">오프라인 상태라 문서를 불러오지 못했어요. 연결 후 다시 시도해 주세요.</p>", {
+          status: 503,
+          headers: { "Content-Type": "text/html; charset=utf-8" }
+        });
+      }
+      return Response.error();
+    }
+  })());
 });
 
 // 웹 푸시 수신: 백엔드(send-push Edge Function)가 보낸 JSON을 알림으로 표시

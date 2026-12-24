@@ -1,11 +1,13 @@
 // ERC — 회원 탈퇴 (App Store 5.1.1(v) · verify_jwt=true)
 //  · 요청자 JWT로 본인(user.id)만 검증한다. 다른 사람 계정은 절대 삭제할 수 없다.
 //  · Garmin 연결이 있으면 Garmin 쪽 등록 해지(DELETE registration)를 베스트 에포트로 호출한다.
+//  · Strava 연결이 있으면 Strava 쪽 앱 승인 해지(deauthorize)를 베스트 에포트로 호출한다.
 //    (실패해도 탈퇴는 계속 진행)
 //  · 본인 데이터를 순서대로 삭제한 뒤 마지막에 auth.users 에서 계정을 삭제한다.
 //  · 성공 시 200 { deleted: true }
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { deregisterGarminRemote } from "../_shared/garmin-token.ts";
+import { deregisterStravaRemote } from "../_shared/strava-token.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -27,6 +29,7 @@ const USER_TABLES = [
   "notification_preferences",
   "support_tickets",
   "garmin_connections",
+  "strava_connections",
   "oauth_states",
   "runs",
   "regular_run_rsvps",
@@ -56,6 +59,11 @@ Deno.serve(async (req) => {
       await deregisterGarminRemote(admin, userId);
     } catch (e) {
       console.error("delete-account garmin deregister skipped:", e instanceof Error ? e.message : String(e));
+    }
+    try {
+      await deregisterStravaRemote(admin, userId);
+    } catch (e) {
+      console.error("delete-account strava deauthorize skipped:", e instanceof Error ? e.message : String(e));
     }
 
     // 2) 본인 데이터 순서대로 삭제

@@ -24,3 +24,16 @@ verify_jwt = true
 # 웹 푸시 발송 — VAPID 시크릿 등록 완료. 자체 Bearer/시크릿 검사를 함수 안에서 한다.
 [functions.send-push]
 verify_jwt = false
+
+# Strava OAuth 2.0 + 웹훅 자동 연동 (2026-12-25)
+[functions.strava-auth-start]
+verify_jwt = true
+
+[functions.strava-auth-callback]
+verify_jwt = false
+
+[functions.strava-webhook]
+verify_jwt = false
+
+[functions.strava-disconnect]
+verify_jwt = true
