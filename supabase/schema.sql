@@ -32,6 +32,7 @@ create table if not exists public.runs (
   duration_sec int not null check (duration_sec > 0),
   pace_sec_per_km int check (pace_sec_per_km is null or pace_sec_per_km > 0),
   source text not null default 'manual',
+  external_id text,
   notes text,
   created_at timestamptz not null default now()
 );
@@ -348,6 +349,60 @@ grant insert, update, delete on public.profiles, public.runs, public.regular_run
 grant select on public.gears to authenticated;
 
 grant execute on function public.is_admin() to anon, authenticated;
+
+-- =====================================================================
+-- 11b. Garmin Connect 자동 연동 (OAuth 2.0 + PKCE S256)
+--  · 가민 액세스/리프레시 토큰은 Edge Function(service_role)만 읽고 쓴다.
+--    anon/authenticated에는 테이블 권한을 전혀 주지 않는다.
+-- =====================================================================
+alter table public.runs add column if not exists external_id text;
+-- 가민 activityId(또는 summaryId) 기반 upsert — NULL은 여러 행 허용, 값이 있으면 유일
+create unique index if not exists runs_external_id_key on public.runs (external_id);
+
+create table if not exists public.garmin_connections (
+  user_id uuid primary key references public.profiles(id) on delete cascade,
+  garmin_user_id text not null unique,
+  access_token text not null,
+  refresh_token text,
+  expires_at timestamptz,
+  refresh_token_expires_at timestamptz,
+  scope text,
+  connected_at timestamptz not null default now(),
+  last_synced_at timestamptz,
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_garmin_connections_garmin_user on public.garmin_connections (garmin_user_id);
+
+-- OAuth PKCE state + code_verifier (15분 유효, 1회용)
+create table if not exists public.oauth_states (
+  state text primary key,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  code_verifier text not null,
+  redirect_after text,
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null default (now() + interval '15 minutes')
+);
+create index if not exists idx_oauth_states_expires on public.oauth_states (expires_at);
+
+drop trigger if exists garmin_connections_touch_updated_at on public.garmin_connections;
+create trigger garmin_connections_touch_updated_at
+  before update on public.garmin_connections
+  for each row execute function public.touch_updated_at();
+
+alter table public.garmin_connections enable row level security;
+alter table public.oauth_states enable row level security;
+
+-- 토큰·state 테이블: 클라이언트 직접 접근 전면 차단 (Edge Function service_role 전용)
+revoke all on public.garmin_connections from anon, authenticated;
+revoke all on public.oauth_states from anon, authenticated;
+
+-- UI용 안전 상태 뷰: 로그인한 본인 것만, 토큰 컬럼 제외
+create or replace view public.garmin_connection_status as
+select user_id, connected_at, last_synced_at
+from public.garmin_connections
+where user_id = auth.uid();
+revoke all on public.garmin_connection_status from anon, authenticated;
+grant select on public.garmin_connection_status to authenticated;
 
 -- =====================================================================
 -- 12. 다음 4주 수요일 정기런 시드 (20:00 KST · 수자인 버스정류장)

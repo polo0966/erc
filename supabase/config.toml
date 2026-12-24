@@ -1,0 +1,14 @@
+project_id = "kmkokevukiwckbyrtcjw"
+
+# Garmin Connect OAuth 2.0 + PKCE 자동 연동 Edge Functions
+[functions.garmin-auth-start]
+verify_jwt = true
+
+[functions.garmin-auth-callback]
+verify_jwt = false
+
+[functions.garmin-webhook]
+verify_jwt = false
+
+[functions.garmin-disconnect]
+verify_jwt = true
