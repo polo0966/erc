@@ -601,6 +601,15 @@ body {
 .sheet-row .r { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .sheet-row .r.ok { color: var(--open); }
 .sheet-row .r.wait { color: var(--tentative); }
+.toast {
+  position: fixed; left: 50%; bottom: calc(104px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 14px); max-width: min(92vw, 440px); width: max-content;
+  padding: 12px 16px; border-radius: 14px; background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border-strong); font-size: 13px; font-weight: 700; line-height: 1.45;
+  text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.35); opacity: 0; pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease; z-index: 9999;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 .pill-switch {
   width: 44px; height: 26px; border-radius: 999px; position: relative; flex-shrink: 0;
   background: var(--surface-2); border: 1px solid var(--border);
@@ -1153,6 +1162,9 @@ body {
         <button id="rank-kakao-btn" class="auth-btn" type="button">💬 카카오로 1초 시작하기</button>
       </div>
       <div id="live-run-form" style="display:none;">
+        <div id="garmin-rank-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);cursor:pointer;">
+          <span id="garmin-rank-text" style="font-size:12px;font-weight:700;">⌚ 가민 커넥트 자동 연동하기 ›</span>
+        </div>
         <div class="sheet-group-lbl" style="margin-bottom:2px;">내 러닝 기록 추가</div>
         <div class="form-grid">
           <div class="field"><label for="run-date">날짜</label><input id="run-date" type="date"></div>
@@ -1211,7 +1223,7 @@ body {
     <div class="sheet-group">
       <div class="sheet-row"><span class="l">Apple 건강 (HealthKit)</span><span class="r ok">앱 연동 예정</span></div>
       <div class="sheet-row"><span class="l">Health Connect (삼성헬스)</span><span class="r ok">앱 연동 예정</span></div>
-      <div class="sheet-row"><span class="l">Garmin Connect™</span><span class="r ok">연결됨</span></div>
+      <div class="sheet-row" id="garmin-row" style="cursor:pointer;"><span class="l">Garmin Connect™<br><span style="font-size:11px;color:var(--muted);font-weight:500;">가민 러닝 자동 불러오기 · 연결/해제</span></span><span class="r ok" id="garmin-status">로그인 후 연동</span></div>
       <div class="sheet-row"><span class="l">Polar AccessLink</span><span class="r ok">키 발급 완료</span></div>
       <div class="sheet-row"><span class="l">Suunto Cloud API</span><span class="r wait">심사 중</span></div>
       <div class="sheet-row"><span class="l">COROS Partner API</span><span class="r wait">회신 대기</span></div>
@@ -1331,6 +1343,8 @@ body {
     <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">카카오 계정으로 로그인하면 ERC Supabase에 기록이 저장돼요. <a href="privacy.html" style="color:var(--accent);">개인정보 처리방침</a></div>
   </div>
 </div>
+
+<div id="erc-toast" class="toast" role="status" aria-live="polite"></div>
 
 <nav class="bottom-nav">
   <div class="bottom-nav-inner">
@@ -1678,7 +1692,7 @@ function renderRank() {
       return `<div class="feed-item">
         <div class="feed-main">
           <div class="feed-title">${escapeHtml(nm)} · ${escapeHtml(r.notes || "러닝")}</div>
-          <div class="feed-sub">${escapeHtml(r.run_date || "")}${r.source ? " · " + escapeHtml(r.source) : ""}</div>
+          <div class="feed-sub">${escapeHtml(r.run_date || "")}${r.source ? " · " + escapeHtml(r.source === "garmin" ? "가민 커넥트" : r.source) : ""}</div>
         </div>
         <div class="feed-stat">
           <div class="d">${Number(r.distance_km).toFixed(2)} km</div>
@@ -3023,6 +3037,7 @@ function renderAuthUI() {
   const dateEl = el("run-date");
   if (dateEl && !dateEl.value) dateEl.value = localDateStr(new Date());
   renderLiveCard();
+  renderGarminRow();
 }
 
 async function loadRankings() {
@@ -3196,18 +3211,158 @@ function handleAuthRedirectMessage() {
   }
 }
 
+// =====================================================================
+// Garmin Connect 자동 연동 (OAuth 2.0 + PKCE · Supabase Edge Functions)
+// =====================================================================
+const garminState = { connected: false, connectedAt: null, lastSyncedAt: null, busy: false };
+let toastTimer = null;
+function showToast(message, ms = 3800) {
+  const el = document.getElementById("erc-toast");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), ms);
+}
+
+async function getAccessToken() {
+  if (!sb) return "";
+  try {
+    const { data } = await sb.auth.getSession();
+    return (data && data.session && data.session.access_token) || "";
+  } catch (e) { return ""; }
+}
+
+function renderGarminRow() {
+  const statusEl = document.getElementById("garmin-status");
+  const rankText = document.getElementById("garmin-rank-text");
+  const loggedIn = !!(authState.user && sb);
+  const connected = loggedIn && garminState.connected;
+  if (statusEl) {
+    statusEl.classList.remove("ok", "wait");
+    if (!loggedIn) { statusEl.textContent = "로그인 후 연동"; statusEl.classList.add("wait"); }
+    else if (connected) { statusEl.textContent = "연동됨 · 연결 해제"; statusEl.classList.add("ok"); }
+    else { statusEl.textContent = garminState.busy ? "연결 중..." : "연결하기 ›"; statusEl.classList.add("ok"); }
+  }
+  if (rankText) {
+    if (!loggedIn) rankText.textContent = "⌚ 가민 커넥트 자동 연동하기 ›";
+    else if (connected) rankText.textContent = "⌚ 가민 커넥트 연동됨 · 러닝 기록 자동 반영 중";
+    else rankText.textContent = garminState.busy ? "⌚ 가민 승인 화면으로 이동 중..." : "⌚ 가민 커넥트 자동 연동하기 ›";
+  }
+}
+
+async function loadGarminStatus() {
+  if (!sb || !authState.user) {
+    garminState.connected = false; garminState.connectedAt = null; garminState.lastSyncedAt = null;
+    renderGarminRow(); return;
+  }
+  let connected = !!(authState.profile && authState.profile.garmin_connected);
+  garminState.connectedAt = null; garminState.lastSyncedAt = null;
+  try {
+    const { data, error } = await sb.from("garmin_connection_status")
+      .select("user_id,connected_at,last_synced_at").maybeSingle();
+    if (!error && data) {
+      connected = true;
+      garminState.connectedAt = data.connected_at || null;
+      garminState.lastSyncedAt = data.last_synced_at || null;
+    }
+  } catch (e) {}
+  garminState.connected = connected;
+  renderGarminRow();
+}
+
+async function startGarminConnect() {
+  if (!sb || !authState.user) { openLoginSheet(); return; }
+  if (garminState.busy) return;
+  garminState.busy = true; renderGarminRow();
+  try {
+    const jwt = await getAccessToken();
+    if (!jwt) { garminState.busy = false; renderGarminRow(); openLoginSheet(); return; }
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/garmin-auth-start`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${jwt}`,
+        "apikey": SUPABASE_PUBLISHABLE_KEY
+      },
+      body: JSON.stringify({ redirect_after: window.location.pathname })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data && data.url) {
+      window.location.href = data.url;
+      return;
+    }
+    if (res.status === 401) { garminState.busy = false; renderGarminRow(); openLoginSheet(); return; }
+    showToast("가민 연동을 시작하지 못했어요. 잠시 후 다시 시도해 주세요.");
+  } catch (e) {
+    showToast("가민 연동을 시작하지 못했어요. 인터넷 연결을 확인해 주세요.");
+  }
+  garminState.busy = false; renderGarminRow();
+}
+
+async function disconnectGarmin() {
+  if (!sb || !authState.user || garminState.busy) return;
+  garminState.busy = true; renderGarminRow();
+  try {
+    const jwt = await getAccessToken();
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/garmin-disconnect`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${jwt}`,
+        "apikey": SUPABASE_PUBLISHABLE_KEY
+      },
+      body: "{}"
+    });
+    if (!res.ok) throw new Error("disconnect " + res.status);
+    garminState.connected = false; garminState.connectedAt = null; garminState.lastSyncedAt = null;
+    if (authState.profile) authState.profile.garmin_connected = false;
+    showToast("가민 커넥트 연동을 해제했어요.");
+  } catch (e) {
+    showToast("연동 해제에 실패했어요. 잠시 후 다시 시도해 주세요.");
+  }
+  garminState.busy = false; renderGarminRow();
+}
+
+function onGarminRowClick() {
+  if (!authState.user || !sb) { openLoginSheet(); return; }
+  if (garminState.busy) return;
+  if (garminState.connected) {
+    if (window.confirm("가민 커넥트 연동을 해제할까요?\n이미 올라온 러닝 기록은 그대로 남아요.")) disconnectGarmin();
+  } else {
+    startGarminConnect();
+  }
+}
+
+function handleGarminReturn() {
+  let result = "";
+  try {
+    const url = new URL(window.location.href);
+    result = url.searchParams.get("garmin") || "";
+    if (result) {
+      url.searchParams.delete("garmin");
+      url.searchParams.delete("reason");
+      window.history.replaceState(null, "", url.pathname + (url.search ? url.search : "") + url.hash);
+    }
+  } catch (e) {}
+  if (result === "connected") showToast("가민 커넥트 연동이 완료됐어요! 이제 러닝 기록이 자동으로 올라와요.", 5000);
+  else if (result === "error") showToast("가민 연동을 완료하지 못했어요. 다시 시도해 주세요.", 5000);
+}
+
 async function initSupabase() {
   renderAuthUI();
   if (!sb) return;
   try {
     const { data } = await sb.auth.getSession();
     handleAuthRedirectMessage();
+    handleGarminReturn();
     const session = data && data.session;
     authState.user = session && session.user ? session.user : null;
     authState.ready = true;
     if (authState.user) await loadProfile(authState.user);
     renderAuthUI();
     await refreshAllLiveData();
+    await loadGarminStatus();
     renderAuthUI();
     sb.auth.onAuthStateChange((event, s) => {
       const prev = authState.user && authState.user.id;
@@ -3215,16 +3370,19 @@ async function initSupabase() {
       authState.user = next;
       if (event === "SIGNED_OUT" || !next) {
         authState.profile = null; liveState.raceMap = {}; liveState.rsvps = [];
+        garminState.connected = false;
+        renderGarminRow();
         renderAuthUI(); renderRank(); renderRun(); renderCalendar();
         return;
       }
       if (prev !== next.id) {
         loadProfile(next).then(async () => {
           await refreshAllLiveData();
+          await loadGarminStatus();
           renderAuthUI(); renderRank(); renderRun(); renderCalendar();
         });
       } else {
-        loadProfile(next).then(() => renderAuthUI());
+        loadProfile(next).then(() => { renderAuthUI(); loadGarminStatus(); });
       }
     });
   } catch (e) { console.warn(e); }
@@ -3243,6 +3401,8 @@ async function initSupabase() {
   on("sheet-logout-btn", signOutNow);
   on("run-logout-btn", signOutNow);
   on("run-save-btn", saveRunFromForm);
+  on("garmin-row", onGarminRowClick);
+  on("garmin-rank-row", onGarminRowClick);
   const sheet = document.getElementById("signup-sheet");
   if (sheet) sheet.addEventListener("click", e => { if (e.target === sheet) closeLoginSheet(); });
   document.querySelectorAll('a[href^="prompt:"]').forEach(a => a.addEventListener("click", e => e.preventDefault()));
