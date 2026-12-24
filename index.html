@@ -36,6 +36,7 @@
   --tentative: #FCD34D;
   --tentative-soft: rgba(252, 211, 77, 0.14);
   --nav-bg: rgba(23, 25, 30, 0.92);
+  --nav-solid: #17191E;
   --shadow: none;
   --orb-1: transparent;
   --orb-2: transparent;
@@ -64,6 +65,7 @@
     --tentative: #B45309;
     --tentative-soft: rgba(180, 83, 9, 0.10);
     --nav-bg: rgba(255, 255, 255, 0.94);
+    --nav-solid: #FFFFFF;
     --shadow: none;
     --orb-1: transparent;
     --orb-2: transparent;
@@ -92,6 +94,7 @@
   --tentative: #B45309;
   --tentative-soft: rgba(180, 83, 9, 0.10);
   --nav-bg: rgba(255, 255, 255, 0.94);
+  --nav-solid: #FFFFFF;
   --shadow: none;
   --orb-1: transparent;
   --orb-2: transparent;
@@ -101,10 +104,13 @@
 html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.01em; }
 body {
   min-height: 100vh;
-  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  padding-bottom: calc(108px + env(safe-area-inset-bottom));
   overflow-x: hidden;
   background: var(--bg);
 }
+body.auth-pending .hero, body.auth-pending main.wrap, body.auth-pending .bottom-nav,
+body.logged-out .hero, body.logged-out main.wrap, body.logged-out .bottom-nav {
+  display: none !important;
 }
 
 .num { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
@@ -345,15 +351,34 @@ body {
 }
 .mini-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; min-width: 0; }
 .form-grid.single { grid-template-columns: 1fr; }
+.field { min-width: 0; }
 .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
 .field input, .field select {
-  width: 100%; min-height: 44px; border-radius: 11px;
+  display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box;
+  min-height: 44px; border-radius: 11px;
+  -webkit-appearance: none; appearance: none;
   border: 1px solid var(--border); background: var(--surface-2);
   color: var(--text); font-size: 14px; font-family: inherit; padding: 0 12px; outline: none;
 }
+.field input[type="date"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; min-width: 0; max-width: 100%;
+  text-align: left; line-height: 1.2; padding: 0 12px;
+  overflow: hidden;
+}
+.field input[type="date"]::-webkit-date-and-time-value {
+  text-align: left; margin: 0;
+}
+.field input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55; margin-left: auto;
+}
+.field input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; }
 .field input:focus, .field select:focus { border-color: var(--accent); }
+@media (max-width: 420px) {
+  .log-form-grid { grid-template-columns: 1fr; }
+}
 .primary-btn {
   width: 100%; min-height: 48px; border-radius: 13px; border: none;
   background: var(--accent); color: var(--accent-ink);
@@ -396,14 +421,14 @@ body {
 
 /* Floating Liquid Glass Capsule Bottom Nav */
 .bottom-nav {
-  position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
   max-width: 520px; margin: 0 auto;
-  background: var(--nav-bg);
-  backdrop-filter: blur(26px) saturate(160%); -webkit-backdrop-filter: blur(26px) saturate(160%);
-  border: 1px solid var(--border);
+  background: var(--nav-solid);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
   padding: 5px;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 14px 36px rgba(0,0,0,0.34);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.28);
   z-index: 50;
 }
 .bottom-nav-inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
@@ -733,9 +758,86 @@ body {
 .auth-btn[disabled] { opacity:0.45; cursor:not-allowed; }
 .hero-auth { width:auto; padding:0 12px; font-size:12px; font-weight:800; gap:4px; display:inline-flex; align-items:center; white-space:nowrap; max-width:150px; overflow:hidden; text-overflow:ellipsis; }
 .login-account { text-align:left; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-top:12px; }
+
+/* Auth loading & strict login gate (logged-out users) */
+.auth-loading {
+  position: fixed; inset: 0; z-index: 41; display: none;
+  flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  background: var(--bg); color: var(--muted); padding: 24px; text-align: center;
+}
+body.auth-pending .auth-loading { display: flex; }
+.auth-loading-logo { height: 64px; width: auto; opacity: 0.9; }
+.auth-spinner {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 3px solid var(--border); border-top-color: var(--accent);
+  animation: auth-spin 0.8s linear infinite;
+}
+@keyframes auth-spin { to { transform: rotate(360deg); } }
+.auth-loading-text { font-size: 12px; font-weight: 600; }
+
+.auth-gate {
+  position: fixed; inset: 0; z-index: 40; display: none;
+  flex-direction: column; align-items: center; justify-content: center;
+  padding: calc(24px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
+  background: var(--bg); color: var(--text); overflow-y: auto; text-align: center;
+}
+body.logged-out .auth-gate { display: flex; }
+.auth-gate-card { width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center; }
+.auth-gate-logo { height: 84px; width: auto; margin-bottom: 18px; }
+.auth-gate-title { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; }
+.auth-gate-en { margin: 6px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; }
+.auth-gate-desc { margin: 26px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.auth-gate .auth-btn { margin-top: 20px; min-height: 52px; font-size: 15px; border-radius: 14px; }
+.auth-gate-msg { width: 100%; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--closed-soft); color: var(--closed); text-align: left; }
+.auth-gate-legal { margin-top: 18px; font-size: 11px; color: var(--muted); line-height: 1.6; }
+.auth-gate-legal a { color: var(--accent); text-decoration: none; font-weight: 700; }
+
+/* Rank tab compact controls */
+.card-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.card-head-row h2 { margin: 0; }
+.logout-mini {
+  min-height: 32px; padding: 0 12px; border-radius: 999px;
+  font-size: 12px; color: var(--muted); flex-shrink: 0;
+}
+.garmin-cta-wrap { margin-bottom: 12px; }
+#garmin-rank-row { margin: 0; padding: 13px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border-strong); }
+.log-toggle-btn {
+  width: 100%; min-height: 46px; border-radius: 12px;
+  border: 1px dashed var(--border-strong); background: var(--surface-2);
+  color: var(--text); font-size: 14px; font-weight: 800; font-family: inherit;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; margin-top: 2px;
+}
+.log-toggle-btn:active { transform: scale(0.99); }
+.manual-log-box { margin-top: 10px; }
+.manual-log-box[hidden] { display: none !important; }
+.lb-empty { padding: 26px 14px; }
 </style>
 </head>
-<body>
+<body class="auth-pending">
+
+<div id="auth-loading" class="auth-loading" role="status" aria-live="polite">
+  <img class="erc-logo-cutout logo-for-dark auth-loading-logo" src="erc-logo-white.png" alt="ERC">
+  <img class="erc-logo-cutout logo-for-light auth-loading-logo" src="erc-logo-black.png" alt="ERC">
+  <div class="auth-spinner" aria-hidden="true"></div>
+  <div class="auth-loading-text">로그인 상태 확인 중…</div>
+</div>
+
+<div id="login-gate" class="auth-gate" role="main" aria-label="ERC 로그인">
+  <div class="auth-gate-card">
+    <img class="erc-logo-cutout logo-for-dark auth-gate-logo" src="erc-logo-white.png" alt="ERC 에코러닝크루">
+    <img class="erc-logo-cutout logo-for-light auth-gate-logo" src="erc-logo-black.png" alt="ERC 에코러닝크루">
+    <h1 class="auth-gate-title">에코러닝크루</h1>
+    <p class="auth-gate-en">ERC EcoDelta Running Crew</p>
+    <p class="auth-gate-desc">크루원 전용 · 카카오 로그인 후 이용할 수 있어요</p>
+    <button id="gate-kakao-btn" class="auth-btn" type="button">💬 카카오로 1초 시작하기</button>
+    <div id="gate-login-msg" class="notice auth-gate-msg" style="display:none;"></div>
+    <div class="auth-gate-legal">
+      카카오 계정으로 로그인하면 ERC Supabase에 기록이 저장돼요.<br>
+      <a href="privacy.html">개인정보 처리방침</a>
+    </div>
+  </div>
+</div>
 
 <header class="hero">
   <div class="hero-inner">
@@ -815,12 +917,12 @@ body {
       <div id="run-wed-pane">
       <div id="rain-banner" class="rain-banner">
         <div>
-          <div class="t" id="rain-title">☀️ 12월 30일 정기런 정상 진행</div>
+          <div class="t" id="rain-title">☀️ 정기런 정상 진행</div>
           <div class="s" id="run-schedule-line">일요일 저녁 오픈 → <strong>수요일 19:30 마감</strong> → <strong>20:00 수자인 버스정류장</strong> 집결</div>
         </div>
         <button id="rain-toggle-btn" class="rain-toggle" type="button">우천 취소</button>
       </div>
-      <h2 id="run-heading">12월 30일 정기런 투표</h2>
+      <h2 id="run-heading">정기런 투표</h2>
       <p class="desc"><strong>일요일 저녁 오픈 · 수요일 19:30 투표 마감 · 20:00 출발!</strong><br>먼저 <strong>참석 여부</strong>를 눌러 주세요.</p>
       <div id="run-sync-note" class="notice" style="margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);text-align:left;"></div>
       <div class="rsvp-row" id="rsvp-row">
@@ -877,11 +979,11 @@ body {
     </div>
 
     <div class="card">
-      <h2 id="run-summary-heading">12월 30일 정기런 현황</h2>
+      <h2 id="run-summary-heading">정기런 현황</h2>
       <div class="kpi-row" style="margin:8px 0 0;">
         <div class="kpi">
           <div class="val num" id="run-total-count">0</div>
-          <div class="lbl">데모 신청</div>
+          <div class="lbl">참석 인원</div>
         </div>
         <div class="kpi highlight">
           <div class="val num" id="run-my-group">-</div>
@@ -893,7 +995,7 @@ body {
         </div>
       </div>
       <div class="race-note" style="margin-top:12px;">
-        <strong>주요 거점(카톡 실데이터):</strong> 수자인(95) · 명지/삼락(33) · 다대포(29) · 맥도(26) · 대방/디에트르(15) · 을숙도(11)
+        정기런은 매주 수요일 20:00 수자인 버스정류장에서 출발해요.
       </div>
     </div>
   </section>
@@ -924,11 +1026,11 @@ body {
       <div class="form-grid" style="margin-top:8px;">
         <div class="field">
           <label for="multi-amount" id="multi-amount-lbl">기록 (km)</label>
-          <input id="multi-amount" type="number" step="0.1" min="0" inputmode="decimal" value="10">
+          <input id="multi-amount" type="number" step="0.1" min="0" inputmode="decimal" value="" placeholder="예: 10">
         </div>
         <div class="field">
           <label>환산 러닝 km</label>
-          <input id="multi-preview" type="text" readonly value="10.0 km">
+          <input id="multi-preview" type="text" readonly value="0.0 km">
         </div>
       </div>
       <button class="primary-btn" id="btn-add-multi" type="button">환산 마일리지 추가</button>
@@ -954,7 +1056,7 @@ body {
         </div>
         <div class="field">
           <label for="vdot-time">기록 (시:분:초 또는 분:초)</label>
-          <input id="vdot-time" type="text" value="44:30" placeholder="예: 44:30 또는 1:38:00">
+          <input id="vdot-time" type="text" value="" placeholder="예: 44:30 또는 1:38:00">
         </div>
       </div>
       <button class="primary-btn" id="btn-calc-vdot" type="button">페이스 계산하기</button>
@@ -993,7 +1095,7 @@ body {
       <div id="plan-list"></div>
     </div>
   </section>
-  <!-- TAB 5: GARMIN ERC LEADERBOARD & DATA -->
+  <!-- TAB 5: CREW RANKINGS & DASHBOARD -->
   <section id="panel-rank" class="panel">
     <div class="seg-toggle" id="rank-subtabs" style="margin-bottom:14px;">
       <button class="seg-btn active" type="button" data-rsub="lb">순위</button>
@@ -1004,7 +1106,7 @@ body {
     <div id="rsub-cal" style="display:none;">
     <div class="card">
       <h2>운동 달력</h2>
-      <p class="desc">12월 가민 누적 <strong>65.51km · 10회</strong></p>
+      <p class="desc" id="cal-month-summary">이번 달 내 러닝 기록</p>
       <div class="kpi-row" style="margin:10px 0 12px;">
         <div class="kpi highlight">
           <div class="val num" id="cal-kpi-km">0.0</div>
@@ -1078,7 +1180,7 @@ body {
       <div class="form-grid">
         <div class="field">
           <label for="mom-cur-km">이번 달 누적 (km)</label>
-          <input id="mom-cur-km" type="number" step="0.1" min="0" value="65.5">
+          <input id="mom-cur-km" type="number" step="0.1" min="0" value="" placeholder="입력">
         </div>
         <div class="field">
           <label for="mom-prev-km">지난달 동기 (km)</label>
@@ -1094,7 +1196,7 @@ body {
         </div>
       </div>
       <div class="mom-grid" id="mom-result"></div>
-      <div class="notice" style="padding:6px 0 0;text-align:left;">이번 달 km(65.5)는 실제 가민 누적값이에요. 비교값을 입력하면 차이가 계산돼요.</div>
+      <div class="notice" style="padding:6px 0 0;text-align:left;">이번 달 km는 내 기록에서 자동으로 채워지고, 비교값을 입력하면 차이가 계산돼요.</div>
     </div>
 
     <div class="card">
@@ -1142,7 +1244,7 @@ body {
             <div class="num" id="sp-time-val" style="font-size:22px;font-weight:800;">-</div>
           </div>
         </div>
-        <div class="sp-sub" id="sp-sub" style="font-size:12px;opacity:0.75;margin-top:4px;">오늘의 러닝 · 이현준</div>
+        <div class="sp-sub" id="sp-sub" style="font-size:12px;opacity:0.75;margin-top:4px;">오늘의 러닝</div>
         <div class="sp-foot" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.12);"><span id="sp-pace">PACE -</span><span id="sp-kcal">KCAL -</span></div>
       </div>
       <div class="share-btns">
@@ -1155,39 +1257,49 @@ body {
     </div>
 
     <div id="rsub-lb">
-    <div class="card" id="live-card">
-      <h2>실시간 크루 랭킹 <span id="live-state-dot" class="live-dot" title="Supabase 실시간"></span></h2>
-      <p class="desc" id="live-desc">카카오로 로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.</p>
-      <div id="live-login-box">
-        <button id="rank-kakao-btn" class="auth-btn" type="button">💬 카카오로 1초 시작하기</button>
-      </div>
-      <div id="live-run-form" style="display:none;">
-        <div id="garmin-rank-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);cursor:pointer;">
-          <span id="garmin-rank-text" style="font-size:12px;font-weight:700;">⌚ 가민 커넥트 자동 연동하기 ›</span>
-        </div>
-        <div class="sheet-group-lbl" style="margin-bottom:2px;">내 러닝 기록 추가</div>
-        <div class="form-grid">
-          <div class="field"><label for="run-date">날짜</label><input id="run-date" type="date"></div>
-          <div class="field"><label for="run-km">거리 (km)</label><input id="run-km" type="number" step="0.01" min="0.1" placeholder="예: 6.00" inputmode="decimal"></div>
-          <div class="field"><label for="run-time">시간 (분:초)</label><input id="run-time" type="text" placeholder="예: 33:12"></div>
-          <div class="field"><label for="run-note">메모 (선택)</label><input id="run-note" type="text" maxlength="40" placeholder="예: 수요 정기런"></div>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:10px;">
-          <button id="run-save-btn" class="primary-btn" type="button" style="margin-top:0;flex:1.6;">기록 저장</button>
-          <button id="run-logout-btn" class="mini-btn" type="button" style="flex:1;min-height:48px;">로그아웃</button>
-        </div>
-        <div id="run-form-msg" class="notice" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);text-align:left;"></div>
+    <!-- 가민 커넥트 자동 연동 CTA: 아직 연동 전일 때만 표시 -->
+    <div id="garmin-cta-wrap" class="garmin-cta-wrap">
+      <div id="garmin-rank-row" role="button" tabindex="0" style="display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;">
+        <span id="garmin-rank-text" style="font-size:13px;font-weight:700;">⌚ 가민 커넥트 자동 연동하기 ›</span>
       </div>
     </div>
 
-    <div class="card">
-      <h2>크루 순위표</h2>
-      <p class="desc" id="lb-desc">가민 ERC 그룹 (28명) · 12/24 스냅샷</p>
+    <!-- 1) 크루 순위표: 첫 화면 맨 위 -->
+    <div class="card" id="lb-card">
+      <div class="card-head-row">
+        <h2>크루 순위표 <span id="live-state-dot" class="live-dot" title="Supabase 실시간"></span></h2>
+      </div>
+      <p class="desc" id="lb-desc">실시간 순위표를 불러오는 중…</p>
       <div class="seg-toggle">
         <button class="seg-btn active" type="button" data-lb="month" id="lb-month-btn">12월 누적</button>
         <button class="seg-btn" type="button" data-lb="week" id="lb-week-btn">이번 주</button>
       </div>
       <div id="lb-list"></div>
+    </div>
+
+    <!-- 2) 내 러닝 기록: 직접 추가는 접어 둔 상태 -->
+    <div class="card" id="live-card">
+      <div class="card-head-row">
+        <h2>내 러닝 기록</h2>
+        <button id="run-logout-btn" class="mini-btn logout-mini" type="button" style="display:none;">로그아웃</button>
+      </div>
+      <p class="desc" id="live-desc">카카오로 로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.</p>
+      <div id="live-login-box">
+        <button id="rank-kakao-btn" class="auth-btn" type="button">💬 카카오로 1초 시작하기</button>
+      </div>
+      <div id="live-run-form" style="display:none;">
+        <button id="log-toggle-btn" class="log-toggle-btn" type="button" aria-expanded="false" aria-controls="manual-log-box">＋ 기록 직접 추가</button>
+        <div id="manual-log-box" class="manual-log-box" hidden>
+          <div class="form-grid log-form-grid">
+            <div class="field"><label for="run-date">날짜</label><input id="run-date" type="date"></div>
+            <div class="field"><label for="run-km">거리 (km)</label><input id="run-km" type="number" step="0.01" min="0.1" placeholder="예: 6.00" inputmode="decimal"></div>
+            <div class="field"><label for="run-time">시간 (분:초)</label><input id="run-time" type="text" placeholder="예: 33:12"></div>
+            <div class="field"><label for="run-note">메모 (선택)</label><input id="run-note" type="text" maxlength="40" placeholder="예: 수요 정기런"></div>
+          </div>
+          <button id="run-save-btn" class="primary-btn" type="button">기록 저장</button>
+          <div id="run-form-msg" class="notice" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);text-align:left;"></div>
+        </div>
+      </div>
     </div>
 
     <div class="card">
@@ -1199,7 +1311,6 @@ body {
       <h2>최근 러닝 피드</h2>
       <div id="garmin-feed"></div>
     </div>
-    <a class="footer-link" href="prompt:가민 커넥트 ERC 그룹 순위표와 최근 활동을 최신 데이터로 다시 업데이트해 줘.">가민 순위표 최신화 요청하기</a>
     </div>
   </section>
 </main>
@@ -1274,18 +1385,18 @@ body {
     <div class="sheet-group" style="padding:12px;display:grid;gap:8px;">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">거리 (km)
-          <input id="stk-dist" type="number" step="0.01" value="10.02" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:14px;font-weight:700;font-family:inherit;">
+          <input id="stk-dist" type="number" step="0.01" value="" placeholder="0.00" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:14px;font-weight:700;font-family:inherit;">
         </label>
         <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">시간 (분:초)
-          <input id="stk-time" type="text" value="52:14" placeholder="52:14" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:14px;font-weight:700;font-family:inherit;">
+          <input id="stk-time" type="text" value="" placeholder="예: 52:14" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:14px;font-weight:700;font-family:inherit;">
         </label>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">날짜 · 코스
-          <input id="stk-meta" type="text" value="2026.12.24 · 에코델타시티" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit;">
+          <input id="stk-meta" type="text" value="" placeholder="날짜 · 코스 (예: 오늘 · 에코델타시티)" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit;">
         </label>
         <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">심박 / 고도 (선택)
-          <input id="stk-hr" type="text" value="평균 148 bpm" placeholder="예: 148 bpm · +42m" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit;">
+          <input id="stk-hr" type="text" value="" placeholder="예: 148 bpm · +42m" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit;">
         </label>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
@@ -1429,19 +1540,6 @@ const PACE_GROUPS = [
   { id: "g700", label: "7:00", desc: "입문 · 신입 환영 조깅", base: 0 }
 ];
 
-const DEFAULT_SHOES = [
-  { id: "g-nova5-navy", name: "아식스 노바블라스트 5 (네이비)", goal: 500, base: 429.0 },
-  { id: "g-nova5-neon", name: "아식스 노바블라스트 5 (형광)", goal: 1000, base: 318.2 },
-  { id: "g-evo-sl", name: "아디다스 아디제로 에보 SL (블랙)", goal: 643.7, base: 270.6 },
-  { id: "g-sb3-purple", name: "아식스 슈퍼블라스트 3 (보라)", goal: 650, base: 235.3 },
-  { id: "g-takumi11-pink", name: "아디다스 아디제로 타쿠미 센 11 (핑크)", goal: 1000, base: 104.0 },
-  { id: "g-redhare9-blk", name: "리닝 적토 9 (블랙)", goal: 650, base: 65.4 },
-  { id: "g-pro4-red", name: "아디다스 아디제로 아디오스 프로 4 (레드)", goal: 1000, base: 49.2 },
-  { id: "g-es4-blue", name: "써코니 엔돌핀 스피드 4 (파랑)", goal: 1000, base: 28.0 },
-  { id: "g-alpha1", name: "나이키 줌X 알파플라이 넥스트% 1 (보라)", goal: 643.7, base: 19.5 },
-  { id: "g-vomero-wht", name: "나이키 보메로 플러스 (올화이트)", goal: 1000, base: 10.4 }
-];
-
 const DOW = ["일","월","화","수","목","금","토"];
 const STATUS_META = {
   open: { label: "접수중", cls: "b-open" },
@@ -1464,6 +1562,23 @@ function lsSet(k, v) {
 function lsDel(k) {
   try { localStorage.removeItem(k); } catch {}
 }
+// 일회성 초기화: 앱에 남아 있던 예전 테스트/샘플 기록(localStorage)을 모두 비우고 완전히 빈 상태에서 시작
+function resetLegacySampleDataOnce() {
+  try {
+    if (localStorage.getItem("erc_clean_start_v1") === "1") return;
+    const killPrefixes = ["erc_log_", "erc_shoe_km_", "erc_pain_", "erc_rsvp_", "erc_lsd_", "erc_multi_", "erc_race_"];
+    const killExact = ["erc_shoes_custom", "erc_mom_cmp", "erc_dest_id"];
+    const toRemove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      if (killPrefixes.some(p => k.startsWith(p)) || killExact.includes(k)) toRemove.push(k);
+    }
+    toRemove.forEach(k => localStorage.removeItem(k));
+    localStorage.setItem("erc_clean_start_v1", "1");
+  } catch (e) {}
+}
+resetLegacySampleDataOnce();
 
 function daysUntil(dateStr) {
   const now = new Date();
@@ -1579,56 +1694,6 @@ const PAIN_PARTS = [
   { id: "hamstring", label: "햄스트링" }
 ];
 
-// Real Garmin Connect ERC(EcoDelta Running Crew) group snapshot (2026-12-24 11:31 KST/JST)
-const GARMIN_MONTH = [
-  { name: "김열홍", km: 169.91, sync: "9시간 전" },
-  { name: "이지은", km: 154.41, sync: "11시간 전" },
-  { name: "박치홍", km: 130.32, sync: "13시간 전" },
-  { name: "미스터포포", km: 129.57, sync: "9시간 전" },
-  { name: "김현우", km: 124.61, sync: "13시간 전" },
-  { name: "최재훈", km: 123.70, sync: "어제" },
-  { name: "정성화", km: 115.24, sync: "9시간 전" },
-  { name: "설동우", km: 113.11, sync: "20시간 전" },
-  { name: "이진현", km: 81.86, sync: "13시간 전" },
-  { name: "유지송", km: 77.54, sync: "11시간 전" },
-  { name: "임민우", km: 72.15, sync: "19시간 전" },
-  { name: "이현준", km: 65.51, sync: "9시간 전", me: true },
-  { name: "김정우", km: 62.24, sync: "13시간 전" },
-  { name: "이송원", km: 55.29, sync: "17시간 전" },
-  { name: "이명우", km: 43.99, sync: "19시간 전" },
-  { name: "김민철", km: 39.83, sync: "13시간 전" },
-  { name: "김태호", km: 22.23, sync: "9시간 전" },
-  { name: "윤태호", km: 12.41, sync: "10시간 전" },
-  { name: "정병조", km: 9.04, sync: "화요일" },
-  { name: "김동호", km: 7.01, sync: "12시간 전" },
-  { name: "류현준", km: 5.56, sync: "10시간 전" },
-  { name: "장정은", km: 3.08, sync: "12시간 전" }
-];
-const GARMIN_WEEK = [
-  { name: "미스터포포", km: 21.79, sync: "9시간 전" },
-  { name: "정성화", km: 17.01, sync: "9시간 전" },
-  { name: "이지은", km: 17.01, sync: "11시간 전" },
-  { name: "유지송", km: 14.33, sync: "11시간 전" },
-  { name: "김현우", km: 14.19, sync: "13시간 전" },
-  { name: "김열홍", km: 14.03, sync: "9시간 전" },
-  { name: "이진현", km: 11.11, sync: "13시간 전" },
-  { name: "박치홍", km: 11.01, sync: "13시간 전" },
-  { name: "임민우", km: 10.00, sync: "19시간 전" },
-  { name: "설동우", km: 5.36, sync: "20시간 전" },
-  { name: "정병조", km: 5.02, sync: "화요일" },
-  { name: "최재훈", km: 5.00, sync: "어제" },
-  { name: "김태호", km: 5.00, sync: "9시간 전" },
-  { name: "김정우", km: 2.41, sync: "13시간 전" },
-  { name: "이현준", km: 0.00, sync: "9시간 전", me: true }
-];
-const GARMIN_FEED = [
-  { name: "이진현", title: "러닝", ago: "14시간 전", km: "11.11 km", pace: "6:08 /km · 1:08:13" },
-  { name: "김현우", title: "기초체력 양성 (경사 인터벌)", ago: "17시간 전", km: "7.54 km", pace: "6:38 /km · 50:01" },
-  { name: "김열홍", title: "기초체력 양성", ago: "17시간 전", km: "4.02 km", pace: "6:02 /km · 24:17" },
-  { name: "미스터포포", title: "트레드밀 러닝", ago: "1일 전", km: "3.61 km", pace: "5:41 /km · 20:31" },
-  { name: "김태호", title: "트레드밀 러닝", ago: "2일 전", km: "5.00 km", pace: "8:37 /km · 43:07" },
-  { name: "유지송", title: "트랙 러닝 (뭔가 하긴 했는데)", ago: "2일 전", km: "5.01 km", pace: "4:51 /km · 24:20" }
-];
 let lbMode = "month";
 
 function liveRankRows(mode) {
@@ -1642,27 +1707,32 @@ function liveRankRows(mode) {
 }
 
 function renderRank() {
-  const hasLiveMonth = liveState.loaded && liveState.monthly.length > 0;
-  const hasLiveWeek = liveState.loaded && (liveState.weekly || []).length > 0;
-  const hasLiveFeed = liveState.loaded && liveState.feed.length > 0;
-  const useLive = lbMode === "month" ? hasLiveMonth : hasLiveWeek;
-  const rows = useLive ? liveRankRows(lbMode) : (lbMode === "month" ? GARMIN_MONTH : GARMIN_WEEK);
-
   const now = new Date();
+  const periodLabel = lbMode === "month" ? `${now.getMonth() + 1}월` : "이번 주";
+  const rows = liveRankRows(lbMode);
+  const hasFeed = liveState.loaded && liveState.feed.length > 0;
+
   const mBtn = document.getElementById("lb-month-btn");
   const wBtn = document.getElementById("lb-week-btn");
   if (mBtn) mBtn.textContent = `${now.getMonth() + 1}월 누적`;
   if (wBtn) wBtn.textContent = `이번 주 (${weekRangeLabel(now)})`;
   const lbDesc = document.getElementById("lb-desc");
   if (lbDesc) {
-    if (useLive) lbDesc.textContent = `Supabase 실시간 집계 · ${rows.length}명 · ${lbMode === "month" ? (now.getMonth() + 1) + "월" : "이번 주"}`;
-    else if (liveState.loaded && (hasLiveMonth || hasLiveWeek)) lbDesc.textContent = `${lbMode === "month" ? "이번 달" : "이번 주"} 기록이 아직 없어 가민 스냅샷을 보여줘요`;
-    else lbDesc.textContent = "가민 ERC 그룹 (28명) · 12/24 스냅샷 · 로그인 후 기록을 올리면 실시간 집계로 바뀌어요";
+    if (!sb) lbDesc.textContent = "온라인 연결 후 실시간 순위표를 불러와요";
+    else if (liveState.error) lbDesc.textContent = "순위표를 불러오지 못했어요: " + liveState.error;
+    else if (!liveState.loaded) lbDesc.textContent = "실시간 순위표를 불러오는 중…";
+    else if (!rows.length) lbDesc.textContent = `${periodLabel} 기록 없음 · 가민 연동 또는 기록 추가로 순위가 채워져요`;
+    else lbDesc.textContent = `실시간 집계 · ${rows.length}명 · ${periodLabel}`;
   }
 
   const lbList = document.getElementById("lb-list");
   if (!rows.length) {
-    lbList.innerHTML = `<div class="empty">${lbMode === "month" ? "이번 달" : "이번 주"} 집계된 러닝 기록이 아직 없어요.<br>위에서 내 기록을 첫 번째로 올려 보세요!</div>`;
+    const emptyMsg = !sb
+      ? "온라인 연결 후 실시간 순위표를 불러올 수 있어요."
+      : !liveState.loaded
+      ? "순위표를 불러오는 중이에요…"
+      : `<strong style="color:var(--text);">${periodLabel}에 올라온 러닝 기록이 아직 없어요.</strong><br>${lbMode === "month" ? "가민 커넥트를 연동하거나 기록을 직접 추가하면" : "이번 주 기록을 올리면"} 이곳에 크루 순위가 실시간으로 표시돼요.`;
+    lbList.innerHTML = `<div class="empty lb-empty">${emptyMsg}</div>`;
   } else {
     const maxKm = Math.max(...rows.map(r => r.km), 1);
     lbList.innerHTML = rows.map((r, i) => {
@@ -1683,7 +1753,7 @@ function renderRank() {
   }
 
   const feedEl = document.getElementById("garmin-feed");
-  if (hasLiveFeed) {
+  if (hasFeed) {
     feedEl.innerHTML = liveState.feed.map(r => {
       const pf = Array.isArray(r.profiles) ? r.profiles[0] : r.profiles;
       const nm = (pf && pf.display_name) || "크루원";
@@ -1701,18 +1771,7 @@ function renderRank() {
       </div>`;
     }).join("");
   } else {
-    feedEl.innerHTML = GARMIN_FEED.map(f => `
-      <div class="feed-item">
-        <div class="feed-main">
-          <div class="feed-title">${f.name} · ${f.title}</div>
-          <div class="feed-sub">${f.ago}</div>
-        </div>
-        <div class="feed-stat">
-          <div class="d">${f.km}</div>
-          <div class="p">${f.pace}</div>
-        </div>
-      </div>
-    `).join("");
+    feedEl.innerHTML = `<div class="empty" style="padding:22px 12px;">아직 올라온 러닝 기록이 없어요.<br>가민 커넥트를 연동하거나 기록을 추가하면 여기에 표시돼요.</div>`;
   }
 
   renderLiveCard();
@@ -1944,7 +2003,8 @@ function renderRun() {
   if (syncNote) {
     if (useLiveRsvp && authState.user) syncNote.textContent = `실시간 크루 투표 · 참석 ${total}명 · 카카오 로그인됨 (내 선택이 크루 전체에 공유돼요)` + (liveState.rsvpError ? ` · 저장 오류: ${liveState.rsvpError}` : "");
     else if (useLiveRsvp) syncNote.textContent = `크루 공용 정기런 · 참석 ${total}명 · 카카오 로그인하면 내 참석을 크루에 공유할 수 있어요 (지금 선택은 이 폰에만 저장돼요)`;
-    else syncNote.textContent = "오프라인 미리보기 · 정기런 투표는 이 폰에만 저장돼요.";
+    else if (sb && authState.user) syncNote.textContent = "예정된 정기런 일정이 아직 없어요 · 내 선택은 이 폰에만 저장돼요.";
+    else syncNote.textContent = "온라인 연결 후 정기런 투표를 불러올 수 있어요.";
   }
 }
 
@@ -1954,15 +2014,19 @@ function getCustomShoes() {
   try { const arr = JSON.parse(raw); return Array.isArray(arr) ? arr : []; } catch { return []; }
 }
 function renderGear() {
-  const shoes = [...DEFAULT_SHOES, ...getCustomShoes()];
+  const shoes = getCustomShoes();
   const box = document.getElementById("shoe-list");
+  if (!shoes.length) {
+    box.innerHTML = `<div class="empty" style="padding:22px 12px;">등록된 신발이 없어요.<br>아래에서 내 러닝화를 추가해 보세요.</div>`;
+    return;
+  }
   box.innerHTML = shoes.map(s => {
     const km = Number(lsGet("erc_shoe_km_" + s.id, String(s.base || 0)));
     const pct = Math.min(100, Math.round((km / s.goal) * 100));
     const fillCls = pct >= 95 ? "danger" : pct >= 75 ? "warn" : "";
     return `<div class="shoe-card">
       <div class="shoe-head">
-        <div class="shoe-name">${s.name}</div>
+        <div class="shoe-name">${escapeHtml(s.name)}</div>
         <div class="shoe-km num">${km.toFixed(1)} <span style="font-size:12px;color:var(--muted);font-weight:500;">/ ${s.goal}km</span></div>
       </div>
       <div class="bar-track"><div class="bar-fill ${fillCls}" style="width:${pct}%"></div></div>
@@ -1980,7 +2044,7 @@ function renderGear() {
     btn.addEventListener("click", () => {
       const id = btn.dataset.shoe;
       const add = Number(btn.dataset.add);
-      const s = [...DEFAULT_SHOES, ...getCustomShoes()].find(x => x.id === id);
+      const s = getCustomShoes().find(x => x.id === id);
       const cur = Number(lsGet("erc_shoe_km_" + id, String(s ? s.base : 0)));
       lsSet("erc_shoe_km_" + id, String(Math.round((cur + add) * 10) / 10));
       renderGear();
@@ -2492,9 +2556,9 @@ function renderDestinationViz() {
     });
   });
   const d = DESTINATIONS.find(x => x.id === selDestId) || DESTINATIONS[4];
-  const garminSum = GARMIN_MONTH.reduce((s, r) => s + r.km, 0);
+  const crewSum = (liveState.monthly || []).reduce((s, r) => s + (Number(r.total_km) || 0), 0);
   const multiSum = getMultiTotalEq();
-  const totalKm = garminSum + multiSum;
+  const totalKm = crewSum + multiSum;
   const pct = Math.min(100, (totalKm / d.km) * 100);
   const remain = Math.max(0, d.km - totalKm);
   const xPos = 24 + (pct / 100) * 272;
@@ -2570,25 +2634,52 @@ function renderMoM() {
   } catch {}
 })();
 
-// 4. Year-end Recap (real GARMIN_MONTH top 3 + total)
+// 4. Month Recap (real Supabase monthly rankings only)
 function renderRecap() {
   const box = document.getElementById("recap-box");
   if (!box) return;
-  const total = GARMIN_MONTH.reduce((s, r) => s + r.km, 0);
-  const top3 = GARMIN_MONTH.slice(0, 3);
+  const now = new Date();
+  const rows = (liveState.monthly || [])
+    .map(r => ({ name: r.display_name || "크루원", km: Number(r.total_km) || 0, userId: r.user_id }))
+    .filter(r => r.km > 0)
+    .sort((a, b) => b.km - a.km);
+  if (!rows.length) {
+    box.innerHTML = `<div style="font-size:13px;color:var(--muted);line-height:1.6;text-align:center;padding:10px 4px;">아직 이번 달에 집계된 기록이 없어요.<br>가민 커넥트를 연동하거나 기록을 추가하면 결산이 자동으로 채워져요.</div>`;
+    return;
+  }
+  const total = rows.reduce((s, r) => s + r.km, 0);
+  const top3 = rows.slice(0, 3);
+  const myIdx = authState.user ? rows.findIndex(r => r.userId === authState.user.id) : -1;
+  const myLine = myIdx >= 0 ? ` · 내 기록 <strong>${rows[myIdx].km.toFixed(1)}km (${myIdx + 1}위)</strong>` : "";
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:baseline;">
-      <strong style="font-size:15px;">2026년 12월 ERC 결산 (가민 실데이터)</strong>
+      <strong style="font-size:15px;">${now.getFullYear()}년 ${now.getMonth() + 1}월 ERC 결산</strong>
       <span class="num" style="font-size:20px;font-weight:800;color:var(--accent);">${total.toFixed(1)} km</span>
     </div>
     <div class="recap-podium">
       ${top3.map((r, i) => `<div class="podium-item">
         <div class="rk">${i === 0 ? "🥇 1위" : i === 1 ? "🥈 2위" : "🥉 3위"}</div>
-        <div class="nm">${r.name}</div>
+        <div class="nm">${escapeHtml(r.name)}</div>
         <div class="km num">${r.km.toFixed(1)}km</div>
       </div>`).join("")}
     </div>
-    <div style="font-size:12px;color:var(--muted);">기록 멤버 <strong>22명</strong> · 평균 <strong>${(total / GARMIN_MONTH.length).toFixed(1)}km</strong> · 현준님 <strong>65.51km (12위)</strong></div>`;
+    <div style="font-size:12px;color:var(--muted);">기록 멤버 <strong>${rows.length}명</strong> · 평균 <strong>${(total / rows.length).toFixed(1)}km</strong>${myLine}</div>`;
+}
+
+function renderMyMonthSummary() {
+  const now = new Date();
+  const lbl = `${now.getMonth() + 1}월`;
+  const summary = document.getElementById("cal-month-summary");
+  const row = (liveState.monthly || []).find(r => authState.user && r.user_id === authState.user.id);
+  if (summary) {
+    if (row && Number(row.total_km) > 0) summary.innerHTML = `${lbl} 내 기록 <strong>${Number(row.total_km).toFixed(2)}km · ${row.run_count || 0}회</strong>`;
+    else summary.textContent = `${lbl} 내 기록 없음 · 가민 연동 또는 기록 추가로 시작해 보세요`;
+  }
+  const momInp = document.getElementById("mom-cur-km");
+  if (momInp && momInp.value.trim() === "" && row && Number(row.total_km) > 0) {
+    momInp.value = Number(row.total_km).toFixed(1);
+    renderMoM();
+  }
 }
 
 // 5. Proof / Share Card Generator (Today's Run Only)
@@ -2618,7 +2709,8 @@ function updateShareCard() {
   const note = document.getElementById("sp-note-in").value.trim();
   document.getElementById("sp-big").textContent = `${km.toFixed(2)} km`;
   document.getElementById("sp-time-val").textContent = timeVal || "-";
-  document.getElementById("sp-sub").textContent = note ? `${t} · ${note}` : `${t} · 이현준`;
+  const myName = (authState.profile && (authState.profile.nickname || authState.profile.display_name)) || (authState.user && authState.user.user_metadata && (authState.user.user_metadata.name || authState.user.user_metadata.nickname)) || "";
+  document.getElementById("sp-sub").textContent = note ? `${t} · ${note}` : (myName ? `${t} · ${myName}` : t);
   const p = document.getElementById("sp-pace-in").value.trim();
   document.getElementById("sp-pace").textContent = p ? `PACE ${p}` : "PACE -";
   document.getElementById("sp-kcal").textContent = kcalVal ? `KCAL ${kcalVal}` : "KCAL -";
@@ -2756,8 +2848,18 @@ document.getElementById("sp-save-btn").addEventListener("click", () => {
 
 // 6. CTL / ATL / TSB & 5 Training Plans
 function renderPMC() {
-  const wk = Number(document.getElementById("pmc-wk-km").value) || 0;
-  const base = Number(document.getElementById("pmc-base-km").value) || 0;
+  const wkRaw = document.getElementById("pmc-wk-km").value.trim();
+  const baseRaw = document.getElementById("pmc-base-km").value.trim();
+  const wk = Number(wkRaw) || 0;
+  const base = Number(baseRaw) || 0;
+  if (wkRaw === "" && baseRaw === "") {
+    document.getElementById("pmc-row").innerHTML = `
+      <div class="pmc-box ctl"><div class="v num">-</div><div class="l">체력 (CTL 42일)</div></div>
+      <div class="pmc-box atl"><div class="v num">-</div><div class="l">피로 (ATL 7일)</div></div>
+      <div class="pmc-box tsb"><div class="v num">-</div><div class="l">컨디션 (TSB)</div></div>`;
+    document.getElementById("pmc-note").textContent = "주간 거리와 6주 평균 거리를 입력하면 체력·피로·컨디션을 계산해요.";
+    return;
+  }
   const ctl = Math.round(base * 1.45);
   const atl = Math.round(wk * 1.55);
   const tsb = ctl - atl;
@@ -2919,11 +3021,13 @@ function runLabelFromDate(iso) {
 }
 
 function showLoginMsg(text) {
-  const el = document.getElementById("login-msg");
-  if (!el) return;
-  if (!text) { el.style.display = "none"; el.textContent = ""; return; }
-  el.textContent = text;
-  el.style.display = "block";
+  ["login-msg", "gate-login-msg"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (!text) { el.style.display = "none"; el.textContent = ""; return; }
+    el.textContent = text;
+    el.style.display = "block";
+  });
 }
 function openLoginSheet() {
   const prof = document.getElementById("profile-sheet");
@@ -2936,6 +3040,50 @@ function closeLoginSheet() {
   if (sheet) sheet.classList.remove("open");
 }
 
+let signOutInFlight = false;
+
+function setAuthGate(mode) {
+  document.body.classList.toggle("auth-pending", mode === "pending");
+  document.body.classList.toggle("logged-out", mode === "logged-out");
+  document.body.classList.toggle("logged-in", mode === "logged-in");
+}
+function syncAuthGate() {
+  if (!authState.ready) return;
+  setAuthGate(authState.user ? "logged-in" : "logged-out");
+}
+function cleanAuthUrl() {
+  try {
+    const url = new URL(window.location.href);
+    let searchChanged = false;
+    ["code", "state", "error", "error_code", "error_description"].forEach(k => {
+      if (url.searchParams.has(k)) { url.searchParams.delete(k); searchChanged = true; }
+    });
+    const hash = new URLSearchParams((url.hash || "").replace(/^#/, ""));
+    let hashChanged = false;
+    ["access_token", "refresh_token", "expires_in", "token_type", "provider_token", "code", "error", "error_code", "error_description"].forEach(k => {
+      if (hash.has(k)) { hash.delete(k); hashChanged = true; }
+    });
+    if (searchChanged || hashChanged) {
+      const hashStr = hashChanged ? (hash.toString() ? "#" + hash.toString() : "") : url.hash;
+      window.history.replaceState(null, "", url.pathname + (url.search ? url.search : "") + hashStr);
+    }
+  } catch (e) {}
+}
+function clearSupabaseAuthStorage() {
+  try {
+    const wipe = store => {
+      const keys = [];
+      for (let i = 0; i < store.length; i++) {
+        const k = store.key(i);
+        if (k && ((k.startsWith("sb-") && k.includes("-auth-token")) || k === "supabase.auth.token")) keys.push(k);
+      }
+      keys.forEach(k => store.removeItem(k));
+    };
+    wipe(window.localStorage);
+    wipe(window.sessionStorage);
+  } catch (e) {}
+}
+
 async function signInWithKakao() {
   showLoginMsg("");
   if (!sb) { showLoginMsg("로그인 서버에 연결하지 못했어요. 인터넷 연결 후 다시 시도해 주세요."); return; }
@@ -2944,11 +3092,18 @@ async function signInWithKakao() {
     //    이 앱은 개인 개발자 앱(비즈 앱 아님)이라 account_email 권한이 없음(KOE205).
     //    → Supabase Custom OIDC Provider(custom:kakao · issuer https://kauth.kakao.com,
     //      scopes openid/profile_nickname/profile_image, allow users without email)로 연결.
+    const ua = navigator.userAgent || "";
+    const isKakaoTalk = /KAKAOTALK/i.test(ua);
+    const manualLoggedOut = lsGet("erc_signed_out_manual", "0") === "1";
+    const options = {
+      redirectTo: window.location.origin + window.location.pathname
+    };
+    // 로그아웃 후 다시 로그인할 때는 카카오 계정 재인증 화면을 띄워 같은 계정으로의 자동 재로그인을 막는다.
+    // (카카오톡 인앱 브라우저에서는 prompt=login 이 지원되지 않아 제외)
+    if (manualLoggedOut && !isKakaoTalk) options.queryParams = { prompt: "login" };
     const { error } = await sb.auth.signInWithOAuth({
       provider: "custom:kakao",
-      options: {
-        redirectTo: window.location.origin + window.location.pathname
-      }
+      options
     });
     if (error) showLoginMsg("카카오 로그인을 시작하지 못했어요: " + error.message);
   } catch (e) {
@@ -2957,14 +3112,40 @@ async function signInWithKakao() {
 }
 
 async function signOutNow() {
-  if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
-  authState.user = null; authState.profile = null;
+  if (signOutInFlight) return;
+  signOutInFlight = true;
+  // 수동 로그아웃 표시: 다음 카카오 로그인은 계정 재인증을 거치게 한다
+  lsSet("erc_signed_out_manual", "1");
+  // 1) 즉시 화면을 로그인 게이트로 전환
+  authState.user = null; authState.profile = null; authState.ready = true;
   liveState.rsvps = []; liveState.raceMap = {};
+  liveState.monthly = []; liveState.weekly = []; liveState.feed = []; liveState.loaded = false; liveState.error = "";
+  garminState.connected = false; garminState.connectedAt = null; garminState.lastSyncedAt = null;
   const prof = document.getElementById("profile-sheet");
   if (prof) prof.classList.remove("open");
   closeLoginSheet();
-  renderAuthUI(); renderRank(); renderRun(); renderCalendar();
-  loadRegularRun().then(() => renderRun());
+  cleanAuthUrl();
+  setAuthGate("logged-out");
+  renderAuthUI(); renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary();
+  // 2) 저장된 Supabase 세션을 즉시 제거 — 새로고침해도 자동 로그인되지 않는다
+  clearSupabaseAuthStorage();
+  if (sb) {
+    try { sb.auth.stopAutoRefresh(); } catch (e) {}
+    try {
+      // scope: local — 서버 요청이 늦거나 실패해도 로컬 세션은 먼저 지워진다
+      const res = await Promise.race([
+        sb.auth.signOut({ scope: "local" }),
+        new Promise(resolve => setTimeout(() => resolve({ timedOut: true }), 1500))
+      ]);
+      if (res && res.error) console.warn("signOut local error", res.error);
+    } catch (e) { console.warn("signOut local threw", e); }
+  }
+  clearSupabaseAuthStorage();
+  // 3) 혹시 남아 있을 자동 로그인 흐름을 막기 위해 한 번 더 정리
+  authState.user = null; authState.profile = null;
+  setAuthGate("logged-out");
+  renderAuthUI();
+  signOutInFlight = false;
 }
 
 async function loadProfile(user) {
@@ -2995,9 +3176,9 @@ function renderLiveCard() {
   const p = authState.profile;
   const meta = (u && u.user_metadata) || {};
   const nm = (p && (p.nickname || p.display_name)) || meta.name || meta.full_name || meta.nickname || "";
-  if (!sb) { desc.textContent = "Supabase 연결을 불러오지 못했어요. 오프라인 미리보기로 동작해요."; return; }
+  if (!sb) { desc.textContent = "Supabase 연결을 불러오지 못했어요. 인터넷 연결 후 다시 시도해 주세요."; return; }
   if (liveState.error) { desc.textContent = "실시간 데이터를 불러오지 못했어요: " + liveState.error; return; }
-  if (u) desc.textContent = `${nm || "크루원"}님 로그인됨 · 아래에서 기록을 올리면 랭킹에 바로 반영돼요.`;
+  if (u) desc.textContent = `${nm || "크루원"}님 로그인됨 · 가민 연동이나 기록 추가로 랭킹에 바로 반영돼요.`;
   else desc.textContent = "카카오로 로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.";
 }
 
@@ -3034,10 +3215,13 @@ function renderAuthUI() {
   if (loginBox) loginBox.style.display = u ? "none" : "";
   const runForm = el("live-run-form");
   if (runForm) runForm.style.display = u ? "" : "none";
+  const logoutBtn = el("run-logout-btn");
+  if (logoutBtn) logoutBtn.style.display = u ? "" : "none";
   const dateEl = el("run-date");
   if (dateEl && !dateEl.value) dateEl.value = localDateStr(new Date());
   renderLiveCard();
   renderGarminRow();
+  syncAuthGate();
 }
 
 async function loadRankings() {
@@ -3192,7 +3376,7 @@ async function saveRunFromForm() {
 
 async function refreshAllLiveData() {
   await Promise.all([loadRankings(), loadRegularRun(), loadRaceInterests(), loadCrewCount()]);
-  renderRank(); renderRun(); renderCalendar();
+  renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary();
 }
 
 function handleAuthRedirectMessage() {
@@ -3202,12 +3386,11 @@ function handleAuthRedirectMessage() {
     desc = url.searchParams.get("error_description") || url.searchParams.get("error") || "";
     const hash = new URLSearchParams((url.hash || "").replace(/^#/, ""));
     if (!desc) desc = hash.get("error_description") || hash.get("error") || "";
-    const hadAuthParams = url.searchParams.has("code") || url.searchParams.has("error") || url.searchParams.has("error_description") || /(access_token|refresh_token|error|code)=/.test(url.hash || "");
-    if (hadAuthParams) window.history.replaceState(null, "", window.location.origin + window.location.pathname);
   } catch (e) {}
+  cleanAuthUrl();
   if (desc) {
     showLoginMsg(decodeURIComponent(String(desc).replace(/\+/g, " ")));
-    openLoginSheet();
+    if (authState.user) openLoginSheet();
   }
 }
 
@@ -3249,6 +3432,8 @@ function renderGarminRow() {
     else if (connected) rankText.textContent = "⌚ 가민 커넥트 연동됨 · 러닝 기록 자동 반영 중";
     else rankText.textContent = garminState.busy ? "⌚ 가민 승인 화면으로 이동 중..." : "⌚ 가민 커넥트 자동 연동하기 ›";
   }
+  const cta = document.getElementById("garmin-cta-wrap");
+  if (cta) cta.style.display = connected ? "none" : "";
 }
 
 async function loadGarminStatus() {
@@ -3351,20 +3536,35 @@ function handleGarminReturn() {
 
 async function initSupabase() {
   renderAuthUI();
-  if (!sb) return;
+  if (!sb) {
+    authState.ready = true;
+    setAuthGate("logged-out");
+    showLoginMsg("로그인 서버에 연결하지 못했어요. 인터넷 연결 후 다시 시도해 주세요.");
+    return;
+  }
   try {
-    const { data } = await sb.auth.getSession();
+    let session = null;
+    try {
+      const { data, error } = await sb.auth.getSession();
+      if (error) console.warn("getSession error", error);
+      session = data && data.session;
+    } catch (e) { console.warn("getSession threw", e); }
     handleAuthRedirectMessage();
     handleGarminReturn();
-    const session = data && data.session;
     authState.user = session && session.user ? session.user : null;
     authState.ready = true;
-    if (authState.user) await loadProfile(authState.user);
+    if (authState.user) {
+      lsDel("erc_signed_out_manual");
+      await loadProfile(authState.user);
+    }
     renderAuthUI();
-    await refreshAllLiveData();
-    await loadGarminStatus();
-    renderAuthUI();
+    if (authState.user) {
+      await refreshAllLiveData();
+      await loadGarminStatus();
+      renderAuthUI();
+    }
     sb.auth.onAuthStateChange((event, s) => {
+      if (signOutInFlight) return;
       const prev = authState.user && authState.user.id;
       const next = s && s.user ? s.user : null;
       authState.user = next;
@@ -3372,10 +3572,11 @@ async function initSupabase() {
         authState.profile = null; liveState.raceMap = {}; liveState.rsvps = [];
         garminState.connected = false;
         renderGarminRow();
-        renderAuthUI(); renderRank(); renderRun(); renderCalendar();
+        renderAuthUI(); renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary();
         return;
       }
       if (prev !== next.id) {
+        lsDel("erc_signed_out_manual");
         loadProfile(next).then(async () => {
           await refreshAllLiveData();
           await loadGarminStatus();
@@ -3385,7 +3586,11 @@ async function initSupabase() {
         loadProfile(next).then(() => { renderAuthUI(); loadGarminStatus(); });
       }
     });
-  } catch (e) { console.warn(e); }
+  } catch (e) {
+    console.warn(e);
+    authState.ready = true;
+    setAuthGate("logged-out");
+  }
 }
 
 (function bindAuthControls() {
@@ -3394,9 +3599,24 @@ async function initSupabase() {
     if (authState.user) { const p = document.getElementById("profile-sheet"); if (p) p.classList.add("open"); }
     else openLoginSheet();
   });
+  on("gate-kakao-btn", signInWithKakao);
   on("auth-row", openLoginSheet);
   on("rank-kakao-btn", signInWithKakao);
   on("kakao-login-btn", signInWithKakao);
+  const logToggle = document.getElementById("log-toggle-btn");
+  const manualBox = document.getElementById("manual-log-box");
+  if (logToggle && manualBox) {
+    logToggle.addEventListener("click", () => {
+      const open = manualBox.hidden;
+      manualBox.hidden = !open;
+      logToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      logToggle.textContent = open ? "− 기록 접기" : "＋ 기록 직접 추가";
+    });
+  }
+  const garminRow = document.getElementById("garmin-rank-row");
+  if (garminRow) garminRow.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onGarminRowClick(); }
+  });
   on("logout-row", () => { if (authState.user) signOutNow(); else openLoginSheet(); });
   on("sheet-logout-btn", signOutNow);
   on("run-logout-btn", signOutNow);
