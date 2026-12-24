@@ -961,10 +961,10 @@ class ERCWatchFaceView extends Ui.WatchFace {
         dc.fillCircle(x - r, cy, r);
         dc.fillCircle(x + r, cy, r);
         var pts = [
-            new Graphics.Point2D(x - (2 * r), cy + r / 2),
-            new Graphics.Point2D(x + (2 * r), cy + r / 2),
-            new Graphics.Point2D(x, cy + (r * 5) / 2)
-        ];
+            [x - (2 * r), cy + r / 2],
+            [x + (2 * r), cy + r / 2],
+            [x, cy + (r * 5) / 2]
+        ] as Lang.Array<Graphics.Point2D>;
         dc.fillPolygon(pts);
     }
 
