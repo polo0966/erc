@@ -1187,6 +1187,78 @@ select, input { font-family: inherit; }
 
 .auth-gate-legal a { color: var(--accent-text); }
 .plan-row .dy { color: var(--accent-text); }
+
+/* 달력 생일 표시 (46px 셀 높이 유지 — 점/아이콘은 절대 배치) */
+.cal-cell { position: relative; }
+.cal-bday-ico {
+  position: absolute; top: 2px; right: 2px; width: 13px; height: 13px;
+  color: var(--accent-text); pointer-events: none;
+}
+.cal-cell.has-run .cal-bday-ico { color: var(--accent-ink); }
+.cal-bday-banner {
+  display: flex; align-items: center; gap: 7px;
+  margin: 0 0 8px; padding: 8px 10px; border-radius: 10px;
+  background: var(--accent-soft); border: 1px solid var(--accent);
+  color: var(--accent-text); font-size: 13px; font-weight: 800; line-height: 1.3;
+}
+.cal-bday-banner svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* 가입 온보딩 (약관 동의 + 기본 정보) — 닫을 수 없는 모달, 시트(90)보다 아래 */
+.onboarding-overlay {
+  position: fixed; inset: 0; z-index: 85;
+  display: none; align-items: flex-start; justify-content: center;
+  background: var(--bg);
+  padding: calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.onboarding-overlay.open { display: flex; }
+.onboarding-card {
+  width: 100%; max-width: 420px; margin: auto 0;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 22px; padding: 16px 16px 12px;
+}
+.ob-head { display: flex; align-items: center; gap: 12px; }
+.ob-head img { height: 32px; width: auto; flex-shrink: 0; }
+.ob-head-text { min-width: 0; flex: 1; }
+.ob-head h1 { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; }
+.ob-sub { margin: 3px 0 0; font-size: 12px; color: var(--muted); font-weight: 600; }
+.ob-close {
+  width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 16px; cursor: pointer; flex-shrink: 0;
+}
+.ob-sec { font-size: 12px; font-weight: 800; color: var(--muted); margin: 13px 2px 6px; }
+.ob-terms { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 0 12px; }
+.ob-term-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; border-top: 1px solid var(--border); }
+.ob-check { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; cursor: pointer; flex: 1; min-width: 0; padding: 4px 0; }
+.ob-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; flex-shrink: 0; }
+.ob-check b { color: var(--accent-text); font-weight: 800; }
+.ob-all { min-height: 42px; font-size: 14px; font-weight: 800; }
+.ob-view-btn {
+  border: none; background: none; color: var(--accent-text); font-size: 12px; font-weight: 700;
+  padding: 8px 2px; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; flex-shrink: 0;
+}
+.ob-fields { display: grid; gap: 8px; }
+.ob-fields .field label { font-size: 11px; margin-bottom: 4px; }
+.ob-fields .field input, .ob-fields .field select { min-height: 40px; font-size: 14px; padding: 0 10px; }
+.ob-birth-row { display: flex; gap: 8px; align-items: center; }
+.ob-birth-row select { flex: 1; min-width: 0; }
+.ob-toggle-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 3px; padding: 0 2px; font-size: 12px; font-weight: 700; color: var(--muted);
+}
+.ob-toggle-row .pill-switch { cursor: pointer; }
+.ob-note { font-size: 11px; color: var(--muted); line-height: 1.5; margin: 9px 2px 0; }
+.ob-error {
+  display: none; margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+  background: var(--closed-soft); color: var(--closed); font-size: 12px; font-weight: 700; text-align: left;
+}
+.ob-submit { width: 100%; margin-top: 10px; }
+.ob-submit:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.ob-logout {
+  display: block; margin: 4px auto 0; border: none; background: none; color: var(--muted);
+  font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px;
+  padding: 6px 10px; cursor: pointer;
+}
 </style>
 </head>
 <body class="auth-pending">
@@ -1515,6 +1587,10 @@ select, input { font-family: inherit; }
         <div class="log-list" id="cal-log-list"></div>
       </div>
       <div class="cal-editor" id="cal-editor">
+        <div id="cal-bday-banner" class="cal-bday-banner" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>
+          <span id="cal-bday-banner-text"></span>
+        </div>
         <div style="font-size:13px;font-weight:800;" id="cal-editor-title">날짜 선택</div>
         <div class="cal-editor-row">
           <input id="cal-input-km" type="number" step="0.1" min="0" max="300" inputmode="decimal" placeholder="거리 (km)">
@@ -1701,6 +1777,55 @@ select, input { font-family: inherit; }
   </section>
 </main>
 
+<!-- 가입 온보딩 (약관 동의 + 기본 정보) — 로그인 직후 1회, 닫을 수 없음(로그아웃만 작게 제공) -->
+<div id="onboarding-overlay" class="onboarding-overlay" role="dialog" aria-modal="true" aria-labelledby="ob-title">
+  <div class="onboarding-card">
+    <div class="ob-head">
+      <img class="erc-logo-cutout logo-for-dark" src="erc-logo-white.png" alt="ERC">
+      <img class="erc-logo-cutout logo-for-light" src="erc-logo-black.png" alt="ERC">
+      <div class="ob-head-text">
+        <h1 id="ob-title">에코러닝크루 가입</h1>
+        <p class="ob-sub" id="ob-sub">약관 동의와 기본 정보만 입력하면 끝나요</p>
+      </div>
+      <button id="ob-close" class="ob-close" type="button" aria-label="닫기" style="display:none;">×</button>
+    </div>
+    <div class="ob-sec">약관 동의</div>
+    <div class="ob-terms">
+      <label class="ob-check ob-all" for="ob-agree-all"><input type="checkbox" id="ob-agree-all"><span>필수 약관 전체 동의</span></label>
+      <div class="ob-term-row">
+        <label class="ob-check" for="ob-agree-privacy"><input type="checkbox" id="ob-agree-privacy"><span><b>[필수]</b> 개인정보 처리방침 동의</span></label>
+        <button type="button" class="ob-view-btn" id="ob-view-privacy">보기</button>
+      </div>
+      <div class="ob-term-row">
+        <label class="ob-check" for="ob-agree-location"><input type="checkbox" id="ob-agree-location"><span><b>[필수]</b> 위치정보 이용약관 동의</span></label>
+        <button type="button" class="ob-view-btn" id="ob-view-location">보기</button>
+      </div>
+    </div>
+    <div class="ob-sec">기본 정보</div>
+    <div class="ob-fields">
+      <div class="field"><label for="ob-name">닉네임 / 이름</label><input id="ob-name" type="text" maxlength="30" autocomplete="name" placeholder="크루에서 보일 이름"></div>
+      <div class="field"><label for="ob-email">이메일</label><input id="ob-email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></div>
+      <div class="field"><label for="ob-phone">휴대폰 번호</label><input id="ob-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"></div>
+      <div class="field">
+        <label for="ob-birth-month">생일 (선택)</label>
+        <div class="ob-birth-row">
+          <select id="ob-birth-month" aria-label="생일 월">
+            <option value="">월</option><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
+          </select>
+          <select id="ob-birth-day" aria-label="생일 일">
+            <option value="">일</option><option value="1">1일</option><option value="2">2일</option><option value="3">3일</option><option value="4">4일</option><option value="5">5일</option><option value="6">6일</option><option value="7">7일</option><option value="8">8일</option><option value="9">9일</option><option value="10">10일</option><option value="11">11일</option><option value="12">12일</option><option value="13">13일</option><option value="14">14일</option><option value="15">15일</option><option value="16">16일</option><option value="17">17일</option><option value="18">18일</option><option value="19">19일</option><option value="20">20일</option><option value="21">21일</option><option value="22">22일</option><option value="23">23일</option><option value="24">24일</option><option value="25">25일</option><option value="26">26일</option><option value="27">27일</option><option value="28">28일</option><option value="29">29일</option><option value="30">30일</option><option value="31">31일</option>
+          </select>
+        </div>
+      </div>
+      <div class="ob-toggle-row"><span>달력에 내 생일 표시</span><span id="ob-birthday-switch" class="pill-switch on" role="switch" aria-checked="true" aria-label="달력에 내 생일 표시" tabindex="0"></span></div>
+    </div>
+    <p class="ob-note">이메일·휴대폰 번호는 본인(및 운영진)만 볼 수 있고, 크루 달력에는 생일(월/일)만 표시돼요.</p>
+    <div id="ob-error" class="ob-error" role="alert"></div>
+    <button id="ob-submit" class="primary-btn ob-submit" type="button" disabled>동의하고 시작하기</button>
+    <button id="ob-logout" class="ob-logout" type="button">로그아웃</button>
+  </div>
+</div>
+
 <!-- Settings Sheet -->
 <div id="profile-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="설정">
   <div class="sheet">
@@ -1753,6 +1878,7 @@ select, input { font-family: inherit; }
     </div>
     <div class="sheet-sec">계정</div>
     <div class="sheet-group">
+      <div class="sheet-row" id="my-info-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span><span class="lbl-wrap">내 정보 · 생일 수정<span class="row-sub">이름 · 이메일 · 휴대폰 · 생일 · 달력 표시</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lbl-wrap" id="auth-row-label">카카오 로그인</span></span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span><span class="lbl-wrap">로그아웃</span></span><span class="r" id="logout-row-status">›</span></div>
       <div class="sheet-row" id="delete-account-row" style="cursor:pointer;"><span class="l"><span class="rico" style="color:var(--closed);"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></span><span class="lbl-wrap" style="color:var(--closed);">회원 탈퇴<span class="row-sub">계정과 모든 기록·연동을 영구 삭제</span></span></span><span class="r" style="color:var(--closed);">›</span></div>
@@ -2056,7 +2182,7 @@ let searchQuery = "";
 
 // 설정 시트에서 연 하위 시트는 닫을 때(X·배경 탭) 설정으로 복귀한다.
 const subSheetReturn = new Set();
-const SUB_SHEETS = ["signup-sheet", "notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet", "sticker-sheet"];
+const SUB_SHEETS = ["signup-sheet", "notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet", "sticker-sheet", "onboarding-overlay"];
 function openSubSheet(id) {
   const prof = document.getElementById("profile-sheet");
   if (prof && prof.classList.contains("open")) subSheetReturn.add(id);
@@ -2832,6 +2958,21 @@ function pad2(n) { return String(n).padStart(2, "0"); }
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth(); // 0-indexed
 let calSelectedKey = "";
+// 크루원 공개 생일 (crew_birthdays 뷰 · authenticated 전용 · display_name/birth_month/birth_day만)
+let crewBirthdays = [];
+function birthdayNamesFor(monthNum, dayNum) {
+  return crewBirthdays
+    .filter(b => Number(b.birth_month) === monthNum && Number(b.birth_day) === dayNum)
+    .map(b => String(b.display_name || "크루원"));
+}
+async function loadCrewBirthdays() {
+  if (!sb || !authState.user) { crewBirthdays = []; return; }
+  try {
+    const { data, error } = await sb.from("crew_birthdays").select("user_id, display_name, birth_month, birth_day");
+    if (!error && Array.isArray(data)) crewBirthdays = data;
+  } catch (e) {}
+  renderWorkoutCal();
+}
 
 function readWorkoutLog(key) {
   const raw = lsGet("erc_log_" + key, "");
@@ -2875,8 +3016,14 @@ function renderWorkoutCal() {
     if (item.key === todayKey) cls.push("today");
     if (item.key === calSelectedKey) cls.push("sel");
     const kmTxt = item.log ? (item.log.km >= 10 ? Math.round(item.log.km) : item.log.km.toFixed(1)) : "";
-    return `<button type="button" class="${cls.join(" ")}" data-calkey="${item.key}" data-cald="${item.d}">
-      <span class="d num">${item.d}</span>${kmTxt ? `<span class="k num">${kmTxt}</span>` : ""}
+    const bdayNames = birthdayNamesFor(calMonth + 1, item.d);
+    if (bdayNames.length) cls.push("has-bday");
+    const bdayTitle = bdayNames.length ? ` title="${escapeHtml(bdayNames.map(n => n + "님").join(", ") + " 생일")}"` : "";
+    const bdayIco = bdayNames.length
+      ? `<svg class="cal-bday-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>`
+      : "";
+    return `<button type="button" class="${cls.join(" ")}" data-calkey="${item.key}" data-cald="${item.d}"${bdayTitle}>
+      ${bdayIco}<span class="d num">${item.d}</span>${kmTxt ? `<span class="k num">${kmTxt}</span>` : ""}
     </button>`;
   }).join("");
   const grid = document.getElementById("cal-grid");
@@ -2895,6 +3042,18 @@ function renderWorkoutCal() {
   const openEditor = (key, d) => {
     calSelectedKey = key;
     const log = readWorkoutLog(key);
+    const bdayNames = birthdayNamesFor(calMonth + 1, d);
+    const bdayBanner = document.getElementById("cal-bday-banner");
+    const bdayText = document.getElementById("cal-bday-banner-text");
+    if (bdayBanner && bdayText) {
+      if (bdayNames.length) {
+        bdayText.textContent = `${bdayNames.map(n => n + "님").join(", ")} 생일`;
+        bdayBanner.style.display = "flex";
+      } else {
+        bdayText.textContent = "";
+        bdayBanner.style.display = "none";
+      }
+    }
     document.getElementById("cal-editor-title").textContent = `${calYear}년 ${calMonth + 1}월 ${d}일 기록${log && log.note ? " · " + log.note : ""}`;
     document.getElementById("cal-input-km").value = log ? String(log.km) : "";
     document.getElementById("cal-input-note").value = log ? log.note : "";
@@ -3731,6 +3890,7 @@ async function signOutNow() {
   authState.user = null; authState.profile = null; authState.ready = true;
   liveState.rsvps = []; liveState.raceMap = {};
   liveState.monthly = []; liveState.weekly = []; liveState.feed = []; liveState.loaded = false; liveState.error = "";
+  crewBirthdays = []; onboardingState.mode = "onboarding";
   garminState.connected = false; garminState.connectedAt = null; garminState.lastSyncedAt = null;
   stravaState.connected = false; stravaState.reconnectRequired = false;
   closeAllSubSheets();
@@ -3738,7 +3898,7 @@ async function signOutNow() {
   resetNotificationState();
   cleanAuthUrl();
   setAuthGate("logged-out");
-  renderAuthUI(); renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary();
+  renderAuthUI(); renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary(); renderWorkoutCal();
   // 2) 저장된 Supabase 세션을 즉시 제거 — 새로고침해도 자동 로그인되지 않는다
   clearSupabaseAuthStorage();
   if (sb) {
@@ -3760,9 +3920,13 @@ async function signOutNow() {
   signOutInFlight = false;
 }
 
+// profiles 공개 컬럼(누구나 읽기 가능) — 생일·약관·온보딩 컬럼은 my_profile 뷰(본인 전용)로만 읽는다.
+const PROFILE_PUBLIC_COLS = "id,display_name,nickname,birth_year,role,avatar_url,kakao_id,garmin_connected,created_at,updated_at";
+const MY_PROFILE_COLS = "id,birth_month,birth_day,birthday_public,terms_agreed_at,privacy_agreed_at,location_terms_agreed_at,onboarding_completed_at";
+
 async function loadProfile(user) {
   if (!sb || !user) return null;
-  let { data } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  let { data } = await sb.from("profiles").select(PROFILE_PUBLIC_COLS).eq("id", user.id).maybeSingle();
   if (!data) {
     const meta = user.user_metadata || {};
     const nm = meta.name || meta.full_name || meta.nickname || meta.preferred_username || (user.email ? user.email.split("@")[0] : "크루원");
@@ -3772,8 +3936,15 @@ async function loadProfile(user) {
       nickname: nm,
       avatar_url: meta.avatar_url || meta.picture || null,
       kakao_id: meta.provider_id || meta.sub || null
-    }, { onConflict: "id" }).select("*").maybeSingle();
+    }, { onConflict: "id" }).select(PROFILE_PUBLIC_COLS).maybeSingle();
     if (!ins.error) data = ins.data;
+  }
+  // 내 온보딩·생일·약관 상태 (본인 행만 노출하는 my_profile 뷰)
+  if (data) {
+    try {
+      const { data: mp, error: mpErr } = await sb.from("my_profile").select(MY_PROFILE_COLS).maybeSingle();
+      if (!mpErr && mp) Object.assign(data, mp);
+    } catch (e) {}
   }
   authState.profile = data || null;
   return authState.profile;
@@ -3995,7 +4166,7 @@ async function saveRunFromForm() {
 }
 
 async function refreshAllLiveData() {
-  await Promise.all([loadRankings(), loadRegularRun(), loadRaceInterests(), loadCrewCount()]);
+  await Promise.all([loadRankings(), loadRegularRun(), loadRaceInterests(), loadCrewCount(), loadCrewBirthdays()]);
   renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary();
 }
 
@@ -4295,6 +4466,245 @@ function handleStravaReturn() {
   else if (result === "error") showToast("Strava 연동을 완료하지 못했어요. 다시 시도해 주세요.", 5000);
 }
 
+// =====================================================================
+// 가입 온보딩(약관 동의 + 기본 정보) · 내 정보·생일 수정
+//  · 로그인 후 profiles.onboarding_completed_at 이 null 이면 1회 열린다 (닫을 수 없음)
+//  · 이메일·휴대폰 → profile_contacts(본인 전용) / 생일·약관·온보딩 완료 → profiles(my_profile 로 본인만 읽음)
+// =====================================================================
+const OB_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const OB_PHONE_RE = /^01[0-9]-\d{3,4}-\d{4}$/;
+const onboardingState = { mode: "onboarding", busy: false, birthdayPublic: true, contacts: null };
+function obEl(id) { return document.getElementById(id); }
+
+function formatPhoneKR(v) {
+  const d = String(v || "").replace(/\D/g, "").slice(0, 11);
+  if (d.length <= 3) return d;
+  if (d.length <= 6) return d.slice(0, 3) + "-" + d.slice(3);
+  if (d.length <= 10) return d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(d.length - 4);
+  return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+}
+function setObBirthdaySwitch(on) {
+  onboardingState.birthdayPublic = !!on;
+  const sw = obEl("ob-birthday-switch");
+  if (!sw) return;
+  sw.classList.toggle("on", !!on);
+  sw.setAttribute("aria-checked", on ? "true" : "false");
+}
+function onboardingDraft() {
+  const name = (obEl("ob-name") ? obEl("ob-name").value : "").trim();
+  const email = (obEl("ob-email") ? obEl("ob-email").value : "").trim();
+  const phone = (obEl("ob-phone") ? obEl("ob-phone").value : "").trim();
+  const mVal = obEl("ob-birth-month") ? obEl("ob-birth-month").value : "";
+  const dVal = obEl("ob-birth-day") ? obEl("ob-birth-day").value : "";
+  const agreePrivacy = !!(obEl("ob-agree-privacy") && obEl("ob-agree-privacy").checked);
+  const agreeLocation = !!(obEl("ob-agree-location") && obEl("ob-agree-location").checked);
+  let birthMonth = null, birthDay = null, birthOk = true;
+  if (mVal || dVal) {
+    if (!mVal || !dVal) {
+      birthOk = false;
+    } else {
+      birthMonth = Number(mVal); birthDay = Number(dVal);
+      const dt = new Date(2024, birthMonth - 1, birthDay);
+      if (dt.getMonth() !== birthMonth - 1 || dt.getDate() !== birthDay) birthOk = false; // 2월 30일 같은 날짜 차단
+    }
+  }
+  return { name, email, phone, mVal, dVal, agreePrivacy, agreeLocation, birthMonth, birthDay, birthOk };
+}
+function isValidOnboardingDraft(d) {
+  return d.agreePrivacy && d.agreeLocation && d.name.length > 0 && d.name.length <= 30 &&
+    OB_EMAIL_RE.test(d.email) && OB_PHONE_RE.test(d.phone) && d.birthOk;
+}
+function updateOnboardingButton() {
+  const btn = obEl("ob-submit");
+  if (!btn) return;
+  const d = onboardingDraft();
+  btn.disabled = onboardingState.busy || !isValidOnboardingDraft(d);
+}
+function syncObAgreeAll() {
+  const p = !!(obEl("ob-agree-privacy") && obEl("ob-agree-privacy").checked);
+  const l = !!(obEl("ob-agree-location") && obEl("ob-agree-location").checked);
+  const all = obEl("ob-agree-all");
+  if (all) { all.checked = p && l; all.indeterminate = (p || l) && !(p && l); }
+}
+function fillOnboardingForm(mode) {
+  const u = authState.user || {};
+  const p = authState.profile || {};
+  const meta = u.user_metadata || {};
+  const c = onboardingState.contacts || {};
+  const isEdit = mode === "edit";
+  const name = p.nickname || p.display_name || meta.name || meta.full_name || meta.nickname || "";
+  const email = c.email || u.email || "";
+  const phone = c.phone || "";
+  obEl("ob-name").value = name;
+  obEl("ob-email").value = email;
+  obEl("ob-phone").value = formatPhoneKR(phone);
+  obEl("ob-birth-month").value = p.birth_month ? String(p.birth_month) : "";
+  obEl("ob-birth-day").value = p.birth_day ? String(p.birth_day) : "";
+  setObBirthdaySwitch(p.birthday_public !== false);
+  const priv = isEdit && !!p.privacy_agreed_at;
+  const loc = isEdit && !!p.location_terms_agreed_at;
+  obEl("ob-agree-privacy").checked = priv;
+  obEl("ob-agree-location").checked = loc;
+  syncObAgreeAll();
+  const title = obEl("ob-title"), sub = obEl("ob-sub"), btn = obEl("ob-submit"), close = obEl("ob-close"), logout = obEl("ob-logout");
+  if (title) title.textContent = isEdit ? "내 정보 · 생일 수정" : "에코러닝크루 가입";
+  if (sub) sub.textContent = isEdit ? "바뀐 내용만 고치고 저장하세요" : "약관 동의와 기본 정보만 입력하면 끝나요";
+  if (btn) btn.textContent = isEdit ? "저장하기" : "동의하고 시작하기";
+  if (close) close.style.display = isEdit ? "" : "none";
+  if (logout) logout.style.display = isEdit ? "none" : "";
+  const err = obEl("ob-error");
+  if (err) { err.style.display = "none"; err.textContent = ""; }
+}
+async function loadMyContacts() {
+  if (!sb || !authState.user) return null;
+  try {
+    const { data } = await sb.from("profile_contacts").select("email, phone").eq("user_id", authState.user.id).maybeSingle();
+    return data || null;
+  } catch (e) { return null; }
+}
+async function openOnboarding(mode) {
+  const overlay = obEl("onboarding-overlay");
+  if (!overlay || !sb || !authState.user) return;
+  onboardingState.mode = mode === "edit" ? "edit" : "onboarding";
+  onboardingState.busy = false;
+  onboardingState.contacts = null;
+  if (onboardingState.mode === "edit") openSubSheet("onboarding-overlay"); // 닫으면 설정으로 복귀
+  else overlay.classList.add("open");
+  fillOnboardingForm(onboardingState.mode);
+  updateOnboardingButton();
+  overlay.scrollTop = 0;
+  const contacts = await loadMyContacts();
+  if (onboardingState.mode === "onboarding" || onboardingState.mode === "edit") {
+    onboardingState.contacts = contacts;
+    if (contacts) {
+      // 사용자가 이미 타이핑한 값이 있으면 덮지 않는다
+      if (obEl("ob-email") && !obEl("ob-email").value && contacts.email) obEl("ob-email").value = contacts.email;
+      if (obEl("ob-phone") && !obEl("ob-phone").value && contacts.phone) obEl("ob-phone").value = formatPhoneKR(contacts.phone);
+      if (obEl("ob-name") && !obEl("ob-name").value) fillOnboardingForm(onboardingState.mode);
+    }
+    updateOnboardingButton();
+  }
+}
+function syncOnboardingOverlay() {
+  const overlay = obEl("onboarding-overlay");
+  if (!overlay) return;
+  if (onboardingState.mode === "edit") return;
+  const needs = !!(authState.user && authState.profile && !authState.profile.onboarding_completed_at);
+  if (needs) {
+    if (!overlay.classList.contains("open")) openOnboarding("onboarding");
+  } else {
+    overlay.classList.remove("open");
+  }
+}
+function obShowError(msg) {
+  const el = obEl("ob-error");
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = "block";
+}
+async function submitOnboarding() {
+  if (onboardingState.busy || !sb || !authState.user) return;
+  const p = authState.profile || {};
+  const d = onboardingDraft();
+  const err = obEl("ob-error");
+  if (err) { err.style.display = "none"; err.textContent = ""; }
+  if (!d.agreePrivacy || !d.agreeLocation) return obShowError("필수 약관에 동의해 주세요.");
+  if (!d.name) return obShowError("닉네임/이름을 입력해 주세요.");
+  if (!OB_EMAIL_RE.test(d.email)) return obShowError("이메일 형식을 확인해 주세요.");
+  if (!OB_PHONE_RE.test(d.phone)) return obShowError("휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.");
+  if (!d.birthOk) return obShowError(d.mVal && d.dVal ? "생일 날짜를 확인해 주세요." : "생일은 월과 일을 함께 선택해 주세요.");
+  onboardingState.busy = true;
+  updateOnboardingButton();
+  const btn = obEl("ob-submit");
+  const prevLabel = btn ? btn.textContent : "";
+  if (btn) btn.textContent = "저장 중…";
+  const wasEdit = onboardingState.mode === "edit";
+  try {
+    const nowIso = new Date().toISOString();
+    const patch = {
+      display_name: d.name,
+      nickname: d.name,
+      birth_month: d.birthMonth,
+      birth_day: d.birthDay,
+      birthday_public: onboardingState.birthdayPublic
+    };
+    // 약관 동의 시각은 최초 동의 시각을 유지한다 (수정 시 덮어쓰지 않음)
+    if (!p.terms_agreed_at) patch.terms_agreed_at = nowIso;
+    if (!p.privacy_agreed_at) patch.privacy_agreed_at = nowIso;
+    if (!p.location_terms_agreed_at) patch.location_terms_agreed_at = nowIso;
+    if (!wasEdit || !p.onboarding_completed_at) patch.onboarding_completed_at = nowIso;
+    const { error: profErr } = await sb.from("profiles").update(patch).eq("id", authState.user.id);
+    if (profErr) throw profErr;
+    const { error: contactErr } = await sb.from("profile_contacts").upsert({
+      user_id: authState.user.id,
+      email: d.email,
+      phone: d.phone
+    }, { onConflict: "user_id" });
+    if (contactErr) throw contactErr;
+    await loadProfile(authState.user); // 저장된 값으로 다시 읽어 확인
+    await loadCrewBirthdays();
+    onboardingState.busy = false;
+    onboardingState.mode = "onboarding";
+    if (wasEdit) {
+      closeSubSheet("onboarding-overlay"); // 설정으로 복귀
+      showToast("내 정보를 저장했어요.");
+    } else {
+      obEl("onboarding-overlay").classList.remove("open");
+      showToast("가입 완료! 에코러닝크루에 오신 것을 환영해요.");
+    }
+    renderAuthUI(); renderRank(); renderRun(); renderCalendar(); renderWorkoutCal();
+  } catch (e) {
+    onboardingState.busy = false;
+    if (btn) btn.textContent = prevLabel;
+    updateOnboardingButton();
+    obShowError("저장에 실패했어요: " + (e && e.message ? e.message : e));
+  }
+}
+function openMyInfoEditor() {
+  if (!authState.user) { openLoginSheet(); return; }
+  openOnboarding("edit");
+}
+(function bindOnboardingControls() {
+  const on = (id, ev, fn) => { const el = obEl(id); if (el) el.addEventListener(ev, fn); };
+  on("ob-phone", "input", e => {
+    const pos = e.target.selectionStart;
+    const before = e.target.value;
+    e.target.value = formatPhoneKR(e.target.value);
+    if (pos !== null && document.activeElement === e.target && before.length === e.target.value.length) {
+      try { e.target.setSelectionRange(pos, pos); } catch (_) {}
+    }
+    updateOnboardingButton();
+  });
+  ["ob-name", "ob-email", "ob-birth-month", "ob-birth-day"].forEach(id => {
+    on(id, "input", updateOnboardingButton);
+    on(id, "change", updateOnboardingButton);
+  });
+  on("ob-agree-all", "change", e => {
+    const v = !!e.target.checked;
+    obEl("ob-agree-privacy").checked = v;
+    obEl("ob-agree-location").checked = v;
+    syncObAgreeAll();
+    updateOnboardingButton();
+  });
+  ["ob-agree-privacy", "ob-agree-location"].forEach(id => {
+    on(id, "change", () => { syncObAgreeAll(); updateOnboardingButton(); });
+  });
+  const sw = obEl("ob-birthday-switch");
+  if (sw) {
+    const toggle = () => setObBirthdaySwitch(!onboardingState.birthdayPublic);
+    sw.addEventListener("click", toggle);
+    sw.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  }
+  on("ob-view-privacy", "click", () => openDocSheet("privacy"));
+  on("ob-view-location", "click", () => openDocSheet("location"));
+  on("ob-submit", "click", submitOnboarding);
+  on("ob-logout", "click", () => { onboardingState.mode = "onboarding"; signOutNow(); });
+  on("ob-close", "click", () => {
+    onboardingState.mode = "onboarding";
+    closeSubSheet("onboarding-overlay"); // 설정으로 복귀
+  });
+})();
+
 async function initSupabase() {
   renderAuthUI();
   if (!sb) {
@@ -4318,6 +4728,7 @@ async function initSupabase() {
     if (authState.user) {
       lsDel("erc_signed_out_manual");
       await loadProfile(authState.user);
+      syncOnboardingOverlay();
     }
     renderAuthUI();
     if (authState.user) {
@@ -4337,13 +4748,15 @@ async function initSupabase() {
         garminState.connected = false;
         stravaState.connected = false; stravaState.reconnectRequired = false;
         resetNotificationState();
+        crewBirthdays = []; onboardingState.mode = "onboarding";
         renderGarminRow(); renderStravaRow();
-        renderAuthUI(); renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary();
+        renderAuthUI(); renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary(); renderWorkoutCal();
         return;
       }
       if (prev !== next.id) {
         lsDel("erc_signed_out_manual");
         loadProfile(next).then(async () => {
+          syncOnboardingOverlay();
           await refreshAllLiveData();
           await loadGarminStatus();
           await loadStravaStatus();
@@ -5029,6 +5442,7 @@ async function confirmDeleteAccount() {
     row.addEventListener("click", () => toggleNotifKey(row.dataset.notif));
   });
   on("apple-health-row", onAppleHealthRowClick);
+  on("my-info-row", openMyInfoEditor);
   on("delete-account-row", openDeleteAccountSheet);
   on("delete-account-close", closeDeleteAccountSheet);
   on("delete-account-cancel-btn", closeDeleteAccountSheet);
