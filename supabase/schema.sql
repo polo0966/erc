@@ -404,6 +404,12 @@ where user_id = auth.uid();
 revoke all on public.garmin_connection_status from anon, authenticated;
 grant select on public.garmin_connection_status to authenticated;
 
+-- Edge Function(service_role)가 토큰·state·러닝·프로필을 읽고 쓸 수 있게 (service_role은 RLS 우회)
+grant select, insert, update, delete on public.garmin_connections, public.oauth_states to service_role;
+grant select, insert, update on public.runs to service_role;
+grant select, update on public.profiles to service_role;
+grant select on public.garmin_connection_status to service_role;
+
 -- =====================================================================
 -- 12. 다음 4주 수요일 정기런 시드 (20:00 KST · 수자인 버스정류장)
 -- =====================================================================
