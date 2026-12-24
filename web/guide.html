@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>사용 설명 — ERC 에코러닝크루</title>
+<meta name="theme-color" content="#0E0F12">
+<style>
+  :root { --bg: #0E0F12; --card: #17191E; --card2: #1F2229; --text: #F5F1EA; --muted: #8E949E; --accent: #F2B8A7; --border: rgba(255,255,255,0.10); --open: #6EE7B7; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.7; letter-spacing: -0.01em; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 64px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .brand img { height: 36px; width: auto; }
+  .brand b { font-size: 15px; font-weight: 900; }
+  .brand span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .home-link { font-size: 12px; font-weight: 800; color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 8px 12px; background: var(--card); white-space: nowrap; }
+  h1 { font-size: 27px; margin: 0 0 6px; letter-spacing: -0.03em; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  h2 { font-size: 19px; color: var(--accent); margin: 30px 0 8px; letter-spacing: -0.02em; }
+  h3 { font-size: 15px; margin: 16px 0 4px; }
+  p, li { font-size: 14.5px; color: #DDE3EA; }
+  ul, ol { padding-left: 20px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  .box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+  .steps { background: var(--card2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin: 8px 0; font-size: 13.5px; }
+  .steps b { color: var(--accent); }
+  .toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 14px 0 4px; }
+  .toc a { text-decoration: none; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 700; }
+  .toc a span { color: var(--accent); margin-right: 6px; font-family: "Barlow Condensed", sans-serif; font-weight: 800; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(242,184,167,0.16); color: var(--accent); margin-left: 6px; }
+  .pill.soon { background: rgba(147,197,253,0.14); color: #93C5FD; }
+  .pill.ok { background: rgba(110,231,183,0.14); color: var(--open); }
+  a { color: var(--accent); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 34px 0; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .foot a { font-size: 12px; font-weight: 700; text-decoration: none; color: var(--accent); border: 1px solid var(--border); background: var(--card); padding: 8px 12px; border-radius: 999px; }
+  kbd { font-family: inherit; font-size: 12px; background: var(--card2); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="index.html">
+      <img src="erc-logo-white.png" alt="ERC">
+      <div><b>에코러닝크루</b><span>ERC EcoDelta Running Crew</span></div>
+    </a>
+    <a class="home-link" href="index.html">앱으로 돌아가기</a>
+  </div>
+
+  <h1>사용 설명</h1>
+  <div class="meta">ERC 에코러닝크루 웹앱 · 최종 업데이트 2026년 12월 25일</div>
+
+  <p>에코러닝크루(ERC)는 에코델타시티의 러닝 크루를 위한 기록·정기런·대회 관리 앱입니다. 카카오·Apple·Google 계정으로 로그인해 러닝 기록을 남기고, 크루 순위표와 정기런, 2027 대회 일정을 한곳에서 확인하세요.</p>
+
+  <div class="toc">
+    <a href="#start"><span>01</span>시작하기·로그인</a>
+    <a href="#tabs"><span>02</span>화면 구성</a>
+    <a href="#run"><span>03</span>러닝 기록</a>
+    <a href="#garmin"><span>04</span>가민 자동 연동</a>
+    <a href="#health"><span>05</span>건강 앱 연동</a>
+    <a href="#sticker"><span>06</span>인증 카드·GPX</a>
+    <a href="#regular"><span>07</span>정기런</a>
+    <a href="#race"><span>08</span>대회 캘린더</a>
+    <a href="#notif"><span>09</span>알림 설정</a>
+    <a href="#help"><span>10</span>문의·버그 제보</a>
+    <a href="#legal"><span>11</span>개인정보·위치정보</a>
+    <a href="#faq"><span>12</span>자주 묻는 질문</a>
+  </div>
+
+  <h2 id="start">01. 시작하기 · 로그인</h2>
+  <p>앱은 <strong>크루원 전용 로그인 게이트</strong>로 시작합니다. 로그인 전에는 기록·순위표·정기런 등 앱 화면이 보이지 않습니다.</p>
+  <div class="box">
+    <ul>
+      <li><strong>카카오로 계속하기</strong> — 카카오 계정으로 1초 만에 시작합니다. 현재 바로 사용할 수 있습니다. <span class="pill ok">사용 가능</span></li>
+      <li><strong>Apple로 계속하기</strong> — Apple 계정(Sign in with Apple)으로 로그인합니다. <span class="pill soon">콘솔 연동 설정 후 활성화</span></li>
+      <li><strong>Google로 계속하기</strong> — Google 계정으로 로그인합니다. <span class="pill soon">콘솔 연동 설정 후 활성화</span></li>
+    </ul>
+    <p style="margin:8px 0 0;font-size:13px;color:var(--muted);">Apple·Google 버튼을 눌렀을 때 아직 연동 설정이 완료되지 않았으면 “콘솔 연동 설정 후 활성화됩니다. 현재는 카카오 로그인을 이용해 주세요.” 안내가 표시됩니다. 설정이 끝나면 같은 버튼으로 바로 로그인됩니다.</p>
+  </div>
+  <ul>
+    <li>로그인하면 헤더 오른쪽에 내 이름과 <strong>⚙️ 설정</strong> 버튼이 표시됩니다.</li>
+    <li>로그아웃: <em>설정 &gt; 계정 &gt; 로그아웃</em> 또는 랭킹 탭 ‘내 러닝 기록’ 카드의 <strong>로그아웃</strong> 버튼. 로그아웃하면 로그인 게이트로 돌아가고 이 기기에 저장된 로그인 세션이 삭제됩니다.</li>
+    <li>카카오톡 인앱 브라우저에서 로그인이 안 되면 Safari·Chrome 등 일반 브라우저로 <a href="https://polo0966.github.io/erc/">https://polo0966.github.io/erc/</a>를 열어 주세요.</li>
+  </ul>
+
+  <h2 id="tabs">02. 화면 구성</h2>
+  <p>하단 탭은 5개입니다.</p>
+  <div class="box">
+    <ul>
+      <li>🏆 <strong>랭킹</strong> — 실시간 크루 순위표(12월 누적 / 이번 주), 내 러닝 기록, 2026 연말 결산, 최근 러닝 피드</li>
+      <li>🏃 <strong>정기런</strong> — 수요일 정기런·주말 LSD 참석 투표와 페이싱 그룹</li>
+      <li>⏱️ <strong>페이스</strong> — 페이스 계산·훈련 강도(VDOT) 등 러닝 페이스 도구</li>
+      <li>📅 <strong>대회</strong> — 2027 경남·부산·전국 메이저 마라톤 일정과 접수 상태, 참가·관심 등록</li>
+      <li>👟 <strong>기어</strong> — 러닝화별 누적 거리와 500km 교체 알림</li>
+    </ul>
+  </div>
+  <p>오른쪽 위 <strong>⚙️</strong>를 누르면 설정 시트가 열립니다. 설정에는 <em>운동 자동 연동</em>, <em>앱 설정</em>, <em>내 기록·멤버</em>, <em>도움말·정보</em>, <em>계정</em>이 있습니다.</p>
+
+  <h2 id="run">03. 러닝 기록 추가하기</h2>
+  <div class="steps">
+    <b>1.</b> 하단 <strong>랭킹</strong> 탭 → <strong>내 러닝 기록</strong> 카드에서 <strong>＋ 기록 직접 추가</strong>를 누릅니다.<br>
+    <b>2.</b> 날짜, 거리(km), 시간(분:초, 예: 33:12), 메모(선택)를 입력하고 <strong>기록 저장</strong>을 누릅니다.<br>
+    <b>3.</b> 저장하면 내 기록과 월간·주간 순위표, 최근 피드에 바로 반영됩니다. 페이스는 자동으로 계산됩니다.
+  </div>
+  <ul>
+    <li>거리·시간은 0보다 커야 하며, 시간은 <kbd>분:초</kbd> 형식으로 입력합니다.</li>
+    <li>잘못 입력했거나 삭제가 필요하면 <em>설정 &gt; 도움말·정보 &gt; 문의하기</em>로 요청해 주세요.</li>
+    <li>로그인하지 않으면 기록은 저장되지 않으며, 로그인 게이트가 유지됩니다.</li>
+  </ul>
+
+  <h2 id="garmin">04. Garmin Connect 자동 연동</h2>
+  <div class="steps">
+    <b>1.</b> <em>설정 &gt; 운동 자동 연동 &gt; Garmin Connect™</em>(또는 랭킹 탭 ‘⌚ 가민 커넥트 자동 연동하기’)를 누릅니다.<br>
+    <b>2.</b> Garmin Connect 계정으로 로그인하고 권한을 허용(Allow)합니다.<br>
+    <b>3.</b> 앱으로 돌아오면 “가민 커넥트 연동이 완료됐어요!” 안내가 뜨고 상태가 <strong>연동됨 · 연결 해제</strong>로 바뀝니다.<br>
+    <b>4.</b> 이후 Garmin 기기로 기록한 러닝 활동이 크루 순위표와 피드에 자동으로 올라옵니다.
+  </div>
+  <ul>
+    <li>연동 데이터는 러닝 기록 저장·순위표 반영 목적으로만 사용하며, 광고·마케팅에 사용하지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보 처리방침</a>을 참고하세요.</li>
+    <li><strong>연결 해제:</strong> 같은 행을 다시 눌러 “연동 해제”를 확인하면 Garmin에 연결 해제를 요청하고 저장된 토큰을 삭제합니다. 이미 올라온 기록은 남습니다.</li>
+    <li>연동을 해제하거나 가민 계정에서 권한을 철회해도 다른 기능은 그대로 이용할 수 있습니다.</li>
+  </ul>
+
+  <h2 id="health">05. Apple 건강(HealthKit) · Health Connect <span class="pill soon">모바일 앱 출시 후</span></h2>
+  <ul>
+    <li>현재 웹앱은 Apple 건강·Health Connect와 직접 연동하지 않습니다. 설정에 ‘앱 연동 예정’으로 표시됩니다.</li>
+    <li>향후 iOS·Android 앱에서 권한을 허용한 경우에만 운동 종류·시간·거리·심박수 등 운동 요약을 읽어옵니다.</li>
+    <li>건강 데이터는 <strong>서비스 제공 목적으로만</strong> 사용하며, <strong>광고·마케팅에 절대 사용하지 않고</strong> 제3자에게 판매·제공하지 않으며 AI 학습에 사용하지 않습니다. 권한은 기기 설정에서 언제든지 철회할 수 있습니다.</li>
+  </ul>
+
+  <h2 id="sticker">06. 인증 카드(투명 스티커) · GPX 코스</h2>
+  <div class="steps">
+    <b>1.</b> <em>설정 &gt; 앱 설정 &gt; 인증 카드 (투명 스티커)</em>를 엽니다.<br>
+    <b>2.</b> 거리(km), 시간(분:초), 날짜·코스, 심박·고도(선택)를 입력합니다.<br>
+    <b>3.</b> 색상(화이트·블랙·피치)을 고르고, 필요하면 <strong>GPX 파일 불러오기</strong>로 실제 달린 코스 라인을 넣습니다.<br>
+    <b>4.</b> <strong>투명 PNG 저장 / 인스타 공유</strong>로 스티커 이미지를 저장합니다.
+  </div>
+  <ul>
+    <li>GPX 파일은 <strong>기기 브라우저 안에서만</strong> 읽어 코스 라인으로 그리며, 서버로 전송·저장되지 않습니다.</li>
+    <li>GPX가 없으면 기본 샘플 코스 라인이 표시되며, <strong>코스 숨기기</strong>로 끌 수 있습니다.</li>
+  </ul>
+
+  <h2 id="regular">07. 정기런 · 참석 투표</h2>
+  <ul>
+    <li><strong>수요일 정기런</strong> — 수요일 오후 8시, 수자인 버스정류장(에코델타시티) 기준 6km 코스</li>
+    <li><strong>주말 LSD</strong> — 토요일 오전 6시 장거리 조깅</li>
+    <li>정기런 탭에서 참석 여부와 페이싱 그룹을 선택하면 크루 전체 참석 인원에 반영됩니다. 우천 시 취소 안내가 배너로 표시됩니다.</li>
+    <li>로그인한 크루원의 선택은 크루 공용으로 공유되며, 로그인하지 않았을 때의 선택은 이 기기에만 저장됩니다.</li>
+  </ul>
+
+  <h2 id="race">08. 대회 캘린더 (2027)</h2>
+  <ul>
+    <li>대회 탭에서 2027년 경남·부산·울산·전국 메이저 마라톤 일정을 검색하고 접수 상태(접수중·접수예정·마감·일정예상)를 확인할 수 있습니다.</li>
+    <li>대회 카드에서 <strong>참가</strong> 또는 <strong>관심</strong>을 등록하면 내 선택으로 저장되고 ‘내 선택’ 필터에서 모아 볼 수 있습니다.</li>
+    <li>접수 일정과 상태는 주최 측 발표에 따라 바뀔 수 있으니 신청 전 공식 공지를 확인하세요.</li>
+  </ul>
+
+  <h2 id="notif">09. 알림 설정 · 홈 화면에 추가</h2>
+  <div class="steps">
+    <b>1.</b> <em>설정 &gt; 앱 설정 &gt; 알림 설정</em>을 누릅니다.<br>
+    <b>2.</b> <strong>푸시 알림 받기</strong>를 켜면 브라우저가 알림 권한을 요청합니다. ‘허용’을 눌러 주세요.<br>
+    <b>3.</b> 받고 싶은 알림 종류를 고릅니다: <strong>가민 활동 자동 연동 완료</strong>, <strong>정기런 일정·리마인더</strong>, <strong>크루 공지·댓글</strong>, <strong>문의 답변 알림</strong>.
+  </div>
+  <ul>
+    <li>알림 설정은 계정에 저장되며, 기기를 바꿔도 유지됩니다. 끈 알림은 발송되지 않습니다.</li>
+    <li>브라우저 알림 권한을 ‘차단’으로 한 경우에는 브라우저 주소창 옆 사이트 설정에서 알림을 허용으로 바꿔야 합니다.</li>
+    <li>실제 푸시 발송은 서버 발송 키(VAPID) 등록 후 시작됩니다. 그 전까지는 설정 저장과 알림 권한 연결만 준비됩니다.</li>
+    <li><strong>홈 화면에 앱처럼 추가:</strong> iPhone은 Safari에서 <em>공유 → 홈 화면에 추가</em>, Android는 Chrome에서 <em>⋮ → 앱 설치</em>. 이후에는 앱 아이콘으로 열 수 있습니다.</li>
+  </ul>
+
+  <h2 id="help">10. 문의하기 · 수정 요청 / 버그 제보</h2>
+  <div class="box">
+    <ul>
+      <li><strong>문의하기</strong> — <em>설정 &gt; 도움말·정보 &gt; 문의하기</em>. 제목·내용·답변 받을 이메일(선택)을 적어 보내면 접수됩니다. 접수 번호가 화면에 표시됩니다.</li>
+      <li><strong>수정 요청 / 버그 제보</strong> — 같은 메뉴에서 유형(<strong>🐛 버그 제보</strong> / <strong>✏️ 수정 요청</strong>)을 고르고 제목·내용을 적어 보냅니다. 오류 확인에 필요한 <strong>기기·브라우저 정보</strong>(사용자 에이전트, 플랫폼, 화면 크기, 페이지 주소, 앱 버전, 접수 시각)가 자동으로 함께 첨부됩니다.</li>
+      <li>접수된 내용은 ERC Supabase의 문의함에 저장되며, 운영진이 확인 후 <strong>답변 받을 이메일</strong> 또는 앱 알림(문의 답변 알림을 켠 경우)으로 안내드립니다. 보통 영업일 기준 2일 안에 답변드려요.</li>
+      <li>계정 삭제 요청도 문의하기에서 제목을 “계정 삭제 요청”으로 적어 보내주세요. 자세한 절차는 <a href="privacy.html">개인정보 처리방침</a> 제10조에 안내되어 있습니다.</li>
+    </ul>
+  </div>
+
+  <h2 id="legal">11. 개인정보 처리방침 · 위치정보 이용약관</h2>
+  <ul>
+    <li><a href="privacy.html">개인정보 처리방침</a> — 수집 항목, 이용 목적, 건강 데이터(HealthKit) 특칙, Garmin 연동, 보관·파기, 이용자 권리, 계정 삭제 절차.</li>
+    <li><a href="location-terms.html">위치정보 이용약관</a> — 현재 웹앱의 위치정보 수집 여부, GPX 파일 처리, 위치정보법 제16조에 따른 확인자료 6개월 보관, 동의 철회·일시 중지 권리.</li>
+    <li>두 문서 모두 <em>설정 &gt; 도움말·정보</em>에서 앱 안에서 바로 보고, 새 탭으로도 열 수 있습니다.</li>
+  </ul>
+
+  <h2 id="faq">12. 자주 묻는 질문</h2>
+  <div class="box">
+    <h3>로그인이 안 돼요</h3>
+    <p>카카오톡 인앱 브라우저 대신 Safari·Chrome으로 열어 주세요. Apple·Google 버튼에 “콘솔 연동 설정 후 활성화” 안내가 뜨면 아직 운영자 설정이 끝나지 않은 상태이니 카카오로 로그인해 주세요.</p>
+    <h3>기록을 저장했는데 순위표에 안 보여요</h3>
+    <p>저장 직후 자동으로 순위표를 다시 불러옵니다. 잠시 후에도 안 보이면 <em>이번 주 / 12월 누적</em> 탭과 날짜를 확인하고, 그래도 안 보이면 버그 제보로 알려주세요.</p>
+    <h3>가민 기록이 자동으로 안 올라와요</h3>
+    <p><em>설정 &gt; Garmin Connect™</em>에서 ‘연동됨’인지 확인하세요. 연동이 끊겼다면 다시 연결하고, 가민에 러닝 활동이 저장되었는지 확인해 주세요.</p>
+    <h3>알림이 안 와요</h3>
+    <p>브라우저 알림 권한이 ‘허용’인지, 알림 설정의 전체 스위치와 해당 종류가 켜져 있는지 확인하세요. 서버 발송 키(VAPID) 등록 전에는 실제 알림이 전송되지 않습니다.</p>
+    <h3>계정과 데이터를 지우고 싶어요</h3>
+    <p><em>설정 &gt; 도움말·정보 &gt; 문의하기</em>에서 “계정 삭제 요청”을 보내거나 <a href="mailto:polo0966@naver.com">polo0966@naver.com</a>으로 알려주세요. 본인 확인 후 7일 이내에 계정과 모든 데이터를 삭제합니다.</p>
+  </div>
+
+  <hr>
+  <p style="font-size:13px;color:var(--muted);">문의: <a href="mailto:polo0966@naver.com">polo0966@naver.com</a> · 운영: 에코러닝크루 운영진 (대표 이현준)</p>
+
+  <div class="foot">
+    <a href="index.html">← ERC 앱</a>
+    <a href="privacy.html">개인정보 처리방침</a>
+    <a href="location-terms.html">위치정보 이용약관</a>
+  </div>
+</div>
+</body>
+</html>

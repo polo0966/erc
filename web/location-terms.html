@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>위치정보 이용약관 — ERC 에코러닝크루</title>
+<meta name="theme-color" content="#0E0F12">
+<style>
+  :root { --bg: #0E0F12; --card: #17191E; --card2: #1F2229; --text: #F5F1EA; --muted: #8E949E; --accent: #F2B8A7; --border: rgba(255,255,255,0.10); --open: #6EE7B7; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.72; letter-spacing: -0.01em; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 64px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .brand img { height: 36px; width: auto; }
+  .brand b { font-size: 15px; font-weight: 900; }
+  .brand span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .home-link { font-size: 12px; font-weight: 800; color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 8px 12px; background: var(--card); white-space: nowrap; }
+  h1 { font-size: 27px; margin: 0 0 6px; letter-spacing: -0.03em; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  h2 { font-size: 18px; color: var(--accent); margin: 30px 0 8px; letter-spacing: -0.02em; }
+  p, li { font-size: 14.5px; color: #DDE3EA; }
+  ul, ol { padding-left: 20px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  .box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+  .summary { background: linear-gradient(135deg, rgba(242,184,167,0.16), rgba(153,159,166,0.10)); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; margin: 16px 0 8px; }
+  .summary b { color: var(--accent); }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; border: 1px solid var(--border); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 480px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--card2); color: var(--text); font-weight: 800; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  td { color: #D6DDE5; }
+  a { color: var(--accent); }
+  .note { font-size: 12.5px; color: var(--muted); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(110,231,183,0.14); color: var(--open); margin-right: 6px; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .foot a { font-size: 12px; font-weight: 700; text-decoration: none; color: var(--accent); border: 1px solid var(--border); background: var(--card); padding: 8px 12px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="index.html">
+      <img src="erc-logo-white.png" alt="ERC">
+      <div><b>에코러닝크루</b><span>ERC EcoDelta Running Crew</span></div>
+    </a>
+    <a class="home-link" href="index.html">앱으로 돌아가기</a>
+  </div>
+
+  <h1>위치정보 이용약관</h1>
+  <div class="meta">시행일: 2026년 12월 25일 (제1판) · 적용 대상: ERC 에코러닝크루 웹앱 및 향후 모바일 앱</div>
+
+  <div class="summary">
+    <b>한눈에 보기</b>
+    <ul>
+      <li><b>현재 웹앱은 GPS 등 개인위치정보를 서버로 수집하지 않습니다.</b> 위치 권한을 요청하지 않으며, 위치 기반 기능을 제공하지 않습니다.</li>
+      <li>인증 카드의 <b>GPX 코스 파일</b>은 사용자가 선택한 파일을 <b>기기 브라우저 안에서만</b> 읽어 그림으로 그리며 서버로 전송·저장하지 않습니다.</li>
+      <li>사용자가 직접 연결한 <b>Garmin Connect</b>를 통해 제공되는 운동 경로는 운동 기록 저장·랭킹 집계 목적으로만 처리하며 제3자에게 제공·판매하지 않습니다.</li>
+      <li>향후 모바일 앱에서 GPS 기록·실시간 위치 공유를 도입하는 경우, <b>별도의 위치정보 수집·이용 동의</b>를 받고 이 약관을 갱신합니다. 이때 위치정보 수집·이용·제공 사실 확인자료는 위치정보법 제16조에 따라 <b>6개월 이상 보관</b>합니다.</li>
+      <li>이용자는 언제든지 <b>동의 철회·일시 중지·열람·정정</b>을 요구할 수 있습니다. 문의: <a href="mailto:polo0966@naver.com">polo0966@naver.com</a></li>
+    </ul>
+  </div>
+
+  <h2>제1조 (목적)</h2>
+  <p>이 약관은 에코러닝크루 운영진(대표 이현준, 이하 “회사”)이 제공하는 ERC 에코러닝크루 서비스(이하 “서비스”)에서 위치정보의 수집·이용·제공 및 이용자의 권리 보호에 관한 사항을 「위치정보의 보호 및 이용 등에 관한 법률」(이하 “위치정보법”) 및 관련 법령에 따라 정하는 것을 목적으로 합니다.</p>
+
+  <h2>제2조 (정의)</h2>
+  <ol>
+    <li>“위치정보”란 이동성이 있는 물건 또는 개인이 특정한 시간에 존재하거나 존재하였던 장소에 관한 정보로서 전기통신설비 및 전기통신회선설비를 이용하여 수집된 것을 말합니다.</li>
+    <li>“개인위치정보”란 특정 개인의 위치정보를 말하며, 개인위치정보주체는 개인위치정보가 수집·이용·제공되는 사람을 말합니다.</li>
+    <li>“위치정보시스템”이란 위치정보를 수집·이용·제공하기 위해 정보통신망을 통하여 설치·운영하는 시스템을 말합니다.</li>
+    <li>“확인자료”란 위치정보법 제16조 제2항에 따라 개인위치정보의 수집·이용·제공 사실을 자동으로 기록·보존하는 자료를 말합니다.</li>
+  </ol>
+
+  <h2>제3조 (서비스 현황 및 위치정보 수집 여부)</h2>
+  <div class="box">
+    <p><span class="tag">현재</span> <strong>웹앱(https://polo0966.github.io/erc/)은 개인위치정보를 수집·이용·제공하지 않습니다.</strong></p>
+    <ol>
+      <li>서비스는 현재 웹 브라우저에서 동작하며, 기기의 GPS·위치 권한을 요청하지 않습니다. 위치 정보는 사용자 기기의 화면 밖으로 전송되지 않습니다.</li>
+      <li><strong>GPX 코스 파일 불러오기:</strong> 사용자가 “인증 카드(투명 스티커)” 화면에서 직접 선택한 GPX 파일은 사용자 기기의 브라우저 안에서만 파싱되어 코스 라인 이미지로 그려지며, 서버로 전송되거나 저장되지 않습니다. 파일에 포함된 좌표(위도·경도)는 기기 메모리에서만 처리되고 페이지를 닫으면 사라집니다.</li>
+      <li><strong>설정의 “위치 공유” 표시:</strong> 향후 모바일 앱에서 제공 예정인 기능의 준비 항목이며, 현재 웹앱에서는 동작하지 않고 위치정보를 수집하지 않습니다.</li>
+      <li><strong>Garmin Connect 연동:</strong> 사용자가 설정에서 직접 연결하고 Garmin 동의 화면에서 허용한 경우에만 Garmin Ltd.로부터 활동 정보를 받습니다. 여기에 GPS 경로(위도·경도·고도·시각)가 포함될 수 있으며, 이는 러닝 기록 자동 저장·경로 표시·마일리지 집계 목적으로만 처리합니다. 회사는 이를 제3자에게 제공하거나 판매하지 않습니다.</li>
+      <li>회사는 현재 위치정보를 수집·이용하는 위치기반서비스를 제공하지 않으므로 위치기반서비스사업자 신고 대상에 해당하지 않습니다. 향후 위치정보 기반 기능을 제공하는 경우 관련 법령에 따른 신고 등 절차를 이행합니다.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <p><span class="tag">향후 앱</span> <strong>모바일 앱(iOS·Android) 출시 후 위치정보 기능을 도입하는 경우 아래 제4조~제8조가 적용됩니다.</strong></p>
+    <ul>
+      <li>GPS 러닝 기록, 클럽 실시간 위치 공유 등 위치정보를 수집하는 기능을 제공할 때에는 기능 시작 전에 별도의 위치정보 수집·이용 동의(위치정보법 제19조)를 받습니다.</li>
+      <li>수집 시점은 이용자가 기록 또는 위치 공유를 켠 동안으로 한정하며, 기능을 끄거나 종료하면 즉시 수집을 멈춥니다. 기록 중이 아닐 때 위치를 수집하거나 이용자를 추적하지 않습니다.</li>
+      <li>이 경우 이 약관을 개정하여 시행 7일 전부터 앱 내 공지로 알리고, 수집 항목·목적·제공 대상·보유 기간을 구체적으로 안내합니다.</li>
+    </ul>
+  </div>
+
+  <h2>제4조 (위치정보의 수집·이용 목적 및 범위)</h2>
+  <p>회사가 위치정보를 수집하는 기능을 도입하는 경우, 위치정보는 다음 목적 범위에서만 수집·이용합니다.</p>
+  <ol>
+    <li>운동 경로·거리·페이스 기록 및 앱·웹에서의 경로 표시</li>
+    <li>클럽 마일리지·랭킹 산정 및 대회·이벤트 기록 판정(정상 기록 확인, 비정상 이동 걸러내기 등)</li>
+    <li>이용자가 별도로 켠 경우, 같은 클럽 회원 간 실시간 위치 확인(기본은 꺼짐)</li>
+    <li>서비스 개선, 통계 분석 및 보안 사고 대응</li>
+  </ol>
+  <p class="note">이용자가 동의하지 않거나 위치 권한을 허용하지 않아도 GPS 기록·위치 공유 외의 다른 서비스는 그대로 이용할 수 있습니다.</p>
+
+  <h2>제5조 (위치정보 수집·이용·제공 사실 확인자료의 보관)</h2>
+  <p>회사는 「위치정보의 보호 및 이용 등에 관한 법률」 제16조 제2항에 따라 개인위치정보의 수집·이용·제공 사실 확인자료를 위치정보시스템에 자동으로 기록·보존하며, 해당 자료는 <strong>6개월 이상 보관</strong>한 후 파기합니다.</p>
+  <ul>
+    <li><strong>보관 기간:</strong> 수집·이용·제공한 날부터 6개월 이상</li>
+    <li><strong>기록 항목:</strong> 위치정보 수집·이용·제공 일시, 제공받는 자, 제공 목적, 위치정보의 종류 등 관련 법령에서 정하는 사항</li>
+    <li><strong>현재 적용 여부:</strong> 현재 웹앱은 위치정보를 수집하지 않으므로 기록되는 확인자료가 없습니다. 위치정보 수집 기능 도입 시 이 조항이 적용됩니다.</li>
+  </ul>
+
+  <h2>제6조 (개인위치정보의 제3자 제공)</h2>
+  <ol>
+    <li>회사는 이용자의 동의 없이 개인위치정보를 제3자에게 제공하지 않습니다. 제3자에게 제공할 필요가 있는 경우에는 제공받는 자, 제공 목적, 제공 항목, 보유 기간을 사전에 고지하고 별도의 동의를 받습니다.</li>
+    <li>회사가 개인위치정보를 이용자가 지정한 제3자에게 제공하는 경우, 위치정보법 제21조에 따라 매회 제공받는 자·제공 일시·제공 목적을 즉시 통지합니다. 다만 이용자의 동의를 받아 최대 30일의 범위에서 정한 횟수 또는 기간마다 제공 내역을 모아 통보할 수 있습니다.</li>
+    <li>현재 회사는 위치정보를 제3자에게 제공하지 않습니다. 향후 대회 운영사 등에 제공하는 기능을 도입하는 경우 대회별 별도 동의를 받습니다.</li>
+  </ol>
+
+  <h2>제7조 (이용자의 권리 및 행사 방법)</h2>
+  <ol>
+    <li>이용자는 언제든지 개인위치정보의 수집·이용 및 제3자 제공에 대한 <strong>동의의 전부 또는 일부를 철회</strong>할 수 있습니다.</li>
+    <li>이용자는 언제든지 개인위치정보의 수집·이용·제공의 <strong>일시적인 중지</strong>를 요구할 수 있습니다. 회사는 정당한 사유 없이 이를 거절할 수 없으며, 요구를 수용할 수 있는 기술적 수단을 갖추고 있습니다.</li>
+    <li>이용자는 다음 각 호의 자료의 <strong>열람 또는 고지</strong>를 요구할 수 있고, 오류가 있는 경우 <strong>정정</strong>을 요구할 수 있습니다.
+      <ul>
+        <li>개인위치정보의 수집·이용·제공 사실 확인자료</li>
+        <li>위치정보법 또는 다른 법률에 따라 제3자에게 제공된 이유 및 내용</li>
+      </ul>
+    </li>
+    <li>이용자는 법정대리인 등 대리인을 통해 권리를 행사할 수 있으며, 이 경우 위임장 등 관련 서류를 제출해야 합니다.</li>
+    <li>동의 철회·중지 요구·열람·정정 요청은 앱 설정 또는 아래 위치정보 관리책임자 이메일로 접수할 수 있으며, 회사는 지체 없이 조치하고 결과를 알려드립니다.</li>
+  </ol>
+
+  <h2>제8조 (보유 기간 및 파기)</h2>
+  <ol>
+    <li>회사는 위치정보의 수집·이용 또는 제공 목적이 달성되거나 동의를 철회한 때, 회원 탈퇴 시에는 확인자료를 제외한 개인위치정보를 지체 없이 파기합니다.</li>
+    <li>확인자료는 제5조에 따라 6개월 이상 보관 후 파기합니다.</li>
+    <li>다른 법령에 따라 일정 기간 보관해야 하는 경우 해당 기간 동안 안전하게 분리 보관한 후 파기합니다.</li>
+    <li>파기 방법: 전자적 파일은 복구할 수 없는 방법으로 삭제하며, 종이 문서는 분쇄 또는 소각합니다.</li>
+  </ol>
+
+  <h2>제9조 (만 14세 미만 아동의 보호)</h2>
+  <p>회사는 만 14세 미만 아동의 회원가입을 허용하지 않으며, 위치정보를 수집하는 기능을 도입하는 경우 만 14세 미만 아동은 해당 기능을 이용할 수 없습니다. 만 14세 미만으로 확인되면 수집된 위치정보를 지체 없이 파기합니다. 만 14세 미만 아동의 위치정보를 수집해야 하는 경우에는 법정대리인의 동의를 받습니다.</p>
+
+  <h2>제10조 (손해배상 및 분쟁 조정)</h2>
+  <ol>
+    <li>회사의 위치정보 처리로 손해를 입은 경우 위치정보 관리책임자에게 알려주시면 성실히 협의합니다.</li>
+    <li>협의가 이루어지지 않거나 분쟁이 있는 경우, 「위치정보의 보호 및 이용 등에 관한 법률」에 따라 방송통신위원회(방송미디어통신위원회)에 설치된 위치정보 분쟁조정위원회 또는 개인정보분쟁조정위원회에 조정을 신청할 수 있습니다.</li>
+  </ol>
+
+  <h2>제11조 (약관의 변경 및 적용)</h2>
+  <ol>
+    <li>이 약관은 시행일부터 적용됩니다. 회사는 법령·서비스 변경에 따라 약관을 개정할 수 있으며, 개정 시 시행 7일 전부터 앱 내 공지 또는 본 페이지를 통해 알립니다.</li>
+    <li>이용자가 개정 약관 시행일 전까지 명시적으로 거부하지 않으면 개정 약관에 동의한 것으로 봅니다. 다만 위치정보의 수집·이용·제공 내용을 추가하는 경우에는 별도의 동의를 받습니다.</li>
+    <li>이 약관에서 정하지 않은 사항은 <a href="privacy.html">개인정보 처리방침</a>과 관련 법령을 따릅니다.</li>
+  </ol>
+
+  <h2>제12조 (위치정보 관리책임자 및 연락처)</h2>
+  <div class="box">
+    <strong>운영자:</strong> 에코러닝크루 운영진 (대표 이현준)<br>
+    <strong>위치정보 관리책임자:</strong> 이현준 (에코러닝크루 운영진 대표)<br>
+    <strong>이메일:</strong> <a href="mailto:polo0966@naver.com">polo0966@naver.com</a><br>
+    <strong>주소:</strong> 부산광역시 강서구 에코중앙1로 33 스마트수자인 101동 302호 (우편번호 46716)<br>
+    <strong>문의 접수:</strong> 앱 <em>설정 &gt; 도움말·정보 &gt; 문의하기</em>
+  </div>
+
+  <hr>
+  <p class="note">부칙 — 이 약관은 2026년 12월 25일부터 시행합니다. 현재 웹앱은 위치정보를 수집하지 않으며, 위치정보 기반 기능 도입 시 별도 동의 절차와 함께 개정 약관을 공지합니다.</p>
+
+  <div class="foot">
+    <a href="index.html">← ERC 앱</a>
+    <a href="privacy.html">개인정보 처리방침</a>
+    <a href="guide.html">사용 설명</a>
+  </div>
+</div>
+</body>
+</html>

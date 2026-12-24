@@ -12,3 +12,7 @@ verify_jwt = false
 
 [functions.garmin-disconnect]
 verify_jwt = true
+
+# 웹 푸시 발송 (선택) — VAPID 시크릿 등록 후 사용. 자체 Bearer/시크릿 검사를 함수 안에서 한다.
+[functions.send-push]
+verify_jwt = false
