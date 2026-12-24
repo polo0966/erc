@@ -1,8 +1,10 @@
 // Garmin Connect 연동 해제
 // · 로그인한 Supabase 사용자의 JWT 확인
 // · Garmin 규정상 해제 시 반드시 DELETE /wellness-api/rest/user/registration 호출(베스트 에포트)
+//   → access token 만료가 임박했으면 자동 갱신 후 호출 (공통 모듈 _shared/garmin-token.ts)
 // · garmin_connections 행 삭제 + profiles.garmin_connected=false
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { deregisterGarminRemote } from "../_shared/garmin-token.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -16,8 +18,6 @@ function json(body: unknown, status = 200) {
     headers: { ...CORS, "Content-Type": "application/json" },
   });
 }
-
-const REGISTRATION_URL = "https://apis.garmin.com/wellness-api/rest/user/registration";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -34,21 +34,8 @@ Deno.serve(async (req) => {
     const user = userData?.user;
     if (userErr || !user) return json({ error: "not_authenticated" }, 401);
 
-    const { data: conn } = await admin.from("garmin_connections")
-      .select("access_token").eq("user_id", user.id).maybeSingle();
-
     // Garmin 쪽 등록 해지 (실패해도 우리 쪽 연결은 해제한다)
-    if (conn?.access_token) {
-      try {
-        const res = await fetch(REGISTRATION_URL, {
-          method: "DELETE",
-          headers: { Authorization: `Bearer ${conn.access_token}` },
-        });
-        if (!res.ok && res.status !== 404) console.error("garmin deregister status:", res.status);
-      } catch (e) {
-        console.error("garmin deregister failed:", e instanceof Error ? e.message : String(e));
-      }
-    }
+    await deregisterGarminRemote(admin, user.id);
 
     const { error: delErr } = await admin.from("garmin_connections").delete().eq("user_id", user.id);
     if (delErr) {

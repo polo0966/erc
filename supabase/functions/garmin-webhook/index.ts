@@ -4,7 +4,12 @@
 // · external_id = "garmin:<activityId>" 로 멱등 upsert(같은 활동이 여러 번 와도 1건).
 // · Garmin 규정상 항상 HTTP 200을 빠르게 반환한다(실패 시 재시도 스톰 방지).
 // verify_jwt = false 로 배포(config.toml) — Garmin은 Supabase JWT를 보내지 않는다.
+//
+// 2026-12-25 추가
+//  · 활동이 도착하면 해당 사용자의 가민 토큰 만료를 점검해 임박 시 자동 갱신(_shared/garmin-token.ts)
+//  · 신규 러닝이 실제로 새로 반영되면 send-push 로 garmin_sync 웹 푸시 발송(베스트 에포트)
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { refreshGarminConnection } from "../_shared/garmin-token.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -68,6 +73,41 @@ function toRunRow(a: AnyObj, userId: string) {
   };
 }
 
+/** 신규 러닝 반영 푸시 발송 (send-push 호출, 베스트 에포트 — 실패해도 웹훅 응답에 영향 없음) */
+async function notifyGarminSynced(
+  supabaseUrl: string,
+  serviceKey: string,
+  userId: string,
+  runs: Array<{ distance_km: number }>,
+) {
+  try {
+    const km = Math.round(runs.reduce((s, r) => s + Number(r.distance_km || 0), 0) * 100) / 100;
+    const body = runs.length > 1
+      ? `${runs.length}건(${km}km) 러닝이 랭킹에 반영됐어요.`
+      : `${km}km 러닝이 랭킹에 반영됐어요.`;
+    const res = await fetch(`${supabaseUrl}/functions/v1/send-push`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${serviceKey}`,
+        "apikey": serviceKey,
+      },
+      body: JSON.stringify({
+        user_id: userId,
+        category: "garmin_sync",
+        title: "가민 러닝 반영",
+        body,
+        url: "./index.html",
+        tag: "garmin_sync",
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.error("garmin-webhook send-push status:", res.status);
+  } catch (e) {
+    console.error("garmin-webhook send-push failed:", e instanceof Error ? e.message : String(e));
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method === "GET") return ok({ ok: true, service: "garmin-webhook" });
@@ -111,25 +151,68 @@ Deno.serve(async (req) => {
     }
 
     // 3) 러닝만 추려 멱등 upsert
-    const rows = [];
+    const rows: Array<{ user_id: string; distance_km: number; external_id: string }> = [];
     const matchedGids = new Set<string>();
     for (const a of items) {
       const gid = String(a.userId ?? "");
       const userId = map.get(gid);
       if (!userId) continue;
+      matchedGids.add(gid);
       const row = toRunRow(a, userId);
-      if (row) { rows.push(row); matchedGids.add(gid); }
+      if (row) rows.push(row as { user_id: string; distance_km: number; external_id: string });
     }
 
+    // 3-1) 이미 있던 external_id 를 먼저 확인 → "신규 반영"만 푸시 알림 대상
+    let newRows: typeof rows = [];
     if (rows.length) {
+      const ids = rows.map((r) => r.external_id);
+      const { data: existing, error: exErr } = await admin.from("runs")
+        .select("external_id").in("external_id", ids);
+      if (exErr) console.error("garmin-webhook existing runs:", exErr.message);
+      const have = new Set((existing ?? []).map((r: { external_id: string }) => String(r.external_id)));
+      newRows = rows.filter((r) => !have.has(r.external_id));
+
       const { error } = await admin.from("runs").upsert(rows, { onConflict: "external_id" });
-      if (error) console.error("garmin-webhook runs upsert:", error.message);
+      if (error) {
+        console.error("garmin-webhook runs upsert:", error.message);
+        newRows = [];
+      }
     }
     if (matchedGids.size) {
       await admin.from("garmin_connections").update({ last_synced_at: new Date().toISOString() })
         .in("garmin_user_id", [...matchedGids]);
     }
-    console.log(`garmin-webhook: items=${items.length} matched=${map.size} runs=${rows.length}`);
+
+    // 4) 후속 작업(토큰 자동 갱신 점검 + 신규 러닝 푸시) — 응답을 막지 않게 백그라운드로
+    const matchedUserIds = [...new Set([...map.values()])];
+    const followUp = (async () => {
+      for (const userId of matchedUserIds) {
+        try {
+          const r = await refreshGarminConnection(admin, userId);
+          if (r.refreshed) console.log(`garmin-webhook token refreshed user=${userId.slice(0, 8)}…`);
+          else if (r.status === "reconnect_required") console.log(`garmin-webhook reconnect_required user=${userId.slice(0, 8)}…`);
+        } catch (e) {
+          console.error("garmin-webhook token refresh failed:", e instanceof Error ? e.message : String(e));
+        }
+      }
+      const byUser = new Map<string, Array<{ distance_km: number }>>();
+      for (const r of newRows) {
+        const arr = byUser.get(r.user_id) ?? [];
+        arr.push({ distance_km: r.distance_km });
+        byUser.set(r.user_id, arr);
+      }
+      for (const [userId, list] of byUser) {
+        await notifyGarminSynced(SUPABASE_URL, SERVICE_KEY, userId, list);
+      }
+    })();
+
+    // Supabase Edge Runtime 은 응답 후에도 waitUntil 작업을 계속 실행한다.
+    // deno-lint-ignore no-explicit-any
+    const er = (globalThis as any).EdgeRuntime;
+    if (er && typeof er.waitUntil === "function") er.waitUntil(followUp);
+    else await followUp;
+
+    console.log(`garmin-webhook: items=${items.length} matched=${map.size} runs=${rows.length} new=${newRows.length}`);
   } catch (e) {
     console.error("garmin-webhook:", e instanceof Error ? e.message : String(e));
   }

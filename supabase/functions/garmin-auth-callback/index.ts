@@ -113,6 +113,10 @@ Deno.serve(async (req) => {
       scope: typeof tokens.scope === "string" ? tokens.scope : null,
       connected_at: new Date(now).toISOString(),
       last_synced_at: null,
+      // 재연동 시 갱신 상태 초기화 (2026-12-25 추가)
+      status: "active",
+      last_refresh_at: null,
+      last_refresh_error: null,
     }, { onConflict: "user_id" });
     if (upErr) {
       console.error("garmin connection upsert:", upErr.message);

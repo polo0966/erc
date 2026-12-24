@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- HealthKit (Apple 건강 읽기 전용) -->
+	<key>com.apple.developer.healthkit</key>
+	<true/>
+	<key>com.apple.developer.healthkit.access</key>
+	<array/>
+	<!-- APNs 푸시 (Capacitor @capacitor/push-notifications) -->
+	<!-- Debug/TestFlight: development · App Store 배포용 Archive: production -->
+	<key>aps-environment</key>
+	<string>development</string>
+</dict>
+</plist>

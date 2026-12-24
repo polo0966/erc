@@ -13,6 +13,14 @@ verify_jwt = false
 [functions.garmin-disconnect]
 verify_jwt = true
 
-# 웹 푸시 발송 (선택) — VAPID 시크릿 등록 후 사용. 자체 Bearer/시크릿 검사를 함수 안에서 한다.
+# 가민 토큰 상태 점검 · 자동 갱신 (본인 전용)
+[functions.garmin-token-refresh]
+verify_jwt = true
+
+# 회원 탈퇴 (App Store 5.1.1(v) · 본인 JWT 필수)
+[functions.delete-account]
+verify_jwt = true
+
+# 웹 푸시 발송 — VAPID 시크릿 등록 완료. 자체 Bearer/시크릿 검사를 함수 안에서 한다.
 [functions.send-push]
 verify_jwt = false

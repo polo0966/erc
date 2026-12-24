@@ -540,3 +540,71 @@ create policy "push_subscriptions_own_delete" on public.push_subscriptions
 revoke all on public.push_subscriptions from anon;
 grant select, insert, update, delete on public.push_subscriptions to authenticated;
 grant select, insert, update, delete on public.push_subscriptions to service_role;
+
+-- =====================================================================
+-- 14. 가민 토큰 자동 갱신 상태 + 회원 탈퇴 권한 + 네이티브 푸시 토큰 (2026-12-25 추가)
+--    ※ 상세 마이그레이션: supabase/migrations/2026-12-25_token_refresh_account_deletion.sql
+-- =====================================================================
+alter table public.garmin_connections
+  add column if not exists status text not null default 'active',
+  add column if not exists last_refresh_at timestamptz,
+  add column if not exists last_refresh_error text;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint
+    where conname = 'garmin_connections_status_check'
+      and conrelid = 'public.garmin_connections'::regclass
+  ) then
+    alter table public.garmin_connections
+      add constraint garmin_connections_status_check
+      check (status in ('active', 'reconnect_required'));
+  end if;
+end
+$$;
+
+create or replace view public.garmin_connection_status as
+select user_id, connected_at, last_synced_at, status, expires_at, refresh_token_expires_at, last_refresh_at
+from public.garmin_connections
+where user_id = auth.uid();
+revoke all on public.garmin_connection_status from anon, authenticated;
+grant select on public.garmin_connection_status to authenticated, service_role;
+
+-- delete-account(service_role) 삭제 권한
+grant select, insert, update, delete on public.runs to service_role;
+grant select, update, delete on public.profiles to service_role;
+grant select, delete on public.regular_run_rsvps, public.race_interests, public.gears to service_role;
+grant select, delete on public.support_tickets to service_role;
+
+create table if not exists public.native_push_tokens (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  platform text not null check (platform in ('ios', 'android')),
+  token text not null unique,
+  device_info jsonb not null default '{}'::jsonb,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_native_push_tokens_user on public.native_push_tokens (user_id);
+drop trigger if exists native_push_tokens_touch_updated_at on public.native_push_tokens;
+create trigger native_push_tokens_touch_updated_at
+  before update on public.native_push_tokens
+  for each row execute function public.touch_updated_at();
+alter table public.native_push_tokens enable row level security;
+drop policy if exists "native_push_tokens_own_select" on public.native_push_tokens;
+create policy "native_push_tokens_own_select" on public.native_push_tokens
+  for select to authenticated using (user_id = auth.uid());
+drop policy if exists "native_push_tokens_own_insert" on public.native_push_tokens;
+create policy "native_push_tokens_own_insert" on public.native_push_tokens
+  for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists "native_push_tokens_own_update" on public.native_push_tokens;
+create policy "native_push_tokens_own_update" on public.native_push_tokens
+  for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists "native_push_tokens_own_delete" on public.native_push_tokens;
+create policy "native_push_tokens_own_delete" on public.native_push_tokens
+  for delete to authenticated using (user_id = auth.uid());
+revoke all on public.native_push_tokens from anon;
+grant select, insert, update, delete on public.native_push_tokens to authenticated;
+grant select, insert, update, delete on public.native_push_tokens to service_role;

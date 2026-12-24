@@ -393,6 +393,10 @@ body.logged-out .hero, body.logged-out main.wrap, body.logged-out .bottom-nav {
   font-size: 15px; font-weight: 800; font-family: inherit; cursor: pointer; margin-top: 12px;
 }
 .primary-btn:active { transform: scale(0.98); }
+.danger-btn { background: var(--closed); color: #fff; }
+.danger-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.delete-account-list { margin: 10px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.9; }
+.text-btn { width: 100%; min-height: 44px; border: none; background: none; color: var(--muted); font-weight: 700; font-family: inherit; font-size: 13px; cursor: pointer; margin-top: 4px; }
 
 /* VDOT zone table */
 .zone-list { display: grid; gap: 8px; margin-top: 12px; }
@@ -1388,7 +1392,7 @@ body.logged-out .auth-gate { display: flex; }
     </div>
     <div class="sheet-sec">운동 자동 연동</div>
     <div class="sheet-group">
-      <div class="sheet-row"><span class="l">Apple 건강 (HealthKit)</span><span class="r ok">앱 연동 예정</span></div>
+      <div class="sheet-row" id="apple-health-row" style="cursor:pointer;"><span class="l">Apple 건강 (HealthKit)<br><span style="font-size:11px;color:var(--muted);font-weight:500;">iPhone 앱에서 러닝 기록 불러오기</span></span><span class="r ok" id="apple-health-status">앱 연동 예정</span></div>
       <div class="sheet-row"><span class="l">Health Connect (삼성헬스)</span><span class="r ok">앱 연동 예정</span></div>
       <div class="sheet-row" id="garmin-row" style="cursor:pointer;"><span class="l">Garmin Connect™<br><span style="font-size:11px;color:var(--muted);font-weight:500;">가민 러닝 자동 불러오기 · 연결/해제</span></span><span class="r ok" id="garmin-status">로그인 후 연동</span></div>
       <div class="sheet-row"><span class="l">Polar AccessLink</span><span class="r ok">키 발급 완료</span></div>
@@ -1423,6 +1427,7 @@ body.logged-out .auth-gate { display: flex; }
     <div class="sheet-group">
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l" id="auth-row-label">카카오 로그인</span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l">로그아웃</span><span class="r" id="logout-row-status">›</span></div>
+      <div class="sheet-row" id="delete-account-row" style="cursor:pointer;"><span class="l" style="color:var(--closed);">회원 탈퇴<br><span style="font-size:11px;color:var(--muted);font-weight:500;">계정과 모든 기록·연동을 영구 삭제</span></span><span class="r" style="color:var(--closed);">›</span></div>
     </div>
     <div class="settings-ver">ERC 에코러닝크루 · v2026.12.25<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
     <button id="open-signup-btn" type="button" style="display:none;">가입 · 로그인 화면 미리보기</button>
@@ -1523,7 +1528,7 @@ body.logged-out .auth-gate { display: flex; }
     </div>
     <div class="sheet-group">
       <div class="sheet-row" id="notif-master-row" style="cursor:pointer;">
-        <span class="l">푸시 알림 받기<br><span class="row-sub">전체 켜기/끄기 · 브라우저 알림 권한</span></span>
+        <span class="l">푸시 알림 받기<br><span class="row-sub">전체 켜기/끄기 · 알림 권한</span></span>
         <span id="notif-master-switch" class="pill-switch" role="switch" aria-checked="false" aria-label="푸시 알림 받기"></span>
       </div>
     </div>
@@ -1547,7 +1552,34 @@ body.logged-out .auth-gate { display: flex; }
         <span class="pill-switch" id="notif-sw-inquiry_replies" role="switch" aria-checked="true" aria-label="문의 답변 알림"></span>
       </div>
     </div>
-    <div class="notif-note">끈 알림은 발송되지 않아요. 알림 설정은 계정에 저장돼요.<br>실제 푸시 발송은 서버 발송 키(VAPID) 등록 후 시작됩니다.</div>
+    <div class="notif-note">끈 알림은 발송되지 않아요. 알림 설정은 계정에 저장돼요.<br>iPhone은 홈 화면에 추가한 앱(또는 ERC 앱)에서만 푸시 알림을 받을 수 있어요.</div>
+  </div>
+</div>
+
+<!-- 회원 탈퇴 확인 Sheet -->
+<div id="delete-account-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="회원 탈퇴 확인">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 style="color:var(--closed);">회원 탈퇴</h2>
+      <button id="delete-account-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-group" style="padding:14px;display:block;">
+      <div style="font-size:13px;line-height:1.6;">탈퇴하면 아래 항목이 <b>영구 삭제</b>되며 되돌릴 수 없어요.</div>
+      <ul class="delete-account-list">
+        <li>러닝 기록 · 랭킹 · 대회·정기런 참석 정보</li>
+        <li>가민 커넥트 연동 및 저장된 인증 정보</li>
+        <li>알림 설정 · 푸시 구독 · 앱 알림 토큰</li>
+        <li>문의 · 버그 제보 내역</li>
+        <li>프로필과 로그인 계정</li>
+      </ul>
+    </div>
+    <div class="field">
+      <label for="delete-account-confirm-input">확인을 위해 <b>탈퇴</b>를 입력해 주세요</label>
+      <input id="delete-account-confirm-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="탈퇴">
+    </div>
+    <div id="delete-account-msg" class="notice" style="display:none;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--closed-soft);color:var(--closed);text-align:left;"></div>
+    <button id="delete-account-confirm-btn" class="primary-btn danger-btn" type="button" disabled>영구 탈퇴하기</button>
+    <button id="delete-account-cancel-btn" class="text-btn" type="button">취소</button>
   </div>
 </div>
 
@@ -3418,6 +3450,7 @@ function renderAuthUI() {
   if (dateEl && !dateEl.value) dateEl.value = localDateStr(new Date());
   renderLiveCard();
   renderGarminRow();
+  renderAppleHealthRow();
   syncAuthGate();
 }
 
@@ -3599,7 +3632,7 @@ function handleAuthRedirectMessage() {
 // =====================================================================
 // Garmin Connect 자동 연동 (OAuth 2.0 + PKCE · Supabase Edge Functions)
 // =====================================================================
-const garminState = { connected: false, connectedAt: null, lastSyncedAt: null, busy: false };
+const garminState = { connected: false, connectedAt: null, lastSyncedAt: null, busy: false, status: "active", reconnectRequired: false, warned: false };
 let toastTimer = null;
 function showToast(message, ms = 3800) {
   const el = document.getElementById("erc-toast");
@@ -3626,35 +3659,62 @@ function renderGarminRow() {
   if (statusEl) {
     statusEl.classList.remove("ok", "wait");
     if (!loggedIn) { statusEl.textContent = "로그인 후 연동"; statusEl.classList.add("wait"); }
+    else if (connected && garminState.reconnectRequired) { statusEl.textContent = "재연동 필요 ›"; statusEl.classList.add("wait"); }
     else if (connected) { statusEl.textContent = "연동됨 · 연결 해제"; statusEl.classList.add("ok"); }
     else { statusEl.textContent = garminState.busy ? "연결 중..." : "연결하기 ›"; statusEl.classList.add("ok"); }
   }
   if (rankText) {
     if (!loggedIn) rankText.textContent = "⌚ 가민 커넥트 자동 연동하기 ›";
+    else if (connected && garminState.reconnectRequired) rankText.textContent = "⌚ 가민 커넥트 재연동이 필요해요 ›";
     else if (connected) rankText.textContent = "⌚ 가민 커넥트 연동됨 · 러닝 기록 자동 반영 중";
     else rankText.textContent = garminState.busy ? "⌚ 가민 승인 화면으로 이동 중..." : "⌚ 가민 커넥트 자동 연동하기 ›";
   }
   const cta = document.getElementById("garmin-cta-wrap");
-  if (cta) cta.style.display = connected ? "none" : "";
+  if (cta) cta.style.display = (connected && !garminState.reconnectRequired) ? "none" : "";
+}
+
+// 가민 토큰 만료 점검 · 임박 시 자동 갱신 (응답에는 토큰 값이 없음)
+async function requestGarminTokenRefresh() {
+  try {
+    const jwt = await getAccessToken();
+    if (!jwt) return null;
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/garmin-token-refresh`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${jwt}`, "apikey": SUPABASE_PUBLISHABLE_KEY },
+      body: "{}"
+    });
+    if (!res.ok) return null;
+    return await res.json().catch(() => null);
+  } catch (e) { return null; }
 }
 
 async function loadGarminStatus() {
   if (!sb || !authState.user) {
     garminState.connected = false; garminState.connectedAt = null; garminState.lastSyncedAt = null;
+    garminState.status = "active"; garminState.reconnectRequired = false; garminState.warned = false;
     renderGarminRow(); return;
   }
+  // 만료 임박 시 서버에서 자동 갱신(rename: 요청자 본인 JWT만 사용, 응답에 토큰 없음)
+  await requestGarminTokenRefresh();
   let connected = !!(authState.profile && authState.profile.garmin_connected);
   garminState.connectedAt = null; garminState.lastSyncedAt = null;
+  garminState.status = "active";
   try {
     const { data, error } = await sb.from("garmin_connection_status")
-      .select("user_id,connected_at,last_synced_at").maybeSingle();
+      .select("user_id,connected_at,last_synced_at,status,expires_at").maybeSingle();
     if (!error && data) {
       connected = true;
       garminState.connectedAt = data.connected_at || null;
       garminState.lastSyncedAt = data.last_synced_at || null;
+      garminState.status = data.status || "active";
     }
   } catch (e) {}
   garminState.connected = connected;
+  garminState.reconnectRequired = connected && garminState.status === "reconnect_required";
+  if (garminState.reconnectRequired && !garminState.warned) {
+    garminState.warned = true;
+    showToast("가민 커넥트 인증이 만료됐어요. 다시 연동해 주세요.", 5000);
+  }
   renderGarminRow();
 }
 
@@ -3703,6 +3763,7 @@ async function disconnectGarmin() {
     });
     if (!res.ok) throw new Error("disconnect " + res.status);
     garminState.connected = false; garminState.connectedAt = null; garminState.lastSyncedAt = null;
+    garminState.status = "active"; garminState.reconnectRequired = false;
     if (authState.profile) authState.profile.garmin_connected = false;
     showToast("가민 커넥트 연동을 해제했어요.");
   } catch (e) {
@@ -3714,7 +3775,7 @@ async function disconnectGarmin() {
 function onGarminRowClick() {
   if (!authState.user || !sb) { openLoginSheet(); return; }
   if (garminState.busy) return;
-  if (garminState.connected) {
+  if (garminState.connected && !garminState.reconnectRequired) {
     if (window.confirm("가민 커넥트 연동을 해제할까요?\n이미 올라온 러닝 기록은 그대로 남아요.")) disconnectGarmin();
   } else {
     startGarminConnect();
@@ -3838,8 +3899,21 @@ async function initSupabase() {
 // =====================================================================
 const ERC_APP_VERSION = "2026.12.25";
 const ERC_SUPPORT_EMAIL = "polo0966@naver.com";
-// 웹 푸시 VAPID 공개키: 발급 후 이 문자열에 입력하면 브라우저 푸시 구독 등록이 활성화된다. (빈 값이면 설정 저장만)
-const ERC_VAPID_PUBLIC_KEY = "";
+// 웹 푸시 VAPID 공개키 (2026-12-25 발급 · Supabase Edge Function Secrets의 VAPID_PUBLIC_KEY와 같은 값)
+const ERC_VAPID_PUBLIC_KEY = "BEsomETCC2yN4tHbEHGuz2lIxLJrYXJIlytoymkH3n53JVglAKWQ-IyIFOjvAXbahP-12-hSe7YxTOUZh2QU5_g";
+
+// ---------- Capacitor 네이티브 앱(iOS/Android) 감지 훅 ----------
+// iOS 앱으로 열렸을 때만 HealthKit·네이티브 푸시 브리지를 사용하고, 웹에서는 기존 안내를 유지한다.
+const ERC_IS_NATIVE = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+function capPlugin(name) {
+  try {
+    const cap = window.Capacitor;
+    if (cap && cap.Plugins && cap.Plugins[name]) return cap.Plugins[name];
+  } catch (e) {}
+  return null;
+}
+const nativePushState = { granted: false, token: "", registered: false };
+function nativePushPlugin() { return ERC_IS_NATIVE ? capPlugin("PushNotifications") : null; }
 
 // ---------- 알림 설정 상태 ----------
 const NOTIF_KEYS = ["garmin_sync", "regular_run_reminders", "crew_social", "inquiry_replies"];
@@ -3854,6 +3928,7 @@ const notifState = { prefs: Object.assign({}, NOTIF_DEFAULTS), loaded: false, sa
 
 function notifPermission() {
   try {
+    if (ERC_IS_NATIVE && nativePushPlugin()) return nativePushState.granted ? "granted" : "default";
     if (typeof Notification === "undefined") return "unsupported";
     return Notification.permission;
   } catch (e) { return "unsupported"; }
@@ -3931,10 +4006,12 @@ function renderNotifUI() {
       : perm === "denied" ? '<span class="st-warn">차단됨 · 브라우저 사이트 설정에서 허용으로 변경</span>'
       : perm === "unsupported" ? '<span class="st-warn">이 브라우저는 알림을 지원하지 않아요</span>'
       : '<span class="st-warn">아직 허용되지 않음 · 푸시 알림을 켜면 권한을 요청해요</span>';
-    const transport = (ERC_VAPID_PUBLIC_KEY && pushSupported())
+    const transport = ERC_IS_NATIVE
+      ? (nativePushPlugin() ? '<span class="st-ok">앱 푸시 알림 사용</span>' : '앱 푸시 플러그인을 찾지 못했어요')
+      : (ERC_VAPID_PUBLIC_KEY && pushSupported())
       ? '<span class="st-ok">웹 푸시 구독 준비됨</span>'
       : '서버 발송 키(VAPID) 등록 후 실제 알림이 전송돼요 (지금은 설정만 저장돼요)';
-    st.innerHTML = '<b>브라우저 알림 권한</b> ' + permText + '<br><b>푸시 발송</b> ' + transport;
+    st.innerHTML = '<b>' + (ERC_IS_NATIVE ? '앱 알림 권한' : '브라우저 알림 권한') + '</b> ' + permText + '<br><b>푸시 발송</b> ' + transport;
   }
 }
 function urlBase64ToUint8Array(base64String) {
@@ -3990,11 +4067,154 @@ async function removePushSubscription() {
     }
   } catch (e) { console.warn("push unsubscribe", e); }
 }
+async function setupNativePush() {
+  const PN = nativePushPlugin();
+  if (!PN) return;
+  try {
+    const perm = await PN.checkPermissions();
+    nativePushState.granted = !!(perm && perm.receive === "granted");
+    if (typeof PN.addListener === "function") {
+      await PN.addListener("registration", async (tok) => {
+        nativePushState.token = (tok && tok.value) || "";
+        nativePushState.registered = true;
+        if (nativePushState.token && sb && authState.user) {
+          try {
+            const plat = (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform()) === "android" ? "android" : "ios";
+            await sb.from("native_push_tokens").upsert({
+              user_id: authState.user.id,
+              platform: plat,
+              token: nativePushState.token,
+              device_info: collectDeviceInfo(),
+              is_active: true
+            }, { onConflict: "token" });
+          } catch (e) { console.warn("native_push_tokens upsert", e); }
+        }
+      });
+      await PN.addListener("registrationError", (err) => console.warn("native push registration error", err));
+    }
+  } catch (e) { console.warn("native push setup", e); }
+}
+async function ensureNativePushRegistration() {
+  const PN = nativePushPlugin();
+  if (!PN) return { ok: false, reason: "unsupported" };
+  try {
+    let perm = await PN.checkPermissions();
+    if (!perm || perm.receive !== "granted") perm = await PN.requestPermissions();
+    if (!perm || perm.receive !== "granted") return { ok: false, reason: "denied" };
+    nativePushState.granted = true;
+    await PN.register();
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, reason: "error", message: e && e.message ? e.message : String(e) };
+  }
+}
+
+// ---------- Apple 건강(HealthKit) 연동 — Capacitor iOS 앱에서만 동작 ----------
+// iOS 앱에서는 mobile/src/healthkit-bridge.js(Swift ERCHealthKitPlugin)를 호출해
+// 러닝 거리·시간·심박·칼로리·경로를 읽어 runs(source='apple_health')로 동기화한다.
+// 웹 브라우저에서는 기존 "앱 연동 예정" 안내를 유지한다.
+const healthKitState = { connected: false, busy: false, syncing: false, lastSyncAt: null };
+try {
+  healthKitState.connected = localStorage.getItem("erc_healthkit_connected") === "1";
+  healthKitState.lastSyncAt = localStorage.getItem("erc_healthkit_last_sync") || null;
+} catch (e) {}
+function healthKitPlugin() {
+  if (!ERC_IS_NATIVE) return null;
+  if (window.ERCHealthKit) return window.ERCHealthKit;
+  return capPlugin("ERCHealthKit");
+}
+function renderAppleHealthRow() {
+  const el = document.getElementById("apple-health-status");
+  if (!el) return;
+  el.classList.remove("ok", "wait");
+  if (!ERC_IS_NATIVE) { el.textContent = "앱 연동 예정"; el.classList.add("ok"); return; }
+  if (!healthKitPlugin()) { el.textContent = "앱에서 사용 가능"; el.classList.add("wait"); return; }
+  if (healthKitState.syncing) { el.textContent = "동기화 중..."; el.classList.add("ok"); }
+  else if (healthKitState.connected) { el.textContent = "연동됨 · 동기화 ›"; el.classList.add("ok"); }
+  else { el.textContent = healthKitState.busy ? "권한 요청 중..." : "연동하기 ›"; el.classList.add("ok"); }
+}
+async function onAppleHealthRowClick() {
+  if (!ERC_IS_NATIVE) {
+    showToast("Apple 건강 연동은 iPhone 앱에서 사용할 수 있어요. (앱 출시 준비 중)", 4200);
+    return;
+  }
+  const hk = healthKitPlugin();
+  if (!hk) { showToast("이 기기에서는 Apple 건강 연동을 사용할 수 없어요.", 4000); return; }
+  if (!authState.user) { openLoginSheet(); return; }
+  if (healthKitState.busy || healthKitState.syncing) return;
+  healthKitState.busy = true; renderAppleHealthRow();
+  try {
+    await hk.requestAuthorization();
+    healthKitState.connected = true;
+    try { localStorage.setItem("erc_healthkit_connected", "1"); } catch (e) {}
+    await syncHealthKitWorkouts();
+  } catch (e) {
+    showToast("Apple 건강 연동에 실패했어요: " + (e && e.message ? e.message : String(e)), 5000);
+  }
+  healthKitState.busy = false; renderAppleHealthRow();
+}
+async function syncHealthKitWorkouts() {
+  const hk = healthKitPlugin();
+  if (!hk || !sb || !authState.user) return;
+  healthKitState.syncing = true; renderAppleHealthRow();
+  try {
+    const since = healthKitState.lastSyncAt || new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString();
+    const res = await hk.syncRunningWorkouts({ since, limit: 100 });
+    const workouts = Array.isArray(res) ? res : (res && Array.isArray(res.workouts) ? res.workouts : []);
+    const rows = [];
+    for (const w of workouts) {
+      const km = Number(w.distanceKm != null ? w.distanceKm : (Number(w.distanceMeters || 0) / 1000));
+      const sec = Number(w.durationSec != null ? w.durationSec : (w.duration || 0));
+      const uuid = w.uuid || w.id || w.workoutId || "";
+      if (!(km > 0) || !(sec > 0) || !uuid) continue;
+      const dateStr = String(w.startDate || "").slice(0, 10) || localDateStr(new Date());
+      const hr = Math.round(Number(w.averageHeartRate || w.avgHeartRate || 0));
+      rows.push({
+        user_id: authState.user.id,
+        run_date: dateStr,
+        distance_km: Math.round(km * 100) / 100,
+        duration_sec: Math.round(sec),
+        source: "apple_health",
+        external_id: "apple_health:" + uuid,
+        notes: [w.title || w.workoutName || "Apple 건강 러닝", hr > 0 ? `평균 심박 ${hr}bpm` : ""].filter(Boolean).join(" · ").slice(0, 300)
+      });
+    }
+    if (rows.length) {
+      const { error } = await sb.from("runs").upsert(rows, { onConflict: "external_id", ignoreDuplicates: true });
+      if (error) throw error;
+    }
+    healthKitState.lastSyncAt = new Date().toISOString();
+    try { localStorage.setItem("erc_healthkit_last_sync", healthKitState.lastSyncAt); } catch (e) {}
+    await refreshAllLiveData();
+    renderAuthUI(); renderRank(); renderRun();
+    showToast(rows.length ? `Apple 건강에서 러닝 ${rows.length}건을 동기화했어요.` : "새로 동기화할 러닝이 없어요.", 4200);
+  } catch (e) {
+    showToast("Apple 건강 동기화에 실패했어요: " + (e && e.message ? e.message : String(e)), 5000);
+  }
+  healthKitState.syncing = false; renderAppleHealthRow();
+}
+
 async function toggleNotifMaster() {
   if (notifState.saving) return;
   const perm = notifPermission();
   const next = !notifState.prefs.push_enabled;
   if (next) {
+    // Capacitor 네이티브 앱: @capacitor/push-notifications 로 APNs/FCM 토큰 등록
+    if (ERC_IS_NATIVE && nativePushPlugin()) {
+      notifState.saving = true; renderNotifUI();
+      const np = await ensureNativePushRegistration();
+      if (!np.ok) {
+        notifState.saving = false; renderNotifUI();
+        showToast(np.reason === "denied" ? "알림 권한이 허용되지 않았어요. 설정은 꺼진 상태로 둘게요." : "앱 푸시 등록에 실패했어요. 잠시 후 다시 시도해 주세요.", 4500);
+        return;
+      }
+      notifState.prefs.push_enabled = true;
+      const saved = await saveNotificationPrefs();
+      notifState.saving = false; renderNotifUI();
+      if (!saved.ok) showToast("알림 설정 저장에 문제가 있어요. 이 기기에만 저장했어요.", 4500);
+      else showToast("푸시 알림을 켰어요. 알림 종류도 골라 보세요.");
+      return;
+    }
     if (perm === "unsupported") {
       showToast("이 브라우저는 알림을 지원하지 않아요. 홈 화면에 추가한 앱에서는 지원될 수 있어요.", 4200);
       return;
@@ -4048,7 +4268,7 @@ const DOC_PAGES = {
   location: { title: "위치정보 이용약관", href: "location-terms.html" }
 };
 function closeExtraSheets() {
-  ["notif-sheet", "doc-sheet", "support-sheet"].forEach(id => {
+  ["notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove("open");
   });
@@ -4190,6 +4410,74 @@ async function submitSupportTicket() {
   }
 }
 
+// ---------- 회원 탈퇴 (App Store 5.1.1(v) · delete-account Edge Function) ----------
+const deleteAccountState = { busy: false };
+function updateDeleteAccountButton() {
+  const input = document.getElementById("delete-account-confirm-input");
+  const btn = document.getElementById("delete-account-confirm-btn");
+  if (!btn) return;
+  const ok = !!(input && input.value.trim() === "탈퇴") && !deleteAccountState.busy;
+  btn.disabled = !ok;
+  btn.textContent = deleteAccountState.busy ? "탈퇴 처리 중..." : "영구 탈퇴하기";
+}
+function openDeleteAccountSheet() {
+  if (!authState.user) { openLoginSheet(); return; }
+  const prof = document.getElementById("profile-sheet");
+  if (prof) prof.classList.remove("open");
+  const input = document.getElementById("delete-account-confirm-input");
+  const msg = document.getElementById("delete-account-msg");
+  if (input) input.value = "";
+  if (msg) { msg.style.display = "none"; msg.textContent = ""; }
+  deleteAccountState.busy = false;
+  updateDeleteAccountButton();
+  const sheet = document.getElementById("delete-account-sheet");
+  if (sheet) sheet.classList.add("open");
+}
+function closeDeleteAccountSheet() {
+  if (deleteAccountState.busy) return;
+  const sheet = document.getElementById("delete-account-sheet");
+  if (sheet) sheet.classList.remove("open");
+}
+async function confirmDeleteAccount() {
+  const input = document.getElementById("delete-account-confirm-input");
+  const msg = document.getElementById("delete-account-msg");
+  const showErr = (t) => { if (!msg) return; msg.style.display = "block"; msg.textContent = t; };
+  if (!input || input.value.trim() !== "탈퇴") { showErr("확인을 위해 '탈퇴'를 정확히 입력해 주세요."); return; }
+  if (deleteAccountState.busy || !authState.user) return;
+  deleteAccountState.busy = true; updateDeleteAccountButton();
+  if (msg) { msg.style.display = "none"; msg.textContent = ""; }
+  try {
+    const jwt = await getAccessToken();
+    if (!jwt) throw new Error("로그인 세션이 만료됐어요. 다시 로그인 후 시도해 주세요.");
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/delete-account`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${jwt}`, "apikey": SUPABASE_PUBLISHABLE_KEY },
+      body: "{}"
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data || data.deleted !== true) throw new Error((data && data.error) || ("delete_account_failed_" + res.status));
+
+    // 성공: 로컬 저장소·세션·URL(?code=) 정리 후 엄격한 로그인 게이트로 복귀
+    try {
+      ["erc_notif_prefs_v1", "erc_healthkit_connected", "erc_healthkit_last_sync"].forEach(k => localStorage.removeItem(k));
+    } catch (e) {}
+    deleteAccountState.busy = false;
+    const sheet = document.getElementById("delete-account-sheet");
+    if (sheet) sheet.classList.remove("open");
+    await signOutNow();
+    clearSupabaseAuthStorage();
+    cleanAuthUrl();
+    showToast("회원 탈퇴가 완료됐어요", 4200);
+    updateDeleteAccountButton();
+    return;
+  } catch (e) {
+    deleteAccountState.busy = false;
+    updateDeleteAccountButton();
+    const m = e && e.message ? e.message : String(e);
+    showErr("탈퇴 처리에 실패했어요: " + m);
+  }
+}
+
 (function bindHelpAndPushControls() {
   const on = (id, fn) => { const x = document.getElementById(id); if (x) x.addEventListener("click", fn); };
   on("gate-apple-btn", signInWithApple);
@@ -4210,6 +4498,13 @@ async function submitSupportTicket() {
   document.querySelectorAll("[data-notif]").forEach(row => {
     row.addEventListener("click", () => toggleNotifKey(row.dataset.notif));
   });
+  on("apple-health-row", onAppleHealthRowClick);
+  on("delete-account-row", openDeleteAccountSheet);
+  on("delete-account-close", closeDeleteAccountSheet);
+  on("delete-account-cancel-btn", closeDeleteAccountSheet);
+  on("delete-account-confirm-btn", confirmDeleteAccount);
+  const daccInput = document.getElementById("delete-account-confirm-input");
+  if (daccInput) daccInput.addEventListener("input", updateDeleteAccountButton);
   on("guide-row", () => openDocSheet("guide"));
   on("privacy-row", () => openDocSheet("privacy"));
   on("location-row", () => openDocSheet("location"));
@@ -4224,10 +4519,10 @@ async function submitSupportTicket() {
       document.querySelectorAll("[data-support-kind]").forEach(b => b.classList.toggle("active", b === btn));
     });
   });
-  ["notif-sheet", "doc-sheet", "support-sheet"].forEach(id => {
+  ["notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.addEventListener("click", e => {
-      if (e.target === el) { if (id === "doc-sheet") closeDocSheet(); else el.classList.remove("open"); }
+      if (e.target === el) { if (id === "doc-sheet") closeDocSheet(); else if (id === "delete-account-sheet") closeDeleteAccountSheet(); else el.classList.remove("open"); }
     });
   });
 })();
@@ -4256,6 +4551,8 @@ renderRun();
 renderGear();
 renderVDOT();
 resetNotificationState();
+renderAppleHealthRow();
+if (ERC_IS_NATIVE) setupNativePush();
 registerServiceWorker();
 initSupabase();
 

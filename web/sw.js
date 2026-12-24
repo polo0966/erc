@@ -3,7 +3,7 @@
  * - 웹 푸시 수신(push) · 알림 클릭(notificationclick) 처리
  * - 같은 출처 파일은 네트워크 우선(항상 최신) + 오프라인 시 캐시 폴백
  */
-const CACHE_NAME = "erc-shell-v2026-12-25";
+const CACHE_NAME = "erc-shell-v2026-12-25b";
 const APP_SHELL = [
   "./",
   "./index.html",
