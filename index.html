@@ -2928,7 +2928,11 @@ async function signInWithKakao() {
   try {
     const { error } = await sb.auth.signInWithOAuth({
       provider: "kakao",
-      options: { redirectTo: window.location.origin + window.location.pathname }
+      options: {
+        redirectTo: window.location.origin + window.location.pathname,
+        // ※ Kakao 앱(1709909)이 개인 개발자 앱이라 account_email 동의항목 권한이 없음 → 닉네임·프로필사진만 요청
+        scopes: "profile_nickname profile_image"
+      }
     });
     if (error) showLoginMsg("카카오 로그인을 시작하지 못했어요: " + error.message);
   } catch (e) {
