@@ -1,59 +1,3449 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ERC — EcoDelta Running Crew</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ERC 에코러닝크루</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
-  :root { --bg: #0F1419; --card: #171E26; --text: #F4F7FA; --muted: #96A4B3; --accent: #C4FF3E; --accent-ink: #0F1419; --border: rgba(255,255,255,0.10); }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px 64px; }
-  .badge { display: inline-block; background: rgba(196,255,62,0.14); color: var(--accent); border: 1px solid rgba(196,255,62,0.35); padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
-  h1 { font-size: 38px; line-height: 1.2; margin: 16px 0 12px; letter-spacing: -0.02em; }
-  p.lead { font-size: 17px; color: var(--muted); margin: 0 0 32px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 24px 0 36px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-  .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--accent); }
-  .card p { margin: 0; font-size: 14px; color: var(--muted); }
-  .cta { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 800; padding: 12px 20px; border-radius: 12px; margin-right: 10px; font-size: 14px; }
-  .cta.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
-  footer a { color: var(--accent); text-decoration: none; }
+/*
+  Three possibilities considered:
+  1. Night running track scoreboard — deep asphalt (#0F1419), volt-lime (#C4FF3E), track-coral (#FF5E3A), Barlow Condensed numerals.
+  2. Race bib card — cream paper with safety-pin corners and red stencil numbers.
+  3. Minimal white checklist app.
+  Chosen: #1 Night Eco-Delta Riverfront Track Scoreboard (fits ERC's Wed 20:00 night group run and runners checking pace, D-day, and registration status at a glance).
+  Light mode mirrors morning concrete track (#F3F5F2) with crisp dark ink (#10171D) and bold emerald-lime (#166534 / #22C55E).
+*/
+:root {
+  --bg: #0E0F12;
+  --surface: #17191E;
+  --surface-2: #1F2229;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(242, 184, 167, 0.42);
+  --text: #F5F1EA;
+  --muted: #8E949E;
+  --peach: #F2B8A7;
+  --grey: #8E949E;
+  --accent: #F2B8A7;
+  --accent-ink: #121212;
+  --accent-soft: rgba(242, 184, 167, 0.14);
+  --open: #6EE7B7;
+  --open-soft: rgba(110, 231, 183, 0.14);
+  --soon: #93C5FD;
+  --soon-soft: rgba(147, 197, 253, 0.14);
+  --closed: #FDA4AF;
+  --closed-soft: rgba(253, 164, 175, 0.13);
+  --tentative: #FCD34D;
+  --tentative-soft: rgba(252, 211, 77, 0.14);
+  --nav-bg: rgba(23, 25, 30, 0.92);
+  --shadow: none;
+  --orb-1: transparent;
+  --orb-2: transparent;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F5F1EA;
+    --surface: #FFFFFF;
+    --surface-2: #EFEAE1;
+    --border: rgba(18, 18, 18, 0.07);
+    --border-strong: rgba(18, 18, 18, 0.22);
+    --text: #121212;
+    --muted: #6E737A;
+    --peach: #DF947D;
+    --grey: #8A9099;
+    --accent: #121212;
+    --accent-ink: #F5F1EA;
+    --accent-soft: rgba(242, 184, 167, 0.30);
+    --open: #047857;
+    --open-soft: rgba(4, 120, 87, 0.10);
+    --soon: #1D4ED8;
+    --soon-soft: rgba(29, 78, 216, 0.09);
+    --closed: #BE123C;
+    --closed-soft: rgba(190, 18, 60, 0.09);
+    --tentative: #B45309;
+    --tentative-soft: rgba(180, 83, 9, 0.10);
+    --nav-bg: rgba(255, 255, 255, 0.94);
+    --shadow: none;
+    --orb-1: transparent;
+    --orb-2: transparent;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg: #F5F1EA;
+  --surface: #FFFFFF;
+  --surface-2: #EFEAE1;
+  --border: rgba(18, 18, 18, 0.07);
+  --border-strong: rgba(18, 18, 18, 0.22);
+  --text: #121212;
+  --muted: #6E737A;
+  --peach: #DF947D;
+  --grey: #8A9099;
+  --accent: #121212;
+  --accent-ink: #F5F1EA;
+  --accent-soft: rgba(242, 184, 167, 0.30);
+  --open: #047857;
+  --open-soft: rgba(4, 120, 87, 0.10);
+  --soon: #1D4ED8;
+  --soon-soft: rgba(29, 78, 216, 0.09);
+  --closed: #BE123C;
+  --closed-soft: rgba(190, 18, 60, 0.09);
+  --tentative: #B45309;
+  --tentative-soft: rgba(180, 83, 9, 0.10);
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --shadow: none;
+  --orb-1: transparent;
+  --orb-2: transparent;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -0.01em; }
+body {
+  min-height: 100vh;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  background: var(--bg);
+}
+}
+
+.num { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+/* Hero header */
+.hero {
+  position: relative;
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(153,159,166,0.10), rgba(242,184,167,0.14));
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+}
+.hero-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark {
+  width: auto; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; background: transparent; border: none; box-shadow: none; padding: 0;
+}
+.brand-mark img { height: 100%; width: auto; object-fit: contain; display: block; }
+.erc-logo-cutout { object-fit: contain; display: block; background: transparent; border: none; border-radius: 0; }
+.logo-for-light { display: none !important; }
+.logo-for-dark { display: block !important; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .logo-for-light { display: block !important; }
+  :root:not([data-theme="dark"]) .logo-for-dark { display: none !important; }
+}
+:root[data-theme="light"] .logo-for-light { display: block !important; }
+:root[data-theme="light"] .logo-for-dark { display: none !important; }
+.brand h1 { margin: 0; font-family: Pretendard, sans-serif; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+.brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.hero-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.theme-btn {
+  width: 38px; height: 38px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); font-size: 16px; cursor: pointer;
+  display: grid; place-items: center;
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.crew-badge {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; padding: 7px 12px;
+  font-size: 13px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.crew-badge span { color: var(--peach); font-family: "Barlow Condensed", sans-serif; font-size: 16px; margin-right: 3px; }
+
+/* Summary strip */
+.kpi-row {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px; margin: 14px 0 12px;
+}
+.kpi {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 12px 10px; text-align: center;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), var(--shadow);
+}
+.kpi .val { font-size: 26px; font-weight: 800; line-height: 1.05; color: var(--text); }
+.kpi.highlight .val { color: var(--accent); }
+.kpi .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+/* Filter strips */
+.filter-scroll {
+  display: flex; gap: 7px; overflow-x: auto; padding: 4px 0 8px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; min-width: 0;
+}
+.filter-scroll::-webkit-scrollbar { display: none; }
+.chip {
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); font-size: 13px; font-weight: 600; font-family: inherit;
+  white-space: nowrap; cursor: pointer; flex-shrink: 0;
+  transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+}
+.chip:active { transform: scale(0.96); }
+.chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.sub-filters { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+.sub-chip {
+  min-height: 34px; padding: 0 11px; border-radius: 10px;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--muted); font-size: 12px; font-weight: 600; font-family: inherit; cursor: pointer;
+}
+.sub-chip.active { background: var(--surface-2); color: var(--text); border-color: var(--accent); }
+
+.search-box {
+  width: 100%; min-height: 44px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; font-family: inherit;
+  padding: 0 14px; margin-bottom: 12px; outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+.search-box::placeholder { color: var(--muted); }
+
+/* Month header */
+.month-group { margin-bottom: 18px; }
+.month-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 6px 2px 8px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+}
+.month-head h2 { margin: 0; font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 22px; font-weight: 700; }
+.month-head span { font-size: 12px; color: var(--muted); }
+
+/* Race grid */
+.race-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 720px) {
+  .race-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.race-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 14px;
+  display: flex; flex-direction: column; gap: 10px;
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), var(--shadow);
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+.race-card.joined { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-soft); }
+.race-card.major { background: linear-gradient(155deg, var(--surface), var(--surface-2)); }
+
+.race-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.race-date-box {
+  min-width: 58px; padding: 7px 6px; border-radius: 11px;
+  background: var(--surface-2); text-align: center; flex-shrink: 0;
+}
+.race-date-box .day { font-size: 20px; font-weight: 800; line-height: 1.05; }
+.race-date-box .dow { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.race-main { flex: 1; min-width: 0; }
+.race-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.32; }
+.race-meta { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.badge {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+  border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap;
+}
+.b-open { background: var(--open-soft); color: var(--open); }
+.b-soon { background: var(--soon-soft); color: var(--soon); }
+.b-closed { background: var(--closed-soft); color: var(--closed); }
+.b-tentative { background: var(--tentative-soft); color: var(--tentative); }
+.b-region { background: var(--surface-2); color: var(--muted); }
+.b-major { background: var(--accent-soft); color: var(--accent); }
+
+.race-note {
+  font-size: 12px; color: var(--muted); background: var(--surface-2);
+  border-radius: 10px; padding: 8px 10px; line-height: 1.45;
+}
+.race-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.act-btn {
+  min-height: 44px; border-radius: 11px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text);
+  font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.act-btn:active { transform: scale(0.97); }
+.act-btn.is-joined { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.act-btn.is-star { background: var(--soon-soft); color: var(--soon); border-color: var(--soon); }
+
+/* Section panels */
+.panel { display: none; padding-top: 4px; }
+.panel.active { display: block; }
+
+/* Workout log feed cards (달력 | 목록) */
+.log-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.log-card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+}
+.log-top { display: flex; align-items: center; gap: 8px; }
+.log-pill {
+  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--peach); white-space: nowrap;
+}
+:root[data-theme="light"] .log-pill { color: var(--text); }
+.log-km { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 24px; font-weight: 800; line-height: 1; }
+.log-date { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.log-wave {
+  height: 76px; border-radius: 12px; background: #0E0F14;
+  border: 1px solid rgba(255,255,255,0.06); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.log-wave svg { width: 100%; height: 100%; display: block; }
+.log-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.log-share-btn {
+  border: 1px solid var(--border-strong); background: transparent; color: var(--text);
+  border-radius: 999px; padding: 6px 12px; font-size: 11px; font-weight: 700; cursor: pointer;
+  min-height: 30px; font-family: inherit; white-space: nowrap;
+}
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; padding: 16px; margin-bottom: 12px;
+}
+.card h2 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
+.card p.desc { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* Pacing groups */
+.pace-list { display: grid; gap: 10px; }
+.pace-row {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  cursor: pointer; min-height: 64px;
+}
+.pace-row.selected { border-color: var(--accent); background: var(--accent-soft); }
+.pace-main { min-width: 0; }
+.pace-label { font-size: 20px; font-weight: 800; line-height: 1.1; }
+.pace-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.pace-count {
+  text-align: right; flex-shrink: 0;
+}
+.pace-count .c { font-size: 22px; font-weight: 800; color: var(--accent); }
+.pace-count .t { font-size: 11px; color: var(--muted); }
+
+/* Gear / Mileage */
+.shoe-card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px; margin-bottom: 10px;
+}
+.shoe-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.shoe-name { font-size: 15px; font-weight: 700; }
+.shoe-km { font-size: 18px; font-weight: 800; }
+.bar-track {
+  height: 10px; border-radius: 999px; background: rgba(128,128,128,0.22);
+  overflow: hidden; margin: 10px 0 8px;
+}
+.bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
+.bar-fill.warn { background: var(--tentative); }
+.bar-fill.danger { background: var(--closed); }
+.shoe-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.mini-btn {
+  min-height: 38px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
+}
+.mini-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.form-grid.single { grid-template-columns: 1fr; }
+.field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+.field input, .field select {
+  width: 100%; min-height: 44px; border-radius: 11px;
+  border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); font-size: 14px; font-family: inherit; padding: 0 12px; outline: none;
+}
+.field input:focus, .field select:focus { border-color: var(--accent); }
+.primary-btn {
+  width: 100%; min-height: 48px; border-radius: 13px; border: none;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 15px; font-weight: 800; font-family: inherit; cursor: pointer; margin-top: 12px;
+}
+.primary-btn:active { transform: scale(0.98); }
+
+/* VDOT zone table */
+.zone-list { display: grid; gap: 8px; margin-top: 12px; }
+.zone-row {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface-2); border-radius: 12px; padding: 12px 14px;
+}
+.zone-left { display: flex; align-items: center; gap: 10px; }
+.zone-code {
+  width: 34px; height: 34px; border-radius: 9px;
+  background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center; font-weight: 800; font-size: 16px;
+}
+.zone-name { font-size: 14px; font-weight: 700; }
+.zone-desc { font-size: 11px; color: var(--muted); }
+.zone-pace { font-size: 20px; font-weight: 800; }
+
+.pred-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.pred-box {
+  background: var(--surface-2); border-radius: 12px; padding: 12px; text-align: center;
+}
+.pred-box .d { font-size: 12px; color: var(--muted); font-weight: 600; }
+.pred-box .t { font-size: 22px; font-weight: 800; margin-top: 2px; }
+.pred-box .p { font-size: 11px; color: var(--accent); margin-top: 2px; }
+
+.vdot-hero {
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface-2));
+  border: 1px solid var(--accent); border-radius: 16px;
+  padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+  margin-top: 14px;
+}
+.vdot-hero .big { font-size: 40px; font-weight: 800; color: var(--accent); line-height: 1; }
+.vdot-hero .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* Floating Liquid Glass Capsule Bottom Nav */
+.bottom-nav {
+  position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+  max-width: 520px; margin: 0 auto;
+  background: var(--nav-bg);
+  backdrop-filter: blur(26px) saturate(160%); -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), 0 14px 36px rgba(0,0,0,0.34);
+  z-index: 50;
+}
+.bottom-nav-inner { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.nav-btn {
+  min-height: 50px; border: none; background: transparent; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  font-size: 11px; font-weight: 700; font-family: inherit; border-radius: 999px; cursor: pointer;
+}
+.nav-btn .ico { font-size: 17px; line-height: 1; }
+.nav-btn.active { color: var(--text); background: var(--accent-soft); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22); }
+
+/* Leaderboard & rain/injury widgets */
+/* Workout calendar & bar graph */
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.cal-nav-btn {
+  min-width: 36px; min-height: 36px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.cal-month-lbl { font-size: 15px; font-weight: 800; }
+.cal-dow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 4px; text-align: center; font-size: 11px; color: var(--muted); font-weight: 700; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-cell {
+  min-height: 44px; border-radius: 10px; border: 1px solid transparent;
+  background: var(--surface-2); color: var(--text); padding: 4px 2px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  font-family: inherit; cursor: pointer;
+}
+.cal-cell.empty { background: transparent; pointer-events: none; }
+.cal-cell .d { font-size: 12px; font-weight: 700; line-height: 1.1; }
+.cal-cell .k { font-size: 9px; font-weight: 800; color: var(--accent-ink); line-height: 1.1; }
+.cal-cell.has-run { background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 1px 0 rgba(255,255,255,0.28); }
+.cal-cell.today { border-color: var(--accent); }
+.cal-cell.sel { outline: 2px solid var(--text); outline-offset: -1px; }
+.cal-editor {
+  display: none; margin-top: 12px; padding: 12px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.cal-editor.open { display: block; }
+.cal-editor-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.cal-editor-row input {
+  flex: 1; min-width: 0; min-height: 38px; padding: 0 10px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 14px;
+}
+.bar-chart {
+  display: flex; align-items: flex-end; gap: 2px; height: 92px; padding: 10px 4px 4px;
+  border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); margin-top: 12px;
+}
+.bar-col {
+  flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-end; gap: 3px; cursor: pointer; background: transparent; border: none; padding: 0;
+}
+.bar-fill { width: 100%; min-height: 3px; border-radius: 4px 4px 1px 1px; background: var(--border); transition: height 0.2s; }
+.bar-fill.has-run { background: var(--accent); }
+.bar-fill.sel { outline: 1.5px solid var(--text); }
+.bar-lbl { font-size: 9px; color: var(--muted); line-height: 1; font-variant-numeric: tabular-nums; }
+
+.seg-toggle { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; margin-bottom: 12px; }
+.seg-btn {
+  min-height: 36px; padding: 0 14px; border: none; border-radius: 8px;
+  background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
+}
+.seg-btn.active { background: var(--accent); color: var(--accent-ink); }
+.lb-row {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 10px 8px; border-bottom: 1px solid var(--border);
+}
+.lb-row:last-child { border-bottom: none; }
+.lb-row.me { background: var(--accent-soft); border-radius: 10px; border-bottom-color: transparent; margin: 2px 0; }
+.lb-rank { font-family: "Barlow Condensed", sans-serif; font-size: 18px; font-weight: 800; text-align: center; color: var(--muted); }
+.lb-row.top3 .lb-rank { color: var(--accent); }
+.lb-name-wrap { min-width: 0; }
+.lb-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.lb-me-tag { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
+.lb-bar { height: 6px; background: var(--surface-2); border-radius: 999px; margin-top: 6px; overflow: hidden; }
+.lb-bar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.lb-km { font-family: "Barlow Condensed", sans-serif; font-size: 19px; font-weight: 800; text-align: right; white-space: nowrap; }
+.lb-sync { font-size: 11px; color: var(--muted); text-align: right; }
+
+.feed-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.feed-item:last-child { border-bottom: none; }
+.feed-main { min-width: 0; }
+.feed-title { font-size: 14px; font-weight: 700; }
+.feed-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.feed-stat { text-align: right; white-space: nowrap; }
+.feed-stat .d { font-family: "Barlow Condensed", sans-serif; font-size: 19px; font-weight: 800; color: var(--accent); }
+.feed-stat .p { font-size: 11px; color: var(--muted); }
+
+.rain-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface-2); margin-bottom: 12px;
+}
+.rain-banner.canceled { background: var(--closed-soft); border-color: var(--closed); }
+.rain-banner .t { font-size: 14px; font-weight: 700; }
+.rain-banner .s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.rain-toggle {
+  min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap;
+}
+.rain-banner.canceled .rain-toggle { background: var(--closed); color: #fff; border-color: transparent; }
+
+.pain-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.pain-chip {
+  min-height: 40px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--muted); font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer;
+}
+.pain-chip.on { background: var(--tentative-soft); border-color: var(--tentative); color: var(--tentative); }
+
+/* Prominent 3-way RSVP vote */
+.rsvp-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 16px; }
+.rsvp-btn {
+  min-height: 54px; border-radius: 14px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text);
+  font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.rsvp-btn:active { transform: scale(0.96); }
+.rsvp-btn.going.active { background: var(--open-soft); border-color: var(--open); color: var(--open); }
+.rsvp-btn.absent.active { background: var(--closed-soft); border-color: var(--closed); color: var(--closed); }
+.rsvp-btn.undecided.active { background: var(--tentative-soft); border-color: var(--tentative); color: var(--tentative); }
+.sub-head { font-size: 13px; font-weight: 700; color: var(--muted); margin: 4px 0 8px; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.stat-box { background: var(--surface-2); border-radius: 12px; padding: 11px 12px; }
+.stat-box .k { font-size: 11px; color: var(--muted); font-weight: 600; }
+.stat-box .v { font-size: 16px; font-weight: 800; margin-top: 3px; }
+
+.notice {
+  font-size: 12px; color: var(--muted); text-align: center;
+  padding: 12px 10px 4px; line-height: 1.5;
+}
+.empty { text-align: center; color: var(--muted); padding: 36px 16px; font-size: 14px; }
+.footer-link {
+  display: block; text-align: center; margin: 12px 0 6px;
+  color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 700;
+  padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+}
+
+/* Profile / More Liquid Glass Sheet */
+.sheet-backdrop {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(0, 0, 0, 0.46);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  display: none; align-items: flex-end; justify-content: center;
+  padding: 12px;
+}
+.sheet-backdrop.open { display: flex; }
+.sheet {
+  width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto;
+  background: var(--nav-bg);
+  backdrop-filter: blur(28px) saturate(160%); -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--border); border-radius: 26px;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 24px 60px rgba(0,0,0,0.48);
+}
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.sheet-head h2 { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+.sheet-close {
+  width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 16px; cursor: pointer;
+}
+.prof-card {
+  display: flex; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, rgba(153,159,166,0.16), rgba(242,184,167,0.22));
+  border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 14px;
+}
+.avatar {
+  width: 54px; height: 54px; border-radius: 999px; flex-shrink: 0;
+  background: linear-gradient(135deg, #999FA6, #F2B8A7); color: #121212;
+  display: grid; place-items: center; font-size: 22px; font-weight: 900;
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.65);
+}
+.prof-name { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.fee-badge {
+  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: rgba(167, 139, 250, 0.22); color: #C4B5FD; border: 1px solid rgba(167, 139, 250, 0.42);
+}
+.prof-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.sheet-sec { font-size: 12px; font-weight: 800; color: var(--muted); margin: 14px 4px 8px; }
+.sheet-group {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+}
+.sheet-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 13px 14px; border-bottom: 1px solid var(--border); font-size: 14px;
+}
+.sheet-row:last-child { border-bottom: none; }
+.sheet-row .l { font-weight: 700; }
+.sheet-row .r { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.sheet-row .r.ok { color: var(--open); }
+.sheet-row .r.wait { color: var(--tentative); }
+.pill-switch {
+  width: 44px; height: 26px; border-radius: 999px; position: relative; flex-shrink: 0;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.pill-switch::after {
+  content: ""; width: 20px; height: 20px; border-radius: 999px; background: var(--text);
+  position: absolute; top: 2px; left: 2px;
+}
+.pill-switch.on { background: var(--accent-soft); border-color: var(--peach); }
+.pill-switch.on::after { left: 20px; background: var(--peach); }
+
+/* Destination Route Visualization */
+.route-svg-wrap {
+  background: linear-gradient(135deg, rgba(153,159,166,0.10), rgba(242,184,167,0.14));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 12px 10px;
+  margin: 10px 0 12px;
+}
+.route-endpoints { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.route-endpoints .city { font-size: 14px; font-weight: 800; }
+.route-endpoints .dist { font-size: 12px; color: var(--muted); }
+.route-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.route-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 6px; text-align: center; }
+.route-stat .v { font-size: 18px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+.route-stat .l { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* Month-over-Month Comparison */
+.mom-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.mom-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+.mom-box .lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+.mom-box .val { font-size: 24px; font-weight: 800; margin-top: 4px; line-height: 1.05; }
+.mom-box .delta { display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+.delta-up { background: var(--open-soft); color: var(--open); }
+.delta-down { background: var(--closed-soft); color: var(--closed); }
+.delta-flat { background: var(--surface); color: var(--muted); }
+
+/* Year-end Recap & Challenge */
+.recap-card {
+  background: linear-gradient(145deg, rgba(242,184,167,0.20), rgba(18,18,22,0.55));
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 15px;
+}
+.recap-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.podium-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
+.podium-item .rk { font-size: 11px; color: var(--muted); font-weight: 800; }
+.podium-item .nm { font-size: 13px; font-weight: 800; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.podium-item .km { font-size: 16px; font-weight: 800; color: var(--accent); margin-top: 2px; }
+.chal-bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 8px 0 6px; }
+.chal-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #999FA6, #F2B8A7); border-radius: 999px; }
+
+/* Proof / Share Card Preview */
+.share-preview {
+  border-radius: 20px;
+  padding: 20px 18px;
+  border: 1px solid rgba(242,184,167,0.45);
+  background: linear-gradient(145deg, #16181F 0%, #242124 60%, #3A2A27 100%);
+  color: #F5F1EA;
+  position: relative;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.share-preview.sail {
+  background: linear-gradient(145deg, #F5F1EA 0%, #EFE6DC 60%, #F2D7CE 100%);
+  color: #121212;
+  border-color: rgba(18,18,18,0.12);
+}
+.share-preview .sp-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; opacity: 0.85; }
+.share-preview .sp-main { margin: 16px 0 12px; }
+.share-preview .sp-big { font-size: 46px; font-weight: 800; line-height: 0.95; color: #F2B8A7; }
+.share-preview.sail .sp-big { color: #121212; }
+.share-preview .sp-sub { font-size: 14px; font-weight: 700; margin-top: 6px; opacity: 0.9; }
+.share-preview .sp-foot { display: flex; justify-content: space-between; font-size: 11px; opacity: 0.72; padding-top: 10px; border-top: 1px solid rgba(128,128,128,0.28); }
+.share-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+/* Multi-sport Mileage Converter */
+.multi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 10px 0; }
+@media (min-width: 600px) { .multi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sport-chip {
+  min-height: 44px; padding: 8px 10px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-family: inherit; text-align: left; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.sport-chip.active { border-color: var(--accent); background: var(--accent-soft); }
+.sport-chip .sn { font-size: 12px; font-weight: 700; }
+.sport-chip .sf { font-size: 11px; color: var(--muted); font-family: "Barlow Condensed", sans-serif; font-weight: 700; }
+.multi-entry {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 9px 11px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+  margin-top: 7px; font-size: 13px;
+}
+.multi-del {
+  background: transparent; border: none; color: var(--muted); font-size: 14px; cursor: pointer; padding: 4px 6px;
+}
+
+/* CTL / ATL / TSB & 5 Training Plans */
+.pmc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.pmc-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 11px 8px; text-align: center; }
+.pmc-box .v { font-size: 24px; font-weight: 800; line-height: 1.05; }
+.pmc-box .l { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.pmc-box.ctl .v { color: var(--soon); }
+.pmc-box.atl .v { color: var(--tentative); }
+.pmc-box.tsb .v { color: var(--open); }
+.plan-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
+.plan-tabs::-webkit-scrollbar { display: none; }
+.plan-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 9px 11px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--border);
+  margin-top: 6px; font-size: 13px;
+}
+.plan-row .dy { font-weight: 800; min-width: 34px; color: var(--accent); }
+.plan-row .wk { flex: 1; font-weight: 600; }
+.plan-row .pc { font-size: 12px; color: var(--muted); white-space: nowrap; }
+/* Live auth & Supabase components */
+.live-dot { display:inline-block; width:8px; height:8px; border-radius:999px; background:var(--open); margin-left:6px; box-shadow:0 0 0 3px var(--open-soft); vertical-align:middle; }
+.live-dot.off { background:var(--muted); box-shadow:none; }
+.auth-btn { width:100%; min-height:48px; border-radius:13px; border:none; background:#FEE500; color:#191919; font-size:14px; font-weight:800; font-family:inherit; cursor:pointer; margin-top:10px; }
+.auth-btn.ghost { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); }
+.auth-btn[disabled] { opacity:0.45; cursor:not-allowed; }
+.hero-auth { width:auto; padding:0 12px; font-size:12px; font-weight:800; gap:4px; display:inline-flex; align-items:center; white-space:nowrap; max-width:150px; overflow:hidden; text-overflow:ellipsis; }
+.login-account { text-align:left; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px; margin-top:12px; }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <span class="badge">Busan, South Korea · Community Running Crew</span>
-    <h1>ERC — EcoDelta Running Crew</h1>
-    <p class="lead">
-      A non-commercial community running crew app for EcoDelta City runners in Busan (approx. 70–100 members).
-      Automatically tracks group mileage, weekly regular runs, race calendars, shoe durability, and recovery insights.
-    </p>
-    <div>
-      <a class="cta" href="privacy.html">Privacy Policy (개인정보처리방침)</a>
-      <a class="cta ghost" href="mailto:polo0966@naver.com">Contact Crew Admin</a>
-    </div>
 
-    <div class="grid">
-      <div class="card">
-        <h3>Garmin &amp; Health Sync</h3>
-        <p>Automatically imports member-consented running activities (distance, duration, pace, heart rate) via Garmin Connect, Apple Health, and Health Connect.</p>
-      </div>
-      <div class="card">
-        <h3>Crew Mileage Leaderboard</h3>
-        <p>Weekly, monthly, and annual running mileage rankings that encourage consistent group training across all pace levels.</p>
-      </div>
-      <div class="card">
-        <h3>Group Runs &amp; Races</h3>
-        <p>Wednesday 20:00 EcoDelta City regular run pacing groups, weather cancellation notices, and a regional/major marathon race calendar.</p>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <div class="brand-mark"><img class="erc-logo-cutout logo-for-dark" src="erc-logo-white.png" alt="ERC"><img class="erc-logo-cutout logo-for-light" src="erc-logo-black.png" alt="ERC"></div>
+      <div>
+        <h1>에코러닝크루</h1>
+        <p style="font-size:11.5px;color:var(--muted);font-weight:600;margin:1px 0 0;">크루원 <span id="crew-count" class="num" style="color:var(--peach);font-weight:800;">1</span>명</p>
       </div>
     </div>
-
-    <footer>
-      <div>© 2026 ERC (EcoDelta Running Crew) · Operated by Hyunjun Lee, Gangseo-gu, Busan, Republic of Korea</div>
-      <div><a href="privacy.html">Privacy Policy</a> · <a href="mailto:polo0966@naver.com">polo0966@naver.com</a></div>
-    </footer>
+    <div class="hero-right">
+      <button id="hero-auth-btn" class="theme-btn hero-auth" type="button" aria-label="카카오 로그인">카카오 로그인</button>
+      <button id="profile-btn" class="theme-btn" type="button" aria-label="설정" title="설정">⚙️</button>
+    </div>
   </div>
+</header>
+
+<main class="wrap">
+  <!-- TAB 1: 2027 RACE CALENDAR -->
+  <section id="panel-calendar" class="panel active">
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="val num" id="kpi-total">0</div>
+        <div class="lbl">수록 대회</div>
+      </div>
+      <div class="kpi highlight">
+        <div class="val num" id="kpi-open">0</div>
+        <div class="lbl">접수중·예정</div>
+      </div>
+      <div class="kpi">
+        <div class="val num" id="kpi-joined">0</div>
+        <div class="lbl">내 참가·관심</div>
+      </div>
+    </div>
+
+    <input id="race-search" class="search-box" type="search" placeholder="대회명·지역 검색 (예: 부산, 창원, 김해, 서울, 하프)">
+
+    <div class="filter-scroll" id="region-filters">
+      <button class="chip active" data-region="all">전체</button>
+      <button class="chip" data-region="gyeongnam">경남</button>
+      <button class="chip" data-region="busan">부산·울산</button>
+      <button class="chip" data-region="major">전국 메이저</button>
+      <button class="chip" data-region="mine">내 선택</button>
+    </div>
+
+    <div class="sub-filters" id="status-filters">
+      <button class="sub-chip active" data-status="all">전체 상태</button>
+      <button class="sub-chip" data-status="open">접수중</button>
+      <button class="sub-chip" data-status="soon">접수예정</button>
+      <button class="sub-chip" data-status="closed">마감</button>
+      <button class="sub-chip" data-status="tentative">일정예상</button>
+    </div>
+
+    <div id="race-list"></div>
+
+    <div class="notice">
+      2026-12-23 기준 공개 일정 수록 · 날짜/접수 상태는 주최 측 발표에 따라 변동될 수 있어 신청 전 공식 공지를 확인하세요.
+    </div>
+    <a class="footer-link" href="prompt:ERC 앱 캘린더에 빠진 2027 경남권 마라톤 대회 일정과 최신 접수 오픈일을 업데이트해 줘.">최신 대회 일정 업데이트 요청하기</a>
+  </section>
+
+  <!-- TAB 2: REGULAR RUN & PACING -->
+  <section id="panel-run" class="panel">
+    <div class="card">
+      <div id="vote-headcount-bar" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(242,184,167,0.22),rgba(153,159,166,0.12));border:1px solid var(--border-strong);margin-bottom:12px;">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);" id="vote-hc-label">총 참가인원</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="vote-hc-sub">내 투표 상태: 미정</div>
+        </div>
+        <div class="num" style="font-size:34px;font-weight:800;line-height:1;color:var(--accent);" id="vote-hc-num">0명</div>
+      </div>
+      <div class="seg-toggle" id="run-mode-tabs" style="display:flex;width:100%;margin-bottom:14px;">
+        <button class="seg-btn active" data-runmode="wed" type="button" style="flex:1;min-height:42px;font-size:14px;">수요일 정기런</button>
+        <button class="seg-btn" data-runmode="lsd" type="button" style="flex:1;min-height:42px;font-size:14px;">주말 LSD (토 06:00)</button>
+      </div>
+
+      <div id="run-wed-pane">
+      <div id="rain-banner" class="rain-banner">
+        <div>
+          <div class="t" id="rain-title">☀️ 12월 30일 정기런 정상 진행</div>
+          <div class="s" id="run-schedule-line">일요일 저녁 오픈 → <strong>수요일 19:30 마감</strong> → <strong>20:00 수자인 버스정류장</strong> 집결</div>
+        </div>
+        <button id="rain-toggle-btn" class="rain-toggle" type="button">우천 취소</button>
+      </div>
+      <h2 id="run-heading">12월 30일 정기런 투표</h2>
+      <p class="desc"><strong>일요일 저녁 오픈 · 수요일 19:30 투표 마감 · 20:00 출발!</strong><br>먼저 <strong>참석 여부</strong>를 눌러 주세요.</p>
+      <div id="run-sync-note" class="notice" style="margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);text-align:left;"></div>
+      <div class="rsvp-row" id="rsvp-row">
+        <button class="rsvp-btn going" data-rsvp="going" type="button">✅ 참석</button>
+        <button class="rsvp-btn absent" data-rsvp="absent" type="button">❌ 불참</button>
+        <button class="rsvp-btn undecided" data-rsvp="undecided" type="button">🤔 미정</button>
+      </div>
+      <div class="sub-head">페이싱 그룹 (선택 · 안 골라도 돼요)</div>
+      <div class="pace-list" id="pace-list"></div>
+      </div>
+
+      <div id="run-lsd-pane" style="display:none;">
+        <h2 id="lsd-heading">토요일 06:00 모닝 LSD 투표</h2>
+        <p class="desc"><strong>매주 토요일 오전 6:00 출발</strong> 기준이에요.<br>먼저 <strong>참석 여부</strong>를 눌러 주세요.</p>
+        <div class="sub-head">요일 · 코스</div>
+        <div class="pain-grid" id="lsd-day-row" style="margin-top:6px;">
+          <button type="button" class="pain-chip" data-lsdday="sat" id="lsd-sat-btn">토요일</button>
+          <button type="button" class="pain-chip" data-lsdday="sun" id="lsd-sun-btn">일요일</button>
+        </div>
+        <div class="pain-grid" id="lsd-spot-row" style="margin-top:6px;">
+          <button type="button" class="pain-chip" data-lsdspot="수자인">수자인</button>
+          <button type="button" class="pain-chip" data-lsdspot="맥도생태공원">맥도</button>
+          <button type="button" class="pain-chip" data-lsdspot="삼락생태공원">삼락</button>
+          <button type="button" class="pain-chip" data-lsdspot="다대포">다대포</button>
+          <button type="button" class="pain-chip" data-lsdspot="을숙도">을숙도</button>
+        </div>
+        <div class="rsvp-row" id="lsd-rsvp-row" style="margin-top:14px;">
+          <button class="rsvp-btn going" data-rsvp="going" type="button">✅ 참석</button>
+          <button class="rsvp-btn absent" data-rsvp="absent" type="button">❌ 불참</button>
+          <button class="rsvp-btn undecided" data-rsvp="undecided" type="button">🤔 미정</button>
+        </div>
+        <div class="sub-head">목표 거리 (선택)</div>
+        <div class="pain-grid" id="lsd-dist-row" style="margin-top:6px;">
+          <button type="button" class="pain-chip" data-lsddist="10-15km">10~15km</button>
+          <button type="button" class="pain-chip" data-lsddist="20km">20km</button>
+          <button type="button" class="pain-chip" data-lsddist="25km">25km</button>
+          <button type="button" class="pain-chip" data-lsddist="30km+">30km+</button>
+        </div>
+        <div class="sub-head" style="margin-top:14px;">페이싱 그룹 (선택)</div>
+        <div class="pain-grid" id="lsd-pace-row" style="margin-top:6px;">
+          <button type="button" class="pain-chip" data-lsdpace="530">5:30</button>
+          <button type="button" class="pain-chip" data-lsdpace="600">6:00</button>
+          <button type="button" class="pain-chip" data-lsdpace="630">6:30</button>
+          <button type="button" class="pain-chip" data-lsdpace="700">7:00</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>나만 보는 몸 상태 기록</h2>
+      <p class="desc">🔒 <strong>본인만 보는 비공개 기록</strong>이에요. 크루원·운영진에게 공유되지 않아요.</p>
+      <div class="pain-grid" id="pain-grid"></div>
+      <div class="race-note" id="pain-note" style="margin-top:10px;">현재 체크된 통증 부위가 없어요. 편안하게 달리세요!</div>
+    </div>
+
+    <div class="card">
+      <h2 id="run-summary-heading">12월 30일 정기런 현황</h2>
+      <div class="kpi-row" style="margin:8px 0 0;">
+        <div class="kpi">
+          <div class="val num" id="run-total-count">0</div>
+          <div class="lbl">데모 신청</div>
+        </div>
+        <div class="kpi highlight">
+          <div class="val num" id="run-my-group">-</div>
+          <div class="lbl">내 그룹</div>
+        </div>
+        <div class="kpi">
+          <div class="val num" id="run-summary-time">20:00</div>
+          <div class="lbl" id="run-summary-spot">수자인 집결</div>
+        </div>
+      </div>
+      <div class="race-note" style="margin-top:12px;">
+        <strong>주요 거점(카톡 실데이터):</strong> 수자인(95) · 명지/삼락(33) · 다대포(29) · 맥도(26) · 대방/디에트르(15) · 을숙도(11)
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: GEAR & SHOE MILEAGE -->
+  <section id="panel-gear" class="panel">
+    <div class="card">
+      <h2>내 러닝화 마일리지</h2>
+      <p class="desc">500km 교체 알림 기준이에요. 러닝을 마칠 때마다 거리를 바로 더할 수 있어요.</p>
+      <div id="shoe-list"></div>
+      <div class="form-grid" style="margin-top:14px;">
+        <div class="field">
+          <label for="new-shoe-name">새 러닝화 추가</label>
+          <input id="new-shoe-name" type="text" placeholder="예: 아디제로 에보 SL 2">
+        </div>
+        <div class="field">
+          <label for="new-shoe-goal">목표 수명 (km)</label>
+          <input id="new-shoe-goal" type="number" inputmode="numeric" value="500" min="100" max="2000">
+        </div>
+      </div>
+      <button class="primary-btn" id="btn-add-shoe" type="button">러닝화 등록</button>
+    </div>
+
+    <div class="card">
+      <h2>다종목 환산 마일리지 (14종 계수)</h2>
+      <p class="desc">등산·수영·사이클·구기 등 다른 유산소 운동도 러닝 환산 km로 자동 계산해 누적해요.</p>
+      <div class="multi-grid" id="multi-sport-grid"></div>
+      <div class="form-grid" style="margin-top:8px;">
+        <div class="field">
+          <label for="multi-amount" id="multi-amount-lbl">기록 (km)</label>
+          <input id="multi-amount" type="number" step="0.1" min="0" inputmode="decimal" value="10">
+        </div>
+        <div class="field">
+          <label>환산 러닝 km</label>
+          <input id="multi-preview" type="text" readonly value="10.0 km">
+        </div>
+      </div>
+      <button class="primary-btn" id="btn-add-multi" type="button">환산 마일리지 추가</button>
+      <div id="multi-summary" class="race-note" style="margin-top:10px;">추가한 다종목 기록이 없어요.</div>
+      <div id="multi-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: VDOT PACE CALCULATOR -->
+  <section id="panel-pace" class="panel">
+    <div class="card">
+      <h2>VDOT 훈련 페이스 계산기</h2>
+      <p class="desc">최근 대회 기록이나 전력주 기록을 넣으면 예상 완주 기록과 E/M/T/I/R 훈련 페이스를 바로 계산해요.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="vdot-dist">종목</label>
+          <select id="vdot-dist">
+            <option value="5">5K</option>
+            <option value="10" selected>10K</option>
+            <option value="21.0975">하프 (21.1K)</option>
+            <option value="42.195">풀 (42.2K)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="vdot-time">기록 (시:분:초 또는 분:초)</label>
+          <input id="vdot-time" type="text" value="44:30" placeholder="예: 44:30 또는 1:38:00">
+        </div>
+      </div>
+      <button class="primary-btn" id="btn-calc-vdot" type="button">페이스 계산하기</button>
+
+      <div id="vdot-result"></div>
+    </div>
+
+    <div class="card">
+      <h2>체력 · 피로 · 컨디션 (CTL / ATL / TSB)</h2>
+      <p class="desc">최근 주간 거리와 강도를 입력하면 42일 체력·7일 피로·컨디션 지표와 회색 지대 주의 여부를 계산해요. (자동 워치 연동 전 추정 계산)</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="pmc-wk-km">최근 주간 거리 (km)</label>
+          <input id="pmc-wk-km" type="number" min="0" max="200" step="1" value="" placeholder="입력">
+        </div>
+        <div class="field">
+          <label for="pmc-base-km">6주 평균 거리 (km/주)</label>
+          <input id="pmc-base-km" type="number" min="0" max="200" step="1" value="" placeholder="입력">
+        </div>
+      </div>
+      <div class="pmc-row" id="pmc-row"></div>
+      <div class="race-note" id="pmc-note"></div>
+    </div>
+
+    <div class="card">
+      <h2>5대 훈련 플랜 생성기</h2>
+      <p class="desc">위에서 계산된 내 VDOT에 맞춰 대표 마라톤 훈련법 5가지의 주간 핵심 세션을 바로 보여줘요.</p>
+      <div class="plan-tabs" id="plan-tabs">
+        <button class="chip active" type="button" data-plan="daniels">다니엘스</button>
+        <button class="chip" type="button" data-plan="8020">80/20</button>
+        <button class="chip" type="button" data-plan="pfitz">피칭거</button>
+        <button class="chip" type="button" data-plan="hansons">핸슨스</button>
+        <button class="chip" type="button" data-plan="norwegian">노르웨이 싱글</button>
+      </div>
+      <div id="plan-desc" class="race-note"></div>
+      <div id="plan-list"></div>
+    </div>
+  </section>
+  <!-- TAB 5: GARMIN ERC LEADERBOARD & DATA -->
+  <section id="panel-rank" class="panel">
+    <div class="seg-toggle" id="rank-subtabs" style="margin-bottom:14px;">
+      <button class="seg-btn active" type="button" data-rsub="lb">순위</button>
+      <button class="seg-btn" type="button" data-rsub="cal">달력</button>
+      <button class="seg-btn" type="button" data-rsub="ins">인사이트</button>
+    </div>
+
+    <div id="rsub-cal" style="display:none;">
+    <div class="card">
+      <h2>운동 달력</h2>
+      <p class="desc">12월 가민 누적 <strong>65.51km · 10회</strong></p>
+      <div class="kpi-row" style="margin:10px 0 12px;">
+        <div class="kpi highlight">
+          <div class="val num" id="cal-kpi-km">0.0</div>
+          <div class="lbl">기록 km</div>
+        </div>
+        <div class="kpi">
+          <div class="val num" id="cal-kpi-days">0</div>
+          <div class="lbl">운동 일수</div>
+        </div>
+        <div class="kpi">
+          <div class="val num" id="cal-kpi-avg">0.0</div>
+          <div class="lbl">평균 km</div>
+        </div>
+      </div>
+      <div class="cal-head">
+        <button class="cal-nav-btn" id="cal-prev" type="button" aria-label="이전 달">‹</button>
+        <div class="cal-month-lbl num" id="cal-month-lbl">2026년 12월</div>
+        <button class="cal-nav-btn" id="cal-next" type="button" aria-label="다음 달">›</button>
+      </div>
+      <div class="seg-toggle" id="cal-view-tabs" style="margin:6px 0 12px;">
+        <button class="seg-btn active" type="button" data-cview="grid">달력</button>
+        <button class="seg-btn" type="button" data-cview="list">목록</button>
+      </div>
+      <div id="cal-grid-wrap">
+      <div class="cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <div id="cal-list-wrap" style="display:none;">
+        <div class="log-list" id="cal-log-list"></div>
+      </div>
+      <div class="cal-editor" id="cal-editor">
+        <div style="font-size:13px;font-weight:800;" id="cal-editor-title">날짜 선택</div>
+        <div class="cal-editor-row">
+          <input id="cal-input-km" type="number" step="0.1" min="0" max="300" inputmode="decimal" placeholder="거리 (km)">
+          <input id="cal-input-note" type="text" maxlength="20" placeholder="메모 (예: 조깅/LSD)">
+        </div>
+        <div class="cal-editor-row">
+          <button class="primary-btn" id="cal-save-btn" type="button" style="margin-top:0;flex:2;min-height:38px;">저장</button>
+          <button class="cal-nav-btn" id="cal-del-btn" type="button" style="flex:1;min-height:38px;font-size:13px;">삭제</button>
+        </div>
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px;">
+          <label for="cal-proof-file" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:10px;border:1px dashed var(--border-strong);background:var(--surface);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;">
+            📷 인증샷 첨부 (UI 미리보기)
+          </label>
+          <input id="cal-proof-file" type="file" accept="image/*" style="display:none;">
+          <div id="cal-proof-preview" style="display:none;align-items:center;gap:10px;padding:8px;border-radius:10px;background:var(--surface);border:1px solid var(--border);">
+            <img id="cal-proof-img" alt="인증샷 미리보기" style="width:52px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+            <div style="min-width:0;flex:1;font-size:11px;color:var(--muted);line-height:1.4;">
+              <strong style="color:var(--text);display:block;" id="cal-proof-name">첨부됨</strong>
+              테스트 앱은 화면 미리보기만 지원해요. 채팅에 보내주시면 제가 확인해서 달력에 넣어드려요!
+            </div>
+          </div>
+          <a href="prompt:방금 보낸 러닝 인증샷 확인해서 ERC 운동 달력에 등록해 줘." style="text-align:center;font-size:11px;font-weight:700;color:var(--accent);text-decoration:none;padding:4px 0;">채팅 인증샷 → 달력 자동 등록 요청 ↗</a>
+        </div>
+      </div>
+      <div class="bar-chart" id="cal-bar-chart" aria-label="일별 러닝 거리 그래프"></div>
+    </div>
+    </div>
+
+    <div id="rsub-ins" style="display:none;">
+    <div class="card">
+      <h2>목표 여행지</h2>
+      <p class="desc">크루 12월 누적 거리 기준 진행률</p>
+      <div class="filter-scroll" id="dest-filters"></div>
+      <div class="route-svg-wrap" id="route-viz"></div>
+    </div>
+
+    <div class="card">
+      <h2>전달 동기 대비</h2>
+      <p class="desc">24일 기준 이번 달 vs 지난달</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="mom-cur-km">이번 달 누적 (km)</label>
+          <input id="mom-cur-km" type="number" step="0.1" min="0" value="65.5">
+        </div>
+        <div class="field">
+          <label for="mom-prev-km">지난달 동기 (km)</label>
+          <input id="mom-prev-km" type="number" step="0.1" min="0" value="" placeholder="입력">
+        </div>
+        <div class="field">
+          <label for="mom-cur-pace">이번 달 평균 페이스</label>
+          <input id="mom-cur-pace" type="text" value="" placeholder="입력 (예: 5:48)">
+        </div>
+        <div class="field">
+          <label for="mom-prev-pace">지난달 평균 페이스</label>
+          <input id="mom-prev-pace" type="text" value="" placeholder="입력 (예: 5:56)">
+        </div>
+      </div>
+      <div class="mom-grid" id="mom-result"></div>
+      <div class="notice" style="padding:6px 0 0;text-align:left;">이번 달 km(65.5)는 실제 가민 누적값이에요. 비교값을 입력하면 차이가 계산돼요.</div>
+    </div>
+
+    <div class="card">
+      <h2>인증샷 공유 카드</h2>
+      <p class="desc">공유용 이미지 카드와 문구 미리보기</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="sp-title">제목</label>
+          <input id="sp-title" type="text" value="오늘의 러닝">
+        </div>
+        <div class="field">
+          <label for="sp-km">거리 (km)</label>
+          <input id="sp-km" type="number" step="0.01" value="" placeholder="예: 5.01">
+        </div>
+        <div class="field">
+          <label for="sp-time-in">시간 (선택)</label>
+          <input id="sp-time-in" type="text" value="" placeholder="예: 33:12">
+        </div>
+        <div class="field">
+          <label for="sp-pace-in">평균 페이스</label>
+          <input id="sp-pace-in" type="text" value="" placeholder="예: 6:38">
+        </div>
+        <div class="field">
+          <label for="sp-kcal-in">칼로리 (선택)</label>
+          <input id="sp-kcal-in" type="text" value="" placeholder="예: 334">
+        </div>
+        <div class="field">
+          <label for="sp-note-in">메모 / 소스</label>
+          <input id="sp-note-in" type="text" value="" placeholder="예: Garmin / 트레드밀">
+        </div>
+      </div>
+      <div class="share-preview" id="share-preview">
+        <div class="sp-top"><span>ERC</span><span id="sp-date">2026.12.24</span></div>
+        <div style="font-family:'Barlow Condensed',Pretendard,sans-serif;font-style:italic;font-weight:800;font-size:28px;line-height:0.98;margin-top:12px;">
+          <div>RUN HARD,</div>
+          <div style="color:#F2B8A7;">FEEL FREE</div>
+        </div>
+        <svg viewBox="0 0 360 64" style="width:100%;height:56px;margin:10px 0 6px;display:block;" aria-hidden="true">
+          <path d="M0 32 H56 L66 32 L74 20 L82 44 L92 10 L102 54 L110 32 H156 L166 32 L174 22 L182 42 L192 12 L202 52 L210 32 H256 L266 32 L274 22 L282 40 L292 16 L302 48 L310 32 H360" fill="none" stroke="#F2B8A7" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <div class="sp-main" style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;">
+          <div class="sp-big num" id="sp-big" style="font-size:44px;">0.00 km</div>
+          <div style="text-align:right;">
+            <div style="font-size:10px;opacity:0.6;font-weight:700;">TIME</div>
+            <div class="num" id="sp-time-val" style="font-size:22px;font-weight:800;">-</div>
+          </div>
+        </div>
+        <div class="sp-sub" id="sp-sub" style="font-size:12px;opacity:0.75;margin-top:4px;">오늘의 러닝 · 이현준</div>
+        <div class="sp-foot" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.12);"><span id="sp-pace">PACE -</span><span id="sp-kcal">KCAL -</span></div>
+      </div>
+      <div class="share-btns">
+        <button class="act-btn" id="sp-theme-btn" type="button">테마 전환</button>
+        <button class="act-btn" id="sp-copy-btn" type="button">문구 보기</button>
+        <button class="act-btn is-joined" id="sp-save-btn" type="button">이미지 공유</button>
+      </div>
+      <div id="sp-text-box" style="display:none;margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;line-height:1.5;white-space:pre-line;user-select:text;-webkit-user-select:text;"></div>
+    </div>
+    </div>
+
+    <div id="rsub-lb">
+    <div class="card" id="live-card">
+      <h2>실시간 크루 랭킹 <span id="live-state-dot" class="live-dot" title="Supabase 실시간"></span></h2>
+      <p class="desc" id="live-desc">카카오로 로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.</p>
+      <div id="live-login-box">
+        <button id="rank-kakao-btn" class="auth-btn" type="button">💬 카카오로 1초 시작하기</button>
+      </div>
+      <div id="live-run-form" style="display:none;">
+        <div class="sheet-group-lbl" style="margin-bottom:2px;">내 러닝 기록 추가</div>
+        <div class="form-grid">
+          <div class="field"><label for="run-date">날짜</label><input id="run-date" type="date"></div>
+          <div class="field"><label for="run-km">거리 (km)</label><input id="run-km" type="number" step="0.01" min="0.1" placeholder="예: 6.00" inputmode="decimal"></div>
+          <div class="field"><label for="run-time">시간 (분:초)</label><input id="run-time" type="text" placeholder="예: 33:12"></div>
+          <div class="field"><label for="run-note">메모 (선택)</label><input id="run-note" type="text" maxlength="40" placeholder="예: 수요 정기런"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button id="run-save-btn" class="primary-btn" type="button" style="margin-top:0;flex:1.6;">기록 저장</button>
+          <button id="run-logout-btn" class="mini-btn" type="button" style="flex:1;min-height:48px;">로그아웃</button>
+        </div>
+        <div id="run-form-msg" class="notice" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);text-align:left;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>크루 순위표</h2>
+      <p class="desc" id="lb-desc">가민 ERC 그룹 (28명) · 12/24 스냅샷</p>
+      <div class="seg-toggle">
+        <button class="seg-btn active" type="button" data-lb="month" id="lb-month-btn">12월 누적</button>
+        <button class="seg-btn" type="button" data-lb="week" id="lb-week-btn">이번 주</button>
+      </div>
+      <div id="lb-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>2026 연말 결산</h2>
+      <div class="recap-card" id="recap-box"></div>
+    </div>
+
+    <div class="card">
+      <h2>최근 러닝 피드</h2>
+      <div id="garmin-feed"></div>
+    </div>
+    <a class="footer-link" href="prompt:가민 커넥트 ERC 그룹 순위표와 최근 활동을 최신 데이터로 다시 업데이트해 줘.">가민 순위표 최신화 요청하기</a>
+    </div>
+  </section>
+</main>
+
+<!-- Settings Sheet -->
+<div id="profile-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="설정">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2>설정</h2>
+      <button id="profile-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="prof-card">
+      <div class="avatar" id="prof-avatar">?</div>
+      <div style="min-width:0;flex:1;">
+        <div class="prof-name" id="prof-name">로그인 전</div>
+        <div class="prof-sub" id="prof-sub">카카오로 1초 시작하기</div>
+      </div>
+      <span id="prof-status" style="font-size:12px;color:var(--muted);white-space:nowrap;">미로그인</span>
+    </div>
+    <div class="sheet-sec">운동 자동 연동</div>
+    <div class="sheet-group">
+      <div class="sheet-row"><span class="l">Apple 건강 (HealthKit)</span><span class="r ok">앱 연동 예정</span></div>
+      <div class="sheet-row"><span class="l">Health Connect (삼성헬스)</span><span class="r ok">앱 연동 예정</span></div>
+      <div class="sheet-row"><span class="l">Garmin Connect™</span><span class="r ok">연결됨</span></div>
+      <div class="sheet-row"><span class="l">Polar AccessLink</span><span class="r ok">키 발급 완료</span></div>
+      <div class="sheet-row"><span class="l">Suunto Cloud API</span><span class="r wait">심사 중</span></div>
+      <div class="sheet-row"><span class="l">COROS Partner API</span><span class="r wait">회신 대기</span></div>
+      <div class="sheet-row"><span class="l">Strava · Zepp</span><span class="r wait">추후 연동</span></div>
+    </div>
+    <div class="sheet-sec">앱 설정</div>
+    <div class="sheet-group">
+      <div class="sheet-row"><span class="l">베타 기능 신청하기<br><span style="font-size:11px;color:var(--muted);font-weight:500;">새 기능 먼저 써 보기 · 클럽 훈련</span></span><span class="r">›</span></div>
+      <div class="sheet-row" id="dark-mode-row" style="cursor:pointer;"><span class="l">다크 모드<br><span id="dark-mode-label" style="font-size:11px;color:var(--muted);font-weight:500;">화면 테마 전환</span></span><span id="dark-mode-switch" class="pill-switch" role="switch" aria-checked="false" aria-label="다크 모드 전환"></span></div>
+      <div class="sheet-row"><span class="l">알림 설정<br><span style="font-size:11px;color:var(--muted);font-weight:500;">푸시 · 정기런 · 댓글</span></span><span class="r">›</span></div>
+      <div class="sheet-row"><span class="l">아침 날씨 알림<br><span style="font-size:11px;color:var(--muted);font-weight:500;">집 근처 미세먼지 · 기온 · 풍속</span></span><span class="pill-switch on"></span></div>
+      <div class="sheet-row" id="open-sticker-row" style="cursor:pointer;"><span class="l">인증 카드 (투명 스티커)<br><span style="font-size:11px;color:var(--muted);font-weight:500;">거리·페이스·GPX 코스 라인 투명 PNG</span></span><span class="r ok">열기 ›</span></div>
+      <div class="sheet-row"><span class="l">운동 후 카톡 공유 창<br><span style="font-size:11px;color:var(--muted);font-weight:500;">기록을 올린 뒤 공유 창을 자동으로 띄워요</span></span><span class="pill-switch on"></span></div>
+    </div>
+    <div class="sheet-sec">내 기록 · 멤버</div>
+    <div class="sheet-group">
+      <div class="sheet-row"><span class="l">개인 기록 병합 신청</span><span class="r">›</span></div>
+      <div class="sheet-row"><span class="l">위치 공유<br><span style="font-size:11px;color:var(--muted);font-weight:500;">운동 중 크루 멤버에게 내 위치 보이기</span></span><span class="pill-switch"></span></div>
+      <div class="sheet-row"><span class="l">차단한 멤버 관리</span><span class="r">›</span></div>
+    </div>
+    <div class="sheet-sec">도움말 · 정보</div>
+    <div class="sheet-group">
+      <div class="sheet-row"><span class="l">사용 설명</span><span class="r">›</span></div>
+      <div class="sheet-row"><span class="l">문의하기<br><span style="font-size:11px;color:var(--muted);font-weight:500;">1:1 대화 · 답이 오면 알려드려요</span></span><span class="r">›</span></div>
+      <div class="sheet-row"><span class="l">수정 요청 / 버그 제보</span><span class="r">›</span></div>
+      <div class="sheet-row" style="cursor:pointer;" onclick="window.location.href='privacy.html'"><span class="l">개인정보 처리방침</span><span class="r">›</span></div>
+      <div class="sheet-row"><span class="l">위치정보 이용약관</span><span class="r">›</span></div>
+    </div>
+    <div class="sheet-sec">계정</div>
+    <div class="sheet-group">
+      <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l" id="auth-row-label">카카오 로그인</span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
+      <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l">로그아웃</span><span class="r" id="logout-row-status">›</span></div>
+    </div>
+    <button id="open-signup-btn" type="button" style="display:none;">가입 · 로그인 화면 미리보기</button>
+  </div>
+</div>
+
+<!-- Transparent Story Sticker Generator Sheet -->
+<div id="sticker-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="투명 인증 스티커 만들기">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2>투명 인증 스티커</h2>
+      <button id="sticker-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div style="border-radius:16px;overflow:hidden;border:1px solid var(--border-strong);background:repeating-conic-gradient(#d8dde4 0% 25%,#f4f6f9 0% 50%) 0 0/18px 18px;display:flex;justify-content:center;align-items:center;padding:12px;margin-bottom:12px;">
+      <canvas id="sticker-canvas" width="720" height="900" style="width:100%;max-width:260px;height:auto;display:block;"></canvas>
+    </div>
+    <div class="sheet-group" style="padding:12px;display:grid;gap:8px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">거리 (km)
+          <input id="stk-dist" type="number" step="0.01" value="10.02" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:14px;font-weight:700;font-family:inherit;">
+        </label>
+        <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">시간 (분:초)
+          <input id="stk-time" type="text" value="52:14" placeholder="52:14" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:14px;font-weight:700;font-family:inherit;">
+        </label>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">날짜 · 코스
+          <input id="stk-meta" type="text" value="2026.12.24 · 에코델타시티" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit;">
+        </label>
+        <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">심박 / 고도 (선택)
+          <input id="stk-hr" type="text" value="평균 148 bpm" placeholder="예: 148 bpm · +42m" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit;">
+        </label>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
+        <button type="button" class="seg-btn active" data-stk-color="white" style="flex:1;padding:8px;font-size:12px;">화이트</button>
+        <button type="button" class="seg-btn" data-stk-color="black" style="flex:1;padding:8px;font-size:12px;">블랙</button>
+        <button type="button" class="seg-btn" data-stk-color="peach" style="flex:1;padding:8px;font-size:12px;">피치</button>
+      </div>
+      <label style="margin-top:2px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;border:1px dashed var(--border-strong);cursor:pointer;font-size:12px;">
+        <span>GPX 파일 불러오기 (코스 라인)</span>
+        <span id="stk-gpx-status" style="color:var(--peach);font-weight:700;">선택</span>
+        <input id="stk-gpx" type="file" accept=".gpx,application/gpx+xml,text/xml" style="display:none;">
+      </label>
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);">
+        <span>* GPX가 없으면 기본 샘플 코스 라인으로 보여줘요.</span>
+        <button id="stk-route-toggle" type="button" style="border:none;background:none;color:var(--peach);font-size:11px;font-weight:700;cursor:pointer;padding:0;">코스 숨기기</button>
+      </div>
+    </div>
+    <a id="stk-download" download="erc-sticker.png" style="display:block;text-align:center;margin-top:12px;padding:13px;border-radius:14px;background:var(--accent);color:#121212;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer;">투명 PNG 저장 / 인스타 공유</a>
+  </div>
+</div>
+
+<!-- Kakao Login / Account Sheet -->
+<div id="signup-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="카카오 로그인">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-title" id="login-sheet-title">카카오로 시작하기</div>
+      <button id="close-signup-btn" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-group" style="text-align:center;padding:22px 16px;">
+      <img class="erc-logo-cutout logo-for-dark" src="erc-logo-white.png" alt="ERC" style="height:64px;width:auto;margin:0 auto 12px;">
+      <img class="erc-logo-cutout logo-for-light" src="erc-logo-black.png" alt="ERC" style="height:64px;width:auto;margin:0 auto 12px;">
+      <div style="font-size:20px;font-weight:800;letter-spacing:-0.3px;">ERC 에코러닝크루</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">에코델타시티 러닝 크루 전용 앱</div>
+      <button id="kakao-login-btn" class="auth-btn" type="button" style="margin-top:16px;">💬 카카오로 1초 시작하기</button>
+      <button class="auth-btn ghost" type="button" disabled>Apple로 계속하기 · 준비 중</button>
+      <button class="auth-btn ghost" type="button" disabled>Google로 계속하기 · 준비 중</button>
+      <div id="login-msg" class="notice" style="display:none;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--closed-soft);color:var(--closed);text-align:left;"></div>
+    </div>
+    <div class="login-account" id="login-account-box" style="display:none;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="avatar" id="login-avatar" style="width:44px;height:44px;font-size:18px;">?</div>
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:15px;font-weight:900;" id="login-name">크루원</div>
+          <div style="font-size:12px;color:var(--muted);" id="login-email"></div>
+        </div>
+      </div>
+      <button id="sheet-logout-btn" class="auth-btn ghost" type="button">로그아웃</button>
+    </div>
+    <div class="sheet-group" style="margin-top:12px;">
+      <div class="sheet-group-lbl">로그인하면 되는 것</div>
+      <div class="sheet-row"><span class="l">내 러닝 기록 저장</span><span class="r ok">실시간 랭킹 반영</span></div>
+      <div class="sheet-row"><span class="l">수요일 정기런 참석 투표</span><span class="r ok">크루 전체와 공유</span></div>
+      <div class="sheet-row"><span class="l">대회 참가·관심 등록</span><span class="r ok">내 선택 저장</span></div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">카카오 계정으로 로그인하면 ERC Supabase에 기록이 저장돼요. <a href="privacy.html" style="color:var(--accent);">개인정보 처리방침</a></div>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn active" data-tab="rank"><span class="ico">🏆</span><span>랭킹</span></button>
+    <button class="nav-btn" data-tab="run"><span class="ico">🏃</span><span>정기런</span></button>
+    <button class="nav-btn" data-tab="pace"><span class="ico">⏱️</span><span>페이스</span></button>
+    <button class="nav-btn" data-tab="calendar"><span class="ico">📅</span><span>대회</span></button>
+    <button class="nav-btn" data-tab="gear"><span class="ico">👟</span><span>기어</span></button>
+  </div>
+</nav>
+
+<script>
+// 2027 Gyeongsangnam-do, Busan/Ulsan & National Major Marathon Calendar (verified as of 2026-12-23)
+const RACES = [
+  // January 2027
+  { id: "geoje-santago-2027", date: "2027-01-01", month: "2027-01", title: "2027 거제산타고 P200", region: "gyeongnam", regionLabel: "경남 거제", courses: "200K·64.6K·53.2K·42.6K", status: "open", regNote: "선착순 접수중 (2026.11.03~)" },
+  { id: "geoje-sanbang-2027", date: "2027-01-02", month: "2027-01", title: "거제 산방산 임도런", region: "gyeongnam", regionLabel: "경남 거제", courses: "35K·25K·15K", status: "soon", regNote: "접수 일정 추후 공개 (선착순)" },
+
+  // February 2027
+  { id: "miryang-2027", date: "2027-02-20", month: "2027-02", title: "제23회 밀양아리랑마라톤", region: "gyeongnam", regionLabel: "경남 밀양", courses: "하프·10K·5K", status: "open", regNote: "접수중/마감 혼재 · 밀양종합운동장 (안내: 11.02~01.10)" },
+  { id: "busan-northport-2027", date: "2027-02-27", month: "2027-02", title: "해양수도 부산 런페스타", region: "busan", regionLabel: "부산 북항", courses: "10K", status: "soon", regNote: "공개 예정 · 부산 북항 친수공원" },
+  { id: "daegu-2027", date: "2027-02-28", month: "2027-02", title: "2027 대구마라톤", region: "major", regionLabel: "대구 (메이저)", courses: "풀·10K·5K", status: "closed", major: true, regNote: "1·2·3차 접수 마감 · 국채보상공원 출발 (3차 결제 ~12.24)" },
+
+  // March 2027
+  { id: "gimhae-buchu-2027", date: "2027-03-06", month: "2027-03", title: "2027 김해 부추 마라톤", region: "gyeongnam", regionLabel: "경남 김해", courses: "하프·10K·5K", status: "open", regNote: "선착순 접수중 (2026.12.22 ~ 2027.02.20)" },
+  { id: "geoje-mbn-2027", date: "2027-03-07", month: "2027-03", title: "MBN 블루레이스 거제", region: "gyeongnam", regionLabel: "경남 거제", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "changnyeong-2027", date: "2027-03-13", month: "2027-03", title: "제21회 창녕부곡온천마라톤", region: "gyeongnam", regionLabel: "경남 창녕", courses: "하프·10K·5K", status: "closed", regNote: "6,000명 선착순 조기 마감 · 창녕스포츠파크" },
+  { id: "busan-dadaepo-2027", date: "2027-03-14", month: "2027-03", title: "2027 부산 다대포 마라톤", region: "busan", regionLabel: "부산 사하구", courses: "하프·10K·5K", status: "closed", regNote: "접수 마감 (2026.11.17 ~ 12.04) · 다대포해수욕장" },
+  { id: "busan-nanum-2027", date: "2027-03-14", month: "2027-03", title: "2027 나눔레이스 in 부산", region: "busan", regionLabel: "부산 벡스코", courses: "10K", status: "soon", regNote: "접수 일정 추후 공지 · 벡스코 제2전시장 예정" },
+  { id: "namhae-trail-spring-2027", date: "2027-03-20", month: "2027-03", title: "남해트레일레이스 (봄)", region: "gyeongnam", regionLabel: "경남 남해", courses: "40K·28K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "seoul-donga-2027", date: "2027-03-21", month: "2027-03", title: "2027 서울마라톤 (제97회 동아)", region: "major", regionLabel: "서울 (메이저)", courses: "풀·10K", status: "closed", major: true, regNote: "본접수 조기 마감 · 광화문~잠실" },
+  { id: "busan-knn-env-2027", date: "2027-03-21", month: "2027-03", title: "제25회 성우하이텍배 KNN 환경마라톤 (예상)", region: "busan", regionLabel: "부산 벡스코", courses: "10K·5K", status: "tentative", regNote: "공식 발표 전 (2026년 3/22·BEXCO 1전시장 3홀·8,000명 기준, 얼리버드 1월 말 오픈 예상)" },
+  { id: "ulsan-taehwagang-2027", date: "2027-03-27", month: "2027-03", title: "제24회 태화강국제마라톤", region: "busan", regionLabel: "울산", courses: "풀·하프·10K·5K", status: "soon", regNote: "접수 예정: 2027.01.01 ~ 02.21 · 태화강국가정원" },
+  { id: "miryang-night-2027", date: "2027-03-27", month: "2027-03", title: "Night Run&Walk in 밀양", region: "gyeongnam", regionLabel: "경남 밀양", courses: "5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "changwon-315-2027", date: "2027-03-28", month: "2027-03", title: "제34회 3·15마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "10K·5K", status: "open", regNote: "접수중 (12.21 ~ 02.28) · 마산 3·15해양누리공원" },
+  { id: "hapcheon-2027", date: "2027-03-28", month: "2027-03", title: "제26회 합천벚꽃마라톤", region: "gyeongnam", regionLabel: "경남 합천", courses: "풀·하프·10K·5K", status: "closed", regNote: "조기 마감 · 합천공설운동장 100리 벚꽃코스" },
+
+  // April 2027
+  { id: "jinju-namgang-2027", date: "2027-04-04", month: "2027-04", title: "진주남강 마라톤", region: "gyeongnam", regionLabel: "경남 진주", courses: "풀·하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "changwon-mbc-2027", date: "2027-04-04", month: "2027-04", title: "창원대 MBC경남 벚꽃마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "gyeongju-cherry-2027", date: "2027-04-03", month: "2027-04", title: "제34회 경주벚꽃마라톤 (예상)", region: "major", regionLabel: "경북 경주 (메이저)", courses: "하프·10K·5K", status: "tentative", major: true, regNote: "2026 기준 12월 말 오픈(당일 마감!) — 공지 주시" },
+  { id: "changwon-yacheol-2027", date: "2027-04-11", month: "2027-04", title: "창원야철마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "ulsan-whale-2027", date: "2027-04-11", month: "2027-04", title: "2027 울산 고래마라톤", region: "busan", regionLabel: "울산", courses: "하프·10K·5K", status: "soon", regNote: "접수 일정 추후 공개" },
+  { id: "busan-gijang-2027", date: "2027-04-18", month: "2027-04", title: "제9회 오션뷰 기장바다마라톤", region: "busan", regionLabel: "부산 기장", courses: "하프·10K·3K", status: "open", regNote: "접수중 · 부산 오시리아 일원" },
+  { id: "ulsan-couple-2027", date: "2027-04-25", month: "2027-04", title: "제25회 울산커플마라톤", region: "busan", regionLabel: "울산", courses: "10K·5K", status: "soon", regNote: "접수 일정 추후 공개" },
+  { id: "seoul-half-2027", date: "2027-04-25", month: "2027-04", title: "서울하프마라톤 (예상)", region: "major", regionLabel: "서울 (메이저)", courses: "하프·10K", status: "tentative", major: true, regNote: "예년 12월 중순 선착순 접수 · 공식 공지 확인" },
+
+  // May 2027
+  { id: "namhae-darang-2027", date: "2027-05-01", month: "2027-05", title: "남해다랑논마라톤", region: "gyeongnam", regionLabel: "경남 남해", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "uiryeong-2027", date: "2027-05-02", month: "2027-05", title: "전국의병마라톤", region: "gyeongnam", regionLabel: "경남 의령", courses: "풀·하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "yangsan-justrun-2027", date: "2027-05-15", month: "2027-05", title: "JUST RUN10 양산", region: "gyeongnam", regionLabel: "경남 양산", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "ulsan-urun-2027", date: "2027-05-16", month: "2027-05", title: "2027 울산 런 페스타 (U-RUN)", region: "busan", regionLabel: "울산", courses: "하프·10K·5K", status: "soon", regNote: "접수 일정 추후 공개" },
+  { id: "geoje-100k-2027", date: "2027-05-22", month: "2027-05", title: "제14회 파노라마 거제100K", region: "gyeongnam", regionLabel: "경남 거제", courses: "100K·62K·37K·27K·15K", status: "soon", regNote: "접수 예정 · 거제 파노라마케이블카" },
+  { id: "busan-baekyang-2027", date: "2027-05-30", month: "2027-05", title: "2027 백양산 숲길건강달리기", region: "busan", regionLabel: "부산", courses: "하프·10K·6K", status: "soon", regNote: "접수 일정 추후 공개" },
+
+  // June - September 2027
+  { id: "gimhae-forest-2027", date: "2027-06-13", month: "2027-06", title: "김해숲길마라톤", region: "gyeongnam", regionLabel: "경남 김해", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "gimhae-justrun-2027", date: "2027-09-18", month: "2027-09", title: "JUST RUN10 김해", region: "gyeongnam", regionLabel: "경남 김해", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+
+  // October 2027
+  { id: "changwon-gn-2027", date: "2027-10-03", month: "2027-10", title: "경남마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "10K·3K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "geoje-flower-2027", date: "2027-10-09", month: "2027-10", title: "거제시장배 섬꽃 전국마라톤", region: "gyeongnam", regionLabel: "경남 거제", courses: "하프·10K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "gyeongju-intl-2027", date: "2027-10-16", month: "2027-10", title: "경주국제마라톤 (동아, 예상)", region: "major", regionLabel: "경북 경주 (메이저)", courses: "풀·하프·10K", status: "tentative", major: true, regNote: "예년 5월 우선/일반 접수(당일 마감)" },
+  { id: "chuncheon-2027", date: "2027-10-24", month: "2027-10", title: "춘천마라톤 (예상)", region: "major", regionLabel: "강원 춘천 (메이저)", courses: "풀·10K", status: "tentative", major: true, regNote: "예년 7월 중순 선착순 접수" },
+  { id: "busan-bada-2027", date: "2027-10-24", month: "2027-10", title: "부산바다마라톤 (예상)", region: "busan", regionLabel: "부산 해운대", courses: "15K·10K·5K", status: "tentative", major: true, regNote: "예년 7월 말 선착순 접수" },
+  { id: "sacheon-sunset-2027", date: "2027-10-30", month: "2027-10", title: "사천노을마라톤", region: "gyeongnam", regionLabel: "경남 사천", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+
+  // November - December 2027
+  { id: "jtbc-seoul-2027", date: "2027-11-07", month: "2027-11", title: "JTBC 서울마라톤 (예상)", region: "major", regionLabel: "서울 (메이저)", courses: "풀·10K", status: "tentative", major: true, regNote: "예년 4월 중순 기록 기반 추첨 접수" },
+  { id: "busan-intl-2027", date: "2027-11-14", month: "2027-11", title: "제29회 부산국제마라톤 (예상)", region: "busan", regionLabel: "부산 사하구", courses: "하프·10K·5K", status: "tentative", major: true, regNote: "예년 7월 20일경 1만 명 선착순 접수" },
+  { id: "jinhae-2027", date: "2027-11-14", month: "2027-11", title: "진해마라톤", region: "gyeongnam", regionLabel: "경남 창원(진해)", courses: "11.11K·5K", status: "soon", regNote: "상시 접수 예정" },
+  { id: "changwon-gwangryeo-2027", date: "2027-11-21", month: "2027-11", title: "창원특례시장배 광려천마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "하프·10K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "gimhae-gaya-2027", date: "2027-11-28", month: "2027-11", title: "가야왕도 김해 전국어울림마라톤", region: "gyeongnam", regionLabel: "경남 김해", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "yangsan-half-2027", date: "2027-12-05", month: "2027-12", title: "양산전국하프마라톤", region: "gyeongnam", regionLabel: "경남 양산", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "jinju-2027", date: "2027-12-12", month: "2027-12", title: "진주마라톤", region: "gyeongnam", regionLabel: "경남 진주", courses: "풀·하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" }
+];
+
+const PACE_GROUPS = [
+  { id: "g530", label: "5:30", desc: "빠른 크루 페이싱 · 5:30 목표", base: 0 },
+  { id: "g600", label: "6:00", desc: "안정 유산소 · 대화 가능", base: 0 },
+  { id: "g630", label: "6:30", desc: "편안한 크루 페이싱", base: 0 },
+  { id: "g700", label: "7:00", desc: "입문 · 신입 환영 조깅", base: 0 }
+];
+
+const DEFAULT_SHOES = [
+  { id: "g-nova5-navy", name: "아식스 노바블라스트 5 (네이비)", goal: 500, base: 429.0 },
+  { id: "g-nova5-neon", name: "아식스 노바블라스트 5 (형광)", goal: 1000, base: 318.2 },
+  { id: "g-evo-sl", name: "아디다스 아디제로 에보 SL (블랙)", goal: 643.7, base: 270.6 },
+  { id: "g-sb3-purple", name: "아식스 슈퍼블라스트 3 (보라)", goal: 650, base: 235.3 },
+  { id: "g-takumi11-pink", name: "아디다스 아디제로 타쿠미 센 11 (핑크)", goal: 1000, base: 104.0 },
+  { id: "g-redhare9-blk", name: "리닝 적토 9 (블랙)", goal: 650, base: 65.4 },
+  { id: "g-pro4-red", name: "아디다스 아디제로 아디오스 프로 4 (레드)", goal: 1000, base: 49.2 },
+  { id: "g-es4-blue", name: "써코니 엔돌핀 스피드 4 (파랑)", goal: 1000, base: 28.0 },
+  { id: "g-alpha1", name: "나이키 줌X 알파플라이 넥스트% 1 (보라)", goal: 643.7, base: 19.5 },
+  { id: "g-vomero-wht", name: "나이키 보메로 플러스 (올화이트)", goal: 1000, base: 10.4 }
+];
+
+const DOW = ["일","월","화","수","목","금","토"];
+const STATUS_META = {
+  open: { label: "접수중", cls: "b-open" },
+  soon: { label: "접수예정", cls: "b-soon" },
+  closed: { label: "마감", cls: "b-closed" },
+  tentative: { label: "일정예상", cls: "b-tentative" }
+};
+
+let activeRegion = "all";
+let activeStatus = "all";
+let activeTab = sessionStorage.getItem("erc_ui_tab") || "rank";
+let searchQuery = "";
+
+function lsGet(k, fallback = "") {
+  try { const v = localStorage.getItem(k); return v === null ? fallback : v; } catch { return fallback; }
+}
+function lsSet(k, v) {
+  try { localStorage.setItem(k, v); } catch {}
+}
+function lsDel(k) {
+  try { localStorage.removeItem(k); } catch {}
+}
+
+function daysUntil(dateStr) {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const target = new Date(y, m - 1, d);
+  return Math.round((target - today) / 86400000);
+}
+
+function formatMonth(ym) {
+  const [y, m] = ym.split("-");
+  return `${y}년 ${Number(m)}월`;
+}
+
+function raceState(id) {
+  if (authState.user) return liveState.raceMap[id] || "";
+  return lsGet("erc_race_" + id, "");
+}
+
+function toggleRaceState(id, next) {
+  toggleRaceInterest(id, next);
+}
+
+function renderCalendar() {
+  let joinedCount = 0;
+  let openCount = 0;
+  RACES.forEach(r => {
+    if (raceState(r.id)) joinedCount++;
+    if (r.status === "open" || r.status === "soon") openCount++;
+  });
+  document.getElementById("kpi-total").textContent = RACES.length;
+  document.getElementById("kpi-open").textContent = openCount;
+  document.getElementById("kpi-joined").textContent = joinedCount;
+
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = RACES.filter(r => {
+    if (activeRegion === "mine" && !raceState(r.id)) return false;
+    else if (activeRegion !== "all" && activeRegion !== "mine") {
+      if (activeRegion === "major" && !r.major) return false;
+      if ((activeRegion === "gyeongnam" || activeRegion === "busan") && r.region !== activeRegion) return false;
+    }
+    if (activeStatus !== "all" && r.status !== activeStatus) return false;
+    if (q) {
+      const hay = `${r.title} ${r.regionLabel} ${r.courses} ${r.regNote}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const container = document.getElementById("race-list");
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty">조건에 맞는 대회가 없어요. 필터를 바꿔 보세요!</div>`;
+    return;
+  }
+
+  const byMonth = {};
+  filtered.forEach(r => { (byMonth[r.month] = byMonth[r.month] || []).push(r); });
+
+  let html = "";
+  Object.keys(byMonth).sort().forEach(ym => {
+    const items = byMonth[ym];
+    html += `<div class="month-group">
+      <div class="month-head">
+        <h2>${formatMonth(ym)}</h2>
+        <span>${items.length}개 대회</span>
+      </div>
+      <div class="race-grid">`;
+    items.forEach(r => {
+      const st = raceState(r.id);
+      const sm = STATUS_META[r.status];
+      const dt = new Date(r.date + "T00:00:00");
+      const dd = daysUntil(r.date);
+      const dLabel = dd > 0 ? `D-${dd}` : dd === 0 ? "D-DAY" : `D+${Math.abs(dd)}`;
+      html += `<article class="race-card ${st === "join" ? "joined" : ""} ${r.major ? "major" : ""}">
+        <div class="race-top">
+          <div class="race-date-box">
+            <div class="day num">${dt.getDate()}</div>
+            <div class="dow">${DOW[dt.getDay()]} · ${dLabel}</div>
+          </div>
+          <div class="race-main">
+            <h3 class="race-title">${r.title}</h3>
+            <p class="race-meta">${r.courses}</p>
+            <div class="badges">
+              <span class="badge ${sm.cls}">${sm.label}</span>
+              <span class="badge b-region">${r.regionLabel}</span>
+              ${r.major ? `<span class="badge b-major">메이저</span>` : ""}
+            </div>
+          </div>
+        </div>
+        <div class="race-note">${r.regNote}</div>
+        <div class="race-actions">
+          <button class="act-btn ${st === "join" ? "is-joined" : ""}" data-act="join" data-id="${r.id}">${st === "join" ? "✓ 참가 예정" : "참가 체크"}</button>
+          <button class="act-btn ${st === "star" ? "is-star" : ""}" data-act="star" data-id="${r.id}">${st === "star" ? "★ 관심 등록됨" : "관심·알림"}</button>
+        </div>
+      </article>`;
+    });
+    html += `</div></div>`;
+  });
+  container.innerHTML = html;
+
+  container.querySelectorAll(".act-btn").forEach(btn => {
+    btn.addEventListener("click", () => toggleRaceState(btn.dataset.id, btn.dataset.act));
+  });
+}
+
+// Regular run pacing groups, rain-cancel toggle & injury check
+const PAIN_PARTS = [
+  { id: "knee", label: "무릎" },
+  { id: "ankle", label: "발목" },
+  { id: "achilles", label: "아킬레스" },
+  { id: "plantar", label: "족저근막" },
+  { id: "shin", label: "정강이" },
+  { id: "hamstring", label: "햄스트링" }
+];
+
+// Real Garmin Connect ERC(EcoDelta Running Crew) group snapshot (2026-12-24 11:31 KST/JST)
+const GARMIN_MONTH = [
+  { name: "김열홍", km: 169.91, sync: "9시간 전" },
+  { name: "이지은", km: 154.41, sync: "11시간 전" },
+  { name: "박치홍", km: 130.32, sync: "13시간 전" },
+  { name: "미스터포포", km: 129.57, sync: "9시간 전" },
+  { name: "김현우", km: 124.61, sync: "13시간 전" },
+  { name: "최재훈", km: 123.70, sync: "어제" },
+  { name: "정성화", km: 115.24, sync: "9시간 전" },
+  { name: "설동우", km: 113.11, sync: "20시간 전" },
+  { name: "이진현", km: 81.86, sync: "13시간 전" },
+  { name: "유지송", km: 77.54, sync: "11시간 전" },
+  { name: "임민우", km: 72.15, sync: "19시간 전" },
+  { name: "이현준", km: 65.51, sync: "9시간 전", me: true },
+  { name: "김정우", km: 62.24, sync: "13시간 전" },
+  { name: "이송원", km: 55.29, sync: "17시간 전" },
+  { name: "이명우", km: 43.99, sync: "19시간 전" },
+  { name: "김민철", km: 39.83, sync: "13시간 전" },
+  { name: "김태호", km: 22.23, sync: "9시간 전" },
+  { name: "윤태호", km: 12.41, sync: "10시간 전" },
+  { name: "정병조", km: 9.04, sync: "화요일" },
+  { name: "김동호", km: 7.01, sync: "12시간 전" },
+  { name: "류현준", km: 5.56, sync: "10시간 전" },
+  { name: "장정은", km: 3.08, sync: "12시간 전" }
+];
+const GARMIN_WEEK = [
+  { name: "미스터포포", km: 21.79, sync: "9시간 전" },
+  { name: "정성화", km: 17.01, sync: "9시간 전" },
+  { name: "이지은", km: 17.01, sync: "11시간 전" },
+  { name: "유지송", km: 14.33, sync: "11시간 전" },
+  { name: "김현우", km: 14.19, sync: "13시간 전" },
+  { name: "김열홍", km: 14.03, sync: "9시간 전" },
+  { name: "이진현", km: 11.11, sync: "13시간 전" },
+  { name: "박치홍", km: 11.01, sync: "13시간 전" },
+  { name: "임민우", km: 10.00, sync: "19시간 전" },
+  { name: "설동우", km: 5.36, sync: "20시간 전" },
+  { name: "정병조", km: 5.02, sync: "화요일" },
+  { name: "최재훈", km: 5.00, sync: "어제" },
+  { name: "김태호", km: 5.00, sync: "9시간 전" },
+  { name: "김정우", km: 2.41, sync: "13시간 전" },
+  { name: "이현준", km: 0.00, sync: "9시간 전", me: true }
+];
+const GARMIN_FEED = [
+  { name: "이진현", title: "러닝", ago: "14시간 전", km: "11.11 km", pace: "6:08 /km · 1:08:13" },
+  { name: "김현우", title: "기초체력 양성 (경사 인터벌)", ago: "17시간 전", km: "7.54 km", pace: "6:38 /km · 50:01" },
+  { name: "김열홍", title: "기초체력 양성", ago: "17시간 전", km: "4.02 km", pace: "6:02 /km · 24:17" },
+  { name: "미스터포포", title: "트레드밀 러닝", ago: "1일 전", km: "3.61 km", pace: "5:41 /km · 20:31" },
+  { name: "김태호", title: "트레드밀 러닝", ago: "2일 전", km: "5.00 km", pace: "8:37 /km · 43:07" },
+  { name: "유지송", title: "트랙 러닝 (뭔가 하긴 했는데)", ago: "2일 전", km: "5.01 km", pace: "4:51 /km · 24:20" }
+];
+let lbMode = "month";
+
+function liveRankRows(mode) {
+  const list = mode === "month" ? liveState.monthly : (liveState.weekly || []);
+  return list.map(r => ({
+    name: r.display_name || "크루원",
+    km: Number(r.total_km) || 0,
+    sync: `러닝 ${r.run_count || 0}회`,
+    me: !!(authState.user && r.user_id === authState.user.id)
+  }));
+}
+
+function renderRank() {
+  const hasLiveMonth = liveState.loaded && liveState.monthly.length > 0;
+  const hasLiveWeek = liveState.loaded && (liveState.weekly || []).length > 0;
+  const hasLiveFeed = liveState.loaded && liveState.feed.length > 0;
+  const useLive = lbMode === "month" ? hasLiveMonth : hasLiveWeek;
+  const rows = useLive ? liveRankRows(lbMode) : (lbMode === "month" ? GARMIN_MONTH : GARMIN_WEEK);
+
+  const now = new Date();
+  const mBtn = document.getElementById("lb-month-btn");
+  const wBtn = document.getElementById("lb-week-btn");
+  if (mBtn) mBtn.textContent = `${now.getMonth() + 1}월 누적`;
+  if (wBtn) wBtn.textContent = `이번 주 (${weekRangeLabel(now)})`;
+  const lbDesc = document.getElementById("lb-desc");
+  if (lbDesc) {
+    if (useLive) lbDesc.textContent = `Supabase 실시간 집계 · ${rows.length}명 · ${lbMode === "month" ? (now.getMonth() + 1) + "월" : "이번 주"}`;
+    else if (liveState.loaded && (hasLiveMonth || hasLiveWeek)) lbDesc.textContent = `${lbMode === "month" ? "이번 달" : "이번 주"} 기록이 아직 없어 가민 스냅샷을 보여줘요`;
+    else lbDesc.textContent = "가민 ERC 그룹 (28명) · 12/24 스냅샷 · 로그인 후 기록을 올리면 실시간 집계로 바뀌어요";
+  }
+
+  const lbList = document.getElementById("lb-list");
+  if (!rows.length) {
+    lbList.innerHTML = `<div class="empty">${lbMode === "month" ? "이번 달" : "이번 주"} 집계된 러닝 기록이 아직 없어요.<br>위에서 내 기록을 첫 번째로 올려 보세요!</div>`;
+  } else {
+    const maxKm = Math.max(...rows.map(r => r.km), 1);
+    lbList.innerHTML = rows.map((r, i) => {
+      const pct = Math.max(2, Math.round((r.km / maxKm) * 100));
+      const cls = ["lb-row", i < 3 ? "top3" : "", r.me ? "me" : ""].filter(Boolean).join(" ");
+      return `<div class="${cls}">
+      <div class="lb-rank">${i + 1}</div>
+      <div class="lb-name-wrap">
+        <div class="lb-name">${escapeHtml(r.name)}${r.me ? `<span class="lb-me-tag">나</span>` : ""}</div>
+        <div class="lb-bar"><i style="width:${r.km > 0 ? pct : 0}%"></i></div>
+      </div>
+      <div>
+        <div class="lb-km">${r.km.toFixed(2)} km</div>
+        <div class="lb-sync">${escapeHtml(r.sync)}</div>
+      </div>
+    </div>`;
+    }).join("");
+  }
+
+  const feedEl = document.getElementById("garmin-feed");
+  if (hasLiveFeed) {
+    feedEl.innerHTML = liveState.feed.map(r => {
+      const pf = Array.isArray(r.profiles) ? r.profiles[0] : r.profiles;
+      const nm = (pf && pf.display_name) || "크루원";
+      const pace = r.pace_sec_per_km ? fmtPace(r.pace_sec_per_km) + " /km" : "";
+      const dur = r.duration_sec ? fmtTime(r.duration_sec) : "";
+      return `<div class="feed-item">
+        <div class="feed-main">
+          <div class="feed-title">${escapeHtml(nm)} · ${escapeHtml(r.notes || "러닝")}</div>
+          <div class="feed-sub">${escapeHtml(r.run_date || "")}${r.source ? " · " + escapeHtml(r.source) : ""}</div>
+        </div>
+        <div class="feed-stat">
+          <div class="d">${Number(r.distance_km).toFixed(2)} km</div>
+          <div class="p">${[pace, dur].filter(Boolean).join(" · ") || "-"}</div>
+        </div>
+      </div>`;
+    }).join("");
+  } else {
+    feedEl.innerHTML = GARMIN_FEED.map(f => `
+      <div class="feed-item">
+        <div class="feed-main">
+          <div class="feed-title">${f.name} · ${f.title}</div>
+          <div class="feed-sub">${f.ago}</div>
+        </div>
+        <div class="feed-stat">
+          <div class="d">${f.km}</div>
+          <div class="p">${f.pace}</div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  renderLiveCard();
+}
+
+function nextWednesdayLabel() {
+  const now = new Date();
+  const dow = now.getDay(); // 0 Sun .. 3 Wed .. 6 Sat
+  let add = (3 - dow + 7) % 7;
+  // After Wed 20:00, jump to next week's Wednesday
+  if (add === 0 && now.getHours() >= 20) add = 7;
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + add);
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 정기런`;
+}
+
+function nextWeekendDates() {
+  const now = new Date();
+  const dow = now.getDay(); // 0 Sun .. 6 Sat
+  const satAdd = (dow === 6 && now.getHours() >= 6) ? 7 : (dow === 0 ? 6 : 6 - dow);
+  const sunAdd = dow === 0 ? 0 : (7 - dow);
+  const sat = new Date(now.getFullYear(), now.getMonth(), now.getDate() + satAdd);
+  const sun = new Date(now.getFullYear(), now.getMonth(), now.getDate() + sunAdd);
+  return {
+    sat: `${sat.getMonth() + 1}월 ${sat.getDate()}일(토)`,
+    sun: `${sun.getMonth() + 1}월 ${sun.getDate()}일(일)`
+  };
+}
+
+function isLsdFirst(now) {
+  const dow = now.getDay(); // 0 Sun .. 3 Wed .. 6 Sat
+  const hr = now.getHours();
+  if (dow === 3 && hr >= 20) return true;
+  if (dow === 4 || dow === 5) return true;
+  if (dow === 6 && hr < 6) return true;
+  return false;
+}
+
+function renderRun() {
+  const lsdFirst = isLsdFirst(new Date());
+  const defaultMode = lsdFirst ? "lsd" : "wed";
+  const tabsWrap = document.getElementById("run-mode-tabs");
+  const wedBtn = tabsWrap.querySelector('[data-runmode="wed"]');
+  const lsdBtn = tabsWrap.querySelector('[data-runmode="lsd"]');
+  if (lsdFirst) { tabsWrap.appendChild(lsdBtn); tabsWrap.appendChild(wedBtn); }
+  else { tabsWrap.appendChild(wedBtn); tabsWrap.appendChild(lsdBtn); }
+
+  let runMode = defaultMode;
+  try {
+    const picked = sessionStorage.getItem("erc_run_mode_picked");
+    if (picked === "wed" || picked === "lsd") runMode = picked;
+  } catch {}
+  document.querySelectorAll("#run-mode-tabs .seg-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.runmode === runMode);
+    btn.onclick = () => {
+      try { sessionStorage.setItem("erc_run_mode_picked", btn.dataset.runmode); } catch {}
+      renderRun();
+    };
+  });
+  document.getElementById("run-wed-pane").style.display = runMode === "wed" ? "" : "none";
+  document.getElementById("run-lsd-pane").style.display = runMode === "lsd" ? "" : "none";
+
+  const wk = nextWeekendDates();
+  document.getElementById("lsd-sat-btn").textContent = wk.sat;
+  document.getElementById("lsd-sun-btn").textContent = wk.sun;
+  const lsdDay = lsGet("erc_lsd_day", "sat");
+  document.getElementById("lsd-heading").textContent = `${lsdDay === "sun" ? wk.sun : wk.sat} 06:00 모닝 LSD 투표`;
+  document.querySelectorAll("[data-lsdday]").forEach(btn => {
+    btn.classList.toggle("on", btn.dataset.lsdday === lsdDay);
+    btn.onclick = () => { lsSet("erc_lsd_day", btn.dataset.lsdday); renderRun(); };
+  });
+  const lsdSpot = lsGet("erc_lsd_spot", "맥도생태공원");
+  document.querySelectorAll("[data-lsdspot]").forEach(btn => {
+    btn.classList.toggle("on", btn.dataset.lsdspot === lsdSpot);
+    btn.onclick = () => { lsSet("erc_lsd_spot", btn.dataset.lsdspot); renderRun(); };
+  });
+  const lsdRsvp = lsGet("erc_lsd_rsvp", "");
+  document.querySelectorAll("#lsd-rsvp-row .rsvp-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.rsvp === lsdRsvp);
+    btn.onclick = () => {
+      const next = btn.dataset.rsvp;
+      if (lsGet("erc_lsd_rsvp", "") === next) lsDel("erc_lsd_rsvp");
+      else lsSet("erc_lsd_rsvp", next);
+      renderRun();
+    };
+  });
+  const lsdDist = lsGet("erc_lsd_dist", "");
+  document.querySelectorAll("[data-lsddist]").forEach(btn => {
+    btn.classList.toggle("on", btn.dataset.lsddist === lsdDist);
+    btn.onclick = () => {
+      if (lsGet("erc_lsd_dist", "") === btn.dataset.lsddist) lsDel("erc_lsd_dist");
+      else lsSet("erc_lsd_dist", btn.dataset.lsddist);
+      renderRun();
+    };
+  });
+  const lsdPace = lsGet("erc_lsd_pace", "");
+  document.querySelectorAll("[data-lsdpace]").forEach(btn => {
+    btn.classList.toggle("on", btn.dataset.lsdpace === lsdPace);
+    btn.onclick = () => {
+      if (lsGet("erc_lsd_pace", "") === btn.dataset.lsdpace) lsDel("erc_lsd_pace");
+      else lsSet("erc_lsd_pace", btn.dataset.lsdpace);
+      renderRun();
+    };
+  });
+
+  const liveRun = liveState.run;
+  const runLabel = liveRun ? runLabelFromDate(liveRun.run_at) : nextWednesdayLabel();
+  const runHeading = document.getElementById("run-heading");
+  if (runHeading) runHeading.textContent = `${runLabel} 투표`;
+  const runSummaryHeading = document.getElementById("run-summary-heading");
+  if (runSummaryHeading) runSummaryHeading.textContent = `${runLabel} 현황`;
+  // Rain cancel banner
+  const canceled = lsGet("erc_run_rain_cancel", "0") === "1";
+  const banner = document.getElementById("rain-banner");
+  const rTitle = document.getElementById("rain-title");
+  const rBtn = document.getElementById("rain-toggle-btn");
+  banner.classList.toggle("canceled", canceled);
+  rTitle.textContent = canceled ? `🌧️ ${runLabel} 우천 취소됨` : `☀️ ${runLabel} 정상 진행`;
+  rBtn.textContent = canceled ? "정상 전환" : "우천 취소";
+
+  // Private personal pain check (never shared with crew/admins)
+  const activePains = [];
+  const nowObj = new Date();
+  const todayMd = `${nowObj.getMonth() + 1}/${nowObj.getDate()}`;
+  document.getElementById("pain-grid").innerHTML = PAIN_PARTS.map(p => {
+    const raw = lsGet("erc_pain_" + p.id, "0");
+    const on = raw !== "0" && raw !== "";
+    if (on) activePains.push(raw === "1" ? p.label : `${p.label}(${raw})`);
+    return `<button type="button" class="pain-chip ${on ? "on" : ""}" data-pain="${p.id}">${p.label}</button>`;
+  }).join("");
+  document.getElementById("pain-note").textContent = activePains.length
+    ? `내 비공개 메모: ${activePains.join(", ")} — 오늘은 강도 낮추고 회복 조깅·스트레칭 권장!`
+    : "현재 체크된 통증 부위가 없어요. 편안하게 달리세요!";
+  document.querySelectorAll("#pain-grid .pain-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = "erc_pain_" + btn.dataset.pain;
+      const cur = lsGet(k, "0");
+      lsSet(k, (cur !== "0" && cur !== "") ? "0" : todayMd);
+      renderRun();
+    });
+  });
+
+  const useLiveRsvp = !!(liveRun && sb);
+  const liveMine = (useLiveRsvp && authState.user) ? (liveState.rsvps.find(r => r.user_id === authState.user.id) || null) : null;
+  const myRsvp = useLiveRsvp && authState.user
+    ? (liveMine ? liveMine.status : "")
+    : lsGet("erc_rsvp_status", "");
+  const dbGroup = liveMine && liveMine.pace_group ? (PACE_GROUPS.find(g => g.label === liveMine.pace_group) || null) : null;
+  const myGroup = useLiveRsvp && authState.user ? (dbGroup ? dbGroup.id : "") : lsGet("erc_rsvp_group", "");
+
+  document.querySelectorAll("#rsvp-row .rsvp-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.rsvp === myRsvp);
+    btn.onclick = () => {
+      const next = btn.dataset.rsvp;
+      if (useLiveRsvp && authState.user) {
+        const cur = liveMine ? liveMine.status : "";
+        if (cur === next) saveLiveRsvp(null, undefined);
+        else saveLiveRsvp(next, liveMine ? liveMine.pace_group : null);
+      } else {
+        if (lsGet("erc_rsvp_status", "") === next) lsDel("erc_rsvp_status");
+        else lsSet("erc_rsvp_status", next);
+        renderRun();
+      }
+    };
+  });
+
+  const goingRows = useLiveRsvp ? liveState.rsvps.filter(r => r.status === "going") : [];
+  const rsvpLabel = myRsvp === "going" ? "참석" : myRsvp === "absent" ? "불참" : myRsvp === "undecided" ? "미정" : "-";
+  let total = useLiveRsvp ? goingRows.length : (myRsvp === "going" ? 1 : 0);
+  let myLabel = myGroup ? "" : rsvpLabel;
+  const list = document.getElementById("pace-list");
+  list.innerHTML = PACE_GROUPS.map(g => {
+    const selected = myGroup === g.id;
+    const count = useLiveRsvp
+      ? goingRows.filter(r => r.pace_group === g.label).length
+      : g.base + (selected && myRsvp === "going" ? 1 : 0);
+    if (selected) myLabel = g.label;
+    return `<div class="pace-row ${selected ? "selected" : ""}" data-group="${g.id}">
+      <div class="pace-main">
+        <div class="pace-label num">${g.label}</div>
+        <div class="pace-sub">${g.desc}${selected ? " · 선택됨" : ""}</div>
+      </div>
+      <div class="pace-count">
+        <div class="c num">${count}명</div>
+        <div class="t">${selected ? "해제하려면 탭" : "선택 (선택사항)"}</div>
+      </div>
+    </div>`;
+  }).join("");
+
+  if (runMode === "lsd") {
+    const lsdRsvpLabel = lsdRsvp === "going" ? "참석" : lsdRsvp === "absent" ? "불참" : lsdRsvp === "undecided" ? "미정" : "미투표";
+    const lsdCount = lsdRsvp === "going" ? 1 : 0;
+    const lsdPaceLabel = lsdPace ? `${lsdPace[0]}:${lsdPace.slice(1)}` : "";
+    const shortSpot = lsdSpot.replace("생태공원", "");
+    document.getElementById("vote-hc-label").textContent = `${lsdDay === "sun" ? wk.sun : wk.sat} 모닝 LSD · 총 참가인원`;
+    document.getElementById("vote-hc-sub").textContent = `내 상태: ${lsdRsvpLabel}${lsdDist ? " · " + lsdDist : ""}`;
+    document.getElementById("vote-hc-num").textContent = `${lsdCount}명`;
+    document.getElementById("run-summary-heading").textContent = `${lsdDay === "sun" ? wk.sun : wk.sat} 모닝 LSD 현황`;
+    document.getElementById("run-total-count").textContent = lsdCount;
+    document.getElementById("run-my-group").textContent = lsdRsvp === "absent" ? "불참" : (lsdPaceLabel || lsdDist || lsdRsvpLabel);
+    document.getElementById("run-summary-time").textContent = "06:00";
+    document.getElementById("run-summary-spot").textContent = `${shortSpot} 집결`;
+  } else {
+    document.getElementById("vote-hc-label").textContent = `${runLabel} · 총 참가인원`;
+    document.getElementById("vote-hc-sub").textContent = `내 상태: ${rsvpLabel === "-" ? "미투표" : rsvpLabel}`;
+    document.getElementById("vote-hc-num").textContent = `${total}명`;
+    document.getElementById("run-total-count").textContent = total;
+    document.getElementById("run-my-group").textContent = myRsvp === "absent" ? "불참" : myLabel;
+    document.getElementById("run-summary-time").textContent = "20:00";
+    document.getElementById("run-summary-spot").textContent = "수자인 집결";
+  }
+
+  list.querySelectorAll(".pace-row").forEach(row => {
+    row.addEventListener("click", () => {
+      const id = row.dataset.group;
+      if (useLiveRsvp && authState.user) {
+        const g = PACE_GROUPS.find(x => x.id === id);
+        const curLabel = liveMine ? liveMine.pace_group : null;
+        const status = liveMine ? liveMine.status : "undecided";
+        saveLiveRsvp(status, curLabel === g.label ? null : g.label);
+      } else {
+        if (lsGet("erc_rsvp_group", "") === id) lsDel("erc_rsvp_group");
+        else lsSet("erc_rsvp_group", id);
+        renderRun();
+      }
+    });
+  });
+
+  const syncNote = document.getElementById("run-sync-note");
+  if (syncNote) {
+    if (useLiveRsvp && authState.user) syncNote.textContent = `실시간 크루 투표 · 참석 ${total}명 · 카카오 로그인됨 (내 선택이 크루 전체에 공유돼요)` + (liveState.rsvpError ? ` · 저장 오류: ${liveState.rsvpError}` : "");
+    else if (useLiveRsvp) syncNote.textContent = `크루 공용 정기런 · 참석 ${total}명 · 카카오 로그인하면 내 참석을 크루에 공유할 수 있어요 (지금 선택은 이 폰에만 저장돼요)`;
+    else syncNote.textContent = "오프라인 미리보기 · 정기런 투표는 이 폰에만 저장돼요.";
+  }
+}
+
+// Gear / Shoes
+function getCustomShoes() {
+  const raw = lsGet("erc_shoes_custom", "[]");
+  try { const arr = JSON.parse(raw); return Array.isArray(arr) ? arr : []; } catch { return []; }
+}
+function renderGear() {
+  const shoes = [...DEFAULT_SHOES, ...getCustomShoes()];
+  const box = document.getElementById("shoe-list");
+  box.innerHTML = shoes.map(s => {
+    const km = Number(lsGet("erc_shoe_km_" + s.id, String(s.base || 0)));
+    const pct = Math.min(100, Math.round((km / s.goal) * 100));
+    const fillCls = pct >= 95 ? "danger" : pct >= 75 ? "warn" : "";
+    return `<div class="shoe-card">
+      <div class="shoe-head">
+        <div class="shoe-name">${s.name}</div>
+        <div class="shoe-km num">${km.toFixed(1)} <span style="font-size:12px;color:var(--muted);font-weight:500;">/ ${s.goal}km</span></div>
+      </div>
+      <div class="bar-track"><div class="bar-fill ${fillCls}" style="width:${pct}%"></div></div>
+      <div class="shoe-foot">
+        <span>${pct >= 100 ? "교체 권장 시점 도달" : `${(s.goal - km).toFixed(1)}km 남음 (${pct}%)`}</span>
+        <div style="display:flex;gap:6px;">
+          <button class="mini-btn" data-shoe="${s.id}" data-add="5">+5km</button>
+          <button class="mini-btn primary" data-shoe="${s.id}" data-add="10">+10km</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  box.querySelectorAll(".mini-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.shoe;
+      const add = Number(btn.dataset.add);
+      const s = [...DEFAULT_SHOES, ...getCustomShoes()].find(x => x.id === id);
+      const cur = Number(lsGet("erc_shoe_km_" + id, String(s ? s.base : 0)));
+      lsSet("erc_shoe_km_" + id, String(Math.round((cur + add) * 10) / 10));
+      renderGear();
+    });
+  });
+}
+
+document.getElementById("btn-add-shoe").addEventListener("click", () => {
+  const nameEl = document.getElementById("new-shoe-name");
+  const goalEl = document.getElementById("new-shoe-goal");
+  const name = nameEl.value.trim();
+  const goal = Math.max(100, Math.min(2000, Number(goalEl.value) || 500));
+  if (!name) return;
+  const list = getCustomShoes();
+  list.push({ id: "s" + Date.now(), name, goal, base: 0 });
+  lsSet("erc_shoes_custom", JSON.stringify(list));
+  nameEl.value = "";
+  renderGear();
+});
+
+// VDOT Calculator (Jack Daniels approximation)
+function parseTimeSec(str) {
+  const parts = str.trim().split(":").map(Number);
+  if (parts.some(n => isNaN(n) || n < 0)) return 0;
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return 0;
+}
+function fmtPace(secPerKm) {
+  const s = Math.round(secPerKm);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, "0")}`;
+}
+function fmtTime(sec) {
+  const s = Math.round(sec);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  return `${m}:${String(r).padStart(2, "0")}`;
+}
+function calcVDOT(distKm, timeSec) {
+  const tMin = timeSec / 60;
+  const v = (distKm * 1000) / tMin;
+  const pct = 0.8 + 0.1894393 * Math.exp(-0.012778 * tMin) + 0.2989558 * Math.exp(-0.1932605 * tMin);
+  const vo2 = -4.60 + 0.182258 * v + 0.000104 * v * v;
+  return vo2 / pct;
+}
+function speedForPct(vo2Target) {
+  // Inverse of -4.60 + 0.182258*v + 0.000104*v^2 = vo2Target
+  const a = 0.000104, b = 0.182258, c = -(4.60 + vo2Target);
+  return (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a); // m/min
+}
+function secPerKmForIntensity(vdot, intensity) {
+  const mPerMin = speedForPct(vdot * intensity);
+  return (1000 / mPerMin) * 60;
+}
+function predictRiegel(distKm, timeSec, targetKm) {
+  return timeSec * Math.pow(targetKm / distKm, 1.06);
+}
+function renderVDOT() {
+  const distKm = Number(document.getElementById("vdot-dist").value);
+  const sec = parseTimeSec(document.getElementById("vdot-time").value);
+  const out = document.getElementById("vdot-result");
+  if (sec < 600) {
+    out.innerHTML = `<div class="empty">정확한 기록(예: 44:30, 1:38:00)을 입력해 주세요.</div>`;
+    return;
+  }
+  const vdot = Math.max(20, Math.min(85, calcVDOT(distKm, sec)));
+  const zones = [
+    { code: "E", name: "이지런 (Easy)", desc: "유산소 기반 · 대화 가능 강도", pace: `${fmtPace(secPerKmForIntensity(vdot, 0.72))}~${fmtPace(secPerKmForIntensity(vdot, 0.62))}` },
+    { code: "M", name: "마라톤 (Marathon)", desc: "풀코스 목표 레이스 페이스", pace: fmtPace(secPerKmForIntensity(vdot, 0.80)) },
+    { code: "T", name: "역치 (Threshold)", desc: "템포런 · 약 1시간 유지 강도", pace: fmtPace(secPerKmForIntensity(vdot, 0.88)) },
+    { code: "I", name: "인터벌 (Interval)", desc: "3~5분 고강도 반복 (VO2max)", pace: fmtPace(secPerKmForIntensity(vdot, 0.98)) },
+    { code: "R", name: "반복 (Repetition)", desc: "200~400m 스피드·폼 훈련", pace: fmtPace(secPerKmForIntensity(vdot, 1.05)) }
+  ];
+  const preds = [
+    { label: "5K", km: 5 },
+    { label: "10K", km: 10 },
+    { label: "하프", km: 21.0975 },
+    { label: "풀", km: 42.195 }
+  ];
+  out.innerHTML = `
+    <div class="vdot-hero">
+      <div>
+        <div style="font-size:13px;font-weight:700;">내 체력 지수 (VDOT)</div>
+        <div class="sub">입력: ${distKm === 21.0975 ? "하프" : distKm === 42.195 ? "풀" : distKm + "K"} · ${fmtTime(sec)}</div>
+      </div>
+      <div class="big num">${vdot.toFixed(1)}</div>
+    </div>
+    <div class="pred-grid">
+      ${preds.map(p => {
+        const pt = predictRiegel(distKm, sec, p.km);
+        return `<div class="pred-box">
+          <div class="d">${p.label} 예상</div>
+          <div class="t num">${fmtTime(pt)}</div>
+          <div class="p num">${fmtPace(pt / p.km)}/km</div>
+        </div>`;
+      }).join("")}
+    </div>
+    <div class="zone-list">
+      ${zones.map(z => `<div class="zone-row">
+        <div class="zone-left">
+          <div class="zone-code num">${z.code}</div>
+          <div>
+            <div class="zone-name">${z.name}</div>
+            <div class="zone-desc">${z.desc}</div>
+          </div>
+        </div>
+        <div class="zone-pace num">${z.pace}</div>
+      </div>`).join("")}
+    </div>`;
+}
+
+document.getElementById("btn-calc-vdot").addEventListener("click", renderVDOT);
+
+// Filters & Tabs
+document.querySelectorAll("#region-filters .chip").forEach(btn => {
+  if (btn.dataset.region === activeRegion) btn.classList.add("active");
+  else btn.classList.remove("active");
+  btn.addEventListener("click", () => {
+    activeRegion = btn.dataset.region;
+    sessionStorage.setItem("erc_ui_region", activeRegion);
+    document.querySelectorAll("#region-filters .chip").forEach(b => b.classList.toggle("active", b === btn));
+    renderCalendar();
+  });
+});
+
+document.querySelectorAll("#status-filters .sub-chip").forEach(btn => {
+  if (btn.dataset.status === activeStatus) btn.classList.add("active");
+  else btn.classList.remove("active");
+  btn.addEventListener("click", () => {
+    activeStatus = btn.dataset.status;
+    sessionStorage.setItem("erc_ui_status", activeStatus);
+    document.querySelectorAll("#status-filters .sub-chip").forEach(b => b.classList.toggle("active", b === btn));
+    renderCalendar();
+  });
+});
+
+document.getElementById("race-search").addEventListener("input", e => {
+  searchQuery = e.target.value;
+  renderCalendar();
+});
+
+function switchTab(tab) {
+  activeTab = tab;
+  sessionStorage.setItem("erc_ui_tab", tab);
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+}
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+document.getElementById("rain-toggle-btn").addEventListener("click", () => {
+  const cur = lsGet("erc_run_rain_cancel", "0") === "1";
+  lsSet("erc_run_rain_cancel", cur ? "0" : "1");
+  renderRun();
+});
+document.querySelectorAll(".seg-btn[data-lb]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    lbMode = btn.dataset.lb;
+    document.querySelectorAll(".seg-btn[data-lb]").forEach(b => b.classList.toggle("active", b === btn));
+    renderRank();
+  });
+});
+
+// Profile / More preview sheet toggle
+const profSheet = document.getElementById("profile-sheet");
+document.getElementById("profile-btn").addEventListener("click", () => profSheet.classList.add("open"));
+document.getElementById("profile-close").addEventListener("click", () => profSheet.classList.remove("open"));
+profSheet.addEventListener("click", e => { if (e.target === profSheet) profSheet.classList.remove("open"); });
+
+// Dark / Light Theme Switch inside Settings
+const darkModeRow = document.getElementById("dark-mode-row");
+const darkModeSwitch = document.getElementById("dark-mode-switch");
+const darkModeLabel = document.getElementById("dark-mode-label");
+function applyTheme(t) {
+  let isDark;
+  if (t === "light" || t === "dark") {
+    document.documentElement.setAttribute("data-theme", t);
+    isDark = t === "dark";
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+    isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  if (darkModeSwitch) {
+    darkModeSwitch.classList.toggle("on", isDark);
+    darkModeSwitch.setAttribute("aria-checked", isDark ? "true" : "false");
+  }
+  if (darkModeLabel) darkModeLabel.textContent = isDark ? "현재 다크 모드" : "현재 라이트 모드";
+}
+let savedTheme = lsGet("erc_theme", "");
+applyTheme(savedTheme);
+if (darkModeRow) {
+  darkModeRow.addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme") ||
+      (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = cur === "dark" ? "light" : "dark";
+    lsSet("erc_theme", next);
+    applyTheme(next);
+  });
+}
+
+function pad2(n) { return String(n).padStart(2, "0"); }
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth(); // 0-indexed
+let calSelectedKey = "";
+
+function readWorkoutLog(key) {
+  const raw = lsGet("erc_log_" + key, "");
+  if (!raw) return null;
+  try {
+    const obj = JSON.parse(raw);
+    if (obj && Number(obj.km) > 0) return { km: Number(obj.km), note: String(obj.note || "") };
+  } catch {}
+  return null;
+}
+
+function renderWorkoutCal() {
+  const lbl = document.getElementById("cal-month-lbl");
+  if (!lbl) return;
+  lbl.textContent = `${calYear}년 ${calMonth + 1}월`;
+  const firstDow = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const now = new Date();
+  const todayKey = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+
+  let totalKm = 0;
+  let runDays = 0;
+  let maxKm = 5;
+  const dayData = [];
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = `${calYear}-${pad2(calMonth + 1)}-${pad2(d)}`;
+    const log = readWorkoutLog(key);
+    if (log) { totalKm += log.km; runDays++; if (log.km > maxKm) maxKm = log.km; }
+    dayData.push({ d, key, log });
+  }
+
+  document.getElementById("cal-kpi-km").textContent = totalKm.toFixed(1);
+  document.getElementById("cal-kpi-days").textContent = String(runDays);
+  document.getElementById("cal-kpi-avg").textContent = runDays ? (totalKm / runDays).toFixed(1) : "0.0";
+
+  let gridHtml = "";
+  for (let i = 0; i < firstDow; i++) gridHtml += `<div class="cal-cell empty"></div>`;
+  gridHtml += dayData.map(item => {
+    const cls = ["cal-cell"];
+    if (item.log) cls.push("has-run");
+    if (item.key === todayKey) cls.push("today");
+    if (item.key === calSelectedKey) cls.push("sel");
+    const kmTxt = item.log ? (item.log.km >= 10 ? Math.round(item.log.km) : item.log.km.toFixed(1)) : "";
+    return `<button type="button" class="${cls.join(" ")}" data-calkey="${item.key}" data-cald="${item.d}">
+      <span class="d num">${item.d}</span>${kmTxt ? `<span class="k num">${kmTxt}</span>` : ""}
+    </button>`;
+  }).join("");
+  const grid = document.getElementById("cal-grid");
+  grid.innerHTML = gridHtml;
+
+  const chart = document.getElementById("cal-bar-chart");
+  chart.innerHTML = dayData.map(item => {
+    const h = item.log ? Math.max(12, Math.round((item.log.km / maxKm) * 100)) : 4;
+    const showLbl = item.d === 1 || item.d % 5 === 0 || item.d === daysInMonth;
+    return `<button type="button" class="bar-col" data-calkey="${item.key}" data-cald="${item.d}" title="${item.d}일${item.log ? " " + item.log.km + "km" : ""}">
+      <div class="bar-fill ${item.log ? "has-run" : ""} ${item.key === calSelectedKey ? "sel" : ""}" style="height:${h}%"></div>
+      <span class="bar-lbl">${showLbl ? item.d : ""}</span>
+    </button>`;
+  }).join("");
+
+  const openEditor = (key, d) => {
+    calSelectedKey = key;
+    const log = readWorkoutLog(key);
+    document.getElementById("cal-editor-title").textContent = `${calYear}년 ${calMonth + 1}월 ${d}일 기록${log && log.note ? " · " + log.note : ""}`;
+    document.getElementById("cal-input-km").value = log ? String(log.km) : "";
+    document.getElementById("cal-input-note").value = log ? log.note : "";
+    document.getElementById("cal-editor").classList.add("open");
+    renderWorkoutCal();
+  };
+  grid.querySelectorAll("[data-calkey]").forEach(btn => {
+    btn.onclick = () => openEditor(btn.dataset.calkey, Number(btn.dataset.cald));
+  });
+  chart.querySelectorAll("[data-calkey]").forEach(btn => {
+    btn.onclick = () => openEditor(btn.dataset.calkey, Number(btn.dataset.cald));
+  });
+  renderWorkoutList();
+}
+
+function renderWorkoutList() {
+  const wrap = document.getElementById("cal-log-list");
+  if (!wrap) return;
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const rows = [];
+  for (let d = daysInMonth; d >= 1; d--) {
+    const key = `${calYear}-${pad2(calMonth + 1)}-${pad2(d)}`;
+    const log = readWorkoutLog(key);
+    if (log && log.km > 0) rows.push({ d, key, ...log });
+  }
+  if (!rows.length) {
+    wrap.innerHTML = `<div class="notice">이 달에 저장된 상세 기록이 없어요.<br>달력에서 날짜를 눌러 추가하거나, 인증샷을 보내주시면 등록해 드려요.</div>`;
+    return;
+  }
+  wrap.innerHTML = rows.map(r => {
+    const isTread = /트레드밀|런닝머신/.test(r.note || "");
+    const typeLabel = isTread ? "달리기-트레드밀" : "달리기-러닝";
+    const noteText = r.note || "ERC 러닝 기록";
+    const dateShort = `${calMonth + 1}월 ${r.d}일`;
+    return `<div class="log-card">
+      <div class="log-top">
+        <span class="log-pill">${typeLabel}</span>
+        <span class="log-km num">${r.km.toFixed(2)}km</span>
+        <span class="log-date">${dateShort}</span>
+      </div>
+      <div class="log-wave" aria-hidden="true">
+        <svg viewBox="0 0 360 76" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="wg-${r.d}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#999FA6" stop-opacity="0.35"/>
+              <stop offset="50%" stop-color="#F2B8A7" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#F5F1EA" stop-opacity="0.45"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 38 H56 L66 38 L74 26 L82 52 L92 14 L102 62 L110 38 H156 L166 38 L174 28 L182 50 L192 16 L202 60 L210 38 H256 L266 38 L274 28 L282 48 L292 20 L302 56 L310 38 H360" fill="none" stroke="url(#wg-${r.d})" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="log-foot">
+        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${noteText}</span>
+        <button class="log-share-btn" type="button" data-sharekey="${r.key}" data-sharekm="${r.km}" data-shared="${dateShort}" data-sharenote="${(r.note || "").replace(/"/g, "&quot;")}">인증</button>
+      </div>
+    </div>`;
+  }).join("");
+  wrap.querySelectorAll("[data-sharekey]").forEach(btn => {
+    btn.onclick = () => {
+      const kmVal = Number(btn.dataset.sharekm) || 0;
+      const noteVal = btn.dataset.sharenote || "";
+      const paceMatch = noteVal.match(/(\d{1,2}:\d{2})\s*\/?\s*km/i);
+      document.getElementById("sp-title").value = `${btn.dataset.shared} 러닝`;
+      document.getElementById("sp-km").value = kmVal.toFixed(1);
+      document.getElementById("sp-pace-in").value = paceMatch ? paceMatch[1] : "";
+      document.getElementById("sp-note-in").value = noteVal;
+      const keyParts = btn.dataset.sharekey.split("-");
+      if (keyParts.length === 3) document.getElementById("sp-date").textContent = `${keyParts[0]}.${keyParts[1]}.${keyParts[2]}`;
+      updateShareCard();
+      setRankSub("ins");
+      setTimeout(() => document.getElementById("share-preview")?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+    };
+  });
+}
+
+document.querySelectorAll("#cal-view-tabs .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const v = btn.dataset.cview;
+    document.querySelectorAll("#cal-view-tabs .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.getElementById("cal-grid-wrap").style.display = v === "grid" ? "" : "none";
+    document.getElementById("cal-list-wrap").style.display = v === "list" ? "" : "none";
+    if (v === "list") renderWorkoutList();
+  });
+});
+
+document.getElementById("cal-prev").addEventListener("click", () => {
+  calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; }
+  calSelectedKey = ""; document.getElementById("cal-editor").classList.remove("open");
+  renderWorkoutCal();
+});
+document.getElementById("cal-next").addEventListener("click", () => {
+  calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; }
+  calSelectedKey = ""; document.getElementById("cal-editor").classList.remove("open");
+  renderWorkoutCal();
+});
+document.getElementById("cal-save-btn").addEventListener("click", () => {
+  if (!calSelectedKey) return;
+  const km = Number(document.getElementById("cal-input-km").value);
+  const note = document.getElementById("cal-input-note").value.trim();
+  if (!km || km <= 0) return;
+  lsSet("erc_log_" + calSelectedKey, JSON.stringify({ km: Math.round(km * 10) / 10, note }));
+  document.getElementById("cal-editor").classList.remove("open");
+  calSelectedKey = "";
+  renderWorkoutCal();
+});
+document.getElementById("cal-del-btn").addEventListener("click", () => {
+  if (!calSelectedKey) return;
+  lsDel("erc_log_" + calSelectedKey);
+  document.getElementById("cal-editor").classList.remove("open");
+  calSelectedKey = "";
+  renderWorkoutCal();
+});
+document.getElementById("cal-proof-file").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  const wrap = document.getElementById("cal-proof-preview");
+  if (!file) { wrap.style.display = "none"; return; }
+  const url = URL.createObjectURL(file);
+  document.getElementById("cal-proof-img").src = url;
+  document.getElementById("cal-proof-name").textContent = file.name;
+  wrap.style.display = "flex";
+});
+
+// ===== NEW CARDIOXCLUB FEATURES =====
+
+// 1. 14 Multi-sport Mileage Converter
+const SPORTS_14 = [
+  { id: "run", name: "러닝", factor: 1.0, unit: "km" },
+  { id: "trail", name: "트레일런", factor: 1.15, unit: "km" },
+  { id: "hike", name: "등산", factor: 0.8, unit: "km" },
+  { id: "cycle", name: "사이클", factor: 0.35, unit: "km" },
+  { id: "indoor_bike", name: "실내바이크", factor: 0.3, unit: "km" },
+  { id: "swim", name: "수영", factor: 4.0, unit: "km" },
+  { id: "walk", name: "걷기", factor: 0.5, unit: "km" },
+  { id: "stair", name: "천국의계단", factor: 0.6, unit: "10분" },
+  { id: "row", name: "로잉", factor: 0.4, unit: "km" },
+  { id: "ellip", name: "일립티컬", factor: 0.5, unit: "km" },
+  { id: "strength", name: "근력·웨이트", factor: 0.15, unit: "10분" },
+  { id: "racket", name: "테니스·배드민턴", factor: 0.4, unit: "10분" },
+  { id: "ball", name: "축구·농구", factor: 0.7, unit: "10분" },
+  { id: "hiit", name: "크로스핏·HIIT", factor: 0.25, unit: "10분" }
+];
+let selSportId = "hike";
+
+function readMultiLogs() {
+  const out = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("erc_multi_")) {
+        const obj = JSON.parse(localStorage.getItem(k) || "null");
+        if (obj && obj.eqKm > 0) out.push({ key: k, ...obj });
+      }
+    }
+  } catch {}
+  return out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+function getMultiTotalEq() {
+  return readMultiLogs().reduce((s, r) => s + Number(r.eqKm || 0), 0);
+}
+function updateMultiPreview() {
+  const sp = SPORTS_14.find(s => s.id === selSportId) || SPORTS_14[0];
+  document.getElementById("multi-amount-lbl").textContent = `기록 (${sp.unit})`;
+  const amt = Number(document.getElementById("multi-amount").value) || 0;
+  document.getElementById("multi-preview").value = `${(amt * sp.factor).toFixed(1)} km`;
+}
+function renderMultiSport() {
+  const grid = document.getElementById("multi-sport-grid");
+  if (!grid) return;
+  grid.innerHTML = SPORTS_14.map(s =>
+    `<button type="button" class="sport-chip ${s.id === selSportId ? "active" : ""}" data-sp="${s.id}">
+      <span class="sn">${s.name}</span>
+      <span class="sf">×${s.factor}</span>
+    </button>`
+  ).join("");
+  grid.querySelectorAll(".sport-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selSportId = btn.dataset.sp;
+      renderMultiSport();
+    });
+  });
+  updateMultiPreview();
+
+  const logs = readMultiLogs();
+  const eqSum = logs.reduce((s, r) => s + r.eqKm, 0);
+  document.getElementById("multi-summary").innerHTML = logs.length
+    ? `다종목 누적 환산: <strong>+${eqSum.toFixed(1)} km</strong> (${logs.length}건 · 여행지 도달률에 자동 합산)`
+    : "추가한 다종목 기록이 없어요. 위 종목을 골라 추가해 보세요.";
+  const list = document.getElementById("multi-list");
+  list.innerHTML = logs.slice(0, 6).map(r =>
+    `<div class="multi-entry">
+      <div><strong>${r.name}</strong> · ${r.amt}${r.unit} → <span style="color:var(--accent);font-weight:800;">+${Number(r.eqKm).toFixed(1)}km</span></div>
+      <button type="button" class="multi-del" data-mkey="${r.key}" aria-label="삭제">✕</button>
+    </div>`
+  ).join("");
+  list.querySelectorAll(".multi-del").forEach(btn => {
+    btn.addEventListener("click", () => {
+      lsDel(btn.dataset.mkey);
+      renderMultiSport();
+      renderDestinationViz();
+    });
+  });
+}
+document.getElementById("multi-amount").addEventListener("input", updateMultiPreview);
+document.getElementById("btn-add-multi").addEventListener("click", () => {
+  const sp = SPORTS_14.find(s => s.id === selSportId) || SPORTS_14[0];
+  const amt = Number(document.getElementById("multi-amount").value) || 0;
+  if (amt <= 0) return;
+  const eqKm = Math.round(amt * sp.factor * 10) / 10;
+  const key = "erc_multi_" + Date.now();
+  lsSet(key, JSON.stringify({ name: sp.name, amt, unit: sp.unit, eqKm, ts: Date.now() }));
+  renderMultiSport();
+  renderDestinationViz();
+});
+
+// 2. Crew Destination Route Visualization (real Garmin sum + multi-sport eq)
+const DESTINATIONS = [
+  { id: "jeju", from: "부산", to: "제주", km: 280 },
+  { id: "osaka", from: "부산", to: "오사카", km: 600 },
+  { id: "tokyo", from: "부산", to: "도쿄", km: 1020 },
+  { id: "taipei", from: "부산", to: "타이베이", km: 1350 },
+  { id: "bangkok", from: "부산", to: "방콕", km: 3550 }
+];
+let selDestId = lsGet("erc_dest_id", "bangkok");
+function renderDestinationViz() {
+  const filters = document.getElementById("dest-filters");
+  const wrap = document.getElementById("route-viz");
+  if (!filters || !wrap) return;
+  filters.innerHTML = DESTINATIONS.map(d =>
+    `<button type="button" class="chip ${d.id === selDestId ? "active" : ""}" data-dest="${d.id}">${d.from}→${d.to} (${d.km}km)</button>`
+  ).join("");
+  filters.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selDestId = btn.dataset.dest;
+      lsSet("erc_dest_id", selDestId);
+      renderDestinationViz();
+    });
+  });
+  const d = DESTINATIONS.find(x => x.id === selDestId) || DESTINATIONS[4];
+  const garminSum = GARMIN_MONTH.reduce((s, r) => s + r.km, 0);
+  const multiSum = getMultiTotalEq();
+  const totalKm = garminSum + multiSum;
+  const pct = Math.min(100, (totalKm / d.km) * 100);
+  const remain = Math.max(0, d.km - totalKm);
+  const xPos = 24 + (pct / 100) * 272;
+  const yPos = 42 - Math.sin((pct / 100) * Math.PI) * 20;
+  wrap.innerHTML = `
+    <div class="route-endpoints">
+      <span class="city">${d.from} 출발</span>
+      <span class="dist">${d.km.toLocaleString()} km 코스</span>
+      <span class="city">${d.to} 도착</span>
+    </div>
+    <svg viewBox="0 0 320 64" width="100%" height="64" role="img" aria-label="${d.from}에서 ${d.to} 도달률 ${pct.toFixed(1)}%">
+      <path d="M 24 42 Q 160 2 296 42" fill="none" stroke="rgba(153,159,166,0.35)" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <path d="M 24 42 Q 160 2 296 42" fill="none" stroke="#F2B8A7" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(pct / 100) * 290} 400"/>
+      <circle cx="24" cy="42" r="5" fill="#999FA6"/>
+      <circle cx="296" cy="42" r="5" fill="rgba(153,159,166,0.55)" stroke="#F2B8A7" stroke-width="1.5"/>
+      <circle cx="${xPos.toFixed(1)}" cy="${yPos.toFixed(1)}" r="8" fill="#F2B8A7"/>
+      <circle cx="${xPos.toFixed(1)}" cy="${yPos.toFixed(1)}" r="13" fill="rgba(242,184,167,0.28)"/>
+    </svg>
+    <div class="route-stats">
+      <div class="route-stat"><div class="v num">${totalKm.toFixed(0)} km</div><div class="l">크루 누적${multiSum > 0 ? "(+" + multiSum.toFixed(0) + ")" : ""}</div></div>
+      <div class="route-stat"><div class="v num">${pct.toFixed(1)}%</div><div class="l">${totalKm >= d.km ? "도착 완료 🎉" : "도달률"}</div></div>
+      <div class="route-stat"><div class="v num">${totalKm >= d.km ? "0 km" : remain.toFixed(0) + " km"}</div><div class="l">남은 거리</div></div>
+    </div>`;
+}
+
+// 3. Month-over-Month Pace & Distance Comparison
+function renderMoM() {
+  const curKm = Number(document.getElementById("mom-cur-km").value) || 0;
+  const prevKmRaw = document.getElementById("mom-prev-km").value.trim();
+  const prevKm = prevKmRaw === "" ? null : Number(prevKmRaw);
+  const curSec = parseTimeSec(document.getElementById("mom-cur-pace").value);
+  const prevSec = parseTimeSec(document.getElementById("mom-prev-pace").value);
+  const kmBadge = prevKm === null || isNaN(prevKm) ? `<span class="delta delta-flat">-</span>`
+    : (curKm - prevKm) > 0 ? `<span class="delta delta-up">▲ +${(curKm - prevKm).toFixed(1)} km</span>`
+    : (curKm - prevKm) < 0 ? `<span class="delta delta-down">▼ ${(curKm - prevKm).toFixed(1)} km</span>`
+    : `<span class="delta delta-flat">동일</span>`;
+  const pBadge = (curSec <= 0 || prevSec <= 0) ? `<span class="delta delta-flat">-</span>`
+    : (prevSec - curSec) > 0 ? `<span class="delta delta-up">▲ ${Math.round(prevSec - curSec)}초 빨라짐</span>`
+    : (prevSec - curSec) < 0 ? `<span class="delta delta-down">▼ ${Math.abs(Math.round(prevSec - curSec))}초 느려짐</span>`
+    : `<span class="delta delta-flat">동일</span>`;
+  document.getElementById("mom-result").innerHTML = `
+    <div class="mom-box">
+      <div class="lbl">누적 거리 비교</div>
+      <div class="val num">${curKm.toFixed(1)} km</div>
+      ${kmBadge}
+    </div>
+    <div class="mom-box">
+      <div class="lbl">평균 페이스 비교</div>
+      <div class="val num">${curSec > 0 ? fmtPace(curSec) : "-"}</div>
+      ${pBadge}
+    </div>`;
+}
+["mom-cur-km", "mom-prev-km", "mom-cur-pace", "mom-prev-pace"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    lsSet("erc_mom_cmp", JSON.stringify({
+      curKm: document.getElementById("mom-cur-km").value,
+      prevKm: document.getElementById("mom-prev-km").value,
+      curPace: document.getElementById("mom-cur-pace").value,
+      prevPace: document.getElementById("mom-prev-pace").value
+    }));
+    renderMoM();
+  });
+});
+(function loadMoM() {
+  try {
+    const obj = JSON.parse(lsGet("erc_mom_cmp", "") || "null");
+    if (obj) {
+      if (obj.curKm !== undefined) document.getElementById("mom-cur-km").value = obj.curKm;
+      if (obj.prevKm !== undefined) document.getElementById("mom-prev-km").value = obj.prevKm;
+      if (obj.curPace !== undefined) document.getElementById("mom-cur-pace").value = obj.curPace;
+      if (obj.prevPace !== undefined) document.getElementById("mom-prev-pace").value = obj.prevPace;
+    }
+  } catch {}
+})();
+
+// 4. Year-end Recap (real GARMIN_MONTH top 3 + total)
+function renderRecap() {
+  const box = document.getElementById("recap-box");
+  if (!box) return;
+  const total = GARMIN_MONTH.reduce((s, r) => s + r.km, 0);
+  const top3 = GARMIN_MONTH.slice(0, 3);
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+      <strong style="font-size:15px;">2026년 12월 ERC 결산 (가민 실데이터)</strong>
+      <span class="num" style="font-size:20px;font-weight:800;color:var(--accent);">${total.toFixed(1)} km</span>
+    </div>
+    <div class="recap-podium">
+      ${top3.map((r, i) => `<div class="podium-item">
+        <div class="rk">${i === 0 ? "🥇 1위" : i === 1 ? "🥈 2위" : "🥉 3위"}</div>
+        <div class="nm">${r.name}</div>
+        <div class="km num">${r.km.toFixed(1)}km</div>
+      </div>`).join("")}
+    </div>
+    <div style="font-size:12px;color:var(--muted);">기록 멤버 <strong>22명</strong> · 평균 <strong>${(total / GARMIN_MONTH.length).toFixed(1)}km</strong> · 현준님 <strong>65.51km (12위)</strong></div>`;
+}
+
+// 5. Proof / Share Card Generator (Today's Run Only)
+let spTheme = "dark";
+(function prefillTodayRun() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  const dateEl = document.getElementById("sp-date");
+  if (dateEl) dateEl.textContent = `${y}.${m}.${d}`;
+  try {
+    const raw = lsGet(`erc_log_${y}-${m}-${d}`, "");
+    if (raw) {
+      const obj = JSON.parse(raw);
+      if (obj && obj.km) document.getElementById("sp-km").value = obj.km;
+      if (obj && obj.note) document.getElementById("sp-note-in").value = obj.note;
+    }
+  } catch {}
+})();
+function updateShareCard() {
+  const t = document.getElementById("sp-title").value.trim() || "오늘의 러닝";
+  const kmRaw = document.getElementById("sp-km").value.trim();
+  const km = kmRaw === "" ? 0 : (Number(kmRaw) || 0);
+  const timeVal = document.getElementById("sp-time-in").value.trim();
+  const kcalVal = document.getElementById("sp-kcal-in").value.trim();
+  const note = document.getElementById("sp-note-in").value.trim();
+  document.getElementById("sp-big").textContent = `${km.toFixed(2)} km`;
+  document.getElementById("sp-time-val").textContent = timeVal || "-";
+  document.getElementById("sp-sub").textContent = note ? `${t} · ${note}` : `${t} · 이현준`;
+  const p = document.getElementById("sp-pace-in").value.trim();
+  document.getElementById("sp-pace").textContent = p ? `PACE ${p}` : "PACE -";
+  document.getElementById("sp-kcal").textContent = kcalVal ? `KCAL ${kcalVal}` : "KCAL -";
+}
+["sp-title", "sp-km", "sp-time-in", "sp-pace-in", "sp-kcal-in", "sp-note-in"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateShareCard);
+});
+document.getElementById("sp-theme-btn").addEventListener("click", () => {
+  spTheme = spTheme === "dark" ? "sail" : "dark";
+  document.getElementById("share-preview").classList.toggle("sail", spTheme === "sail");
+});
+document.getElementById("sp-copy-btn").addEventListener("click", () => {
+  const t = document.getElementById("sp-title").value.trim() || "오늘의 러닝";
+  const km = (Number(document.getElementById("sp-km").value) || 0).toFixed(2);
+  const p = document.getElementById("sp-pace-in").value.trim();
+  const tm = document.getElementById("sp-time-in").value.trim();
+  const kcal = document.getElementById("sp-kcal-in").value.trim();
+  const note = document.getElementById("sp-note-in").value.trim();
+  const parts = [`${km}km`];
+  if (tm) parts.push(tm);
+  if (p) parts.push(`${p}/km`);
+  if (kcal) parts.push(`${kcal}kcal`);
+  const dateStr = document.getElementById("sp-date").textContent || "";
+  const txt = `[ERC 오늘의 러닝 · ${dateStr}]\n${t} · ${parts.join(" · ")}${note ? `\n${note}` : ""}`;
+  const box = document.getElementById("sp-text-box");
+  box.textContent = txt;
+  box.style.display = "block";
+});
+document.getElementById("sp-save-btn").addEventListener("click", () => {
+  const t = document.getElementById("sp-title").value.trim() || "오늘의 러닝";
+  const km = (Number(document.getElementById("sp-km").value) || 0).toFixed(2);
+  const tm = document.getElementById("sp-time-in").value.trim() || "-";
+  const p = document.getElementById("sp-pace-in").value.trim() || "-";
+  const kcal = document.getElementById("sp-kcal-in").value.trim() || "-";
+  const note = document.getElementById("sp-note-in").value.trim();
+  const dateStr = document.getElementById("sp-date").textContent || "";
+  const isSail = spTheme === "sail";
+  const c = document.createElement("canvas");
+  c.width = 1080;
+  c.height = 1920;
+  const ctx = c.getContext("2d");
+  // Background
+  ctx.fillStyle = isSail ? "#F5F1EA" : "#0A0B10";
+  ctx.fillRect(0, 0, 1080, 1920);
+  // Subtle grid
+  ctx.strokeStyle = isSail ? "rgba(18,18,18,0.04)" : "rgba(255,255,255,0.03)";
+  ctx.lineWidth = 2;
+  for (let x = 0; x < 1080; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1920); ctx.stroke(); }
+  for (let y = 0; y < 1920; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); }
+  // Gradient frame
+  const fg = ctx.createLinearGradient(0, 0, 1080, 1920);
+  fg.addColorStop(0, "#999FA6");
+  fg.addColorStop(0.5, "#F2B8A7");
+  fg.addColorStop(1, isSail ? "#121212" : "#F5F1EA");
+  ctx.strokeStyle = fg;
+  ctx.lineWidth = 5;
+  ctx.strokeRect(56, 56, 968, 1808);
+  // Top row
+  ctx.fillStyle = isSail ? "#121212" : "#F5F1EA";
+  ctx.font = "800 42px Pretendard, -apple-system, sans-serif";
+  ctx.fillText("ERC", 120, 200);
+  ctx.fillStyle = isSail ? "#6E737A" : "#A8AEB5";
+  ctx.font = "600 30px Pretendard, -apple-system, sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText(note ? note.slice(0, 18) : "EcoDelta Running Crew", 960, 196);
+  // Date + slogan
+  ctx.textAlign = "left";
+  ctx.fillStyle = isSail ? "#6E737A" : "#A8AEB5";
+  ctx.font = "600 32px Pretendard, -apple-system, sans-serif";
+  ctx.fillText(`${dateStr} · ${t}`, 120, 400);
+  ctx.fillStyle = isSail ? "#121212" : "#F5F1EA";
+  ctx.font = "italic 800 116px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+  ctx.fillText("RUN HARD,", 120, 540);
+  ctx.fillStyle = "#F2B8A7";
+  ctx.fillText("FEEL FREE", 120, 665);
+  // Center pulse wave
+  const wg = ctx.createLinearGradient(120, 0, 960, 0);
+  wg.addColorStop(0, "#999FA6");
+  wg.addColorStop(0.5, "#F2B8A7");
+  wg.addColorStop(1, isSail ? "#121212" : "#F5F1EA");
+  ctx.strokeStyle = wg;
+  ctx.lineWidth = 7;
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  const wy = 960;
+  const pts = [[120,0],[240,0],[275,-50],[305,70],[340,-130],[375,110],[405,0],[500,0],[535,-45],[565,65],[600,-120],[635,105],[665,0],[760,0],[795,-40],[825,60],[860,-105],[895,95],[925,0],[960,0]];
+  pts.forEach(([px, dy], i) => { if (i === 0) ctx.moveTo(px, wy + dy); else ctx.lineTo(px, wy + dy); });
+  ctx.stroke();
+  // Bottom stats
+  ctx.fillStyle = "#F2B8A7";
+  ctx.font = "italic 800 168px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+  ctx.fillText(km, 120, 1340);
+  const kmW = ctx.measureText(km).width;
+  ctx.fillStyle = isSail ? "#121212" : "#F5F1EA";
+  ctx.font = "italic 800 68px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+  ctx.fillText("km", 136 + kmW, 1340);
+  ctx.textAlign = "right";
+  ctx.fillStyle = isSail ? "#6E737A" : "#8E949E";
+  ctx.font = "700 28px Pretendard, -apple-system, sans-serif";
+  ctx.fillText("TIME", 960, 1240);
+  ctx.fillStyle = isSail ? "#121212" : "#F5F1EA";
+  ctx.font = "italic 800 84px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+  ctx.fillText(tm, 960, 1340);
+  // Divider
+  ctx.strokeStyle = isSail ? "rgba(18,18,18,0.14)" : "rgba(242,184,167,0.3)";
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(120, 1410); ctx.lineTo(960, 1410); ctx.stroke();
+  // PACE / CALORIES
+  ctx.textAlign = "left";
+  ctx.fillStyle = isSail ? "#6E737A" : "#8E949E";
+  ctx.font = "700 26px Pretendard, -apple-system, sans-serif";
+  ctx.fillText("PACE", 120, 1480);
+  ctx.fillStyle = isSail ? "#121212" : "#F5F1EA";
+  ctx.font = "italic 800 58px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+  ctx.fillText(p, 120, 1550);
+  ctx.fillStyle = isSail ? "#6E737A" : "#8E949E";
+  ctx.font = "700 26px Pretendard, -apple-system, sans-serif";
+  ctx.fillText("CALORIES", 460, 1480);
+  ctx.fillStyle = isSail ? "#121212" : "#F5F1EA";
+  ctx.font = "italic 800 58px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+  ctx.fillText(kcal === "-" ? "-" : `${kcal} kcal`, 460, 1550);
+  c.toBlob(blob => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `erc-poster-${km}km.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }, "image/png");
+});
+
+// 6. CTL / ATL / TSB & 5 Training Plans
+function renderPMC() {
+  const wk = Number(document.getElementById("pmc-wk-km").value) || 0;
+  const base = Number(document.getElementById("pmc-base-km").value) || 0;
+  const ctl = Math.round(base * 1.45);
+  const atl = Math.round(wk * 1.55);
+  const tsb = ctl - atl;
+  const status = tsb >= 5 ? "대회·신기록 최적 컨디션 (신선함)"
+    : tsb >= -10 ? "적정 훈련 구간 (유지·성장)"
+    : tsb >= -25 ? "피로 누적 구간 (강도 조절·수면 확보)"
+    : "과부하 주의! 회복주 또는 하루 휴식 권장";
+  const grayWarn = wk > 0 && wk === base ? " · 회색 지대(항상 비슷한 강도) 탈출을 위해 이지런과 인터벌을 분리해 보세요." : "";
+  document.getElementById("pmc-row").innerHTML = `
+    <div class="pmc-box ctl"><div class="v num">${ctl}</div><div class="l">체력 (CTL 42일)</div></div>
+    <div class="pmc-box atl"><div class="v num">${atl}</div><div class="l">피로 (ATL 7일)</div></div>
+    <div class="pmc-box tsb"><div class="v num">${tsb > 0 ? "+" + tsb : tsb}</div><div class="l">컨디션 (TSB)</div></div>`;
+  document.getElementById("pmc-note").textContent = `${status}${grayWarn}`;
+}
+document.getElementById("pmc-wk-km").addEventListener("input", renderPMC);
+document.getElementById("pmc-base-km").addEventListener("input", renderPMC);
+
+const PLANS_5 = {
+  daniels: {
+    desc: "잭 다니엘스: VDOT 기반 E/M/T/I/R 존을 정확히 나눠 효율적으로 기록을 끌어올리는 정석 플랜.",
+    days: [
+      ["화", "T 역치 크루즈 인터벌 20분", "T 페이스"],
+      ["수", "ERC 정기런 (이지/대화 페이스)", "E 페이스"],
+      ["목", "I 인터벌 1,000m × 5회", "I 페이스"],
+      ["토", "주말 모닝 LSD 14~20km", "E~M 페이스"]
+    ]
+  },
+  "8020": {
+    desc: "80/20 러닝: 전체 거리의 80%를 편한 저강도, 20%만 고강도로 채워 부상 위험을 크게 줄여요.",
+    days: [
+      ["화", "저강도 회복런 6~8km (심박 2존)", "E 페이스"],
+      ["수", "ERC 정기런 + 후반 3km 스트라이드", "E/R 페이스"],
+      ["금", "템포런 15~20분 (고강도 20%)", "T 페이스"],
+      ["토", "장거리 이지 LSD 16~24km", "E 페이스"]
+    ]
+  },
+  pfitz: {
+    desc: "피칭거: 중장거리·풀코스 지구력을 키우기 위해 미드위크 중거리(MLR)를 강조하는 플랜.",
+    days: [
+      ["화", "제너럴 에어로빅 + 스트라이드", "E+100m×6"],
+      ["수", "미드위크 중거리 14~18km", "M+10%"],
+      ["금", "회복 조깅 8km", "E 페이스"],
+      ["토", "프로그레시브 롱런 20~28km", "E→M 마무리"]
+    ]
+  },
+  hansons: {
+    desc: "핸슨스: 누적 피로 적응 방식. 주말 롱런은 26km로 제한하고 평일 MP(마라톤 페이스)로 단련.",
+    days: [
+      ["화", "스피드·스트렝스 800m~1.6km 반복", "I/T 페이스"],
+      ["목", "템포런 (목표 마라톤 페이스)", "M 페이스"],
+      ["금", "이지 조깅 8km", "E 페이스"],
+      ["토", "누적 피로 롱런 18~26km", "E 페이스"]
+    ]
+  },
+  norwegian: {
+    desc: "노르웨이 싱글: 젖산 역치(LT2) 바로 아래에서 무리 없이 볼륨을 쌓는 최신 트렌드 훈련법.",
+    days: [
+      ["화", "섭스레숄드 6분 × 5회 (휴식 1분)", "T+5~10초"],
+      ["수", "이지 회복런 8~10km", "E 페이스"],
+      ["목", "섭스레숄드 10분 × 3회 (휴식 1분)", "T+5~10초"],
+      ["토", "모닝 LSD 16~22km", "E 페이스"]
+    ]
+  }
+};
+let selPlan = "daniels";
+function renderPlans5() {
+  const p = PLANS_5[selPlan] || PLANS_5.daniels;
+  document.getElementById("plan-desc").textContent = p.desc;
+  document.getElementById("plan-list").innerHTML = p.days.map(d =>
+    `<div class="plan-row"><span class="dy">${d[0]}</span><span class="wk">${d[1]}</span><span class="pc">${d[2]}</span></div>`
+  ).join("");
+}
+document.querySelectorAll("#plan-tabs .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selPlan = btn.dataset.plan;
+    document.querySelectorAll("#plan-tabs .chip").forEach(b => b.classList.toggle("active", b === btn));
+    renderPlans5();
+  });
+});
+
+// Rank sub-tabs (순위 / 달력 / 인사이트)
+// Signup preview sheet
+(function() {
+  const openBtn = document.getElementById("open-signup-btn");
+  const closeBtn = document.getElementById("close-signup-btn");
+  const sheet = document.getElementById("signup-sheet");
+  const prof = document.getElementById("profile-sheet");
+  if (!openBtn || !sheet) return;
+  openBtn.addEventListener("click", () => {
+    if (prof) prof.classList.remove("open");
+    sheet.classList.add("open");
+  });
+  closeBtn.addEventListener("click", () => sheet.classList.remove("open"));
+  sheet.addEventListener("click", e => { if (e.target === sheet) sheet.classList.remove("open"); });
+})();
+
+function setRankSub(sub) {
+  ["lb", "cal", "ins"].forEach(k => {
+    const el = document.getElementById("rsub-" + k);
+    if (el) el.style.display = k === sub ? "" : "none";
+  });
+  document.querySelectorAll("#rank-subtabs .seg-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.rsub === sub);
+  });
+  try { sessionStorage.setItem("erc_rank_sub", sub); } catch {}
+}
+document.querySelectorAll("#rank-subtabs .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => setRankSub(btn.dataset.rsub));
+});
+let initRankSub = "lb";
+try {
+  const rs = sessionStorage.getItem("erc_rank_sub");
+  if (rs === "lb" || rs === "cal" || rs === "ins") initRankSub = rs;
+} catch {}
+setRankSub(initRankSub);
+
+// =====================================================================
+// Supabase 실시간 연결 · 카카오 로그인 (ERC DB · kmkokevukiwckbyrtcjw)
+// ※ 여기의 KEY는 공개(publishable) 키 — RLS로 보호됨. service_role/DB 비밀번호는 넣지 않음.
+// =====================================================================
+const SUPABASE_URL = "https://kmkokevukiwckbyrtcjw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_N1D99newKEAe2Kt8cdSgXg_y-IYHT7b";
+let sb = null;
+try {
+  if (window.supabase && window.supabase.createClient) {
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
+    });
+  }
+} catch (e) { console.warn("Supabase init failed", e); }
+
+const authState = { user: null, profile: null, ready: false };
+const liveState = {
+  loaded: false, error: "",
+  monthly: [], weekly: [], feed: [],
+  run: null, rsvps: [], raceMap: {}, rsvpError: ""
+};
+
+function escapeHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function localDateStr(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+function monthStartStr(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-01`; }
+function weekStartStr(d) {
+  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  t.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+  return localDateStr(t);
+}
+function weekRangeLabel(d) {
+  const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const mon = new Date(t); mon.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+  const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+  const f = x => `${x.getMonth() + 1}/${x.getDate()}`;
+  return sun.getMonth() === mon.getMonth() ? `${f(mon)}~${sun.getDate()}` : `${f(mon)}~${f(sun)}`;
+}
+function runLabelFromDate(iso) {
+  const d = new Date(iso);
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 정기런`;
+}
+
+function showLoginMsg(text) {
+  const el = document.getElementById("login-msg");
+  if (!el) return;
+  if (!text) { el.style.display = "none"; el.textContent = ""; return; }
+  el.textContent = text;
+  el.style.display = "block";
+}
+function openLoginSheet() {
+  const prof = document.getElementById("profile-sheet");
+  const sheet = document.getElementById("signup-sheet");
+  if (prof) prof.classList.remove("open");
+  if (sheet) sheet.classList.add("open");
+}
+function closeLoginSheet() {
+  const sheet = document.getElementById("signup-sheet");
+  if (sheet) sheet.classList.remove("open");
+}
+
+async function signInWithKakao() {
+  showLoginMsg("");
+  if (!sb) { showLoginMsg("로그인 서버에 연결하지 못했어요. 인터넷 연결 후 다시 시도해 주세요."); return; }
+  try {
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: "kakao",
+      options: { redirectTo: window.location.origin + window.location.pathname }
+    });
+    if (error) showLoginMsg("카카오 로그인을 시작하지 못했어요: " + error.message);
+  } catch (e) {
+    showLoginMsg("카카오 로그인을 시작하지 못했어요: " + (e && e.message ? e.message : e));
+  }
+}
+
+async function signOutNow() {
+  if (sb) { try { await sb.auth.signOut(); } catch (e) {} }
+  authState.user = null; authState.profile = null;
+  liveState.rsvps = []; liveState.raceMap = {};
+  const prof = document.getElementById("profile-sheet");
+  if (prof) prof.classList.remove("open");
+  closeLoginSheet();
+  renderAuthUI(); renderRank(); renderRun(); renderCalendar();
+  loadRegularRun().then(() => renderRun());
+}
+
+async function loadProfile(user) {
+  if (!sb || !user) return null;
+  let { data } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  if (!data) {
+    const meta = user.user_metadata || {};
+    const nm = meta.name || meta.full_name || meta.nickname || meta.preferred_username || (user.email ? user.email.split("@")[0] : "크루원");
+    const ins = await sb.from("profiles").upsert({
+      id: user.id,
+      display_name: nm,
+      nickname: nm,
+      avatar_url: meta.avatar_url || meta.picture || null,
+      kakao_id: meta.provider_id || meta.sub || null
+    }, { onConflict: "id" }).select("*").maybeSingle();
+    if (!ins.error) data = ins.data;
+  }
+  authState.profile = data || null;
+  return authState.profile;
+}
+
+function renderLiveCard() {
+  const dot = document.getElementById("live-state-dot");
+  const desc = document.getElementById("live-desc");
+  if (!dot || !desc) return;
+  dot.classList.toggle("off", !sb);
+  const u = authState.user;
+  const p = authState.profile;
+  const meta = (u && u.user_metadata) || {};
+  const nm = (p && (p.nickname || p.display_name)) || meta.name || meta.full_name || meta.nickname || "";
+  if (!sb) { desc.textContent = "Supabase 연결을 불러오지 못했어요. 오프라인 미리보기로 동작해요."; return; }
+  if (liveState.error) { desc.textContent = "실시간 데이터를 불러오지 못했어요: " + liveState.error; return; }
+  if (u) desc.textContent = `${nm || "크루원"}님 로그인됨 · 아래에서 기록을 올리면 랭킹에 바로 반영돼요.`;
+  else desc.textContent = "카카오로 로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.";
+}
+
+function renderAuthUI() {
+  const u = authState.user;
+  const p = authState.profile;
+  const meta = (u && u.user_metadata) || {};
+  const name = (p && (p.nickname || p.display_name)) || meta.name || meta.full_name || meta.nickname || "";
+  const email = (u && u.email) || "";
+  const avatarUrl = (p && p.avatar_url) || meta.avatar_url || meta.picture || "";
+  const el = id => document.getElementById(id);
+  const setT = (id, t) => { const x = el(id); if (x) x.textContent = t; };
+  const chip = el("hero-auth-btn");
+  if (chip) chip.textContent = u ? `👤 ${name || "내 계정"}` : "카카오 로그인";
+  const av = el("prof-avatar");
+  if (av) {
+    if (u && avatarUrl) av.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+    else av.textContent = u ? (name || "?").slice(0, 1) : "?";
+  }
+  setT("prof-name", u ? `${name || "크루원"} (크루원)` : "로그인 전");
+  setT("prof-sub", u ? (email || "카카오 계정으로 로그인됨") : "카카오로 1초 시작하기");
+  setT("prof-status", u ? "로그인됨" : "미로그인");
+  setT("auth-row-label", u ? "카카오 계정 연결됨" : "카카오 로그인");
+  setT("auth-row-status", u ? "계정 보기 ›" : "1초 시작 ›");
+  setT("login-sheet-title", u ? "카카오 계정" : "카카오로 시작하기");
+  setT("login-name", name || "크루원");
+  setT("login-email", email || "카카오 계정");
+  setT("login-avatar", (name || "?").slice(0, 1));
+  const loginBtn = el("kakao-login-btn");
+  if (loginBtn) loginBtn.style.display = u ? "none" : "";
+  const accBox = el("login-account-box");
+  if (accBox) accBox.style.display = u ? "" : "none";
+  const loginBox = el("live-login-box");
+  if (loginBox) loginBox.style.display = u ? "none" : "";
+  const runForm = el("live-run-form");
+  if (runForm) runForm.style.display = u ? "" : "none";
+  const dateEl = el("run-date");
+  if (dateEl && !dateEl.value) dateEl.value = localDateStr(new Date());
+  renderLiveCard();
+}
+
+async function loadRankings() {
+  if (!sb) return;
+  const now = new Date();
+  try {
+    const m = await sb.from("monthly_rankings")
+      .select("user_id,display_name,avatar_url,month,total_km,run_count,avg_pace_sec_per_km,last_run_at")
+      .eq("month", monthStartStr(now)).order("total_km", { ascending: false }).limit(100);
+    if (m.error) throw m.error;
+    const w = await sb.from("weekly_rankings")
+      .select("user_id,display_name,avatar_url,week_start,total_km,run_count,avg_pace_sec_per_km,last_run_at")
+      .eq("week_start", weekStartStr(now)).order("total_km", { ascending: false }).limit(100);
+    const f = await sb.from("runs")
+      .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,created_at,profiles(display_name)")
+      .order("created_at", { ascending: false }).limit(10);
+    liveState.monthly = m.data || [];
+    liveState.weekly = w.error ? [] : (w.data || []);
+    liveState.feed = f.error ? [] : (f.data || []);
+    liveState.loaded = true;
+    liveState.error = "";
+  } catch (e) {
+    liveState.error = e && e.message ? e.message : String(e);
+  }
+}
+
+async function loadRegularRun() {
+  if (!sb) return;
+  try {
+    const since = new Date(Date.now() - 3 * 3600 * 1000).toISOString();
+    const { data, error } = await sb.from("regular_runs")
+      .select("id,run_at,title,location,distance_km,pace_group,is_rain_cancelled")
+      .gte("run_at", since).order("run_at", { ascending: true }).limit(1);
+    if (error) throw error;
+    liveState.run = (data && data[0]) || null;
+    if (liveState.run) await loadRsvps();
+    else liveState.rsvps = [];
+  } catch (e) {
+    liveState.run = null; liveState.rsvps = [];
+  }
+}
+
+async function loadRsvps() {
+  if (!sb || !liveState.run) return;
+  const { data, error } = await sb.from("regular_run_rsvps")
+    .select("user_id,status,pace_group").eq("run_id", liveState.run.id);
+  if (!error) liveState.rsvps = data || [];
+}
+
+async function saveLiveRsvp(nextStatus, nextPaceLabel) {
+  if (!sb || !authState.user || !liveState.run) return;
+  const runId = liveState.run.id;
+  const uid = authState.user.id;
+  try {
+    if (nextStatus === null) {
+      const { error } = await sb.from("regular_run_rsvps").delete().eq("run_id", runId).eq("user_id", uid);
+      if (error) throw error;
+    } else {
+      const row = { run_id: runId, user_id: uid, status: nextStatus, pace_group: nextPaceLabel || null };
+      const { error } = await sb.from("regular_run_rsvps").upsert(row, { onConflict: "run_id,user_id" });
+      if (error) throw error;
+    }
+    liveState.rsvpError = "";
+  } catch (e) {
+    liveState.rsvpError = e && e.message ? e.message : String(e);
+  }
+  await loadRsvps();
+  renderRun();
+}
+
+async function loadRaceInterests() {
+  if (!sb || !authState.user) { liveState.raceMap = {}; return; }
+  const { data, error } = await sb.from("race_interests")
+    .select("race_key,status").eq("user_id", authState.user.id);
+  if (error) return;
+  const map = {};
+  (data || []).forEach(r => { map[r.race_key] = r.status === "joined" ? "join" : "star"; });
+  liveState.raceMap = map;
+}
+
+async function toggleRaceInterest(id, next) {
+  if (!sb || !authState.user) {
+    const cur = lsGet("erc_race_" + id, "");
+    if (cur === next) lsDel("erc_race_" + id);
+    else lsSet("erc_race_" + id, next);
+    renderCalendar();
+    return;
+  }
+  const cur = liveState.raceMap[id] || "";
+  if (cur === next) {
+    delete liveState.raceMap[id];
+    renderCalendar();
+    const { error } = await sb.from("race_interests").delete()
+      .eq("user_id", authState.user.id).eq("race_key", id);
+    if (error) { liveState.raceMap[id] = cur; renderCalendar(); }
+  } else {
+    liveState.raceMap[id] = next;
+    renderCalendar();
+    const { error } = await sb.from("race_interests").upsert(
+      { user_id: authState.user.id, race_key: id, status: next === "join" ? "joined" : "interested" },
+      { onConflict: "user_id,race_key" }
+    );
+    if (error) { if (cur) liveState.raceMap[id] = cur; else delete liveState.raceMap[id]; renderCalendar(); }
+  }
+}
+
+async function loadCrewCount() {
+  if (!sb) return;
+  try {
+    const { count } = await sb.from("profiles").select("id", { count: "exact", head: true });
+    const el = document.getElementById("crew-count");
+    if (el && typeof count === "number" && count > 0) el.textContent = String(count);
+  } catch (e) {}
+}
+
+async function saveRunFromForm() {
+  const msg = document.getElementById("run-form-msg");
+  const show = (t, ok) => { if (!msg) return; msg.style.display = "block"; msg.textContent = t; msg.style.color = ok ? "var(--open)" : "var(--closed)"; };
+  if (!sb || !authState.user) { show("카카오 로그인이 필요해요.", false); return; }
+  const dateEl = document.getElementById("run-date");
+  const km = Number(document.getElementById("run-km").value);
+  const timeStr = document.getElementById("run-time").value.trim();
+  const notes = document.getElementById("run-note").value.trim();
+  const duration = parseTimeSec(timeStr);
+  if (!(km > 0)) { show("거리(km)를 0보다 크게 입력해 주세요.", false); return; }
+  if (!(duration > 0)) { show("시간을 분:초 형식(예: 33:12)으로 입력해 주세요.", false); return; }
+  const btn = document.getElementById("run-save-btn");
+  if (btn) { btn.disabled = true; btn.textContent = "저장 중..."; }
+  try {
+    await loadProfile(authState.user);
+    const { error } = await sb.from("runs").insert({
+      user_id: authState.user.id,
+      run_date: (dateEl && dateEl.value) || localDateStr(new Date()),
+      distance_km: Math.round(km * 100) / 100,
+      duration_sec: duration,
+      source: "manual",
+      notes: notes || null
+    });
+    if (error) throw error;
+    show(`저장됨 · ${km}km${notes ? " · " + notes : ""} (랭킹에 반영했어요)`, true);
+    document.getElementById("run-km").value = "";
+    document.getElementById("run-time").value = "";
+    document.getElementById("run-note").value = "";
+    await loadRankings();
+    renderRank();
+  } catch (e) {
+    show("저장 실패: " + (e && e.message ? e.message : e), false);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "기록 저장"; }
+  }
+}
+
+async function refreshAllLiveData() {
+  await Promise.all([loadRankings(), loadRegularRun(), loadRaceInterests(), loadCrewCount()]);
+  renderRank(); renderRun(); renderCalendar();
+}
+
+function handleAuthRedirectMessage() {
+  let desc = "";
+  try {
+    const url = new URL(window.location.href);
+    desc = url.searchParams.get("error_description") || url.searchParams.get("error") || "";
+    const hash = new URLSearchParams((url.hash || "").replace(/^#/, ""));
+    if (!desc) desc = hash.get("error_description") || hash.get("error") || "";
+    const hadAuthParams = url.searchParams.has("code") || url.searchParams.has("error") || url.searchParams.has("error_description") || /(access_token|refresh_token|error|code)=/.test(url.hash || "");
+    if (hadAuthParams) window.history.replaceState(null, "", window.location.origin + window.location.pathname);
+  } catch (e) {}
+  if (desc) {
+    showLoginMsg(decodeURIComponent(String(desc).replace(/\+/g, " ")));
+    openLoginSheet();
+  }
+}
+
+async function initSupabase() {
+  renderAuthUI();
+  if (!sb) return;
+  try {
+    const { data } = await sb.auth.getSession();
+    handleAuthRedirectMessage();
+    const session = data && data.session;
+    authState.user = session && session.user ? session.user : null;
+    authState.ready = true;
+    if (authState.user) await loadProfile(authState.user);
+    renderAuthUI();
+    await refreshAllLiveData();
+    renderAuthUI();
+    sb.auth.onAuthStateChange((event, s) => {
+      const prev = authState.user && authState.user.id;
+      const next = s && s.user ? s.user : null;
+      authState.user = next;
+      if (event === "SIGNED_OUT" || !next) {
+        authState.profile = null; liveState.raceMap = {}; liveState.rsvps = [];
+        renderAuthUI(); renderRank(); renderRun(); renderCalendar();
+        return;
+      }
+      if (prev !== next.id) {
+        loadProfile(next).then(async () => {
+          await refreshAllLiveData();
+          renderAuthUI(); renderRank(); renderRun(); renderCalendar();
+        });
+      } else {
+        loadProfile(next).then(() => renderAuthUI());
+      }
+    });
+  } catch (e) { console.warn(e); }
+}
+
+(function bindAuthControls() {
+  const on = (id, fn) => { const x = document.getElementById(id); if (x) x.addEventListener("click", fn); };
+  on("hero-auth-btn", () => {
+    if (authState.user) { const p = document.getElementById("profile-sheet"); if (p) p.classList.add("open"); }
+    else openLoginSheet();
+  });
+  on("auth-row", openLoginSheet);
+  on("rank-kakao-btn", signInWithKakao);
+  on("kakao-login-btn", signInWithKakao);
+  on("logout-row", () => { if (authState.user) signOutNow(); else openLoginSheet(); });
+  on("sheet-logout-btn", signOutNow);
+  on("run-logout-btn", signOutNow);
+  on("run-save-btn", saveRunFromForm);
+  const sheet = document.getElementById("signup-sheet");
+  if (sheet) sheet.addEventListener("click", e => { if (e.target === sheet) closeLoginSheet(); });
+  document.querySelectorAll('a[href^="prompt:"]').forEach(a => a.addEventListener("click", e => e.preventDefault()));
+})();
+
+// Init
+switchTab(activeTab);
+renderCalendar();
+renderWorkoutCal();
+renderMultiSport();
+renderDestinationViz();
+renderMoM();
+renderRecap();
+updateShareCard();
+renderPMC();
+renderPlans5();
+renderRank();
+renderRun();
+renderGear();
+renderVDOT();
+initSupabase();
+
+// === ERC Transparent Story Sticker Generator (with optional GPX route line) ===
+(function() {
+  const sheet = document.getElementById("sticker-sheet");
+  const openRow = document.getElementById("open-sticker-row");
+  const closeBtn = document.getElementById("sticker-close");
+  const canvas = document.getElementById("sticker-canvas");
+  if (!sheet || !canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  const distEl = document.getElementById("stk-dist");
+  const timeEl = document.getElementById("stk-time");
+  const metaEl = document.getElementById("stk-meta");
+  const hrEl = document.getElementById("stk-hr");
+  const gpxEl = document.getElementById("stk-gpx");
+  const gpxStatus = document.getElementById("stk-gpx-status");
+  const dlLink = document.getElementById("stk-download");
+  const routeToggle = document.getElementById("stk-route-toggle");
+
+  let colorMode = "white";
+  let showRoute = true;
+  let routePoints = [
+    [0.08,0.68],[0.14,0.52],[0.24,0.40],[0.38,0.34],[0.52,0.42],
+    [0.64,0.28],[0.78,0.22],[0.88,0.36],[0.82,0.58],[0.68,0.72],
+    [0.50,0.78],[0.32,0.72],[0.20,0.80],[0.08,0.68]
+  ];
+  const logoWhite = new Image(); logoWhite.src = "erc-logo-white.png";
+  const logoBlack = new Image(); logoBlack.src = "erc-logo-black.png";
+  logoWhite.onload = draw;
+  logoBlack.onload = draw;
+
+  function calcPace(dist, timeStr) {
+    const d = parseFloat(dist);
+    if (!d || d <= 0) return "-:-- /km";
+    const parts = (timeStr || "").trim().split(":").map(Number);
+    let sec = 0;
+    if (parts.length === 3) sec = parts[0]*3600 + parts[1]*60 + parts[2];
+    else if (parts.length === 2) sec = parts[0]*60 + parts[1];
+    else return "-:-- /km";
+    if (!sec || sec <= 0) return "-:-- /km";
+    const ps = Math.round(sec / d);
+    return Math.floor(ps / 60) + ":" + String(ps % 60).padStart(2, "0") + " /km";
+  }
+
+  function draw() {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    const fg = colorMode === "black" ? "#111111" : (colorMode === "peach" ? "#F2B8A7" : "#FFFFFF");
+    const sub = colorMode === "black" ? "rgba(17,17,17,0.78)" : (colorMode === "peach" ? "rgba(242,184,167,0.88)" : "rgba(255,255,255,0.85)");
+
+    // Route polyline (Strava-style clean outline)
+    if (showRoute && routePoints.length >= 2) {
+      const rx = 120, ry = 80, rw = W - 240, rh = 300;
+      ctx.save();
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.strokeStyle = fg;
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      routePoints.forEach((pt, idx) => {
+        const px = rx + pt[0] * rw;
+        const py = ry + pt[1] * rh;
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      // Start dot
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.arc(rx + routePoints[0][0]*rw, ry + routePoints[0][1]*rh, 11, 0, Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const baseY = showRoute ? 470 : 300;
+    ctx.textAlign = "center";
+    ctx.fillStyle = sub;
+    ctx.font = "600 28px Pretendard, sans-serif";
+    ctx.fillText("DISTANCE", W/2, baseY);
+
+    ctx.fillStyle = fg;
+    ctx.font = "900 120px 'Barlow Condensed', Pretendard, sans-serif";
+    const dVal = (parseFloat(distEl.value) || 0).toFixed(2);
+    ctx.fillText(dVal + " km", W/2, baseY + 112);
+
+    // Pace + Time row
+    const pace = calcPace(distEl.value, timeEl.value);
+    ctx.font = "600 24px Pretendard, sans-serif";
+    ctx.fillStyle = sub;
+    ctx.fillText("PACE", W*0.30, baseY + 188);
+    ctx.fillText("TIME", W*0.70, baseY + 188);
+
+    ctx.font = "800 56px 'Barlow Condensed', Pretendard, sans-serif";
+    ctx.fillStyle = fg;
+    ctx.fillText(pace, W*0.30, baseY + 244);
+    ctx.fillText((timeEl.value || "-:--").trim(), W*0.70, baseY + 244);
+
+    // Extra meta (HR / elevation / date)
+    let my = baseY + 305;
+    if ((hrEl.value || "").trim()) {
+      ctx.font = "600 26px Pretendard, sans-serif";
+      ctx.fillStyle = sub;
+      ctx.fillText(hrEl.value.trim(), W/2, my);
+      my += 42;
+    }
+    if ((metaEl.value || "").trim()) {
+      ctx.font = "600 24px Pretendard, sans-serif";
+      ctx.fillStyle = sub;
+      ctx.fillText(metaEl.value.trim(), W/2, my);
+    }
+
+    // Transparent cutout ERC Logo at bottom
+    const logo = colorMode === "black" ? logoBlack : logoWhite;
+    if (logo.complete && logo.naturalWidth > 0) {
+      const lh = 76;
+      const lw = lh * (logo.naturalWidth / logo.naturalHeight);
+      ctx.drawImage(logo, (W - lw)/2, H - 108, lw, lh);
+    }
+
+    try {
+      dlLink.href = canvas.toDataURL("image/png");
+    } catch (_) {}
+  }
+
+  function parseGPX(text) {
+    const doc = new DOMParser().parseFromString(text, "text/xml");
+    const pts = Array.from(doc.querySelectorAll("trkpt"));
+    if (pts.length < 2) return null;
+    const raw = pts.map(el => [parseFloat(el.getAttribute("lat")), parseFloat(el.getAttribute("lon"))]);
+    const lats = raw.map(p => p[0]), lons = raw.map(p => p[1]);
+    const minLat = Math.min(...lats), maxLat = Math.max(...lats);
+    const minLon = Math.min(...lons), maxLon = Math.max(...lons);
+    const span = Math.max(maxLat - minLat, maxLon - minLon, 1e-6);
+    const offX = (span - (maxLon - minLon)) / 2;
+    const offY = (span - (maxLat - minLat)) / 2;
+    // Downsample to ~180 points for crisp rendering
+    const step = Math.max(1, Math.floor(raw.length / 180));
+    const norm = [];
+    for (let i = 0; i < raw.length; i += step) {
+      const x = (raw[i][1] - minLon + offX) / span;
+      const y = 1 - (raw[i][0] - minLat + offY) / span;
+      norm.push([0.06 + x * 0.88, 0.06 + y * 0.88]);
+    }
+    return norm;
+  }
+
+  if (openRow) openRow.addEventListener("click", () => {
+    const prof = document.getElementById("profile-sheet");
+    if (prof) prof.classList.remove("open");
+    sheet.classList.add("open");
+    draw();
+  });
+  closeBtn.addEventListener("click", () => sheet.classList.remove("open"));
+  sheet.addEventListener("click", e => { if (e.target === sheet) sheet.classList.remove("open"); });
+
+  [distEl, timeEl, metaEl, hrEl].forEach(el => el.addEventListener("input", draw));
+  document.querySelectorAll("[data-stk-color]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      colorMode = btn.dataset.stkColor;
+      document.querySelectorAll("[data-stk-color]").forEach(b => b.classList.toggle("active", b === btn));
+      draw();
+    });
+  });
+  routeToggle.addEventListener("click", () => {
+    showRoute = !showRoute;
+    routeToggle.textContent = showRoute ? "코스 숨기기" : "코스 보이기";
+    draw();
+  });
+  gpxEl.addEventListener("change", () => {
+    const file = gpxEl.files && gpxEl.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const parsed = parseGPX(String(reader.result || ""));
+      if (parsed) {
+        routePoints = parsed;
+        showRoute = true;
+        routeToggle.textContent = "코스 숨기기";
+        gpxStatus.textContent = "적용됨 ✓";
+        draw();
+      } else {
+        gpxStatus.textContent = "GPX 오류";
+      }
+    };
+    reader.readAsText(file);
+  });
+})();
+</script>
 </body>
 </html>
