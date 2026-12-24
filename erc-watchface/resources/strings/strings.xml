@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<strings>
+    <string id="AppName">ERC 워치페이스</string>
+
+    <string id="SettingApiKeyTitle">ERC 워치 API 키</string>
+    <string id="SettingApiKeyPrompt">ERC 앱 &gt; 더보기 &gt; 워치 연동에서 발급한 API 키를 붙여넣으세요.</string>
+
+    <string id="SettingApiBaseUrlTitle">watch-summary API 주소</string>
+    <string id="SettingApiBaseUrlPrompt">Supabase Edge Function 주소 (예: https://프로젝트.supabase.co/functions/v1/watch-summary)</string>
+
+    <string id="SettingMonthlyGoalTitle">월간 목표 (km)</string>
+    <string id="SettingMonthlyGoalPrompt">이번 달 누적 목표 거리(km). 예: 100</string>
+
+    <string id="SettingAccentTitle">포인트 색상</string>
+    <string id="SettingAccentPrompt">날짜·거리·심박 링·배지에 쓰는 강조 색을 고르세요.</string>
+    <string id="AccentPeach">ERC 피치 (#F2B8A7)</string>
+    <string id="AccentSail">세일 화이트 (#F5F1EA)</string>
+    <string id="AccentMint">민트 (#7EE0C3)</string>
+    <string id="AccentNeon">네온 옐로우 (#E9F571)</string>
+
+    <string id="SettingBottomLeftTitle">하단 왼쪽 항목</string>
+    <string id="SettingBottomLeftPrompt">하단 왼쪽 숫자로 표시할 항목을 고르세요.</string>
+    <string id="SettingBottomCenterTitle">하단 가운데 항목</string>
+    <string id="SettingBottomCenterPrompt">하단 가운데 숫자로 표시할 항목을 고르세요.</string>
+    <string id="SettingBottomRightTitle">하단 오른쪽 항목</string>
+    <string id="SettingBottomRightPrompt">하단 오른쪽 숫자로 표시할 항목을 고르세요.</string>
+    <string id="FieldSteps">걸음</string>
+    <string id="FieldVo2">VO2</string>
+    <string id="FieldTemp">기온</string>
+    <string id="FieldBody">바디배터리</string>
+    <string id="FieldCal">칼로리</string>
+    <string id="FieldWeek">주간 거리 (최근 7일)</string>
+
+    <string id="SettingBadgeTitle">하단 배지 내용</string>
+    <string id="SettingBadgePrompt">맨 아래 둥근 배지에 표시할 내용을 고르세요.</string>
+    <string id="BadgeRank">ERC · 크루 순위</string>
+    <string id="BadgeErc">ERC만</string>
+    <string id="BadgeMonthly">월 누적 km / 목표</string>
+
+    <string id="SettingUse24HourTitle">24시간제</string>
+    <string id="SettingUse24HourPrompt">켜면 24시간제(HH:MM). 끄면 12시간제로 표시하고 리커버리 숫자 아래에 AM/PM을 붙입니다.</string>
+</strings>

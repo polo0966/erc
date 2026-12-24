@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Settings UI shown in Garmin Connect / Garmin Express / Connect IQ app. -->
+<settings>
+    <setting propertyKey="@Properties.watchApiKey"
+             title="@Strings.SettingApiKeyTitle"
+             prompt="@Strings.SettingApiKeyPrompt">
+        <settingConfig type="alphaNumeric" maxLength="64"/>
+    </setting>
+    <setting propertyKey="@Properties.apiBaseUrl"
+             title="@Strings.SettingApiBaseUrlTitle"
+             prompt="@Strings.SettingApiBaseUrlPrompt">
+        <settingConfig type="alphaNumeric" maxLength="256"/>
+    </setting>
+    <setting propertyKey="@Properties.monthlyGoalKm"
+             title="@Strings.SettingMonthlyGoalTitle"
+             prompt="@Strings.SettingMonthlyGoalPrompt">
+        <settingConfig type="numeric" min="1" max="1000"/>
+    </setting>
+
+    <setting propertyKey="@Properties.accentTheme"
+             title="@Strings.SettingAccentTitle"
+             prompt="@Strings.SettingAccentPrompt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.AccentPeach</listEntry>
+            <listEntry value="1">@Strings.AccentSail</listEntry>
+            <listEntry value="2">@Strings.AccentMint</listEntry>
+            <listEntry value="3">@Strings.AccentNeon</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.bottomLeftField"
+             title="@Strings.SettingBottomLeftTitle"
+             prompt="@Strings.SettingBottomLeftPrompt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldSteps</listEntry>
+            <listEntry value="1">@Strings.FieldVo2</listEntry>
+            <listEntry value="2">@Strings.FieldTemp</listEntry>
+            <listEntry value="3">@Strings.FieldBody</listEntry>
+            <listEntry value="4">@Strings.FieldCal</listEntry>
+            <listEntry value="5">@Strings.FieldWeek</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.bottomCenterField"
+             title="@Strings.SettingBottomCenterTitle"
+             prompt="@Strings.SettingBottomCenterPrompt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldSteps</listEntry>
+            <listEntry value="1">@Strings.FieldVo2</listEntry>
+            <listEntry value="2">@Strings.FieldTemp</listEntry>
+            <listEntry value="3">@Strings.FieldBody</listEntry>
+            <listEntry value="4">@Strings.FieldCal</listEntry>
+            <listEntry value="5">@Strings.FieldWeek</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.bottomRightField"
+             title="@Strings.SettingBottomRightTitle"
+             prompt="@Strings.SettingBottomRightPrompt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FieldSteps</listEntry>
+            <listEntry value="1">@Strings.FieldVo2</listEntry>
+            <listEntry value="2">@Strings.FieldTemp</listEntry>
+            <listEntry value="3">@Strings.FieldBody</listEntry>
+            <listEntry value="4">@Strings.FieldCal</listEntry>
+            <listEntry value="5">@Strings.FieldWeek</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.badgeMode"
+             title="@Strings.SettingBadgeTitle"
+             prompt="@Strings.SettingBadgePrompt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.BadgeRank</listEntry>
+            <listEntry value="1">@Strings.BadgeErc</listEntry>
+            <listEntry value="2">@Strings.BadgeMonthly</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.use24Hour"
+             title="@Strings.SettingUse24HourTitle"
+             prompt="@Strings.SettingUse24HourPrompt">
+        <settingConfig type="boolean"/>
+    </setting>
+</settings>

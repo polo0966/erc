@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ERC (EcoDelta Running Crew) Watch Face — Connect IQ Watch Face app.
+
+  Note: Connect IQ calls the minimum SDK attribute "minApiLevel"
+  (the SDK 4.1.0 value is what the brief called minSdkVersion).
+-->
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <iq:application id="8f3c2a64-5b1e-4c9a-9d47-2e7a6c0b1f83"
+                    type="watchface"
+                    name="@Strings.AppName"
+                    entry="ERCWatchFaceApp"
+                    launcherIcon="@Drawables.LauncherIcon"
+                    minApiLevel="4.1.0">
+        <iq:products>
+            <!-- Forerunner (AMOLED + MIP, 454/360/260/218 round) -->
+            <iq:product id="fr965"/>
+            <iq:product id="fr955"/>
+            <iq:product id="fr265"/>
+            <iq:product id="fr265s"/>
+            <iq:product id="fr255"/>
+            <iq:product id="fr255s"/>
+            <!-- fēnix 7 / 7 Pro / 8 47mm -->
+            <iq:product id="fenix7"/>
+            <iq:product id="fenix7pro"/>
+            <iq:product id="fenix847mm"/>
+            <!-- Venu 3 -->
+            <iq:product id="venu3"/>
+        </iq:products>
+        <iq:permissions>
+            <!-- 30분 주기 백그라운드 동기화 -->
+            <iq:uses-permission id="Background"/>
+            <!-- Supabase Edge Function (watch-summary) HTTPS 요청 -->
+            <iq:uses-permission id="Communications"/>
+            <!-- 체온 센서 폴백 + 심박 폴백 -->
+            <iq:uses-permission id="SensorHistory"/>
+            <!-- VO2max (running) -->
+            <iq:uses-permission id="UserProfile"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+            <iq:language>kor</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

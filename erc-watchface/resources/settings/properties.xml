@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Default values for the user-configurable settings (exposed in settings.xml). -->
+<properties>
+    <!-- ERC app > 더보기 > 워치 연동에서 발급받은 watch_api_keys.api_key (32 hex chars) -->
+    <property id="watchApiKey" type="string"></property>
+    <!-- Supabase Edge Function endpoint for the watch summary -->
+    <property id="apiBaseUrl" type="string">https://your-supabase-project.supabase.co/functions/v1/watch-summary</property>
+    <!-- Monthly running goal in km (progress target for the Dusty Peach km hero) -->
+    <property id="monthlyGoalKm" type="number">100</property>
+
+    <!-- Accent color theme: 0=ERC Peach, 1=Sail White, 2=Mint, 3=Neon Yellow -->
+    <property id="accentTheme" type="number">0</property>
+
+    <!-- Lower row data fields: 0=Steps, 1=VO2, 2=Temp, 3=Body Battery, 4=Calories, 5=Weekly km -->
+    <property id="bottomLeftField" type="number">0</property>
+    <property id="bottomCenterField" type="number">1</property>
+    <property id="bottomRightField" type="number">2</property>
+
+    <!-- Bottom pill badge: 0=ERC · crew rank, 1=ERC only, 2=monthly km / goal -->
+    <property id="badgeMode" type="number">0</property>
+
+    <!-- Clock format: true = 24-hour (HH:MM), false = 12-hour with AM/PM -->
+    <property id="use24Hour" type="boolean">true</property>
+</properties>

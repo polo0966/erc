@@ -1,0 +1,3 @@
+# ERC Watch Face — Connect IQ project definition
+# Source lives in source/ and resources live in resources/ (Connect IQ defaults).
+project.manifest = manifest.xml
