@@ -1,0 +1,366 @@
+-- ERC (에코러닝크루) 웹앱 — Supabase 스키마
+-- 프로젝트: erc-running-club (kmkokevukiwckbyrtcjw)
+-- 작성일: 2026-12-24
+-- 실행: Supabase SQL Editor에서 이 파일 전체를 실행 (idempotent — 여러 번 실행해도 안전)
+
+create extension if not exists pgcrypto;
+
+-- =====================================================================
+-- 1. profiles : 카카오 로그인 사용자 프로필 (auth.users 1:1)
+-- =====================================================================
+create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  display_name text not null default '크루원',
+  nickname text,
+  birth_year int check (birth_year is null or birth_year between 1900 and 2100),
+  role text not null default 'member' check (role in ('owner', 'admin', 'member')),
+  avatar_url text,
+  kakao_id text,
+  garmin_connected boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- =====================================================================
+-- 2. runs : 러닝 기록 (랭킹·피드의 원천 데이터)
+-- =====================================================================
+create table if not exists public.runs (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  run_date date not null default current_date,
+  distance_km numeric(6,2) not null check (distance_km > 0),
+  duration_sec int not null check (duration_sec > 0),
+  pace_sec_per_km int check (pace_sec_per_km is null or pace_sec_per_km > 0),
+  source text not null default 'manual',
+  notes text,
+  created_at timestamptz not null default now()
+);
+create index if not exists idx_runs_user_date on public.runs (user_id, run_date desc);
+create index if not exists idx_runs_date on public.runs (run_date desc);
+
+-- =====================================================================
+-- 3. regular_runs : 수요일 정기런 (수자인 버스정류장 · 20:00)
+-- =====================================================================
+create table if not exists public.regular_runs (
+  id uuid primary key default gen_random_uuid(),
+  run_at timestamptz not null,
+  title text not null default '수요일 정기런',
+  location text not null default '수자인 버스정류장',
+  distance_km numeric(5,1),
+  pace_group text,
+  is_rain_cancelled boolean not null default false,
+  created_by uuid references public.profiles(id) on delete set null,
+  created_at timestamptz not null default now(),
+  unique (title, run_at)
+);
+create index if not exists idx_regular_runs_at on public.regular_runs (run_at);
+
+-- =====================================================================
+-- 4. regular_run_rsvps : 정기런 참석 여부 + 페이싱 그룹
+-- =====================================================================
+create table if not exists public.regular_run_rsvps (
+  run_id uuid not null references public.regular_runs(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  status text not null default 'going' check (status in ('going', 'absent', 'undecided')),
+  pace_group text,
+  updated_at timestamptz not null default now(),
+  primary key (run_id, user_id)
+);
+
+-- =====================================================================
+-- 5. race_interests : 대회 참가·관심 등록
+-- =====================================================================
+create table if not exists public.race_interests (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  race_key text not null,
+  status text not null default 'interested' check (status in ('interested', 'joined')),
+  created_at timestamptz not null default now(),
+  unique (user_id, race_key)
+);
+create index if not exists idx_race_interests_race on public.race_interests (race_key);
+
+-- =====================================================================
+-- 6. gears : 러닝화 기어 (500km 교체 알림)
+-- =====================================================================
+create table if not exists public.gears (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  brand text,
+  model text,
+  distance_km numeric(7,1) not null default 0 check (distance_km >= 0),
+  goal_km numeric(6,1) not null default 500 check (goal_km > 0),
+  retired boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index if not exists idx_gears_user on public.gears (user_id);
+
+-- =====================================================================
+-- 7. 트리거: 새 auth.users 행 → profiles 자동 생성 (카카오 메타데이터 반영)
+-- =====================================================================
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  meta jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
+  v_name text;
+  v_avatar text;
+  v_kakao text;
+begin
+  v_name := coalesce(
+    nullif(meta->>'name', ''),
+    nullif(meta->>'full_name', ''),
+    nullif(meta->>'nickname', ''),
+    nullif(meta->>'preferred_username', ''),
+    nullif(split_part(coalesce(new.email, ''), '@', 1), ''),
+    '크루원'
+  );
+  v_avatar := coalesce(nullif(meta->>'avatar_url', ''), nullif(meta->>'picture', ''));
+  v_kakao := coalesce(nullif(meta->>'provider_id', ''), nullif(meta->>'sub', ''));
+
+  insert into public.profiles (id, display_name, nickname, avatar_url, kakao_id)
+  values (new.id, v_name, v_name, v_avatar, v_kakao)
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- updated_at 자동 갱신
+create or replace function public.touch_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at := now();
+  return new;
+end;
+$$;
+
+drop trigger if exists profiles_touch_updated_at on public.profiles;
+create trigger profiles_touch_updated_at
+  before update on public.profiles
+  for each row execute function public.touch_updated_at();
+
+drop trigger if exists rsvps_touch_updated_at on public.regular_run_rsvps;
+create trigger rsvps_touch_updated_at
+  before update on public.regular_run_rsvps
+  for each row execute function public.touch_updated_at();
+
+-- 페이스(초/km) 자동 계산: duration_sec / distance_km
+create or replace function public.set_run_pace()
+returns trigger
+language plpgsql
+as $$
+begin
+  if new.pace_sec_per_km is null and new.distance_km > 0 then
+    new.pace_sec_per_km := round(new.duration_sec / new.distance_km)::int;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists runs_set_pace on public.runs;
+create trigger runs_set_pace
+  before insert or update of duration_sec, distance_km on public.runs
+  for each row execute function public.set_run_pace();
+
+-- =====================================================================
+-- 8. 관리자 판별 헬퍼
+-- =====================================================================
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid() and role in ('owner', 'admin')
+  );
+$$;
+
+-- =====================================================================
+-- 9. 행 수준 보안 (RLS)
+-- =====================================================================
+alter table public.profiles enable row level security;
+alter table public.runs enable row level security;
+alter table public.regular_runs enable row level security;
+alter table public.regular_run_rsvps enable row level security;
+alter table public.race_interests enable row level security;
+alter table public.gears enable row level security;
+
+-- profiles : 크루원 누구나(비로그인 포함) 명단·랭킹 이름 읽기, 본인만 생성/수정
+drop policy if exists "profiles_select_all" on public.profiles;
+create policy "profiles_select_all" on public.profiles
+  for select using (true);
+
+drop policy if exists "profiles_insert_own" on public.profiles;
+create policy "profiles_insert_own" on public.profiles
+  for insert to authenticated with check (auth.uid() = id);
+
+drop policy if exists "profiles_update_own" on public.profiles;
+create policy "profiles_update_own" on public.profiles
+  for update to authenticated using (auth.uid() = id) with check (auth.uid() = id);
+
+-- runs : 랭킹/피드 공개 읽기, 본인 기록만 추가·수정·삭제
+drop policy if exists "runs_select_all" on public.runs;
+create policy "runs_select_all" on public.runs
+  for select using (true);
+
+drop policy if exists "runs_insert_own" on public.runs;
+create policy "runs_insert_own" on public.runs
+  for insert to authenticated with check (auth.uid() = user_id);
+
+drop policy if exists "runs_update_own" on public.runs;
+create policy "runs_update_own" on public.runs
+  for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+drop policy if exists "runs_delete_own" on public.runs;
+create policy "runs_delete_own" on public.runs
+  for delete to authenticated using (auth.uid() = user_id);
+
+-- regular_runs : 공개 읽기, 로그인 크루원이 만들고(created_by = 본인) 작성자·관리자만 수정/삭제
+drop policy if exists "regular_runs_select_all" on public.regular_runs;
+create policy "regular_runs_select_all" on public.regular_runs
+  for select using (true);
+
+drop policy if exists "regular_runs_insert_own" on public.regular_runs;
+create policy "regular_runs_insert_own" on public.regular_runs
+  for insert to authenticated with check (created_by = auth.uid());
+
+drop policy if exists "regular_runs_update_owner" on public.regular_runs;
+create policy "regular_runs_update_owner" on public.regular_runs
+  for update to authenticated
+  using (created_by = auth.uid() or public.is_admin())
+  with check (created_by = auth.uid() or public.is_admin());
+
+drop policy if exists "regular_runs_delete_owner" on public.regular_runs;
+create policy "regular_runs_delete_owner" on public.regular_runs
+  for delete to authenticated
+  using (created_by = auth.uid() or public.is_admin());
+
+-- regular_run_rsvps : 공개 읽기(참가 인원 집계), 본인 것만 쓰기
+drop policy if exists "regular_run_rsvps_select_all" on public.regular_run_rsvps;
+create policy "regular_run_rsvps_select_all" on public.regular_run_rsvps
+  for select using (true);
+
+drop policy if exists "regular_run_rsvps_insert_own" on public.regular_run_rsvps;
+create policy "regular_run_rsvps_insert_own" on public.regular_run_rsvps
+  for insert to authenticated with check (auth.uid() = user_id);
+
+drop policy if exists "regular_run_rsvps_update_own" on public.regular_run_rsvps;
+create policy "regular_run_rsvps_update_own" on public.regular_run_rsvps
+  for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+drop policy if exists "regular_run_rsvps_delete_own" on public.regular_run_rsvps;
+create policy "regular_run_rsvps_delete_own" on public.regular_run_rsvps
+  for delete to authenticated using (auth.uid() = user_id);
+
+-- race_interests : 공개 읽기, 본인 것만 쓰기
+drop policy if exists "race_interests_select_all" on public.race_interests;
+create policy "race_interests_select_all" on public.race_interests
+  for select using (true);
+
+drop policy if exists "race_interests_insert_own" on public.race_interests;
+create policy "race_interests_insert_own" on public.race_interests
+  for insert to authenticated with check (auth.uid() = user_id);
+
+drop policy if exists "race_interests_update_own" on public.race_interests;
+create policy "race_interests_update_own" on public.race_interests
+  for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+drop policy if exists "race_interests_delete_own" on public.race_interests;
+create policy "race_interests_delete_own" on public.race_interests
+  for delete to authenticated using (auth.uid() = user_id);
+
+-- gears : 본인 것만 읽기/쓰기
+drop policy if exists "gears_own_select" on public.gears;
+create policy "gears_own_select" on public.gears
+  for select to authenticated using (auth.uid() = user_id);
+
+drop policy if exists "gears_own_insert" on public.gears;
+create policy "gears_own_insert" on public.gears
+  for insert to authenticated with check (auth.uid() = user_id);
+
+drop policy if exists "gears_own_update" on public.gears;
+create policy "gears_own_update" on public.gears
+  for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+drop policy if exists "gears_own_delete" on public.gears;
+create policy "gears_own_delete" on public.gears
+  for delete to authenticated using (auth.uid() = user_id);
+
+-- =====================================================================
+-- 10. 랭킹 뷰 (security_invoker: 조회자 권한으로 RLS 적용)
+-- =====================================================================
+create or replace view public.monthly_rankings
+with (security_invoker = true) as
+select
+  r.user_id,
+  p.display_name,
+  p.avatar_url,
+  date_trunc('month', r.run_date)::date as month,
+  round(sum(r.distance_km), 2) as total_km,
+  count(*)::int as run_count,
+  sum(r.duration_sec)::bigint as total_duration_sec,
+  round(sum(r.duration_sec)::numeric / nullif(sum(r.distance_km), 0))::int as avg_pace_sec_per_km,
+  max(r.created_at) as last_run_at
+from public.runs r
+join public.profiles p on p.id = r.user_id
+group by r.user_id, p.display_name, p.avatar_url, date_trunc('month', r.run_date);
+
+create or replace view public.weekly_rankings
+with (security_invoker = true) as
+select
+  r.user_id,
+  p.display_name,
+  p.avatar_url,
+  date_trunc('week', r.run_date)::date as week_start,
+  round(sum(r.distance_km), 2) as total_km,
+  count(*)::int as run_count,
+  sum(r.duration_sec)::bigint as total_duration_sec,
+  round(sum(r.duration_sec)::numeric / nullif(sum(r.distance_km), 0))::int as avg_pace_sec_per_km,
+  max(r.created_at) as last_run_at
+from public.runs r
+join public.profiles p on p.id = r.user_id
+group by r.user_id, p.display_name, p.avatar_url, date_trunc('week', r.run_date);
+
+-- =====================================================================
+-- 11. 권한 (anon: 공개 읽기 / authenticated: 본인 쓰기)
+-- =====================================================================
+grant usage on schema public to anon, authenticated;
+
+grant select on public.profiles, public.runs, public.regular_runs, public.regular_run_rsvps, public.race_interests
+  to anon, authenticated;
+grant select on public.monthly_rankings, public.weekly_rankings to anon, authenticated;
+
+grant insert, update, delete on public.profiles, public.runs, public.regular_runs, public.regular_run_rsvps, public.race_interests, public.gears
+  to authenticated;
+grant select on public.gears to authenticated;
+
+grant execute on function public.is_admin() to anon, authenticated;
+
+-- =====================================================================
+-- 12. 다음 4주 수요일 정기런 시드 (20:00 KST · 수자인 버스정류장)
+-- =====================================================================
+insert into public.regular_runs (run_at, title, location, distance_km)
+select w, '수요일 정기런', '수자인 버스정류장', 6.0
+from (
+  select gs as w
+  from generate_series(
+    (date_trunc('week', now() at time zone 'Asia/Seoul') + interval '2 days 20 hours') at time zone 'Asia/Seoul',
+    (now() at time zone 'Asia/Seoul') + interval '35 days',
+    interval '7 days'
+  ) as gs
+) s
+where w > now()
+on conflict (title, run_at) do nothing;
