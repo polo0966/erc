@@ -1,65 +1,280 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy — ERC (EcoDelta Running Crew)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>개인정보 처리방침 — ERC 에코러닝크루</title>
+<meta name="theme-color" content="#0E0F12">
 <style>
-  :root { --bg: #0F1419; --card: #171E26; --text: #F4F7FA; --muted: #96A4B3; --accent: #C4FF3E; --border: rgba(255,255,255,0.10); }
+  :root { --bg: #0E0F12; --card: #17191E; --card2: #1F2229; --text: #F5F1EA; --muted: #8E949E; --accent: #F2B8A7; --border: rgba(255,255,255,0.10); --open: #6EE7B7; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-  .wrap { max-width: 820px; margin: 0 auto; padding: 40px 20px 64px; }
-  h1 { font-size: 30px; margin: 0 0 6px; }
-  .meta { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
-  h2 { font-size: 19px; color: var(--accent); margin: 28px 0 8px; }
-  p, li { font-size: 15px; color: #D9E2EC; }
-  ul { padding-left: 20px; }
-  .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body { font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.72; letter-spacing: -0.01em; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 64px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .brand img { height: 36px; width: auto; }
+  .brand b { font-size: 15px; font-weight: 900; }
+  .brand span { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .home-link { font-size: 12px; font-weight: 800; color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 8px 12px; background: var(--card); white-space: nowrap; }
+  h1 { font-size: 27px; margin: 0 0 6px; letter-spacing: -0.03em; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  h2 { font-size: 18px; color: var(--accent); margin: 30px 0 8px; letter-spacing: -0.02em; }
+  h3 { font-size: 15px; margin: 18px 0 6px; }
+  p, li { font-size: 14.5px; color: #DDE3EA; }
+  ul, ol { padding-left: 20px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  .box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin: 14px 0; }
+  .summary { background: linear-gradient(135deg, rgba(242,184,167,0.16), rgba(153,159,166,0.10)); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; margin: 16px 0 8px; }
+  .summary b { color: var(--accent); }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; border: 1px solid var(--border); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--card2); color: var(--text); font-weight: 800; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  td { color: #D6DDE5; }
   a { color: var(--accent); }
-  hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+  .note { font-size: 12.5px; color: var(--muted); }
+  .pill { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(110,231,183,0.14); color: var(--open); margin-left: 6px; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .foot a { font-size: 12px; font-weight: 700; text-decoration: none; color: var(--accent); border: 1px solid var(--border); background: var(--card); padding: 8px 12px; border-radius: 999px; }
+  .en { font-size: 13px; color: #C9D1DA; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Privacy Policy</h1>
-  <div class="meta">ERC (EcoDelta Running Crew) · Effective Date: December 24, 2026</div>
+  <div class="topbar">
+    <a class="brand" href="index.html">
+      <img src="erc-logo-white.png" alt="ERC">
+      <div><b>에코러닝크루</b><span>ERC EcoDelta Running Crew</span></div>
+    </a>
+    <a class="home-link" href="index.html">앱으로 돌아가기</a>
+  </div>
 
-  <p>ERC (EcoDelta Running Crew, operated by Hyunjun Lee, Busan, Republic of Korea) respects your privacy. This policy explains how we collect, use, store, and delete personal and fitness data obtained through our app and third-party integrations including the <strong>Garmin Connect Developer Program API</strong>, Apple Health (HealthKit), and Google Health Connect.</p>
+  <h1>개인정보 처리방침</h1>
+  <div class="meta">시행일: 2026년 12월 25일 (제1판) · 적용 대상: ERC 에코러닝크루 웹앱(<a href="https://polo0966.github.io/erc/">polo0966.github.io/erc</a>) 및 향후 모바일 앱</div>
 
-  <h2>1. Data We Collect</h2>
-  <ul>
-    <li><strong>Account information:</strong> display name/nickname, optional profile photo, email address, and club membership role.</li>
-    <li><strong>Fitness &amp; activity data (only with explicit user consent):</strong> activity type, start time, duration, distance, pace, elevation gain, heart rate metrics, and optional GPS workout summary from Garmin Connect™ (Activity, Health, and Training APIs), Apple Health, or Health Connect.</li>
-    <li><strong>User-entered app data:</strong> running shoe mileage, regular run RSVP/pace group, race calendar participation, and optional self-reported injury check notes.</li>
-  </ul>
+  <div class="summary">
+    <b>핵심 요약</b>
+    <ul>
+      <li><b>수집 항목</b> — 로그인 정보(카카오·Apple·Google), 프로필(닉네임·사진), 러닝 기록(직접 입력), Garmin Connect 운동 기록(연결한 경우에만), 문의·버그 제보 내용과 기기 정보, 선택적 웹 푸시 구독 정보.</li>
+      <li><b>이용 목적</b> — 크루 랭킹·정기런·대회 운영, 운동 기록 표시·분석, 가민 자동 연동, 알림 발송, 문의 응대. <b>광고·마케팅·프로파일링·제3자 판매에 사용하지 않습니다.</b></li>
+      <li><b>건강 데이터</b> — HealthKit·Health Connect 등 건강·피트니스 데이터는 서비스 제공 목적으로만 사용하며, <b>광고·마케팅에 절대 사용하지 않고 제3자에게 판매·제공하지 않으며 AI 모델 학습에 사용하지 않습니다.</b></li>
+      <li><b>위치 정보</b> — 현재 웹앱은 GPS 등 개인위치정보를 서버로 수집하지 않습니다. GPX 파일은 기기 브라우저 안에서만 처리됩니다. 자세한 내용은 <a href="location-terms.html">위치정보 이용약관</a>을 참고하세요.</li>
+      <li><b>보관·파기</b> — 회원 탈퇴 또는 삭제 요청 시 지체 없이 파기. 위치정보 수집·이용·제공 사실 확인자료는 기능 도입 시 위치정보법에 따라 <b>6개월 보관</b> 후 파기합니다.</li>
+      <li><b>권리 행사</b> — 열람·정정·삭제·처리정지·동의 철회를 언제든지 요청할 수 있으며, <b>10일 이내</b> 처리합니다. 문의: <a href="mailto:polo0966@naver.com">polo0966@naver.com</a></li>
+    </ul>
+  </div>
 
-  <h2>2. How We Use Data</h2>
-  <ul>
-    <li>Display personal workout logs, training load/VDOT analytics, and crew mileage leaderboards within ERC.</li>
-    <li>Coordinate weekly EcoDelta City group runs and marathon race participation lists.</li>
-    <li>Provide shoe replacement reminders (e.g., 500 km alerts).</li>
-    <li>We <strong>do not sell</strong>, rent, or use your Garmin or health data for advertising, profiling, or third-party AI model training.</li>
-  </ul>
-
-  <h2>3. Data Storage &amp; Service Providers</h2>
-  <p>Data is stored securely in <strong>Supabase</strong> (PostgreSQL database with Row Level Security enabled so private metrics such as injury notes and personal profiles are accessible only to the owning user). All data transmission uses TLS/HTTPS encryption.</p>
-
-  <h2>4. Disconnecting &amp; Data Deletion</h2>
-  <p>Members may disconnect Garmin Connect, Apple Health, or Health Connect at any time inside the app settings or via their Garmin Connect account portal. To request complete deletion of your account and all synced activity data, email <a href="mailto:polo0966@naver.com">polo0966@naver.com</a>. Requests are processed within 7 days.</p>
-
-  <h2>5. Contact Information</h2>
+  <h2>1. 운영자 및 개인정보 보호책임자</h2>
   <div class="box">
-    <strong>Operator:</strong> Hyunjun Lee — ERC (EcoDelta Running Crew)<br>
-    <strong>Address:</strong> 101-302, Eco Joongang 1-ro 33, Gangseo-gu, Busan 46716, Republic of Korea<br>
-    <strong>Email:</strong> <a href="mailto:polo0966@naver.com">polo0966@naver.com</a>
+    <strong>서비스명:</strong> ERC 에코러닝크루 (EcoDelta Running Crew)<br>
+    <strong>웹 주소:</strong> <a href="https://polo0966.github.io/erc/">https://polo0966.github.io/erc/</a><br>
+    <strong>운영자:</strong> 에코러닝크루 운영진 (대표 이현준)<br>
+    <strong>주소:</strong> 부산광역시 강서구 에코중앙1로 33 스마트수자인 101동 302호 (우편번호 46716)<br>
+    <strong>개인정보 보호책임자:</strong> 이현준 (에코러닝크루 운영진 대표) · 이메일 <a href="mailto:polo0966@naver.com">polo0966@naver.com</a>
+  </div>
+  <p class="note">본 방침은 「개인정보 보호법」, 「위치정보의 보호 및 이용 등에 관한 법률」, 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」 등 관련 법령을 준수합니다.</p>
+
+  <h2>2. 수집하는 개인정보 항목 및 수집 방법</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>구분</th><th>수집 항목</th><th>수집 시점</th><th>필수/선택</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>계정·로그인</td>
+          <td>카카오: 카카오 회원번호(식별자), 닉네임, 프로필 사진 — 카카오 동의 화면에서 허용한 범위<br>
+              Apple: Apple 사용자 식별자, 이메일 주소(Apple이 대신 만든 전달용 주소 포함), 이름<br>
+              Google: Google 계정 식별자(sub), 이메일 주소, 이름, 프로필 사진</td>
+          <td>소셜 로그인 시</td>
+          <td>필수</td>
+        </tr>
+        <tr>
+          <td>프로필</td>
+          <td>표시 이름(닉네임), 프로필 사진, 가입 시각, 크루 내 역할</td>
+          <td>로그인·프로필 설정 시</td>
+          <td>필수</td>
+        </tr>
+        <tr>
+          <td>러닝 기록</td>
+          <td>날짜, 거리(km), 운동 시간, 페이스(자동 계산), 메모(선택)<br>
+              GPX 코스 파일: 거리·페이스 스티커의 코스 라인을 그리기 위해 <b>사용자 기기의 브라우저 안에서만</b> 읽으며 서버로 전송·저장하지 않습니다.</td>
+          <td>기록 직접 입력 시</td>
+          <td>서비스 제공에 필요</td>
+        </tr>
+        <tr>
+          <td>Garmin Connect 연동</td>
+          <td>활동 ID, 활동 종류, 시작·종료 시각, 운동 시간·이동 시간, 거리, 평균 속도, 평균·최대 심박수, 칼로리, 상승 고도, (제공 시) GPS 경로(위도·경도·고도·시각), Garmin 사용자 식별자, OAuth 인증 토큰(액세스·리프레시)</td>
+          <td>설정에서 Garmin Connect 연결 및 Garmin 동의 화면 허용 시</td>
+          <td>선택</td>
+        </tr>
+        <tr>
+          <td>Apple 건강(HealthKit) · Health Connect<br><span class="pill">모바일 앱 출시 후</span></td>
+          <td>사용자가 권한을 허용한 운동 기록(운동 종류, 시작 시각, 시간, 거리, 심박수, 칼로리, 걸음 수 등 운동 요약·경로). 현재 웹앱에서는 수집하지 않습니다.</td>
+          <td>모바일 앱에서 권한 허용 시</td>
+          <td>선택</td>
+        </tr>
+        <tr>
+          <td>문의·버그 제보</td>
+          <td>제목, 내용, 답변 받을 이메일(선택), 접수 유형(문의·버그·수정 요청), 기기·브라우저 정보(사용자 에이전트, 플랫폼, 언어, 화면 크기, 페이지 주소, 앱 버전, 접수 시각), 처리 상태·운영자 답변</td>
+          <td>설정 &gt; 도움말·정보에서 문의·제보 접수 시</td>
+          <td>내용 필수 · 이메일 선택</td>
+        </tr>
+        <tr>
+          <td>알림 설정 · 웹 푸시</td>
+          <td>알림 종류별 켜기/끄기 설정값, 브라우저 푸시 구독 정보(엔드포인트 URL, 암호화 키 p256dh·auth), 기기·브라우저 정보. 브라우저 알림 권한은 사용자가 허용한 경우에만 사용합니다.</td>
+          <td>알림 설정을 저장하거나 푸시 알림을 켤 때</td>
+          <td>선택</td>
+        </tr>
+        <tr>
+          <td>자동 수집</td>
+          <td>접속 IP 주소, 접속 일시, 요청 기록, 브라우저 오류 정보(호스팅·인증 서비스가 제공하는 범위)</td>
+          <td>서비스 이용 과정</td>
+          <td>자동</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box">
+    <strong>민감정보 처리</strong> — 운동·건강 관련 정보(심박수, 운동 기록 등)는 「개인정보 보호법」 제23조에 따른 민감정보에 해당할 수 있습니다. 회사는 해당 정보를 사용자가 Garmin Connect 등 외부 서비스 연결에 동의하거나, 모바일 앱에서 건강 데이터 접근 권한을 허용한 경우에만 처리합니다.<br>
+    <strong>수집하지 않는 정보</strong> — 주민등록번호·여권번호 등 고유식별정보, 광고 식별자(IDFA·GAID), 사상·신념·종교 등 민감정보는 수집하지 않습니다. 광고·추적 쿠키를 사용하지 않습니다.
+  </div>
+
+  <h2>3. 개인정보의 이용 목적</h2>
+  <ul>
+    <li>회원 식별·로그인 인증 및 계정 관리</li>
+    <li>러닝 기록 저장, 월간·주간 마일리지 랭킹 집계, 개인 기록·페이스 분석 표시</li>
+    <li>수요일 정기런·주말 LSD 참석 투표와 페이싱 그룹, 2027 대회 일정·참가·관심 관리</li>
+    <li>Garmin Connect 등 외부 서비스와의 자동 연동(연결한 경우에만)</li>
+    <li>알림 설정에 따른 푸시 알림(가민 연동 완료, 정기런 일정·리마인더, 크루 공지·댓글, 문의 답변) 발송</li>
+    <li>문의·수정 요청·버그 제보 접수와 응대, 서비스 오류 확인·개선</li>
+    <li>서비스 안정성·보안 유지(이상 접근 탐지, 부정 이용 방지)</li>
+  </ul>
+  <p class="note">수집한 정보는 위 목적 외로 사용하지 않습니다. 이용 목적이 변경되는 경우 「개인정보 보호법」 제18조에 따라 별도 동의를 받거나 필요한 조치를 이행합니다.</p>
+
+  <h2>4. 건강 데이터(HealthKit · Health Connect) 특칙</h2>
+  <div class="box">
+    <ul>
+      <li>HealthKit·Health Connect를 통해 수집한 건강·피트니스 데이터는 <strong>러닝 기록 표시, 마일리지·랭킹 집계, 개인 훈련 통계 제공</strong> 목적으로만 사용합니다.</li>
+      <li>건강 데이터를 <strong>광고·마케팅·프로파일링에 절대 사용하지 않습니다.</strong> 제3자에게 판매하거나 제공하지 않으며, 인공지능(AI) 모델의 학습·평가·개선에 사용하지 않습니다.</li>
+      <li>건강 데이터 접근은 사용자가 iOS 설정(&gt; 건강 &gt; 데이터 접근 및 기기) 또는 Android 설정(Health Connect)에서 언제든지 철회할 수 있으며, 철회 즉시 이후 수집이 중단됩니다.</li>
+      <li>Apple HealthKit을 통해 받은 데이터는 Apple이 정한 요구사항에 따라 처리합니다.</li>
+    </ul>
+  </div>
+
+  <h2>5. Garmin Connect 연동</h2>
+  <p>사용자가 설정 &gt; Garmin Connect™에서 연결하고 Garmin 동의 화면에서 허용한 경우에만, Garmin Ltd.로부터 사용자가 Garmin 기기로 기록한 활동 정보를 받습니다.</p>
+  <ul>
+    <li><strong>이용 목적:</strong> 러닝 기록 자동 저장, 랭킹·피드 반영, 마일리지 집계. 표시할 때 출처가 Garmin임을 함께 표시합니다.</li>
+    <li><strong>판매·제공:</strong> 하지 않습니다. 수탁업체(Supabase)가 저장·처리합니다.</li>
+    <li><strong>동의 철회:</strong> 설정 &gt; Garmin Connect™에서 연결을 해제하거나 Garmin Connect 계정 설정에서 연결을 끊을 수 있습니다. 해제 시 Garmin에 연결 해제를 요청하고 저장된 인증 토큰을 삭제하며, 이후 새 기록 수신이 중단됩니다. 이미 저장된 러닝 기록은 그대로 남습니다.</li>
+    <li><strong>열람·삭제:</strong> 받은 기록은 앱에서 확인·삭제할 수 있고, 회원 탈퇴 시 모두 삭제됩니다.</li>
+  </ul>
+
+  <h2>6. 개인정보의 보유 및 이용 기간</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>항목</th><th>보유 기간</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td>회원 정보·프로필</td><td>회원 탈퇴 또는 삭제 요청 시까지 (요청 후 지체 없이 파기)</td><td>이용자 동의</td></tr>
+        <tr><td>러닝 기록·Garmin 연동 데이터·인증 토큰</td><td>회원 탈퇴 또는 해당 기록 삭제 시까지 (토큰은 연동 해제 시 즉시 삭제)</td><td>이용자 동의</td></tr>
+        <tr><td>문의·버그 제보 기록</td><td>처리 완료 후 1년 (분쟁 대응·서비스 개선) 보관 후 파기</td><td>정당한 이익·분쟁 대응</td></tr>
+        <tr><td>알림 설정·푸시 구독 정보</td><td>알림 해제 또는 회원 탈퇴 시까지</td><td>이용자 동의</td></tr>
+        <tr><td>위치정보 수집·이용·제공 사실 확인자료</td><td>위치정보 수집 기능 도입 시 위치정보법 제16조 제2항에 따라 <strong>6개월 이상</strong> 보관 후 파기 (현재 웹앱은 수집하지 않음)</td><td>위치정보법 제16조</td></tr>
+        <tr><td>접속 기록·IP 주소</td><td>최대 3개월 (보안·이상 접근 대응)</td><td>통신비밀보호법 제15조의2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">회원 탈퇴 후에는 부정 이용 방지 등 법령상 보관이 필요한 최소 정보(회원 식별값·탈퇴 일시)를 1년간 분리 보관한 뒤 파기할 수 있습니다. 해당 정보는 다른 목적으로 이용하지 않습니다.</p>
+
+  <h2>7. 개인정보의 파기 절차 및 방법</h2>
+  <ul>
+    <li><strong>파기 사유:</strong> 보유 기간 경과, 처리 목적 달성, 회원 탈퇴·동의 철회 등.</li>
+    <li><strong>파기 절차:</strong> 파기 사유가 발생하면 지체 없이 파기하며, 법령에 따라 보관해야 하는 항목은 별도로 분리 보관 후 기간 경과 시 파기합니다.</li>
+    <li><strong>파기 방법:</strong> 전자적 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄 또는 소각합니다.</li>
+    <li>브라우저에 저장된 설정값(localStorage)은 사용자가 브라우저 데이터를 지우면 함께 삭제됩니다.</li>
+  </ul>
+
+  <h2>8. 개인정보의 제3자 제공 및 처리 위탁 · 국외 이전</h2>
+  <p>회사는 이용자의 개인정보를 판매하지 않으며, 원칙적으로 제3자에게 제공하지 않습니다. 법령에 특별한 규정이 있거나 이용자가 별도로 동의한 경우에만 제공합니다. 서비스 운영을 위해 아래 업체에 처리를 위탁하며, 일부 업체는 국외에서 정보를 처리합니다.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>수탁업체(이전받는 자)</th><th>국가·지역</th><th>위탁 업무</th><th>이전·처리 항목</th><th>보유 기간</th></tr></thead>
+      <tbody>
+        <tr><td>Supabase Inc.</td><td>미국 등 (프로젝트 서버 리전: 일본 도쿄 ap-northeast-1)</td><td>데이터베이스·로그인 인증·서버리스 함수 운영</td><td>계정·프로필·러닝 기록·Garmin 연동 정보·문의·알림 설정·푸시 구독 정보</td><td>회원 탈퇴 또는 삭제 요청 시까지</td></tr>
+        <tr><td>GitHub Inc. (GitHub Pages)</td><td>미국</td><td>웹 정적 호스팅</td><td>접속 IP, 요청 메타데이터, 브라우저 요청 정보</td><td>처리 목적 달성 시까지</td></tr>
+        <tr><td>Kakao Corp.</td><td>대한민국</td><td>카카오 로그인 인증</td><td>카카오 계정 식별자, 닉네임, 프로필 사진 (동의 범위)</td><td>로그인 세션 유지 시까지</td></tr>
+        <tr><td>Apple Inc.</td><td>미국</td><td>Apple로 로그인 인증(향후 활성화)</td><td>Apple 사용자 식별자, 이메일(릴레이 주소 포함), 이름</td><td>로그인 세션 유지 시까지</td></tr>
+        <tr><td>Google LLC</td><td>미국</td><td>Google 로그인 인증(향후 활성화)</td><td>Google 계정 식별자, 이메일, 이름, 프로필 사진</td><td>로그인 세션 유지 시까지</td></tr>
+        <tr><td>Garmin Ltd.</td><td>미국</td><td>사용자가 연결한 경우에만 활동 데이터 수신</td><td>활동 요약, 심박수, (제공 시) GPS 경로, Garmin 사용자 식별자</td><td>연결 해제 또는 회원 탈퇴 시까지</td></tr>
+        <tr><td>브라우저·OS 푸시 서비스 (Apple APNs, Google FCM, Mozilla 등)</td><td>미국 등</td><td>웹 푸시 알림 전달</td><td>푸시 구독 정보, 알림 제목·내용</td><td>알림 해제 또는 회원 탈퇴 시까지</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">이용자는 국외 이전을 거부할 권리가 있습니다. 다만 서비스 제공에 필수적인 위탁(Supabase, GitHub Pages, 로그인 제공자)에 대해 이전을 거부하면 서비스 이용이 제한될 수 있습니다. 위탁업체가 변경되면 본 방침을 갱신하고 시행 7일 전까지 공지합니다.</p>
+
+  <h2>9. 정보주체의 권리·의무 및 행사 방법</h2>
+  <ul>
+    <li>이용자는 언제든지 개인정보의 <strong>열람, 정정, 삭제, 처리정지, 동의 철회</strong>를 요구할 수 있습니다.</li>
+    <li>앱 안에서 직접: 프로필·러닝 기록 확인, Garmin Connect 연결 해제, 알림 설정 해제, 로그아웃.</li>
+    <li>그 밖의 요청은 설정 &gt; 도움말·정보 &gt; 문의하기 또는 <a href="mailto:polo0966@naver.com">polo0966@naver.com</a>으로 보내주시면 본인 확인 후 <strong>10일 이내</strong>에 처리하고 결과를 알려드립니다.</li>
+    <li>법정대리인이나 위임을 받은 대리인을 통해 권리를 행사할 수 있습니다. 이 경우 위임장 등 관계 서류를 요청할 수 있습니다.</li>
+    <li>오류 정정·삭제 요구 시 완료될 때까지 해당 정보를 이용하거나 제공하지 않습니다.</li>
+  </ul>
+
+  <h2>10. 계정 탈퇴 및 데이터 삭제 절차</h2>
+  <div class="box">
+    <ol>
+      <li><strong>요청 방법:</strong> 앱 <em>설정 &gt; 도움말·정보 &gt; 문의하기</em>에서 제목을 “계정 삭제 요청”으로 적어 보내시거나, <a href="mailto:polo0966@naver.com">polo0966@naver.com</a>으로 가입에 사용한 로그인 계정을 알려주세요. (모바일 앱 출시 후에는 앱 안의 ‘계정 탈퇴’ 버튼으로 즉시 요청할 수 있게 됩니다.)</li>
+      <li><strong>처리 기간:</strong> 본인 확인 후 <strong>7일 이내</strong>에 계정과 데이터를 삭제하고 결과를 알려드립니다.</li>
+      <li><strong>삭제되는 항목:</strong> 계정·프로필(이름·사진·이메일), 러닝 기록, Garmin 연동 정보와 인증 토큰, 알림 설정·푸시 구독 정보, 문의·제보 기록.</li>
+      <li><strong>남는 항목:</strong> 위치정보 수집·이용·제공 사실 확인자료(기능 도입 시)는 위치정보법에 따라 6개월 보관 후 파기하며, 법령상 보관 의무가 있는 최소 기록은 해당 기간 동안 분리 보관합니다.</li>
+      <li><strong>유의사항:</strong> 삭제된 계정과 데이터는 복구할 수 없습니다. Garmin 연동은 해제 시 Garmin에 연결 해제를 요청합니다.</li>
+    </ol>
+  </div>
+
+  <h2>11. 아동의 개인정보</h2>
+  <p>서비스는 만 14세 이상을 대상으로 하며, 만 14세 미만 아동의 회원가입을 허용하지 않습니다. 만 14세 미만 아동의 개인정보가 수집된 사실을 알게 된 경우 지체 없이 해당 계정과 정보를 삭제합니다.</p>
+
+  <h2>12. 안전성 확보 조치</h2>
+  <ul>
+    <li>모든 통신은 HTTPS/TLS 암호화를 사용합니다.</li>
+    <li>Supabase 데이터베이스에 행 수준 보안(RLS)을 적용하여, 프로필·러닝 기록은 공개 범위를 제한하고 문의·알림 설정·푸시 구독 정보는 본인만 접근할 수 있게 합니다.</li>
+    <li>Garmin OAuth 토큰은 클라이언트에서 직접 접근할 수 없도록 테이블 권한을 차단하고 서버(서비스 역할)에서만 처리합니다.</li>
+    <li>개인정보 접근 권한을 최소화하고, 보안 관련 점검을 정기적으로 실시합니다.</li>
+  </ul>
+
+  <h2>13. 쿠키 및 로컬 저장소</h2>
+  <p>회사는 광고·추적 쿠키를 사용하지 않습니다. 로그인 세션 유지, 다크 모드, 알림 설정 등 서비스 기능 제공을 위해 브라우저의 localStorage와 세션 저장소를 사용합니다. 이용자는 브라우저 설정에서 저장 데이터를 삭제할 수 있으나, 이 경우 로그인이 해제될 수 있습니다.</p>
+
+  <h2>14. 개인정보 처리방침의 변경</h2>
+  <p>이 방침은 시행일부터 적용됩니다. 법령·서비스 변경에 따라 내용을 추가·삭제·정정하는 경우, 변경 사항을 시행 7일 전부터 앱 또는 본 페이지를 통해 고지합니다. 이용자 권리에 중대한 변경이 있는 경우 30일 전에 고지합니다.</p>
+
+  <h2>15. 문의처</h2>
+  <div class="box">
+    <strong>개인정보 보호책임자:</strong> 이현준 (에코러닝크루 운영진 대표)<br>
+    <strong>이메일:</strong> <a href="mailto:polo0966@naver.com">polo0966@naver.com</a><br>
+    <strong>주소:</strong> 부산광역시 강서구 에코중앙1로 33 스마트수자인 101동 302호 (46716)<br>
+    <strong>문의 접수:</strong> 앱 <em>설정 &gt; 도움말·정보 &gt; 문의하기</em>
   </div>
 
   <hr>
 
-  <h1>개인정보처리방침 (요약)</h1>
-  <div class="meta">시행일: 2026년 12월 24일 · ERC (에코러닝크루)</div>
-  <p>ERC(에코러닝크루)는 회원의 명시적 동의 아래 <strong>Garmin Connect™ API</strong>, Apple 건강(HealthKit), Health Connect를 통해 활동 종류·시간·거리·심박 등 운동 기록을 수집하며, 클럽 마일리지 순위표·개인 훈련 분석·정기런 운영 목적으로만 사용합니다. 수집된 데이터는 광고·판매·제3자 제공·AI 학습에 사용하지 않습니다. 데이터는 RLS 보안이 적용된 <strong>Supabase</strong>에 암호화 저장되며, 연동 해제 또는 탈퇴·삭제 요청 시 <a href="mailto:polo0966@naver.com">polo0966@naver.com</a>으로 문의하시면 7일 이내 파기합니다.</p>
-  <p><a href="index.html">← Back to ERC Home</a></p>
+  <h2>English Summary (for App Store / Google Play review)</h2>
+  <div class="box en">
+    <p><strong>ERC (EcoDelta Running Crew)</strong>, operated by the ERC organizers (representative Hyunjun Lee, Busan, Republic of Korea, contact <a href="mailto:polo0966@naver.com">polo0966@naver.com</a>), collects account information from Kakao/Apple/Google sign-in, profile details, running records you enter, Garmin Connect activity data (only when you connect it), support/bug reports (including device/browser details), and optional web push subscription data.</p>
+    <p>We use this data only to provide the service: crew leaderboards, regular-run RSVPs, race calendar, automatic Garmin sync, notifications, and support. <strong>We never use HealthKit, Health Connect, Garmin, or any health/fitness data for advertising or marketing, never sell or share it with third parties, and never use it for AI model training.</strong></p>
+    <p><strong>Account &amp; data deletion:</strong> Send a “계정 삭제 요청 (delete my account)” inquiry via in-app Settings &gt; Help &amp; Info &gt; Inquiry, or email <a href="mailto:polo0966@naver.com">polo0966@naver.com</a> from your sign-in account. We delete your account and all associated data (profile, runs, Garmin tokens, notification settings, push subscriptions, support tickets) within 7 days. Location data is not collected by the current web app; if location features are added, location usage/provision records are kept for at least 6 months as required by Korean location information law. You may request access, correction, deletion, or withdrawal of consent at any time (response within 10 days).</p>
+  </div>
+
+  <div class="foot">
+    <a href="index.html">← ERC 앱</a>
+    <a href="location-terms.html">위치정보 이용약관</a>
+    <a href="guide.html">사용 설명</a>
+  </div>
 </div>
 </body>
 </html>

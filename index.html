@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ERC 에코러닝크루</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0E0F12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ERC">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
 /*
@@ -812,6 +820,46 @@ body.logged-out .auth-gate { display: flex; }
 .manual-log-box { margin-top: 10px; }
 .manual-log-box[hidden] { display: none !important; }
 .lb-empty { padding: 26px 14px; }
+
+/* Apple / Google OAuth buttons */
+.auth-stack { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.auth-stack .auth-btn { margin-top: 0; }
+.auth-btn.kakao { background: #FEE500; color: #191919; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.auth-btn.apple { background: #000000; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.42); display: flex; align-items: center; justify-content: center; gap: 8px; }
+.auth-btn.apple svg { width: 17px; height: 17px; fill: #FFFFFF; flex-shrink: 0; }
+.auth-btn.google { background: #FFFFFF; color: #1F1F1F; border: 1px solid #DADCE0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.auth-btn.google svg { width: 18px; height: 18px; flex-shrink: 0; }
+.auth-btn.kakao, .auth-btn.apple, .auth-btn.google { width: 100%; min-height: 52px; border-radius: 14px; font-size: 15px; font-weight: 800; font-family: inherit; cursor: pointer; }
+.rank-auth-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.rank-auth-row .auth-btn { margin-top: 0; min-height: 42px; font-size: 13px; border-radius: 12px; }
+
+/* Notification settings */
+.row-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+.notif-status { margin: 10px 4px 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.notif-status b { color: var(--text); font-weight: 700; }
+.notif-status .st-ok { color: var(--open); font-weight: 700; }
+.notif-status .st-warn { color: var(--tentative); font-weight: 700; }
+.notif-note { font-size: 11.5px; color: var(--muted); margin: 12px 4px 0; line-height: 1.6; }
+
+/* Document viewer sheet */
+.doc-sheet { height: 86vh; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; }
+.doc-sheet .sheet-head { flex-shrink: 0; }
+.doc-tools { display: flex; align-items: center; gap: 6px; }
+.doc-open-link { font-size: 12px; font-weight: 800; color: var(--accent); text-decoration: none; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 7px 11px; white-space: nowrap; }
+.doc-frame { flex: 1; width: 100%; min-height: 0; border: 1px solid var(--border); border-radius: 14px; background: #0E0F12; }
+
+/* Support / feedback forms */
+.field textarea {
+  display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box;
+  min-height: 120px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); font-size: 14px; font-family: inherit; padding: 10px 12px; outline: none; resize: vertical; line-height: 1.55;
+}
+.field textarea:focus { border-color: var(--accent); }
+.support-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin: 2px 2px 6px; }
+.support-meta { margin-top: 10px; font-size: 11px; color: var(--muted); line-height: 1.5; padding: 9px 11px; border-radius: 10px; border: 1px dashed var(--border-strong); background: var(--surface-2); }
+.support-kind-row { margin-bottom: 10px; width: 100%; }
+.support-kind-row .seg-btn { flex: 1; }
+.settings-ver { text-align: center; font-size: 11px; color: var(--muted); margin-top: 14px; line-height: 1.6; }
 </style>
 </head>
 <body class="auth-pending">
@@ -829,12 +877,16 @@ body.logged-out .auth-gate { display: flex; }
     <img class="erc-logo-cutout logo-for-light auth-gate-logo" src="erc-logo-black.png" alt="ERC 에코러닝크루">
     <h1 class="auth-gate-title">에코러닝크루</h1>
     <p class="auth-gate-en">ERC EcoDelta Running Crew</p>
-    <p class="auth-gate-desc">크루원 전용 · 카카오 로그인 후 이용할 수 있어요</p>
-    <button id="gate-kakao-btn" class="auth-btn" type="button">💬 카카오로 1초 시작하기</button>
+    <p class="auth-gate-desc">크루원 전용 · 로그인 후 이용할 수 있어요</p>
+    <div class="auth-stack">
+      <button id="gate-kakao-btn" class="auth-btn kakao" type="button">💬 카카오로 1초 시작하기</button>
+      <button id="gate-apple-btn" class="auth-btn apple" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.43c.07.98-.29 1.94-.87 2.67-.59.74-1.55 1.31-2.49 1.24-.09-.98.34-1.98.92-2.64.66-.78 1.71-1.36 2.44-1.27zM19.6 17.01c-.55 1.27-.81 1.83-1.52 2.95-.99 1.56-2.38 3.5-4.11 3.51-1.54.02-1.93-1-4.02-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.04-3.33-2.76-4.36-3.05-9.48-.53-11.73 1.05-.93 2.38-1.48 3.62-1.48 1.64 0 2.68 1.01 4.04 1.01 1.32 0 2.12-1.01 4.02-1.01 1.44 0 2.96.78 4.05 2.13-3.55 1.95-2.98 7.04 1.56 7.95z"/></svg>Apple로 계속하기</button>
+      <button id="gate-google-btn" class="auth-btn google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google로 계속하기</button>
+    </div>
     <div id="gate-login-msg" class="notice auth-gate-msg" style="display:none;"></div>
     <div class="auth-gate-legal">
-      카카오 계정으로 로그인하면 ERC Supabase에 기록이 저장돼요.<br>
-      <a href="privacy.html">개인정보 처리방침</a>
+      카카오·Apple·Google 계정으로 로그인하면 ERC Supabase에 기록이 저장돼요.<br>
+      <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a> · <a href="location-terms.html" target="_blank" rel="noopener">위치정보 이용약관</a> · <a href="guide.html" target="_blank" rel="noopener">사용 설명</a>
     </div>
   </div>
 </div>
@@ -1283,9 +1335,13 @@ body.logged-out .auth-gate { display: flex; }
         <h2>내 러닝 기록</h2>
         <button id="run-logout-btn" class="mini-btn logout-mini" type="button" style="display:none;">로그아웃</button>
       </div>
-      <p class="desc" id="live-desc">카카오로 로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.</p>
+      <p class="desc" id="live-desc">로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.</p>
       <div id="live-login-box">
-        <button id="rank-kakao-btn" class="auth-btn" type="button">💬 카카오로 1초 시작하기</button>
+        <button id="rank-kakao-btn" class="auth-btn kakao" type="button">💬 카카오로 1초 시작하기</button>
+        <div class="rank-auth-row">
+          <button id="rank-apple-btn" class="auth-btn apple" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.43c.07.98-.29 1.94-.87 2.67-.59.74-1.55 1.31-2.49 1.24-.09-.98.34-1.98.92-2.64.66-.78 1.71-1.36 2.44-1.27zM19.6 17.01c-.55 1.27-.81 1.83-1.52 2.95-.99 1.56-2.38 3.5-4.11 3.51-1.54.02-1.93-1-4.02-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.04-3.33-2.76-4.36-3.05-9.48-.53-11.73 1.05-.93 2.38-1.48 3.62-1.48 1.64 0 2.68 1.01 4.04 1.01 1.32 0 2.12-1.01 4.02-1.01 1.44 0 2.96.78 4.05 2.13-3.55 1.95-2.98 7.04 1.56 7.95z"/></svg>Apple</button>
+          <button id="rank-google-btn" class="auth-btn google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google</button>
+        </div>
       </div>
       <div id="live-run-form" style="display:none;">
         <button id="log-toggle-btn" class="log-toggle-btn" type="button" aria-expanded="false" aria-controls="manual-log-box">＋ 기록 직접 추가</button>
@@ -1344,7 +1400,7 @@ body.logged-out .auth-gate { display: flex; }
     <div class="sheet-group">
       <div class="sheet-row"><span class="l">베타 기능 신청하기<br><span style="font-size:11px;color:var(--muted);font-weight:500;">새 기능 먼저 써 보기 · 클럽 훈련</span></span><span class="r">›</span></div>
       <div class="sheet-row" id="dark-mode-row" style="cursor:pointer;"><span class="l">다크 모드<br><span id="dark-mode-label" style="font-size:11px;color:var(--muted);font-weight:500;">화면 테마 전환</span></span><span id="dark-mode-switch" class="pill-switch" role="switch" aria-checked="false" aria-label="다크 모드 전환"></span></div>
-      <div class="sheet-row"><span class="l">알림 설정<br><span style="font-size:11px;color:var(--muted);font-weight:500;">푸시 · 정기런 · 댓글</span></span><span class="r">›</span></div>
+      <div class="sheet-row" id="notif-row" style="cursor:pointer;"><span class="l">알림 설정<br><span style="font-size:11px;color:var(--muted);font-weight:500;">푸시 · 정기런 · 댓글 · 문의 답변</span></span><span class="r" id="notif-row-status">›</span></div>
       <div class="sheet-row"><span class="l">아침 날씨 알림<br><span style="font-size:11px;color:var(--muted);font-weight:500;">집 근처 미세먼지 · 기온 · 풍속</span></span><span class="pill-switch on"></span></div>
       <div class="sheet-row" id="open-sticker-row" style="cursor:pointer;"><span class="l">인증 카드 (투명 스티커)<br><span style="font-size:11px;color:var(--muted);font-weight:500;">거리·페이스·GPX 코스 라인 투명 PNG</span></span><span class="r ok">열기 ›</span></div>
       <div class="sheet-row"><span class="l">운동 후 카톡 공유 창<br><span style="font-size:11px;color:var(--muted);font-weight:500;">기록을 올린 뒤 공유 창을 자동으로 띄워요</span></span><span class="pill-switch on"></span></div>
@@ -1352,22 +1408,23 @@ body.logged-out .auth-gate { display: flex; }
     <div class="sheet-sec">내 기록 · 멤버</div>
     <div class="sheet-group">
       <div class="sheet-row"><span class="l">개인 기록 병합 신청</span><span class="r">›</span></div>
-      <div class="sheet-row"><span class="l">위치 공유<br><span style="font-size:11px;color:var(--muted);font-weight:500;">운동 중 크루 멤버에게 내 위치 보이기</span></span><span class="pill-switch"></span></div>
+      <div class="sheet-row"><span class="l">위치 공유<br><span style="font-size:11px;color:var(--muted);font-weight:500;">운동 중 크루 멤버에게 내 위치 보이기 · 모바일 앱 출시 후</span></span><span class="r wait">준비 중</span></div>
       <div class="sheet-row"><span class="l">차단한 멤버 관리</span><span class="r">›</span></div>
     </div>
     <div class="sheet-sec">도움말 · 정보</div>
     <div class="sheet-group">
-      <div class="sheet-row"><span class="l">사용 설명</span><span class="r">›</span></div>
-      <div class="sheet-row"><span class="l">문의하기<br><span style="font-size:11px;color:var(--muted);font-weight:500;">1:1 대화 · 답이 오면 알려드려요</span></span><span class="r">›</span></div>
-      <div class="sheet-row"><span class="l">수정 요청 / 버그 제보</span><span class="r">›</span></div>
-      <div class="sheet-row" style="cursor:pointer;" onclick="window.location.href='privacy.html'"><span class="l">개인정보 처리방침</span><span class="r">›</span></div>
-      <div class="sheet-row"><span class="l">위치정보 이용약관</span><span class="r">›</span></div>
+      <div class="sheet-row" id="guide-row" style="cursor:pointer;"><span class="l">사용 설명</span><span class="r">›</span></div>
+      <div class="sheet-row" id="inquiry-row" style="cursor:pointer;"><span class="l">문의하기<br><span style="font-size:11px;color:var(--muted);font-weight:500;">1:1 문의 · 답변은 이메일·알림으로</span></span><span class="r">›</span></div>
+      <div class="sheet-row" id="feedback-row" style="cursor:pointer;"><span class="l">수정 요청 / 버그 제보</span><span class="r">›</span></div>
+      <div class="sheet-row" id="privacy-row" style="cursor:pointer;"><span class="l">개인정보 처리방침</span><span class="r">›</span></div>
+      <div class="sheet-row" id="location-row" style="cursor:pointer;"><span class="l">위치정보 이용약관</span><span class="r">›</span></div>
     </div>
     <div class="sheet-sec">계정</div>
     <div class="sheet-group">
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l" id="auth-row-label">카카오 로그인</span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l">로그아웃</span><span class="r" id="logout-row-status">›</span></div>
     </div>
+    <div class="settings-ver">ERC 에코러닝크루 · v2026.12.25<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
     <button id="open-signup-btn" type="button" style="display:none;">가입 · 로그인 화면 미리보기</button>
   </div>
 </div>
@@ -1430,9 +1487,11 @@ body.logged-out .auth-gate { display: flex; }
       <img class="erc-logo-cutout logo-for-light" src="erc-logo-black.png" alt="ERC" style="height:64px;width:auto;margin:0 auto 12px;">
       <div style="font-size:20px;font-weight:800;letter-spacing:-0.3px;">ERC 에코러닝크루</div>
       <div style="font-size:12px;color:var(--muted);margin-top:4px;">에코델타시티 러닝 크루 전용 앱</div>
-      <button id="kakao-login-btn" class="auth-btn" type="button" style="margin-top:16px;">💬 카카오로 1초 시작하기</button>
-      <button class="auth-btn ghost" type="button" disabled>Apple로 계속하기 · 준비 중</button>
-      <button class="auth-btn ghost" type="button" disabled>Google로 계속하기 · 준비 중</button>
+      <div class="auth-stack" style="margin-top:16px;">
+        <button id="kakao-login-btn" class="auth-btn kakao" type="button">💬 카카오로 1초 시작하기</button>
+        <button id="apple-login-btn" class="auth-btn apple" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.43c.07.98-.29 1.94-.87 2.67-.59.74-1.55 1.31-2.49 1.24-.09-.98.34-1.98.92-2.64.66-.78 1.71-1.36 2.44-1.27zM19.6 17.01c-.55 1.27-.81 1.83-1.52 2.95-.99 1.56-2.38 3.5-4.11 3.51-1.54.02-1.93-1-4.02-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.04-3.33-2.76-4.36-3.05-9.48-.53-11.73 1.05-.93 2.38-1.48 3.62-1.48 1.64 0 2.68 1.01 4.04 1.01 1.32 0 2.12-1.01 4.02-1.01 1.44 0 2.96.78 4.05 2.13-3.55 1.95-2.98 7.04 1.56 7.95z"/></svg>Apple로 계속하기</button>
+        <button id="google-login-btn" class="auth-btn google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google로 계속하기</button>
+      </div>
       <div id="login-msg" class="notice" style="display:none;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--closed-soft);color:var(--closed);text-align:left;"></div>
     </div>
     <div class="login-account" id="login-account-box" style="display:none;">
@@ -1451,7 +1510,88 @@ body.logged-out .auth-gate { display: flex; }
       <div class="sheet-row"><span class="l">수요일 정기런 참석 투표</span><span class="r ok">크루 전체와 공유</span></div>
       <div class="sheet-row"><span class="l">대회 참가·관심 등록</span><span class="r ok">내 선택 저장</span></div>
     </div>
-    <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">카카오 계정으로 로그인하면 ERC Supabase에 기록이 저장돼요. <a href="privacy.html" style="color:var(--accent);">개인정보 처리방침</a></div>
+    <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">카카오·Apple·Google 계정으로 로그인하면 ERC Supabase에 기록이 저장돼요. <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--accent);">개인정보 처리방침</a> · <a href="location-terms.html" target="_blank" rel="noopener" style="color:var(--accent);">위치정보 이용약관</a></div>
+  </div>
+</div>
+
+<!-- Notification Settings Sheet -->
+<div id="notif-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="알림 설정">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2>알림 설정</h2>
+      <button id="notif-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-group">
+      <div class="sheet-row" id="notif-master-row" style="cursor:pointer;">
+        <span class="l">푸시 알림 받기<br><span class="row-sub">전체 켜기/끄기 · 브라우저 알림 권한</span></span>
+        <span id="notif-master-switch" class="pill-switch" role="switch" aria-checked="false" aria-label="푸시 알림 받기"></span>
+      </div>
+    </div>
+    <div id="notif-status" class="notif-status">알림 상태를 확인하는 중…</div>
+    <div class="sheet-sec">알림 종류</div>
+    <div class="sheet-group">
+      <div class="sheet-row" data-notif="garmin_sync" style="cursor:pointer;">
+        <span class="l">가민 활동 자동 연동 완료<br><span class="row-sub">가민 러닝이 랭킹에 반영되면</span></span>
+        <span class="pill-switch" id="notif-sw-garmin_sync" role="switch" aria-checked="true" aria-label="가민 활동 자동 연동 완료 알림"></span>
+      </div>
+      <div class="sheet-row" data-notif="regular_run_reminders" style="cursor:pointer;">
+        <span class="l">정기런 일정 · 리마인더<br><span class="row-sub">수요일 정기런·주말 LSD 전날/당일</span></span>
+        <span class="pill-switch" id="notif-sw-regular_run_reminders" role="switch" aria-checked="true" aria-label="정기런 일정 리마인더 알림"></span>
+      </div>
+      <div class="sheet-row" data-notif="crew_social" style="cursor:pointer;">
+        <span class="l">크루 공지 · 댓글<br><span class="row-sub">내 기록에 좋아요·댓글, 크루 공지</span></span>
+        <span class="pill-switch" id="notif-sw-crew_social" role="switch" aria-checked="true" aria-label="크루 공지 댓글 알림"></span>
+      </div>
+      <div class="sheet-row" data-notif="inquiry_replies" style="cursor:pointer;">
+        <span class="l">문의 답변 알림<br><span class="row-sub">내가 보낸 문의·제보에 답변이 달리면</span></span>
+        <span class="pill-switch" id="notif-sw-inquiry_replies" role="switch" aria-checked="true" aria-label="문의 답변 알림"></span>
+      </div>
+    </div>
+    <div class="notif-note">끈 알림은 발송되지 않아요. 알림 설정은 계정에 저장돼요.<br>실제 푸시 발송은 서버 발송 키(VAPID) 등록 후 시작됩니다.</div>
+  </div>
+</div>
+
+<!-- Document Viewer Sheet (사용 설명 · 개인정보 처리방침 · 위치정보 이용약관) -->
+<div id="doc-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="문서 보기">
+  <div class="sheet doc-sheet">
+    <div class="sheet-head">
+      <h2 id="doc-title">문서</h2>
+      <div class="doc-tools">
+        <a id="doc-open-link" class="doc-open-link" href="guide.html" target="_blank" rel="noopener">새 탭 ↗</a>
+        <button id="doc-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+      </div>
+    </div>
+    <iframe id="doc-frame" class="doc-frame" title="문서 내용" src="about:blank"></iframe>
+  </div>
+</div>
+
+<!-- Support / Feedback Form Sheet -->
+<div id="support-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="문의하기">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="support-title">문의하기</h2>
+      <button id="support-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="support-kind-row" class="seg-toggle support-kind-row" style="display:none;">
+      <button class="seg-btn active" type="button" data-support-kind="bug">🐛 버그 제보</button>
+      <button class="seg-btn" type="button" data-support-kind="feature">✏️ 수정 요청</button>
+    </div>
+    <p id="support-desc" class="support-desc">궁금한 점이나 불편한 점을 남겨 주세요.</p>
+    <div class="field" style="margin-top:10px;">
+      <label for="support-title-input">제목</label>
+      <input id="support-title-input" type="text" maxlength="120" placeholder="제목을 입력해 주세요">
+    </div>
+    <div class="field" style="margin-top:10px;">
+      <label for="support-body-input" id="support-body-label">내용</label>
+      <textarea id="support-body-input" rows="6" maxlength="4000" placeholder="문의 내용을 입력해 주세요."></textarea>
+    </div>
+    <div class="field" style="margin-top:10px;">
+      <label for="support-contact-input">답변 받을 이메일 (선택)</label>
+      <input id="support-contact-input" type="email" maxlength="200" placeholder="email@example.com" autocomplete="email">
+    </div>
+    <div id="support-meta" class="support-meta">접수 시각·앱 버전이 함께 기록돼요</div>
+    <button id="support-submit-btn" class="primary-btn" type="button">보내기</button>
+    <div id="support-msg" class="notice" style="display:none;"></div>
   </div>
 </div>
 
@@ -3084,6 +3224,57 @@ function clearSupabaseAuthStorage() {
   } catch (e) {}
 }
 
+// Apple · Google OAuth 로그인 (Supabase Auth) — 제공자 설정 전에는 친절한 안내 토스트
+let oauthProvidersCache = null;
+async function getEnabledOAuthProviders() {
+  if (oauthProvidersCache) return oauthProvidersCache;
+  try {
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+      headers: { apikey: SUPABASE_PUBLISHABLE_KEY }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      oauthProvidersCache = data && data.external ? data.external : {};
+      return oauthProvidersCache;
+    }
+  } catch (e) {}
+  return null;
+}
+function oauthNotConfiguredMessage(label) {
+  return `${label} 로그인은 콘솔 연동 설정 후 활성화됩니다. 현재는 카카오 로그인을 이용해 주세요.`;
+}
+async function signInWithOAuthProvider(provider, label) {
+  showLoginMsg("");
+  if (!sb) { showLoginMsg("로그인 서버에 연결하지 못했어요. 인터넷 연결 후 다시 시도해 주세요."); return; }
+  const friendly = oauthNotConfiguredMessage(label);
+  const enabled = await getEnabledOAuthProviders();
+  if (enabled && enabled[provider] !== true) {
+    showLoginMsg(friendly);
+    showToast(friendly, 5000);
+    return;
+  }
+  try {
+    const { error } = await sb.auth.signInWithOAuth({
+      provider,
+      options: { redirectTo: window.location.origin + window.location.pathname }
+    });
+    if (error) {
+      const msg = String(error.message || error);
+      const low = msg.toLowerCase();
+      if (low.includes("not enabled") || low.includes("unsupported") || low.includes("provider")) {
+        showLoginMsg(friendly);
+        showToast(friendly, 5000);
+      } else {
+        showLoginMsg(`${label} 로그인을 시작하지 못했어요: ${msg}`);
+      }
+    }
+  } catch (e) {
+    showLoginMsg(`${label} 로그인을 시작하지 못했어요: ` + (e && e.message ? e.message : e));
+  }
+}
+function signInWithApple() { return signInWithOAuthProvider("apple", "Apple"); }
+function signInWithGoogle() { return signInWithOAuthProvider("google", "Google"); }
+
 async function signInWithKakao() {
   showLoginMsg("");
   if (!sb) { showLoginMsg("로그인 서버에 연결하지 못했어요. 인터넷 연결 후 다시 시도해 주세요."); return; }
@@ -3124,6 +3315,8 @@ async function signOutNow() {
   const prof = document.getElementById("profile-sheet");
   if (prof) prof.classList.remove("open");
   closeLoginSheet();
+  closeExtraSheets();
+  resetNotificationState();
   cleanAuthUrl();
   setAuthGate("logged-out");
   renderAuthUI(); renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary();
@@ -3179,7 +3372,7 @@ function renderLiveCard() {
   if (!sb) { desc.textContent = "Supabase 연결을 불러오지 못했어요. 인터넷 연결 후 다시 시도해 주세요."; return; }
   if (liveState.error) { desc.textContent = "실시간 데이터를 불러오지 못했어요: " + liveState.error; return; }
   if (u) desc.textContent = `${nm || "크루원"}님 로그인됨 · 가민 연동이나 기록 추가로 랭킹에 바로 반영돼요.`;
-  else desc.textContent = "카카오로 로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.";
+  else desc.textContent = "로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.";
 }
 
 function renderAuthUI() {
@@ -3192,23 +3385,27 @@ function renderAuthUI() {
   const el = id => document.getElementById(id);
   const setT = (id, t) => { const x = el(id); if (x) x.textContent = t; };
   const chip = el("hero-auth-btn");
-  if (chip) chip.textContent = u ? `👤 ${name || "내 계정"}` : "카카오 로그인";
+  if (chip) chip.textContent = u ? `👤 ${name || "내 계정"}` : "로그인";
   const av = el("prof-avatar");
   if (av) {
     if (u && avatarUrl) av.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
     else av.textContent = u ? (name || "?").slice(0, 1) : "?";
   }
   setT("prof-name", u ? `${name || "크루원"} (크루원)` : "로그인 전");
-  setT("prof-sub", u ? (email || "카카오 계정으로 로그인됨") : "카카오로 1초 시작하기");
+  setT("prof-sub", u ? (email || "소셜 계정으로 로그인됨") : "카카오 · Apple · Google 로그인");
   setT("prof-status", u ? "로그인됨" : "미로그인");
-  setT("auth-row-label", u ? "카카오 계정 연결됨" : "카카오 로그인");
+  setT("auth-row-label", u ? "계정 연결됨" : "로그인");
   setT("auth-row-status", u ? "계정 보기 ›" : "1초 시작 ›");
-  setT("login-sheet-title", u ? "카카오 계정" : "카카오로 시작하기");
+  setT("login-sheet-title", u ? "내 계정" : "로그인");
   setT("login-name", name || "크루원");
-  setT("login-email", email || "카카오 계정");
+  setT("login-email", email || "소셜 계정으로 로그인됨");
   setT("login-avatar", (name || "?").slice(0, 1));
   const loginBtn = el("kakao-login-btn");
   if (loginBtn) loginBtn.style.display = u ? "none" : "";
+  const appleBtn = el("apple-login-btn");
+  if (appleBtn) appleBtn.style.display = u ? "none" : "";
+  const googleBtn = el("google-login-btn");
+  if (googleBtn) googleBtn.style.display = u ? "none" : "";
   const accBox = el("login-account-box");
   if (accBox) accBox.style.display = u ? "" : "none";
   const loginBox = el("live-login-box");
@@ -3340,7 +3537,7 @@ async function loadCrewCount() {
 async function saveRunFromForm() {
   const msg = document.getElementById("run-form-msg");
   const show = (t, ok) => { if (!msg) return; msg.style.display = "block"; msg.textContent = t; msg.style.color = ok ? "var(--open)" : "var(--closed)"; };
-  if (!sb || !authState.user) { show("카카오 로그인이 필요해요.", false); return; }
+  if (!sb || !authState.user) { show("로그인이 필요해요.", false); return; }
   const dateEl = document.getElementById("run-date");
   const km = Number(document.getElementById("run-km").value);
   const timeStr = document.getElementById("run-time").value.trim();
@@ -3389,7 +3586,12 @@ function handleAuthRedirectMessage() {
   } catch (e) {}
   cleanAuthUrl();
   if (desc) {
-    showLoginMsg(decodeURIComponent(String(desc).replace(/\+/g, " ")));
+    let msg = decodeURIComponent(String(desc).replace(/\+/g, " "));
+    const low = msg.toLowerCase();
+    if (low.includes("not enabled") || low.includes("unsupported provider")) {
+      msg = oauthNotConfiguredMessage("Apple·Google");
+    }
+    showLoginMsg(msg);
     if (authState.user) openLoginSheet();
   }
 }
@@ -3561,6 +3763,7 @@ async function initSupabase() {
     if (authState.user) {
       await refreshAllLiveData();
       await loadGarminStatus();
+      await loadNotificationPrefs();
       renderAuthUI();
     }
     sb.auth.onAuthStateChange((event, s) => {
@@ -3571,6 +3774,7 @@ async function initSupabase() {
       if (event === "SIGNED_OUT" || !next) {
         authState.profile = null; liveState.raceMap = {}; liveState.rsvps = [];
         garminState.connected = false;
+        resetNotificationState();
         renderGarminRow();
         renderAuthUI(); renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary();
         return;
@@ -3580,6 +3784,7 @@ async function initSupabase() {
         loadProfile(next).then(async () => {
           await refreshAllLiveData();
           await loadGarminStatus();
+          await loadNotificationPrefs();
           renderAuthUI(); renderRank(); renderRun(); renderCalendar();
         });
       } else {
@@ -3628,6 +3833,413 @@ async function initSupabase() {
   document.querySelectorAll('a[href^="prompt:"]').forEach(a => a.addEventListener("click", e => e.preventDefault()));
 })();
 
+// =====================================================================
+// ERC 웹앱 정보 · 도움말·정보(사용 설명/문의/버그 제보/약관) · 알림 설정(Web Push 준비)
+// =====================================================================
+const ERC_APP_VERSION = "2026.12.25";
+const ERC_SUPPORT_EMAIL = "polo0966@naver.com";
+// 웹 푸시 VAPID 공개키: 발급 후 이 문자열에 입력하면 브라우저 푸시 구독 등록이 활성화된다. (빈 값이면 설정 저장만)
+const ERC_VAPID_PUBLIC_KEY = "";
+
+// ---------- 알림 설정 상태 ----------
+const NOTIF_KEYS = ["garmin_sync", "regular_run_reminders", "crew_social", "inquiry_replies"];
+const NOTIF_DEFAULTS = {
+  push_enabled: false,
+  garmin_sync: true,
+  regular_run_reminders: true,
+  crew_social: true,
+  inquiry_replies: true
+};
+const notifState = { prefs: Object.assign({}, NOTIF_DEFAULTS), loaded: false, saving: false };
+
+function notifPermission() {
+  try {
+    if (typeof Notification === "undefined") return "unsupported";
+    return Notification.permission;
+  } catch (e) { return "unsupported"; }
+}
+function loadNotifLocal() {
+  try {
+    const raw = localStorage.getItem("erc_notif_prefs_v1");
+    if (raw) return Object.assign({}, NOTIF_DEFAULTS, JSON.parse(raw));
+  } catch (e) {}
+  return Object.assign({}, NOTIF_DEFAULTS);
+}
+function saveNotifLocal() {
+  try { localStorage.setItem("erc_notif_prefs_v1", JSON.stringify(notifState.prefs)); } catch (e) {}
+}
+function resetNotificationState() {
+  notifState.prefs = loadNotifLocal();
+  notifState.loaded = false;
+  renderNotifUI();
+}
+async function loadNotificationPrefs() {
+  notifState.prefs = loadNotifLocal();
+  if (sb && authState.user) {
+    try {
+      const { data, error } = await sb.from("notification_preferences")
+        .select("*").eq("user_id", authState.user.id).maybeSingle();
+      if (!error && data) {
+        notifState.prefs = {
+          push_enabled: !!data.push_enabled,
+          garmin_sync: data.garmin_sync !== false,
+          regular_run_reminders: data.regular_run_reminders !== false,
+          crew_social: data.crew_social !== false,
+          inquiry_replies: data.inquiry_replies !== false
+        };
+        saveNotifLocal();
+      }
+    } catch (e) { console.warn("notification_preferences load", e); }
+  }
+  notifState.loaded = true;
+  renderNotifUI();
+}
+async function saveNotificationPrefs() {
+  saveNotifLocal();
+  if (!sb || !authState.user) return { ok: false, reason: "no_login" };
+  try {
+    const row = {
+      user_id: authState.user.id,
+      push_enabled: !!notifState.prefs.push_enabled,
+      garmin_sync: !!notifState.prefs.garmin_sync,
+      regular_run_reminders: !!notifState.prefs.regular_run_reminders,
+      crew_social: !!notifState.prefs.crew_social,
+      inquiry_replies: !!notifState.prefs.inquiry_replies
+    };
+    const { error } = await sb.from("notification_preferences").upsert(row, { onConflict: "user_id" });
+    if (error) throw error;
+    return { ok: true };
+  } catch (e) {
+    console.warn("notification_preferences save", e);
+    return { ok: false, reason: "db", message: e && e.message ? e.message : String(e) };
+  }
+}
+function renderNotifUI() {
+  const p = notifState.prefs;
+  const perm = notifPermission();
+  const setSw = (id, on) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle("on", !!on);
+    el.setAttribute("aria-checked", on ? "true" : "false");
+  };
+  setSw("notif-master-switch", !!p.push_enabled && perm !== "denied" && perm !== "unsupported");
+  NOTIF_KEYS.forEach(k => setSw("notif-sw-" + k, p[k]));
+  const st = document.getElementById("notif-status");
+  if (st) {
+    const permText = perm === "granted" ? '<span class="st-ok">허용됨</span>'
+      : perm === "denied" ? '<span class="st-warn">차단됨 · 브라우저 사이트 설정에서 허용으로 변경</span>'
+      : perm === "unsupported" ? '<span class="st-warn">이 브라우저는 알림을 지원하지 않아요</span>'
+      : '<span class="st-warn">아직 허용되지 않음 · 푸시 알림을 켜면 권한을 요청해요</span>';
+    const transport = (ERC_VAPID_PUBLIC_KEY && pushSupported())
+      ? '<span class="st-ok">웹 푸시 구독 준비됨</span>'
+      : '서버 발송 키(VAPID) 등록 후 실제 알림이 전송돼요 (지금은 설정만 저장돼요)';
+    st.innerHTML = '<b>브라우저 알림 권한</b> ' + permText + '<br><b>푸시 발송</b> ' + transport;
+  }
+}
+function urlBase64ToUint8Array(base64String) {
+  const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(base64);
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; ++i) out[i] = raw.charCodeAt(i);
+  return out;
+}
+function pushSupported() {
+  return ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
+}
+async function ensurePushSubscription() {
+  if (!pushSupported()) return { ok: false, reason: "unsupported" };
+  if (!ERC_VAPID_PUBLIC_KEY) return { ok: false, reason: "no_vapid" };
+  if (!sb || !authState.user) return { ok: false, reason: "no_login" };
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(ERC_VAPID_PUBLIC_KEY)
+      });
+    }
+    const j = sub.toJSON();
+    const { error } = await sb.from("push_subscriptions").upsert({
+      user_id: authState.user.id,
+      endpoint: j.endpoint,
+      p256dh: (j.keys && j.keys.p256dh) || "",
+      auth: (j.keys && j.keys.auth) || "",
+      user_agent: navigator.userAgent || null,
+      platform: navigator.platform || null,
+      is_active: true
+    }, { onConflict: "endpoint" });
+    if (error) return { ok: false, reason: "db", message: error.message };
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, reason: "error", message: e && e.message ? e.message : String(e) };
+  }
+}
+async function removePushSubscription() {
+  try {
+    if (!pushSupported()) return;
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    if (!sub) return;
+    const endpoint = sub.endpoint;
+    try { await sub.unsubscribe(); } catch (e) {}
+    if (sb && authState.user) {
+      await sb.from("push_subscriptions").delete().eq("user_id", authState.user.id).eq("endpoint", endpoint);
+    }
+  } catch (e) { console.warn("push unsubscribe", e); }
+}
+async function toggleNotifMaster() {
+  if (notifState.saving) return;
+  const perm = notifPermission();
+  const next = !notifState.prefs.push_enabled;
+  if (next) {
+    if (perm === "unsupported") {
+      showToast("이 브라우저는 알림을 지원하지 않아요. 홈 화면에 추가한 앱에서는 지원될 수 있어요.", 4200);
+      return;
+    }
+    if (perm === "denied") {
+      showToast("알림 권한이 차단돼 있어요. 브라우저 주소창의 사이트 설정에서 알림을 허용으로 바꿔 주세요.", 5000);
+      return;
+    }
+    if (perm === "default") {
+      try {
+        const granted = await Notification.requestPermission();
+        if (granted !== "granted") {
+          showToast("알림 권한이 허용되지 않았어요. 설정은 꺼진 상태로 둘게요.", 4500);
+          renderNotifUI();
+          return;
+        }
+      } catch (e) {}
+    }
+    notifState.prefs.push_enabled = true;
+    notifState.saving = true; renderNotifUI();
+    const sub = await ensurePushSubscription();
+    const saved = await saveNotificationPrefs();
+    notifState.saving = false; renderNotifUI();
+    if (sub.ok) showToast("푸시 알림을 켰어요. 알림 종류도 골라 보세요.");
+    else if (sub.reason === "no_vapid") showToast("푸시 알림 설정을 저장했어요. 실제 알림 발송은 서버 발송 키(VAPID) 등록 후 시작돼요.", 5000);
+    else if (!saved.ok) showToast("알림 설정 저장에 문제가 있어요. 이 기기에만 저장했어요.", 4500);
+    else showToast("푸시 알림을 켰어요.");
+    return;
+  }
+  notifState.prefs.push_enabled = false;
+  notifState.saving = true; renderNotifUI();
+  await removePushSubscription();
+  await saveNotificationPrefs();
+  notifState.saving = false; renderNotifUI();
+  showToast("푸시 알림을 껐어요.");
+}
+async function toggleNotifKey(key) {
+  if (!NOTIF_KEYS.includes(key) || notifState.saving) return;
+  notifState.prefs[key] = !notifState.prefs[key];
+  renderNotifUI();
+  notifState.saving = true;
+  const saved = await saveNotificationPrefs();
+  notifState.saving = false;
+  if (!saved.ok) showToast("알림 설정 저장에 문제가 있어요. 이 기기에만 저장했어요.", 4000);
+}
+
+// ---------- 도움말·정보 문서 뷰어 ----------
+const DOC_PAGES = {
+  guide: { title: "사용 설명", href: "guide.html" },
+  privacy: { title: "개인정보 처리방침", href: "privacy.html" },
+  location: { title: "위치정보 이용약관", href: "location-terms.html" }
+};
+function closeExtraSheets() {
+  ["notif-sheet", "doc-sheet", "support-sheet"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+  });
+}
+function openDocSheet(key) {
+  const doc = DOC_PAGES[key];
+  if (!doc) return;
+  const prof = document.getElementById("profile-sheet");
+  if (prof) prof.classList.remove("open");
+  const title = document.getElementById("doc-title");
+  const link = document.getElementById("doc-open-link");
+  const frame = document.getElementById("doc-frame");
+  if (title) title.textContent = doc.title;
+  if (link) link.href = doc.href;
+  if (frame) frame.src = doc.href;
+  const sheet = document.getElementById("doc-sheet");
+  if (sheet) sheet.classList.add("open");
+}
+function closeDocSheet() {
+  const sheet = document.getElementById("doc-sheet");
+  if (sheet) sheet.classList.remove("open");
+  const frame = document.getElementById("doc-frame");
+  if (frame) frame.src = "about:blank";
+}
+
+// ---------- 문의하기 · 수정 요청 / 버그 제보 ----------
+const supportState = { mode: "inquiry", kind: "bug", busy: false };
+function collectDeviceInfo() {
+  let standalone = false;
+  try { standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; } catch (e) {}
+  let timezone = "";
+  try { timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  return {
+    user_agent: navigator.userAgent || "",
+    platform: navigator.platform || "",
+    language: navigator.language || "",
+    timezone,
+    viewport: window.innerWidth + "x" + window.innerHeight,
+    screen: ((window.screen && screen.width) || 0) + "x" + ((window.screen && screen.height) || 0),
+    standalone,
+    page_url: location.origin + location.pathname,
+    app_version: ERC_APP_VERSION,
+    captured_at: new Date().toISOString()
+  };
+}
+function openSupportSheet(mode) {
+  supportState.mode = mode === "feedback" ? "feedback" : "inquiry";
+  supportState.kind = "bug";
+  const prof = document.getElementById("profile-sheet");
+  if (prof) prof.classList.remove("open");
+  const sheet = document.getElementById("support-sheet");
+  const title = document.getElementById("support-title");
+  const kindRow = document.getElementById("support-kind-row");
+  const desc = document.getElementById("support-desc");
+  const bodyLabel = document.getElementById("support-body-label");
+  const bodyInput = document.getElementById("support-body-input");
+  const titleInput = document.getElementById("support-title-input");
+  const contact = document.getElementById("support-contact-input");
+  const msg = document.getElementById("support-msg");
+  const meta = document.getElementById("support-meta");
+  const isFeedback = supportState.mode === "feedback";
+  if (title) title.textContent = isFeedback ? "수정 요청 / 버그 제보" : "문의하기";
+  if (kindRow) kindRow.style.display = isFeedback ? "flex" : "none";
+  if (desc) desc.textContent = isFeedback
+    ? "불편한 점이나 개선할 점을 알려주세요. 보내주신 내용은 앱 개선에 바로 반영됩니다."
+    : "궁금한 점이나 불편한 점을 남겨 주세요. 운영진이 확인 후 답변드려요. (보통 영업일 기준 2일 이내)";
+  if (bodyLabel) bodyLabel.textContent = isFeedback ? "어떤 점이 불편하셨나요?" : "내용";
+  if (bodyInput) bodyInput.placeholder = isFeedback
+    ? "자세히 적어주실수록 빠르게 확인할 수 있어요. (예: 누르면 화면이 멈춰요, 어느 화면에서)"
+    : "문의 내용을 입력해 주세요.";
+  if (titleInput) titleInput.value = "";
+  if (bodyInput) bodyInput.value = "";
+  if (contact) contact.value = (authState.user && authState.user.email) || "";
+  if (msg) { msg.style.display = "none"; msg.textContent = ""; }
+  document.querySelectorAll("[data-support-kind]").forEach(b => b.classList.toggle("active", b.dataset.supportKind === "bug"));
+  if (meta) {
+    const dev = collectDeviceInfo();
+    meta.textContent = isFeedback
+      ? ("기기·브라우저 정보가 함께 첨부돼요 · " + (dev.platform || "web") + " · " + dev.viewport + " · v" + ERC_APP_VERSION)
+      : ("접수 시각·앱 버전이 함께 기록돼요 · v" + ERC_APP_VERSION);
+  }
+  if (sheet) sheet.classList.add("open");
+}
+function closeSupportSheet() {
+  const sheet = document.getElementById("support-sheet");
+  if (sheet) sheet.classList.remove("open");
+}
+async function submitSupportTicket() {
+  if (supportState.busy) return;
+  const msg = document.getElementById("support-msg");
+  const show = (text, ok) => {
+    if (!msg) return;
+    msg.style.display = "block";
+    msg.textContent = text;
+    msg.style.color = ok ? "var(--open)" : "var(--closed)";
+  };
+  const titleEl = document.getElementById("support-title-input");
+  const bodyEl = document.getElementById("support-body-input");
+  const contactEl = document.getElementById("support-contact-input");
+  const title = ((titleEl && titleEl.value) || "").trim();
+  const body = ((bodyEl && bodyEl.value) || "").trim();
+  const contact = ((contactEl && contactEl.value) || "").trim();
+  if (title.length < 2) { show("제목을 2자 이상 입력해 주세요.", false); if (titleEl) titleEl.focus(); return; }
+  if (body.length < 5) { show("내용을 5자 이상 입력해 주세요.", false); if (bodyEl) bodyEl.focus(); return; }
+  if (contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) { show("이메일 형식을 확인해 주세요.", false); if (contactEl) contactEl.focus(); return; }
+  if (!sb || !authState.user) { show("로그인이 필요해요. 다시 로그인 후 시도해 주세요.", false); return; }
+  const category = supportState.mode === "feedback" ? supportState.kind : "inquiry";
+  supportState.busy = true;
+  const btn = document.getElementById("support-submit-btn");
+  if (btn) { btn.disabled = true; btn.textContent = "보내는 중..."; }
+  try {
+    const dev = collectDeviceInfo();
+    const { data, error } = await sb.from("support_tickets").insert({
+      user_id: authState.user.id,
+      category,
+      title,
+      body,
+      contact_email: contact || null,
+      device_info: dev,
+      page_url: dev.page_url,
+      app_version: ERC_APP_VERSION
+    }).select("id").single();
+    if (error) throw error;
+    const ticketNo = data && data.id ? String(data.id).slice(0, 8) : "";
+    if (titleEl) titleEl.value = "";
+    if (bodyEl) bodyEl.value = "";
+    show("접수 완료" + (ticketNo ? " · 접수번호 " + ticketNo : "") + " — 확인 후 답변드릴게요.", true);
+    showToast("접수됐어요. 답변은 이메일 또는 앱 알림으로 안내드려요.", 4200);
+  } catch (e) {
+    const m = e && e.message ? e.message : String(e);
+    if (/42P01|does not exist|schema cache/i.test(m)) {
+      show("문의 저장소가 아직 준비되지 않았어요. " + ERC_SUPPORT_EMAIL + "으로 보내주세요.", false);
+    } else {
+      show("접수에 실패했어요: " + m, false);
+    }
+  } finally {
+    supportState.busy = false;
+    if (btn) { btn.disabled = false; btn.textContent = "보내기"; }
+  }
+}
+
+(function bindHelpAndPushControls() {
+  const on = (id, fn) => { const x = document.getElementById(id); if (x) x.addEventListener("click", fn); };
+  on("gate-apple-btn", signInWithApple);
+  on("gate-google-btn", signInWithGoogle);
+  on("apple-login-btn", signInWithApple);
+  on("google-login-btn", signInWithGoogle);
+  on("rank-apple-btn", signInWithApple);
+  on("rank-google-btn", signInWithGoogle);
+  on("notif-row", () => {
+    const prof = document.getElementById("profile-sheet");
+    if (prof) prof.classList.remove("open");
+    const s = document.getElementById("notif-sheet");
+    if (s) s.classList.add("open");
+    renderNotifUI();
+  });
+  on("notif-close", () => { const s = document.getElementById("notif-sheet"); if (s) s.classList.remove("open"); });
+  on("notif-master-row", toggleNotifMaster);
+  document.querySelectorAll("[data-notif]").forEach(row => {
+    row.addEventListener("click", () => toggleNotifKey(row.dataset.notif));
+  });
+  on("guide-row", () => openDocSheet("guide"));
+  on("privacy-row", () => openDocSheet("privacy"));
+  on("location-row", () => openDocSheet("location"));
+  on("doc-close", closeDocSheet);
+  on("inquiry-row", () => openSupportSheet("inquiry"));
+  on("feedback-row", () => openSupportSheet("feedback"));
+  on("support-close", closeSupportSheet);
+  on("support-submit-btn", submitSupportTicket);
+  document.querySelectorAll("[data-support-kind]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      supportState.kind = btn.dataset.supportKind === "feature" ? "feature" : "bug";
+      document.querySelectorAll("[data-support-kind]").forEach(b => b.classList.toggle("active", b === btn));
+    });
+  });
+  ["notif-sheet", "doc-sheet", "support-sheet"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", e => {
+      if (e.target === el) { if (id === "doc-sheet") closeDocSheet(); else el.classList.remove("open"); }
+    });
+  });
+})();
+
+function registerServiceWorker() {
+  try {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(err => console.warn("SW register failed", err));
+    }
+  } catch (e) {}
+}
+
 // Init
 switchTab(activeTab);
 renderCalendar();
@@ -3643,6 +4255,8 @@ renderRank();
 renderRun();
 renderGear();
 renderVDOT();
+resetNotificationState();
+registerServiceWorker();
 initSupabase();
 
 // === ERC Transparent Story Sticker Generator (with optional GPX route line) ===
