@@ -24,6 +24,7 @@ function json(body: unknown, status = 200) {
 
 // 삭제 순서 — 앞의 데이터가 뒤의 데이터를 참조할 수 있으므로 이 순서를 지킨다.
 const USER_TABLES = [
+  "profile_contacts",
   "push_subscriptions",
   "native_push_tokens",
   "notification_preferences",

@@ -644,3 +644,67 @@ from public.strava_connections
 where user_id = auth.uid();
 revoke all on public.strava_connection_status from anon, public;
 grant select on public.strava_connection_status to authenticated, service_role;
+
+-- =====================================================================
+-- 16. 가입 온보딩 · 약관 동의 · 크루원 생일(월/일) (2026-12-25 추가)
+--     ※ 상세 마이그레이션: supabase/migrations/2026-12-25_onboarding_birthdays.sql
+-- =====================================================================
+create table if not exists public.profile_contacts (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  email text,
+  phone text,
+  updated_at timestamptz not null default now()
+);
+drop trigger if exists profile_contacts_touch_updated_at on public.profile_contacts;
+create trigger profile_contacts_touch_updated_at
+  before update on public.profile_contacts
+  for each row execute function public.touch_updated_at();
+alter table public.profile_contacts enable row level security;
+drop policy if exists "profile_contacts_own_select" on public.profile_contacts;
+create policy "profile_contacts_own_select" on public.profile_contacts
+  for select to authenticated using (user_id = auth.uid());
+drop policy if exists "profile_contacts_own_insert" on public.profile_contacts;
+create policy "profile_contacts_own_insert" on public.profile_contacts
+  for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists "profile_contacts_own_update" on public.profile_contacts;
+create policy "profile_contacts_own_update" on public.profile_contacts
+  for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists "profile_contacts_own_delete" on public.profile_contacts;
+create policy "profile_contacts_own_delete" on public.profile_contacts
+  for delete to authenticated using (user_id = auth.uid());
+revoke all on public.profile_contacts from anon, public;
+grant select, insert, update, delete on public.profile_contacts to authenticated;
+grant select, insert, update, delete on public.profile_contacts to service_role;
+
+alter table public.profiles
+  add column if not exists birth_month smallint,
+  add column if not exists birth_day smallint,
+  add column if not exists birthday_public boolean not null default true,
+  add column if not exists terms_agreed_at timestamptz,
+  add column if not exists privacy_agreed_at timestamptz,
+  add column if not exists location_terms_agreed_at timestamptz,
+  add column if not exists onboarding_completed_at timestamptz;
+
+create or replace view public.crew_birthdays as
+select p.id as user_id, p.display_name, p.birth_month, p.birth_day
+from public.profiles p
+where p.birthday_public = true
+  and p.birth_month is not null
+  and p.birth_day is not null;
+revoke all on public.crew_birthdays from anon, public;
+grant select on public.crew_birthdays to authenticated, service_role;
+
+create or replace view public.my_profile as
+select p.id, p.birth_month, p.birth_day, p.birthday_public,
+       p.terms_agreed_at, p.privacy_agreed_at, p.location_terms_agreed_at, p.onboarding_completed_at
+from public.profiles p
+where p.id = auth.uid();
+revoke all on public.my_profile from anon, public;
+grant select on public.my_profile to authenticated, service_role;
+
+revoke select on public.profiles from anon, authenticated;
+grant select (
+  id, display_name, nickname, birth_year, role, avatar_url, kakao_id,
+  garmin_connected, created_at, updated_at
+) on public.profiles to anon, authenticated;
+grant select, update, delete on public.profiles to service_role;
