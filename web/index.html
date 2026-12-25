@@ -51,7 +51,7 @@
   --border: rgba(255, 255, 255, 0.14);
   --border-strong: rgba(255, 255, 255, 0.22);
   --text: #F5F5F4;
-  --muted: #8E8E93;
+  --muted: #A1A1AA;
   --peach: #FF5A2A;
   --grey: #8E8E93;
   --accent: #FF5A2A;
@@ -82,7 +82,7 @@
     --border: rgba(17, 17, 17, 0.10);
     --border-strong: rgba(17, 17, 17, 0.20);
     --text: #111111;
-    --muted: #6B6B68;
+    --muted: #52525B;
     --peach: #FF4D1C;
     --grey: #6B6B68;
     --accent: #FF4D1C;
@@ -113,7 +113,7 @@
   --border: rgba(17, 17, 17, 0.10);
   --border-strong: rgba(17, 17, 17, 0.20);
   --text: #111111;
-  --muted: #6B6B68;
+  --muted: #52525B;
   --peach: #FF4D1C;
   --grey: #6B6B68;
   --accent: #FF4D1C;
@@ -408,7 +408,7 @@ body.logged-out .hero, body.logged-out main.wrap, body.logged-out .bottom-nav {
 .shoe-photo-name { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
 .shoe-suggest-wrap { position: relative; }
 .shoe-suggest {
-  position: absolute; left: 0; right: auto; top: calc(100% + 4px); z-index: 40;
+  position: absolute; left: 0; right: auto; top: calc(100% + 4px); z-index: 95;
   width: min(360px, calc(100vw - 32px));
   background: var(--surface-2); border: 1px solid var(--border-strong);
   border-radius: 12px; box-shadow: 0 12px 28px rgba(0,0,0,0.35);
@@ -1341,7 +1341,7 @@ select, input { font-family: inherit; }
   --rule-soft: rgba(255, 255, 255, 0.045);
   --line-strong: rgba(255, 255, 255, 0.16);
   --text: #FFFFFF;
-  --muted: #8C8C92;
+  --muted: #A1A1AA;
   --peach: #FF4D1C;
   --grey: #8C8C92;
   --accent: #FF4D1C;
@@ -1363,7 +1363,7 @@ select, input { font-family: inherit; }
     --bg: #FAFAFA; --surface: #FFFFFF; --surface-2: #F0F0EE;
     --border: rgba(17, 17, 17, 0.10); --border-strong: rgba(17, 17, 17, 0.22);
     --rule: rgba(17, 17, 17, 0.10); --rule-soft: rgba(17, 17, 17, 0.045); --line-strong: rgba(17, 17, 17, 0.18);
-    --text: #111113; --muted: #6E6E73; --peach: #FF4D1C; --grey: #6E6E73;
+    --text: #111113; --muted: #52525B; --peach: #FF4D1C; --grey: #6E6E73;
     --accent: #FF4D1C; --accent-ink: #FFFFFF; --accent-text: #C43A0E; --accent-soft: rgba(255, 77, 28, 0.10);
     --cta-bg: #111113; --cta-fg: #FFFFFF;
     --seg-active-bg: #111113; --seg-active-fg: #FFFFFF;
@@ -1375,7 +1375,7 @@ select, input { font-family: inherit; }
   --bg: #FAFAFA; --surface: #FFFFFF; --surface-2: #F0F0EE;
   --border: rgba(17, 17, 17, 0.10); --border-strong: rgba(17, 17, 17, 0.22);
   --rule: rgba(17, 17, 17, 0.10); --rule-soft: rgba(17, 17, 17, 0.045); --line-strong: rgba(17, 17, 17, 0.18);
-  --text: #111113; --muted: #6E6E73; --peach: #FF4D1C; --grey: #6E6E73;
+  --text: #111113; --muted: #52525B; --peach: #FF4D1C; --grey: #6E6E73;
   --accent: #FF4D1C; --accent-ink: #FFFFFF; --accent-text: #C43A0E; --accent-soft: rgba(255, 77, 28, 0.10);
   --cta-bg: #111113; --cta-fg: #FFFFFF;
   --seg-active-bg: #111113; --seg-active-fg: #FFFFFF;
@@ -1961,7 +1961,87 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 .pmc-box.is-empty .v { font-size: 30px; font-weight: 800; line-height: 1; color: var(--muted) !important; }
 .pmc-box .e { margin-top: 4px; font-size: 10.5px; font-weight: 600; color: var(--muted); opacity: 0.9; word-break: keep-all; }
 .multi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-.panel { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
+.panel { padding-bottom: calc(172px + env(safe-area-inset-bottom)); }
+
+/* =====================================================================
+   ERC · 4차 마감 — 야외 대비 · 대회 접수중 오렌지 테두리 · 필터 칩 통일 ·
+   페이싱 가로 칩 · 다음 정기런 1탭 바 · 일정 미등록 상태 (2026-12-26d)
+   ===================================================================== */
+/* 1) 대회 필터 칩 — 두 줄 동일 규격 · 지역(전체·부산·울산·경남·전국 메이저·내 선택) → 상태(전체 상태·접수중·접수예정·일정예상·마감) */
+#region-filters, #status-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0; margin: 0 -6px; overflow: visible; }
+#region-filters { margin-bottom: 8px; }
+#status-filters { margin-bottom: 12px; }
+#region-filters .chip, #status-filters .sub-chip {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  height: 34px; min-height: 34px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: transparent; color: var(--muted);
+  font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1; white-space: nowrap;
+  cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#region-filters .chip:active, #status-filters .sub-chip:active { transform: scale(0.96); }
+#region-filters .chip.active { background: var(--text); border-color: var(--text); color: var(--bg); }
+#status-filters .sub-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+#status-filters .sub-chip[data-status="open"].active { background: var(--accent); border-color: var(--accent); color: #0B0B0D; }
+#region-filters .chip:focus-visible, #status-filters .sub-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 2) 대회 카드 — 접수중(open)만 Signal Orange 테두리, 나머지는 차분한 1px 헤어라인 */
+.race-card.is-open { border: 1.5px solid var(--accent); box-shadow: 0 0 0 1px rgba(255, 77, 28, 0.22); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .race-card.is-open { box-shadow: 0 0 0 1px rgba(255, 77, 28, 0.16); }
+}
+:root[data-theme="light"] .race-card.is-open { box-shadow: 0 0 0 1px rgba(255, 77, 28, 0.16); }
+
+/* 3) 페이싱 그룹 — 컴팩트 가로 칩 + 선택한 그룹의 멤버 이름 */
+.pace-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 8px 0 8px; }
+.pace-head-row .sub-head { margin: 0; }
+.pace-state { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.pace-state.is-on { color: var(--accent-text); }
+.pace-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.pace-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease; }
+.pace-chip:active { transform: scale(0.96); }
+.pace-chip .pc-lbl { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
+.pace-chip .pc-cnt { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 700; color: var(--muted); line-height: 1; }
+.pace-chip .pc-check { font-size: 11px; font-weight: 900; line-height: 1; }
+.pace-chip.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.pace-chip.selected .pc-cnt { color: var(--accent-text); }
+.pace-names-wrap { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.pace-names-wrap:empty { display: none; }
+.pace-name-row { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; line-height: 1.45; }
+.pace-name-key { flex: 0 0 auto; min-width: 34px; font-size: 14px; font-weight: 800; color: var(--accent-text); }
+.pace-name-list { min-width: 0; font-weight: 700; color: var(--text); word-break: keep-all; }
+
+/* 4) 정기런 일정 미등록 — 정상 진행 문구 없이 차분한 단일 상태 */
+.rain-banner.unregistered { background: var(--surface-2); border-color: var(--border); }
+.rain-banner.unregistered .t { color: var(--text); }
+.rain-banner.unregistered .s { color: var(--muted); }
+
+/* 5) 다음 정기런 1탭 참석 바 (순위 홈 · 히어로 바로 아래) */
+.next-run-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border); margin: 0 0 12px; }
+.next-run-bar[hidden] { display: none; }
+.nrb-main { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; }
+.nrb-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: 0 0 6px; }
+.nrb-title { font-size: 12.5px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+.nrb-sep { color: var(--muted); font-weight: 700; }
+.nrb-when { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 800; letter-spacing: 0.01em; color: var(--text); }
+.nrb-btn { flex: 0 0 auto; min-height: 36px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font-family: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap; }
+.nrb-btn:active { transform: scale(0.97); }
+.nrb-btn.is-going { background: var(--accent); border-color: var(--accent); color: #0B0B0D; }
+.nrb-btn:disabled { background: transparent; border-color: var(--border-strong); color: var(--muted); cursor: default; }
+.next-run-bar.is-canceled { border-color: var(--closed); }
+.next-run-bar.is-canceled .nrb-dot { background: var(--closed); }
+
+/* 6) 빈 기록 상태 — 0.00 km 히어로 숫자는 유지, 첫 기록 올리기 버튼 고대비 솔리드 강조 */
+.rank-hero.is-zero .rh-value .n { color: var(--text); opacity: 1; }
+#lb-list .empty.lb-empty .empty-cta-btn { background: var(--cta-bg); color: var(--cta-fg); border: 1px solid var(--cta-bg); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+/* 7) 대회 카드 그리드 — PC 520px 프레임에서도 항상 1열 (제목 keep-all) */
+@media (min-width: 720px) { .race-grid { grid-template-columns: 1fr; } }
+.race-title { word-break: keep-all; }
+
+/* 8) 기어 빠른 추가 — +1km · +5km 나란히 */
+.shoe-quick-add { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.shoe-quick-add .mini-btn { padding: 0 10px; white-space: nowrap; }
 </style>
 </head>
 <body class="auth-pending">
@@ -2031,8 +2111,8 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 
     <div class="filter-scroll" id="region-filters">
       <button class="chip active" data-region="all">전체</button>
-      <button class="chip" data-region="gyeongnam">경남</button>
       <button class="chip" data-region="busan">부산·울산</button>
+      <button class="chip" data-region="gyeongnam">경남</button>
       <button class="chip" data-region="major">전국 메이저</button>
       <button class="chip" data-region="mine">내 선택</button>
     </div>
@@ -2041,8 +2121,8 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <button class="sub-chip active" data-status="all">전체 상태</button>
       <button class="sub-chip" data-status="open">접수중</button>
       <button class="sub-chip" data-status="soon">접수예정</button>
-      <button class="sub-chip" data-status="closed">마감</button>
       <button class="sub-chip" data-status="tentative">일정예상</button>
+      <button class="sub-chip" data-status="closed">마감</button>
     </div>
 
     <div id="race-list"></div>
@@ -2285,14 +2365,14 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 
     <div class="card">
       <h2>전달 동기 대비</h2>
-      <p class="desc">24일 기준 이번 달 vs 지난달</p>
+      <p class="desc" id="mom-desc">이번 달 vs 지난달 동기</p>
       <div class="form-grid">
         <div class="field">
           <label for="mom-cur-km">이번 달 누적 (km)</label>
           <input id="mom-cur-km" type="number" step="0.1" min="0" value="" placeholder="입력">
         </div>
         <div class="field">
-          <label for="mom-prev-km">지난달 동기 (km)</label>
+          <label for="mom-prev-km" id="mom-prev-km-lbl">지난달 동기 (km)</label>
           <input id="mom-prev-km" type="number" step="0.1" min="0" value="" placeholder="입력">
         </div>
         <div class="field">
@@ -2370,6 +2450,17 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <div class="rh-track" aria-hidden="true"><i id="rh-bar-fill" style="width:0%"></i><span class="rh-dot" id="rh-bar-dot" style="left:0%"></span></div>
       <div class="rh-meta"><span id="rh-period">2026.12</span> · 나의 월간 목표 <span id="rh-my-goal">150</span>km · <span id="rh-my-pct">0%</span></div>
       <div class="rh-summary" id="rh-summary">불러오는 중…</div>
+    </div>
+
+    <!-- 다음 정기런 1탭 참석 바 — 다가오는 정기런이 있을 때만 표시 -->
+    <div id="next-run-bar" class="next-run-bar" hidden>
+      <div class="nrb-main">
+        <span class="nrb-dot" aria-hidden="true"></span>
+        <span class="nrb-title">다음 정기런</span>
+        <span class="nrb-sep" aria-hidden="true">·</span>
+        <span class="nrb-when" id="nrb-when"></span>
+      </div>
+      <button id="nrb-btn" class="nrb-btn" type="button" aria-pressed="false">참석</button>
     </div>
 
     <!-- 가민 커넥트 자동 연동 CTA: 아직 연동 전일 때만 표시 -->
@@ -3128,7 +3219,7 @@ function renderCalendar() {
       const dt = new Date(r.date + "T00:00:00");
       const dd = daysUntil(r.date);
       const dLabel = dd > 0 ? `D-${dd}` : dd === 0 ? "D-DAY" : `D+${Math.abs(dd)}`;
-      html += `<article class="race-card ${st === "join" ? "joined" : ""} ${r.major ? "major" : ""}">
+      html += `<article class="race-card ${st === "join" ? "joined" : ""} ${r.major ? "major" : ""}${r.status === "open" ? " is-open" : ""}">
         <div class="race-top">
           <div class="race-date-box">
             <div class="day num">${dt.getDate()}</div>
@@ -3247,6 +3338,8 @@ function renderRankHero() {
   const sum = document.getElementById("rh-summary");
   if (period) period.textContent = `${now.getFullYear()}.${pad2(now.getMonth() + 1)}`;
   if (myEl) myEl.textContent = myKm.toFixed(2);
+  const rankHeroEl = document.getElementById("rank-hero");
+  if (rankHeroEl) rankHeroEl.classList.toggle("is-zero", !(myKm > 0));
   const myPct = Math.max(0, Math.min(100, (myKm / MY_MONTHLY_GOAL) * 100));
   if (fill) fill.style.width = myPct.toFixed(1) + "%";
   const dot = document.getElementById("rh-bar-dot");
@@ -3274,6 +3367,7 @@ function renderRankHero() {
 function renderRank() {
   const now = new Date();
   renderRankHero();
+  if (typeof renderNextRunBar === "function") renderNextRunBar();
   const periodLabel = lbMode === "month" ? `${now.getMonth() + 1}월` : "이번 주";
   const rows = liveRankRows(lbMode);
   const hasFeed = liveState.loaded && liveState.feed.length > 0;
@@ -3485,8 +3579,12 @@ function runPaneHtml(mode) {
     <div id="${p}run-sync-note" class="notice" style="margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);text-align:left;"></div>
     <div class="rsvp-row" id="${p}rsvp-row">${rsvpBtns}</div>
     <div class="rsvp-lists" id="${p}rsvp-lists" aria-live="polite"></div>
-    <div class="sub-head">페이싱 그룹 (선택 · 안 골라도 돼요)</div>
-    <div class="pace-list" id="${p}pace-list"></div>`;
+    <div class="pace-head-row">
+      <div class="sub-head">페이싱 그룹</div>
+      <span class="pace-state" id="${p}pace-state">선택</span>
+    </div>
+    <div class="pace-list pace-chips" id="${p}pace-list" role="group" aria-label="페이싱 그룹 선택"></div>
+    <div class="pace-names-wrap" id="${p}pace-names-wrap"></div>`;
 }
 
 function renderRun() {
@@ -3541,21 +3639,30 @@ function renderRun() {
     if (liveKp) {
       const distTxt = Number(liveRun.distance_km) > 0 ? ` · ${Number(liveRun.distance_km)}km` : "";
       runSchedLine.innerHTML = `<strong>${liveKp.m}월 ${liveKp.d}일(${DOW[liveKp.dow]}) ${pad2(liveKp.hh)}:${pad2(liveKp.mm)}</strong> · <strong>${escapeHtml(liveRun.location || meta.defaultLocation)}</strong> 집결${distTxt}`;
+    } else if (liveState.runLoaded) {
+      runSchedLine.innerHTML = `아직 등록된 ${escapeHtml(meta.label)} 일정이 없어요`;
     } else {
       runSchedLine.innerHTML = meta.scheduleDefault;
     }
   }
-  // Rain cancel banner — DB is_rain_cancelled 우선, 일정이 없을 때만 로컬 토글
-  const canceled = liveRun ? !!liveRun.is_rain_cancelled : (lsGet(meta.localRainKey, "0") === "1");
+  // Rain cancel banner — DB is_rain_cancelled 우선. DB 에 다가오는 일정 행이 없으면 '일정 미등록' 단일 상태만 보여준다(정상 진행 문구 금지)
+  const canceled = liveRun ? !!liveRun.is_rain_cancelled : false;
   const banner = $("rain-banner");
   const rTitle = $("rain-title");
   const rBtn = $("rain-toggle-btn");
-  if (banner) banner.classList.toggle("canceled", canceled);
-  if (rTitle) rTitle.textContent = canceled ? `${runLabel} 우천 취소됨` : `${runLabel} 정상 진행`;
+  if (banner) {
+    banner.classList.toggle("canceled", canceled);
+    banner.classList.toggle("unregistered", !liveRun);
+  }
+  if (rTitle) {
+    rTitle.textContent = liveRun
+      ? (canceled ? `${runLabel} 우천 취소됨` : `${runLabel} 정상 진행`)
+      : (liveState.runLoaded ? "일정 미등록" : `${meta.label} 일정 확인 중…`);
+  }
   if (rBtn) {
     rBtn.textContent = canceled ? "정상 전환" : "우천 취소";
-    // 우천 취소 버튼은 크루장·운영진에게만 — 일반 크루원·로딩/빈 상태에서는 절대 보이지 않는다
-    rBtn.style.display = canEditRun ? "" : "none";
+    // 우천 취소 버튼은 크루장·운영진에게만 + 일정 행이 있을 때만 — 일반 크루원·로딩/빈 상태에서는 절대 보이지 않는다
+    rBtn.style.display = (liveRun && canEditRun) ? "" : "none";
     rBtn.onclick = () => toggleRunRainCancel(runMode);
   }
 
@@ -3632,32 +3739,33 @@ function renderRun() {
   let total = useLiveRsvp ? goingRows.length : (myRsvp === "going" ? 1 : 0);
   let myLabel = myGroup ? "" : rsvpLabel;
   const list = $("pace-list");
-  list.innerHTML = PACE_GROUPS.map(g => {
+  const paceNamesWrap = $("pace-names-wrap");
+  const paceStateEl = $("pace-state");
+  const paceRows = PACE_GROUPS.map(g => {
     const selected = myGroup === g.id;
     const groupGoing = useLiveRsvp ? goingRows.filter(r => r.pace_group === g.label) : [];
     const count = useLiveRsvp
       ? groupGoing.length
       : g.base + (selected && myRsvp === "going" ? 1 : 0);
     if (selected) myLabel = g.label;
-    const namesLine = (useLiveRsvp && groupGoing.length)
-      ? `<div class="pace-names">${groupGoing.map(r => escapeHtml(rsvpNameOf(r))).join(" · ")}</div>`
-      : "";
-    return `<div class="pace-row ${selected ? "selected" : ""}" data-group="${g.id}">
-      <div class="pace-main">
-        <div class="pace-label num">${g.label}</div>
-        <div class="pace-sub">${g.desc}${selected ? " · 선택됨" : ""}</div>
-        ${namesLine}
-      </div>
-      <div class="pace-count">
-        <div class="c num">${count}명</div>
-        <div class="t">${selected ? "해제하려면 탭" : "선택 (선택사항)"}</div>
-      </div>
-    </div>`;
-  }).join("");
+    return { g, selected, count, names: groupGoing.map(r => rsvpNameOf(r)) };
+  });
+  list.innerHTML = paceRows.map(({ g, selected, count }) =>
+    `<button type="button" class="pace-chip${selected ? " selected" : ""}" data-group="${g.id}" aria-pressed="${selected ? "true" : "false"}" title="${escapeHtml(g.desc)}">${selected ? `<span class="pc-check" aria-hidden="true">✓</span>` : ""}<span class="pc-lbl">${g.label}</span><span class="pc-cnt">(${count})</span></button>`
+  ).join("");
+  if (paceNamesWrap) {
+    paceNamesWrap.innerHTML = paceRows.filter(x => x.names.length)
+      .map(({ g, names }) => `<div class="pace-name-row"><span class="pace-name-key num">${g.label}</span><span class="pace-name-list">${names.map(escapeHtml).join(" · ")}</span></div>`)
+      .join("");
+  }
+  if (paceStateEl) {
+    paceStateEl.textContent = myGroup ? "✓ 선택됨" : "선택";
+    paceStateEl.classList.toggle("is-on", !!myGroup);
+  }
 
-  list.querySelectorAll(".pace-row").forEach(row => {
-    row.addEventListener("click", () => {
-      const id = row.dataset.group;
+  list.querySelectorAll(".pace-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.group;
       if (useLiveRsvp && authState.user) {
         const g = PACE_GROUPS.find(x => x.id === id);
         const curLabel = liveMine ? liveMine.pace_group : null;
@@ -3672,6 +3780,8 @@ function renderRun() {
   });
 
   // 정기런 현황(맨 위) — 총 참가인원 바 (수요일 정기런 · 주말 LSD 공통, 모드별 prefix)
+  const hcBar = $("vote-headcount-bar");
+  if (hcBar) hcBar.style.display = (sb && liveState.runLoaded && !liveRun) ? "none" : "";
   const hcLabel = $("vote-hc-label");
   const hcSub = $("vote-hc-sub");
   const hcNum = $("vote-hc-num");
@@ -3683,9 +3793,76 @@ function renderRun() {
   if (syncNote) {
     if (useLiveRsvp && authState.user) syncNote.textContent = `실시간 크루 투표 · 참석 ${total}명 · 카카오 로그인됨 (내 선택이 크루 전체에 공유돼요)` + (liveState.rsvpError ? ` · 저장 오류: ${liveState.rsvpError}` : "");
     else if (useLiveRsvp) syncNote.textContent = `크루 공용 정기런 · 참석 ${total}명 · 카카오 로그인하면 내 참석을 크루에 공유할 수 있어요 (지금 선택은 이 폰에만 저장돼요)`;
-    else if (sb && authState.user) syncNote.textContent = `${meta.label} 일정이 아직 없어요 · 내 선택은 이 폰에만 저장돼요.`;
+    else if (sb && authState.user) syncNote.textContent = liveState.runLoaded
+      ? `${meta.label} 일정이 아직 등록되지 않았어요 · 지금 내 선택은 이 폰에만 저장돼요.`
+      : "일정을 불러오는 중…";
     else syncNote.textContent = "온라인 연결 후 정기런 투표를 불러올 수 있어요.";
   }
+  if (typeof renderNextRunBar === "function") renderNextRunBar();
+}
+
+// ── 다음 정기런 1탭 참석 바 (순위 홈 히어로 바로 아래) ──
+function nextUpcomingRegularRun() {
+  const run = liveState.run;
+  if (!run) return null;
+  const t = Date.parse(run.run_at);
+  if (!Number.isFinite(t) || t <= Date.now()) return null;
+  return run;
+}
+function renderNextRunBar() {
+  const bar = document.getElementById("next-run-bar");
+  if (!bar) return;
+  const run = (sb && authState.user) ? nextUpcomingRegularRun() : null;
+  if (!run) { bar.hidden = true; return; }
+  bar.hidden = false;
+  const kp = kstParts(run.run_at);
+  const whenEl = document.getElementById("nrb-when");
+  if (whenEl && kp) whenEl.textContent = `${kp.m}/${kp.d}(${DOW[kp.dow]}) ${pad2(kp.hh)}:${pad2(kp.mm)}`;
+  const btn = document.getElementById("nrb-btn");
+  const canceled = !!run.is_rain_cancelled;
+  const mine = authState.user ? ((liveState.rsvps || []).find(r => r.user_id === authState.user.id) || null) : null;
+  const going = !!(mine && mine.status === "going");
+  bar.classList.toggle("is-canceled", canceled);
+  if (!btn) return;
+  if (canceled) {
+    btn.textContent = "우천 취소됨";
+    btn.disabled = true;
+    btn.classList.remove("is-going");
+    btn.setAttribute("aria-pressed", "false");
+    btn.onclick = null;
+  } else {
+    btn.disabled = false;
+    btn.textContent = going ? "✓ 참석중" : "참석";
+    btn.classList.toggle("is-going", going);
+    btn.setAttribute("aria-pressed", going ? "true" : "false");
+    btn.onclick = () => toggleNextRunGoing();
+  }
+}
+async function toggleNextRunGoing() {
+  const run = nextUpcomingRegularRun();
+  if (!run || !sb || !authState.user || run.is_rain_cancelled) return;
+  const uid = authState.user.id;
+  const mine = (liveState.rsvps || []).find(r => r.user_id === uid) || null;
+  const going = !!(mine && mine.status === "going");
+  const btn = document.getElementById("nrb-btn");
+  if (btn) btn.disabled = true;
+  try {
+    if (going) {
+      const { error } = await sb.from("regular_run_rsvps").delete().eq("run_id", run.id).eq("user_id", uid);
+      if (error) throw error;
+    } else {
+      const row = { run_id: run.id, user_id: uid, status: "going", pace_group: mine ? (mine.pace_group || null) : null };
+      const { error } = await sb.from("regular_run_rsvps").upsert(row, { onConflict: "run_id,user_id" });
+      if (error) throw error;
+    }
+    liveState.rsvpError = "";
+  } catch (e) {
+    liveState.rsvpError = e && e.message ? e.message : String(e);
+    showToast("참석 저장에 실패했어요. 잠시 후 다시 시도해 주세요.");
+  }
+  await loadRsvps(run, "rsvps");
+  renderNextRunBar();
+  renderRun();
 }
 
 // Gear / Shoes — Supabase public.gears (로그인 시) · 로컬 저장소(비로그인/오프라인) 폴백
@@ -3737,14 +3914,25 @@ async function loadGears() {
   renderGear();
   loadShoeCatalog();
 }
+let shoeCatalogPromise = null;
 async function loadShoeCatalog() {
   if (!sb || !authState.user || liveState.shoeCatalogLoaded) return;
-  try {
-    const { data, error } = await sb.from("shoe_catalog")
-      .select("id,brand,model,colorway,aliases,default_goal_km,photo_url")
-      .order("brand", { ascending: true }).order("model", { ascending: true });
-    if (!error && Array.isArray(data)) { liveState.shoeCatalog = data; liveState.shoeCatalogLoaded = true; }
-  } catch (e) {}
+  if (shoeCatalogPromise) return shoeCatalogPromise;
+  shoeCatalogPromise = (async () => {
+    try {
+      const { data, error } = await sb.from("shoe_catalog")
+        .select("id,brand,model,colorway,aliases,default_goal_km,photo_url")
+        .order("brand", { ascending: true }).order("model", { ascending: true });
+      if (!error && Array.isArray(data)) { liveState.shoeCatalog = data; liveState.shoeCatalogLoaded = true; }
+    } catch (e) {}
+    shoeCatalogPromise = null;
+    // 카탈로그가 늦게 도착해도 이미 입력 중인 검색어가 있으면 추천 목록을 바로 다시 그린다 (아이폰에서 늦게 열어도 누락 없음)
+    try {
+      const input = document.getElementById("new-shoe-name");
+      if (input && document.activeElement === input && input.value.trim()) renderShoeSuggest(input.value);
+    } catch (e) {}
+  })();
+  return shoeCatalogPromise;
 }
 function compressShoePhoto(file, maxSide = 600) {
   return new Promise((resolve, reject) => {
@@ -3808,7 +3996,7 @@ function renderGear() {
             <span class="shoe-left">${pct >= 100 ? "교체 권장 시점 도달" : `${(s.goal - km).toFixed(1)}km 남음 (${pct}%)`}</span>
             <div class="shoe-actions">
               ${s.db ? `<button class="mini-btn shoe-photo-btn" data-photo-shoe="${s.id}" type="button">사진 변경</button>` : ""}
-              <button class="mini-btn primary" data-shoe="${s.id}" data-add="1">+1km</button>
+              <span class="shoe-quick-add"><button class="mini-btn primary" data-shoe="${s.id}" data-add="1" type="button">+1km</button><button class="mini-btn primary" data-shoe="${s.id}" data-add="5" type="button">+5km</button></span>
             </div>
           </div>
         </div>
@@ -3833,12 +4021,16 @@ function renderGear() {
           g.distance_km = prev;
           renderGear();
           showToast("거리 저장에 실패했어요" + (error.message ? ": " + error.message : ""), 3200);
+        } else {
+          showToast(`+${add}km · ${(s.name || "러닝화").slice(0, 16)} ${next.toFixed(1)}km`, 1800);
         }
         return;
       }
       const cur = Number(lsGet("erc_shoe_km_" + id, String(s ? s.base : 0)));
-      lsSet("erc_shoe_km_" + id, String(Math.round((cur + add) * 10) / 10));
+      const nextLocal = Math.round((cur + add) * 10) / 10;
+      lsSet("erc_shoe_km_" + id, String(nextLocal));
       renderGear();
+      showToast(`+${add}km · ${(s && s.name ? s.name : "러닝화").slice(0, 16)} ${nextLocal.toFixed(1)}km`, 1800);
     });
   });
   box.querySelectorAll(".shoe-photo-btn").forEach(btn => {
@@ -3968,11 +4160,33 @@ function pickShoeSuggestion(i) {
 (function wireShoeAutocomplete() {
   const input = document.getElementById("new-shoe-name");
   if (!input) return;
+  const ensureCatalogThenSuggest = () => {
+    if (liveState.shoeCatalogLoaded) {
+      if (input.value.trim()) renderShoeSuggest(input.value);
+      return;
+    }
+    if (typeof loadShoeCatalog === "function") {
+      loadShoeCatalog().then(() => {
+        if (document.activeElement === input && input.value.trim()) renderShoeSuggest(input.value);
+      });
+    }
+  };
+  input.addEventListener("focus", ensureCatalogThenSuggest);
+  input.addEventListener("click", ensureCatalogThenSuggest);
   input.addEventListener("input", () => {
     if (newShoePick && input.value !== shoeCatalogLabel(newShoePick)) {
       newShoePick = null;
       setNewShoePreview("", "사진은 선택이에요");
     }
+    if (!liveState.shoeCatalogLoaded && typeof loadShoeCatalog === "function") loadShoeCatalog();
+    renderShoeSuggest(input.value);
+  });
+  input.addEventListener("compositionend", () => {
+    if (newShoePick && input.value !== shoeCatalogLabel(newShoePick)) {
+      newShoePick = null;
+      setNewShoePreview("", "사진은 선택이에요");
+    }
+    if (!liveState.shoeCatalogLoaded && typeof loadShoeCatalog === "function") loadShoeCatalog();
     renderShoeSuggest(input.value);
   });
   input.addEventListener("keydown", e => {
@@ -3991,7 +4205,7 @@ function pickShoeSuggestion(i) {
       hideShoeSuggest();
     }
   });
-  input.addEventListener("blur", () => setTimeout(hideShoeSuggest, 150));
+  input.addEventListener("blur", () => setTimeout(hideShoeSuggest, 280));
 })();
 (function wireNewShoePhoto() {
   const btn = document.getElementById("btn-new-shoe-photo");
@@ -4687,7 +4901,19 @@ function renderDestinationViz() {
 }
 
 // 3. Month-over-Month Pace & Distance Comparison
+function renderMomPeriodLabels() {
+  const k = kstParts(new Date().toISOString());
+  if (!k) return;
+  const prevM = k.m === 1 ? 12 : k.m - 1;
+  const prevDays = new Date(k.y, k.m - 1, 0).getDate();
+  const prevEnd = Math.min(k.d, prevDays);
+  const desc = document.getElementById("mom-desc");
+  if (desc) desc.textContent = `${k.m}월 ${k.d}일 기준 · ${k.m}월 1일~${k.d}일 이번 달 vs 지난달 동기`;
+  const pl = document.getElementById("mom-prev-km-lbl");
+  if (pl) pl.textContent = `지난달 동기 (${prevM}월 1일~${prevEnd}일, km)`;
+}
 function renderMoM() {
+  renderMomPeriodLabels();
   const curKm = Number(document.getElementById("mom-cur-km").value) || 0;
   const prevKmRaw = document.getElementById("mom-prev-km").value.trim();
   const prevKm = prevKmRaw === "" ? null : Number(prevKmRaw);
@@ -4734,6 +4960,7 @@ function renderMoM() {
       if (obj.prevPace !== undefined) document.getElementById("mom-prev-pace").value = obj.prevPace;
     }
   } catch {}
+  renderMomPeriodLabels();
 })();
 
 // 4. Month Recap (real Supabase monthly rankings only)
@@ -5097,7 +5324,7 @@ const authState = { user: null, profile: null, ready: false };
 const liveState = {
   loaded: false, error: "",
   monthly: [], weekly: [], feed: [],
-  run: null, lsdRun: null, rsvps: [], lsdRsvps: [], raceMap: {}, rsvpError: "",
+  run: null, lsdRun: null, rsvps: [], lsdRsvps: [], raceMap: {}, rsvpError: "", runLoaded: false,
   gears: [], gearsLoaded: false,
   shoeCatalog: [], shoeCatalogLoaded: false
 };
@@ -5278,7 +5505,7 @@ async function signOutNow() {
   authState.user = null; authState.profile = null; authState.ready = true;
   liveState.rsvps = []; liveState.raceMap = {};
   liveState.monthly = []; liveState.weekly = []; liveState.feed = []; liveState.loaded = false; liveState.error = "";
-  liveState.lsdRun = null; liveState.lsdRsvps = []; liveState.gears = []; liveState.gearsLoaded = false;
+  liveState.run = null; liveState.runLoaded = false; liveState.lsdRun = null; liveState.lsdRsvps = []; liveState.gears = []; liveState.gearsLoaded = false;
   liveState.shoeCatalog = []; liveState.shoeCatalogLoaded = false;
   crewBirthdays = []; onboardingState.mode = "onboarding";
   noticeState.rows = []; noticeState.comments = {}; noticeState.loaded = false; noticeState.error = ""; noticeState.openThread = null;
@@ -5443,6 +5670,7 @@ async function loadRegularRun() {
     // 제목에 'LSD' 가 있으면 주말 LSD, 나머지는 수요일 정기런 — 둘이 절대 섞이지 않는다
     liveState.run = list.find(r => !isLsdRunTitle(r.title)) || null;
     liveState.lsdRun = list.find(r => isLsdRunTitle(r.title)) || null;
+    liveState.runLoaded = true;
     await Promise.all([
       loadRsvps(liveState.run, "rsvps"),
       loadRsvps(liveState.lsdRun, "lsdRsvps")
@@ -6137,7 +6365,7 @@ async function initSupabase() {
       const next = s && s.user ? s.user : null;
       authState.user = next;
       if (event === "SIGNED_OUT" || !next) {
-        authState.profile = null; liveState.raceMap = {}; liveState.rsvps = []; liveState.lsdRun = null; liveState.lsdRsvps = []; liveState.gears = []; liveState.gearsLoaded = false; liveState.shoeCatalog = []; liveState.shoeCatalogLoaded = false;
+        authState.profile = null; liveState.raceMap = {}; liveState.rsvps = []; liveState.run = null; liveState.runLoaded = false; liveState.lsdRun = null; liveState.lsdRsvps = []; liveState.gears = []; liveState.gearsLoaded = false; liveState.shoeCatalog = []; liveState.shoeCatalogLoaded = false;
         garminState.connected = false;
         stravaState.connected = false; stravaState.reconnectRequired = false;
         resetNotificationState();
