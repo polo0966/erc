@@ -653,8 +653,14 @@ create table if not exists public.profile_contacts (
   user_id uuid primary key references auth.users(id) on delete cascade,
   email text,
   phone text,
+  birth_year smallint check (birth_year is null or birth_year between 1900 and 2026),
   updated_at timestamptz not null default now()
 );
+alter table public.profile_contacts add column if not exists birth_year smallint;
+drop constraint if exists profile_contacts_birth_year_check on public.profile_contacts;
+alter table public.profile_contacts
+  add constraint profile_contacts_birth_year_check
+  check (birth_year is null or birth_year between 1900 and 2026);
 drop trigger if exists profile_contacts_touch_updated_at on public.profile_contacts;
 create trigger profile_contacts_touch_updated_at
   before update on public.profile_contacts
@@ -704,7 +710,9 @@ grant select on public.my_profile to authenticated, service_role;
 
 revoke select on public.profiles from anon, authenticated;
 grant select (
-  id, display_name, nickname, birth_year, role, avatar_url, kakao_id,
+  id, display_name, nickname, role, avatar_url, kakao_id,
   garmin_connected, created_at, updated_at
 ) on public.profiles to anon, authenticated;
+-- 출생연도는 민감정보(나이) — 공개 profiles 에서는 SELECT 권한도 회수(비공개 테이블: profile_contacts.birth_year)
+revoke select (birth_year) on public.profiles from anon, authenticated;
 grant select, update, delete on public.profiles to service_role;
