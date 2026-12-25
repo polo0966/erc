@@ -490,6 +490,7 @@ create table if not exists public.notification_preferences (
   regular_run_reminders boolean not null default true,
   crew_social boolean not null default true,
   inquiry_replies boolean not null default true,
+  morning_weather boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -1191,6 +1192,20 @@ end;
 $$;
 revoke all on function public.ensure_upcoming_regular_runs() from public, anon, authenticated;
 grant execute on function public.ensure_upcoming_regular_runs() to service_role;
+
+-- =====================================================================
+-- 14) 아침 날씨 푸시 — notification_preferences.morning_weather + pg_cron (2026-12-26 · v1.14)
+--     ※ 상세 마이그레이션: supabase/migrations/2026-12-26_morning_weather_push.sql
+--     ※ 스케줄러: supabase/migrations/2026-12-26_morning_weather_push_cron.sql
+--       pg_cron 'erc-morning-weather-notify' — 매일 08:00 KST (23:00 UTC)
+--     ※ Edge Function morning-weather-notify — morning_weather=true · push_enabled=true ·
+--       활성 구독 사용자만 발송 (Open-Meteo 에코델타시티 기온·강수확률·강수량·미세먼지)
+-- =====================================================================
+alter table public.notification_preferences
+  add column if not exists morning_weather boolean not null default false;
+comment on column public.notification_preferences.morning_weather is
+  '아침 날씨 푸시(매일 08:00 KST · 에코델타시티 기온·강수·미세먼지) 수신 여부 — 기본 OFF. 본인 행만 수정 가능.';
+revoke truncate, references, trigger on public.notification_preferences from anon, authenticated;
 
 notify pgrst, 'reload schema';
 

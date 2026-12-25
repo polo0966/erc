@@ -14,7 +14,7 @@
 //   { "user_id": "<uuid>", "category": "garmin_sync", "title": "가민 러닝 반영",
 //     "body": "5.02km 러닝이 랭킹에 반영됐어요.", "url": "./index.html" }
 //
-// category: garmin_sync | regular_run_reminders | crew_social | inquiry_replies
+// category: garmin_sync | regular_run_reminders | crew_social | inquiry_replies | morning_weather
 //            (notification_preferences 의 같은 이름 컬럼이 true 이고 push_enabled=true 인 사용자에게만 발송)
 
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -26,7 +26,7 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-const CATEGORIES = ["garmin_sync", "regular_run_reminders", "crew_social", "inquiry_replies"] as const;
+const CATEGORIES = ["garmin_sync", "regular_run_reminders", "crew_social", "inquiry_replies", "morning_weather"] as const;
 type Category = typeof CATEGORIES[number];
 
 function json(body: unknown, status = 200) {
@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
   // 1) 알림 설정 확인 (전체 스위치 + 해당 종류)
   const { data: pref, error: prefError } = await supabase
     .from("notification_preferences")
-    .select("push_enabled, garmin_sync, regular_run_reminders, crew_social, inquiry_replies")
+    .select("push_enabled, garmin_sync, regular_run_reminders, crew_social, inquiry_replies, morning_weather")
     .eq("user_id", userId)
     .maybeSingle();
   if (prefError) return json({ ok: false, error: "preferences_query_failed", message: prefError.message }, 500);
