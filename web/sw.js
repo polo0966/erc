@@ -5,7 +5,7 @@
  * - 독립 정적 문서(guide.html / privacy.html / location-terms.html)는
  *   절대 index.html로 fallback 하지 않는다 (인앱 문서 뷰어 인셉션 방지)
  */
-const CACHE_NAME = "erc-shell-v2026-12-25f";
+const CACHE_NAME = "erc-shell-v2026-12-25g";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -100,12 +100,37 @@ self.addEventListener("push", event => {
   event.waitUntil(self.registration.showNotification(title, options));
 });
 
+// 알림/공유 딥링크 URL을 앱 스코프 안으로 안전하게 해석한다.
+//   ?share=latest · /?share=latest · /erc/?share=latest · /erc/index.html?run=<id> 모두 허용
+function resolveAppUrl(target) {
+  const scope = new URL(self.registration.scope);
+  let t = (target || "").trim();
+  if (!t) return new URL("./index.html", scope).href;
+  if (t.startsWith("?") || t.startsWith("#")) return new URL("./" + t, scope).href;
+  try {
+    const u = new URL(t, scope);
+    if (u.origin !== scope.origin) return new URL("./index.html", scope).href;
+    if (u.pathname === "/" || u.pathname === "/index.html") {
+      // 사이트 루트로 들어온 링크 → 프로젝트 하위 경로(예: /erc/)로 옮긴다
+      return new URL(u.pathname.slice(1) + u.search + u.hash, scope).href;
+    }
+    if (u.pathname.startsWith(scope.pathname)) return u.href;
+    // "/erc?share=latest" 처럼 슬래시만 빠진 경우
+    if (u.pathname === scope.pathname.replace(/\/$/, "")) {
+      return u.origin + u.pathname + "/" + u.search + u.hash;
+    }
+    return new URL("./index.html", scope).href;
+  } catch (e) {
+    return new URL("./index.html", scope).href;
+  }
+}
+
 // 알림 클릭: 이미 열린 앱 탭이 있으면 포커스 후 이동, 없으면 새 창
 self.addEventListener("notificationclick", event => {
   event.notification.close();
   const target = (event.notification.data && event.notification.data.url) || "./index.html";
   let targetUrl;
-  try { targetUrl = new URL(target, self.registration.scope).href; }
+  try { targetUrl = resolveAppUrl(target); }
   catch (e) { targetUrl = self.registration.scope; }
 
   event.waitUntil((async () => {
