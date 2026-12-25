@@ -5,7 +5,7 @@
  * - 독립 정적 문서(guide.html / privacy.html / location-terms.html)는
  *   절대 index.html로 fallback 하지 않는다 (인앱 문서 뷰어 인셉션 방지)
  */
-const CACHE_NAME = "erc-shell-v2026-12-26g";
+const CACHE_NAME = "erc-shell-v2026-12-26h";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -17,7 +17,8 @@ const APP_SHELL = [
   "./erc-logo-black.png",
   "./icon-192.png",
   "./icon-512.png",
-  "./og-image.png"
+  "./og-image.png",
+  "./assets/erc-crew-banner.jpg"
 ];
 const STATIC_DOCS = ["guide.html", "privacy.html", "location-terms.html"];
 

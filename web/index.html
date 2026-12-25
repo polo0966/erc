@@ -2152,6 +2152,168 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 .mom-edit[open] summary { color: var(--text); border-color: var(--border-strong); }
 .mom-edit[open] summary::after { content: "\25B4"; }
 .mom-edit-grid { margin-top: 10px; }
+
+/* =====================================================================
+   ERC · 6차 시그니처 브랜드 업그레이드 — 크루 단체사진 배너 · 카카오 프로필 사진 ·
+   오늘운동 응원(🔥) · 사선 스트라이프 모티프 · 회원 탈퇴 깊숙이 (2026-12-26h)
+   ===================================================================== */
+:root { --diag-track: rgba(255, 255, 255, 0.10); --diag-fill: rgba(255, 255, 255, 0.26); --av-bg: #26262B; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --diag-track: rgba(17, 17, 17, 0.10); --diag-fill: rgba(255, 255, 255, 0.34); --av-bg: #E6E6E2; }
+}
+:root[data-theme="light"] { --diag-track: rgba(17, 17, 17, 0.10); --diag-fill: rgba(255, 255, 255, 0.34); --av-bg: #E6E6E2; }
+
+/* 1) 다음 정기런 — 실제 ERC 크루 단체사진 배너 (다크 스크림 위 화이트 텍스트 · Signal Orange 버튼) */
+.next-run-bar {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 98px; align-items: center; gap: 12px;
+  padding: 14px 14px 14px 18px; margin: 0 0 12px;
+  border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: #141416;
+  background-image: url("assets/erc-crew-banner.jpg");
+  background-size: cover; background-position: center 5%; background-repeat: no-repeat;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.30);
+}
+.next-run-bar::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(11,11,13,0.90) 0%, rgba(11,11,13,0.52) 55%, rgba(11,11,13,0.72) 100%);
+}
+.next-run-bar::after {
+  content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0;
+  background: var(--accent); pointer-events: none;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .next-run-bar { border-color: rgba(17, 17, 17, 0.16); } }
+:root[data-theme="light"] .next-run-bar { border-color: rgba(17, 17, 17, 0.16); }
+.next-run-bar .nrb-main { flex-direction: column; align-items: flex-start; gap: 3px; white-space: normal; overflow: visible; }
+.nrb-kicker { display: inline-flex; align-items: center; gap: 6px; }
+.next-run-bar .nrb-title { color: #FFFFFF; opacity: 0.94; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-shadow: 0 1px 6px rgba(0,0,0,0.55); }
+.next-run-bar .nrb-when { color: #FFFFFF; font-size: 27px; line-height: 1.02; letter-spacing: 0.01em; text-shadow: 0 2px 12px rgba(0,0,0,0.60); }
+.next-run-bar .nrb-dot { background: var(--accent); box-shadow: 0 0 0 3px rgba(255, 77, 28, 0.22), 0 0 10px rgba(255, 77, 28, 0.7); }
+.next-run-bar .nrb-btn {
+  min-height: 42px; padding: 0 18px; font-size: 13.5px; border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: rgba(11, 11, 13, 0.58); color: #FF7A52;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
+}
+.next-run-bar .nrb-btn:active { transform: scale(0.97); }
+.next-run-bar .nrb-btn.is-going { background: var(--accent); border-color: var(--accent); color: #0B0B0D; }
+.next-run-bar .nrb-btn:disabled { background: rgba(11, 11, 13, 0.58); border-color: rgba(255, 255, 255, 0.36); color: rgba(255, 255, 255, 0.86); }
+.next-run-bar.is-canceled { border-color: var(--closed); }
+.next-run-bar.is-canceled .nrb-dot { background: var(--closed); box-shadow: none; }
+
+/* 2) 프로필 사진(카카오 avatar_url) — 원형 썸네일 + 모노그램 이니셜 폴백 */
+.av-chip { position: relative; display: inline-grid; place-items: center; border-radius: 50%; overflow: hidden; flex: 0 0 auto;
+  background: var(--av-bg); border: 1px solid var(--border); color: var(--text); font-weight: 800; line-height: 1; }
+.av-chip .av-mono { display: block; line-height: 1; }
+.av-chip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.av-28 { width: 28px; height: 28px; font-size: 12px; }
+.av-18 { width: 18px; height: 18px; font-size: 9px; }
+.lb-name-wrap { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 9px; align-items: center; }
+.lb-name-wrap .lb-av { grid-column: 1; grid-row: 1; }
+.lb-name-wrap .lb-name { grid-column: 2; grid-row: 1; min-width: 0; }
+.lb-name-wrap .lb-bar { grid-column: 2; grid-row: 2; }
+.lb-name-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-row.me .lb-av { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.rsvp-name.has-av { padding-left: 3px; }
+.rsvp-name .av-chip { border-color: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10); }
+.tf-av { position: relative; }
+.tf-av img { position: absolute; inset: 0; object-fit: cover; }
+
+/* 3) 오늘운동 응원(🔥 N) 토글 버튼 */
+.tf-cheer { display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-width: 40px; height: 30px; padding: 0 6px;
+  border: none; border-radius: 999px; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease; }
+.tf-cheer-ico { font-size: 13px; line-height: 1; filter: grayscale(1); opacity: 0.72; transition: filter 0.15s ease, opacity 0.15s ease, transform 0.12s ease; }
+.tf-cheer b { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 800; line-height: 1; }
+.tf-cheer:active { background: var(--accent-soft); transform: scale(0.94); }
+.tf-cheer.is-on { background: var(--accent-soft); color: var(--accent-text); }
+.tf-cheer.is-on .tf-cheer-ico { filter: none; opacity: 1; transform: scale(1.06); }
+.tf-cheer.is-on b { color: var(--accent-text); }
+.tf-cheer:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* 4) 사선 스트라이프 모티프 — ERC 로고·유니폼 사선 바 에코 (은은하게 6~12%) */
+.rh-track { height: 16px; margin: 20px 0 10px; }
+.rh-track::before {
+  top: 50%; height: 6px; margin-top: -3px; border-radius: 999px;
+  background-color: var(--surface-2);
+  background-image: repeating-linear-gradient(-45deg, var(--diag-track) 0 2px, transparent 2px 7px);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.rh-track > i {
+  top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; max-width: 100%;
+  background-color: var(--accent);
+  background-image: repeating-linear-gradient(-45deg, var(--diag-fill) 0 2px, transparent 2px 7px);
+  box-shadow: 0 0 10px rgba(255, 77, 28, 0.32);
+}
+.share-preview { position: relative; overflow: hidden; }
+.share-preview > * { position: relative; z-index: 1; }
+.share-preview::before {
+  content: ""; position: absolute; top: 0; right: 0; width: 136px; height: 136px; pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(-45deg, rgba(255, 90, 42, 0.15) 0 5px, transparent 5px 15px);
+  -webkit-mask-image: radial-gradient(115% 115% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.42) 36%, transparent 66%);
+          mask-image: radial-gradient(115% 115% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.42) 36%, transparent 66%);
+}
+.share-preview.sail::before { background: repeating-linear-gradient(-45deg, rgba(255, 77, 28, 0.10) 0 5px, transparent 5px 15px); }
+
+/* 5) 회원 탈퇴 — 설정 메인에서 완전히 숨기고, 개인정보 처리방침 문서 맨 아래 작은 회색 텍스트 링크로만 */
+.doc-privacy-foot { margin: 30px 0 8px; padding-top: 16px; border-top: 1px solid var(--border); text-align: center; }
+.doc-delete-link {
+  display: inline-block; min-height: 30px; padding: 4px 8px; border: 0; background: none;
+  color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.01em;
+  text-decoration: underline; text-underline-offset: 3px; opacity: 0.72; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.doc-delete-link:active { opacity: 1; }
+
+/* 6) 기어 — 러닝화 선택 삭제 모드 (iOS 스타일 · 카드가 오른쪽으로 30px 이동 → 왼쪽 원형 체크박스) */
+.gear-del-bar { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: -2px 0 10px; }
+.gear-del-bar[hidden] { display: none; }
+.gear-del-toggle { min-height: 28px; padding: 0 11px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gear-del-toggle:active { background: var(--rule-soft); color: var(--text); }
+.gear-del-toggle[hidden] { display: none; }
+.gear-del-edit { display: inline-flex; align-items: center; gap: 6px; }
+.gear-del-edit[hidden] { display: none; }
+.gear-del-cancel { min-height: 32px; padding: 0 13px; border: 1px solid var(--border-strong); border-radius: 999px; background: transparent; color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+.gear-del-exec { min-height: 32px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.gear-del-exec:disabled { opacity: 0.5; cursor: default; }
+.gear-del-exec:not(:disabled) { border-color: var(--closed); background: var(--closed-soft); color: var(--closed); }
+.gear-del-exec:not(:disabled):active { transform: scale(0.97); }
+.gear-del-confirm { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; padding: 9px 10px 9px 13px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); }
+.gear-del-confirm[hidden] { display: none; }
+.gear-del-confirm .gdc-q { min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.gdc-acts { flex: 0 0 auto; display: inline-flex; gap: 6px; }
+.gdc-cancel, .gdc-ok { min-height: 32px; padding: 0 13px; border-radius: 999px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.gdc-cancel { border: 1px solid var(--border-strong); background: transparent; color: var(--text); }
+.gdc-ok { border: 1px solid var(--closed); background: var(--closed); color: #FFFFFF; }
+.gdc-cancel:active, .gdc-ok:active { transform: scale(0.96); }
+#shoe-list .shoe-card { position: relative; transition: transform 220ms ease, margin-right 220ms ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+#shoe-list.is-del-mode .shoe-card { transform: translateX(30px); margin-right: 30px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#shoe-list.is-del-mode .shoe-card .shoe-actions { display: none; }
+#shoe-list.is-del-mode .shoe-card:active { filter: brightness(0.94); }
+#shoe-list .shoe-card.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.shoe-sel { position: absolute; left: -30px; top: 50%; margin-top: -11px; width: 22px; height: 22px; padding: 0; display: grid; place-items: center;
+  border-radius: 50%; border: 1.5px solid var(--line-strong); background: transparent; color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 900; line-height: 1;
+  cursor: pointer; opacity: 0; transform: scale(0.8); transition: opacity 180ms ease, transform 180ms ease, background 0.15s ease, border-color 0.15s ease; -webkit-tap-highlight-color: transparent; }
+#shoe-list.is-del-mode .shoe-sel { opacity: 1; transform: scale(1); }
+.shoe-sel.is-on { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.shoe-sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 7) 업데이트 기록 (설정 → 도움말 · 정보 · v1.06 → v1.01) */
+.cl-sheet { display: flex; flex-direction: column; max-height: 84vh; }
+.cl-lead { margin: -6px 2px 12px; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.cl-list { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 2px 6px; }
+.cl-item { padding: 13px 14px 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+.cl-item.is-latest { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.cl-head { display: flex; align-items: center; gap: 8px; }
+.cl-ver { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
+.cl-item.is-latest .cl-ver { background: var(--accent); color: #0B0B0D; }
+.cl-tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--accent-text); white-space: nowrap; }
+.cl-date { margin-left: auto; font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; }
+.cl-title { margin-top: 7px; font-size: 13.5px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; word-break: keep-all; }
+.cl-list-ul { margin: 7px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.cl-list-ul li { position: relative; padding-left: 13px; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.cl-item.is-latest .cl-list-ul li { color: var(--text); }
+.cl-list-ul li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.8; }
 </style>
 </head>
 <body class="auth-pending">
@@ -2270,6 +2432,17 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     <div class="card">
       <h2>내 러닝화 마일리지</h2>
       <p class="desc">신발별 목표 수명 기준이에요. 러닝을 마칠 때마다 거리를 바로 더할 수 있어요.</p>
+      <div class="gear-del-bar" id="gear-del-bar" hidden>
+        <button type="button" class="gear-del-toggle" id="gear-del-toggle" aria-pressed="false">삭제</button>
+        <span class="gear-del-edit" id="gear-del-edit" hidden>
+          <button type="button" class="gear-del-cancel" id="gear-del-cancel">취소</button>
+          <button type="button" class="gear-del-exec" id="gear-del-exec" disabled>선택 삭제 (0)</button>
+        </span>
+      </div>
+      <div class="gear-del-confirm" id="gear-del-confirm" role="alertdialog" aria-label="러닝화 삭제 확인" hidden>
+        <span class="gdc-q" id="gear-del-confirm-q"></span>
+        <span class="gdc-acts"><button type="button" class="gdc-cancel" id="gear-del-confirm-cancel">취소</button><button type="button" class="gdc-ok" id="gear-del-confirm-ok">삭제</button></span>
+      </div>
       <div id="shoe-list"></div>
       <div class="form-grid" style="margin-top:14px;">
         <div class="field">
@@ -2588,9 +2761,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     <!-- 다음 정기런 1탭 참석 바 — 다가오는 정기런이 있을 때만 표시 -->
     <div id="next-run-bar" class="next-run-bar" hidden>
       <div class="nrb-main">
-        <span class="nrb-dot" aria-hidden="true"></span>
-        <span class="nrb-title">다음 정기런</span>
-        <span class="nrb-sep" aria-hidden="true">·</span>
+        <span class="nrb-kicker"><span class="nrb-dot" aria-hidden="true"></span><span class="nrb-title">다음 정기런</span></span>
         <span class="nrb-when" id="nrb-when"></span>
       </div>
       <button id="nrb-btn" class="nrb-btn" type="button" aria-pressed="false">참석</button>
@@ -2752,6 +2923,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     <div class="sheet-sec">도움말 · 정보</div>
     <div class="sheet-group">
       <div class="sheet-row" id="guide-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="lbl-wrap">사용 설명</span></span><span class="r">›</span></div>
+      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.06 ›</span></div>
       <div class="sheet-row" id="inquiry-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="lbl-wrap">문의하기<span class="row-sub">1:1 문의 · 답변은 이메일·알림으로</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="feedback-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></span><span class="lbl-wrap">수정 요청 / 버그 제보</span></span><span class="r">›</span></div>
       <div class="sheet-row" id="privacy-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="lbl-wrap">개인정보 처리방침</span></span><span class="r">›</span></div>
@@ -2761,9 +2933,8 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <div class="sheet-row" id="my-info-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span><span class="lbl-wrap">내 정보 · 생일 수정<span class="row-sub">이름 · 휴대폰 · 생년월일 · 달력 표시</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lbl-wrap" id="auth-row-label">카카오 로그인</span></span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span><span class="lbl-wrap">로그아웃</span></span><span class="r" id="logout-row-status">›</span></div>
-      <div class="sheet-row" id="delete-account-row" style="cursor:pointer;"><span class="l"><span class="rico" style="color:var(--closed);"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></span><span class="lbl-wrap" style="color:var(--closed);">회원 탈퇴<span class="row-sub">계정과 모든 기록·연동을 영구 삭제</span></span></span><span class="r" style="color:var(--closed);">›</span></div>
     </div>
-    <div class="settings-ver">ERC 에코러닝크루 · v2026.12.25<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
+    <div class="settings-ver">ERC 에코러닝크루 · v1.06<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
     <button id="open-signup-btn" type="button" style="display:none;">가입 · 로그인 화면 미리보기</button>
   </div>
 </div>
@@ -2961,6 +3132,18 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
   </div>
 </div>
 
+<!-- 업데이트 기록 Sheet -->
+<div id="changelog-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="업데이트 기록">
+  <div class="sheet cl-sheet">
+    <div class="sheet-head">
+      <h2>업데이트 기록</h2>
+      <button id="changelog-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <p class="cl-lead">에코러닝크루 앱이 이렇게 좋아졌어요. 최신 버전이 맨 위에 있어요.</p>
+    <div id="changelog-list" class="cl-list"></div>
+  </div>
+</div>
+
 <!-- 회원 탈퇴 확인 Sheet -->
 <div id="delete-account-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="회원 탈퇴 확인">
   <div class="sheet">
@@ -2972,7 +3155,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <div style="font-size:13px;line-height:1.6;">탈퇴하면 아래 항목이 <b>영구 삭제</b>되며 되돌릴 수 없어요.</div>
       <ul class="delete-account-list">
         <li>러닝 기록 · 랭킹 · 대회·정기런 참석 정보</li>
-        <li>가민 커넥트 연동 및 저장된 인증 정보</li>
+        <li>가민 커넥트 연동 정보(접근 토큰 · 비밀번호 미저장)</li>
         <li>알림 설정 · 푸시 구독 · 앱 알림 토큰</li>
         <li>문의 · 버그 제보 내역</li>
         <li>프로필과 로그인 계정</li>
@@ -3225,7 +3408,7 @@ let searchQuery = "";
 
 // 설정 시트에서 연 하위 시트는 닫을 때(X·배경 탭) 설정으로 복귀한다.
 const subSheetReturn = new Set();
-const SUB_SHEETS = ["signup-sheet", "notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet", "sticker-sheet", "onboarding-overlay", "run-edit-sheet", "notice-sheet", "notice-compose-sheet", "comment-sheet", "rain-confirm-sheet", "gear-assign-sheet"];
+const SUB_SHEETS = ["signup-sheet", "notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet", "changelog-sheet", "sticker-sheet", "onboarding-overlay", "run-edit-sheet", "notice-sheet", "notice-compose-sheet", "comment-sheet", "rain-confirm-sheet", "gear-assign-sheet"];
 function openSubSheet(id) {
   const prof = document.getElementById("profile-sheet");
   if (prof && prof.classList.contains("open")) subSheetReturn.add(id);
@@ -3396,10 +3579,18 @@ const PAIN_PARTS = [
 
 let lbMode = "month";
 
+// 프로필 사진 원형 썸네일 + 모노그램(이니셜) 폴백 — avatar_url 이 없거나 실패하면 이니셜만 보인다
+function avatarChipHtml(name, url, cls) {
+  const mono = escapeHtml(String(name || "").trim().slice(0, 1) || "?");
+  const u = String(url || "").trim();
+  return `<span class="av-chip${cls ? " " + cls : ""}" aria-hidden="true"><span class="av-mono">${mono}</span>${u ? `<img src="${escapeHtml(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</span>`;
+}
+
 function liveRankRows(mode) {
   const list = mode === "month" ? liveState.monthly : (liveState.weekly || []);
   return list.map(r => ({
     name: r.display_name || "크루원",
+    avatar: r.avatar_url || "",
     km: Number(r.total_km) || 0,
     sync: `러닝 ${r.run_count || 0}회`,
     me: !!(authState.user && r.user_id === authState.user.id)
@@ -3559,7 +3750,8 @@ function renderRank() {
       return `<div class="${cls}">
       <div class="lb-rank">${String(i + 1).padStart(2, "0")}</div>
       <div class="lb-name-wrap">
-        <div class="lb-name">${escapeHtml(r.name)}${r.me ? `<span class="lb-me-tag">나</span>` : ""}</div>
+        ${avatarChipHtml(r.name, r.avatar, "av-28 lb-av")}
+        <div class="lb-name"><span class="lb-name-t">${escapeHtml(r.name)}</span>${r.me ? `<span class="lb-me-tag">나</span>` : ""}</div>
         <div class="lb-bar"><i style="width:${r.km > 0 ? pct : 0}%"></i></div>
       </div>
       <div>
@@ -3673,6 +3865,10 @@ function rsvpNameOf(r) {
   const pf = Array.isArray(r.profiles) ? r.profiles[0] : r.profiles;
   const nm = pf && (pf.nickname || pf.display_name);
   return String(nm || "크루원");
+}
+function rsvpAvatarOf(r) {
+  const pf = Array.isArray(r.profiles) ? r.profiles[0] : r.profiles;
+  return (pf && pf.avatar_url) || "";
 }
 function runLabelFor(mode, run) {
   if (mode === "lsd") {
@@ -3871,7 +4067,8 @@ function renderRun() {
         const rows = rsvps.filter(r => r.status === st);
         const names = rows.map(r => {
           const pg = r.pace_group ? `<em>${escapeHtml(String(r.pace_group))}</em>` : "";
-          return `<span class="rsvp-name">${escapeHtml(rsvpNameOf(r))}${pg}</span>`;
+          const rnm = rsvpNameOf(r);
+          return `<span class="rsvp-name has-av">${avatarChipHtml(rnm, rsvpAvatarOf(r), "av-18")}${escapeHtml(rnm)}${pg}</span>`;
         }).join("");
         return `<div class="rsvp-list-row ${st}">
           <span class="rsvp-list-k">${lbl} <b>${rows.length}</b>명</span>
@@ -4120,6 +4317,20 @@ function renderGear() {
   const shoes = getCustomShoes();
   const box = document.getElementById("shoe-list");
   if (!box) return;
+  if (!shoes.length) gearDelMode = false;
+  if (gearDelMode) { const alive = new Set(shoes.map(s => String(s.id))); Array.from(gearDelSel).forEach(id => { if (!alive.has(id)) gearDelSel.delete(id); }); }
+  const delMode = gearDelMode && shoes.length > 0;
+  box.classList.toggle("is-del-mode", delMode);
+  const delBar = document.getElementById("gear-del-bar");
+  if (delBar) delBar.hidden = !shoes.length;
+  const delToggle = document.getElementById("gear-del-toggle");
+  const delEdit = document.getElementById("gear-del-edit");
+  const delExec = document.getElementById("gear-del-exec");
+  const delConfirm = document.getElementById("gear-del-confirm");
+  if (delToggle) delToggle.hidden = delMode;
+  if (delEdit) delEdit.hidden = !delMode;
+  if (delExec) { delExec.disabled = gearDelSel.size === 0; delExec.textContent = `선택 삭제 (${gearDelSel.size})`; }
+  if (!delMode && delConfirm) delConfirm.hidden = true;
   if (!shoes.length) {
     box.innerHTML = `<div class="empty" style="padding:22px 12px;">등록된 신발이 없어요.<br>아래에서 내 러닝화를 추가해 보세요.</div>`;
     return;
@@ -4134,10 +4345,15 @@ function renderGear() {
       : `<span class="shoe-ph" aria-hidden="true">👟</span>`;
     // 사진 변경은 썸네일 자체를 탭 — 작은 반투명 카메라 배지
     const camBadge = `<span class="shoe-cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>`;
-    const thumb = s.db
+    const thumb = (s.db && !delMode)
       ? `<button type="button" class="shoe-thumb shoe-thumb-btn" data-photo-shoe="${escapeHtml(String(s.id))}" aria-label="사진 변경" title="사진 변경">${thumbInner}${camBadge}</button>`
       : `<div class="shoe-thumb">${thumbInner}</div>`;
-    return `<div class="shoe-card">
+    const sel = delMode && gearDelSel.has(String(s.id));
+    const cardCls = "shoe-card" + (delMode ? " is-del-mode" : "") + (sel ? " is-selected" : "");
+    const selAttr = delMode ? ` data-shoe-sel-card="${escapeHtml(String(s.id))}" role="checkbox" tabindex="0" aria-checked="${sel ? "true" : "false"}" aria-label="${escapeHtml(s.name)} 선택"` : "";
+    const selBtn = delMode ? `<button type="button" class="shoe-sel${sel ? " is-on" : ""}" data-shoe-sel="${escapeHtml(String(s.id))}" aria-label="${escapeHtml(s.name)} 선택" aria-pressed="${sel ? "true" : "false"}" tabindex="-1">${sel ? "✓" : ""}</button>` : "";
+    return `<div class="${cardCls}"${selAttr}>
+      ${selBtn}
       <div class="shoe-row">
         ${thumb}
         <div class="shoe-main">
@@ -4220,7 +4436,83 @@ function renderGear() {
       if (fi) { fi.value = ""; fi.click(); }
     });
   });
+  // 선택 삭제 모드 — 카드 아무 곳이나 탭하면 선택/해제
+  if (delMode) {
+    box.querySelectorAll("[data-shoe-sel-card]").forEach(card => {
+      const toggleSel = (e) => {
+        if (e) { e.preventDefault(); }
+        const id = String(card.dataset.shoeSelCard);
+        if (gearDelSel.has(id)) gearDelSel.delete(id); else gearDelSel.add(id);
+        renderGear();
+      };
+      card.addEventListener("click", toggleSel);
+      card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") toggleSel(e); });
+    });
+  }
 }
+
+// 러닝화 선택 삭제 — iOS 스타일 다중 선택 (DB: public.gears 본인 행 delete RLS · 로컬: erc_shoes_custom)
+let gearDelMode = false;
+let gearDelSel = new Set();
+async function deleteSelectedGears(ids) {
+  const idSet = new Set((ids || []).map(String));
+  const targets = getCustomShoes().filter(s => idSet.has(s.id));
+  if (!targets.length) { gearDelMode = false; gearDelSel.clear(); renderGear(); return; }
+  const localTargets = targets.filter(s => !s.db);
+  const dbTargets = targets.filter(s => s.db);
+  let deleted = 0;
+  if (localTargets.length) {
+    let arr = [];
+    try { arr = JSON.parse(lsGet("erc_shoes_custom", "[]")) || []; } catch (e) { arr = []; }
+    const before = Array.isArray(arr) ? arr : [];
+    lsSet("erc_shoes_custom", JSON.stringify(before.filter(x => !idSet.has(String(x.id)))));
+    localTargets.forEach(s => { try { lsDel("erc_shoe_km_" + s.id); } catch (e) {} });
+    deleted += localTargets.length;
+  }
+  if (dbTargets.length) {
+    if (!sb || !authState.user) { showToast("로그인이 필요해요.", 2600); return; }
+    const idsDb = dbTargets.map(s => s.id);
+    const prev = (liveState.gears || []).slice();
+    liveState.gears = prev.filter(g => !idSet.has(String(g.id)));
+    try {
+      const { error } = await sb.from("gears").delete().in("id", idsDb);
+      if (error) throw error;
+      try { await sb.storage.from("gear-photos").remove(idsDb.map(id => `${authState.user.id}/${id}.jpg`)); } catch (e) {}
+      deleted += dbTargets.length;
+    } catch (e) {
+      liveState.gears = prev;
+      showToast("삭제에 실패했어요" + (e && e.message ? ": " + e.message : ""), 3200);
+      renderGear();
+      return;
+    }
+  }
+  gearDelMode = false;
+  gearDelSel.clear();
+  const cf = document.getElementById("gear-del-confirm"); if (cf) cf.hidden = true;
+  renderGear();
+  showToast(`${deleted}켤레 삭제했어요`, 2400);
+}
+(function wireGearDeleteBar() {
+  const tg = document.getElementById("gear-del-toggle");
+  const cn = document.getElementById("gear-del-cancel");
+  const ex = document.getElementById("gear-del-exec");
+  const cf = document.getElementById("gear-del-confirm");
+  const cq = document.getElementById("gear-del-confirm-q");
+  const cc = document.getElementById("gear-del-confirm-cancel");
+  const ok = document.getElementById("gear-del-confirm-ok");
+  if (tg) tg.addEventListener("click", () => { gearDelMode = true; gearDelSel.clear(); renderGear(); });
+  if (cn) cn.addEventListener("click", () => { gearDelMode = false; gearDelSel.clear(); if (cf) cf.hidden = true; renderGear(); });
+  if (ex) ex.addEventListener("click", () => {
+    if (!gearDelSel.size) return;
+    if (cq) cq.textContent = `선택한 러닝화 ${gearDelSel.size}켤레를 삭제할까요?`;
+    if (cf) cf.hidden = false;
+  });
+  if (cc) cc.addEventListener("click", () => { if (cf) cf.hidden = true; });
+  if (ok) ok.addEventListener("click", () => {
+    if (cf) cf.hidden = true;
+    deleteSelectedGears(Array.from(gearDelSel));
+  });
+})();
 
 // 내 사진으로 기존 러닝화 사진 바꾸기 (gear-photos/{uid}/{gear_id}.jpg)
 let gearPhotoTarget = null;
@@ -5445,6 +5737,19 @@ document.getElementById("sp-save-btn").addEventListener("click", () => {
   const ctx = c.getContext("2d");
   ctx.fillStyle = isSail ? "#F6F6F4" : "#0A0A0B";
   ctx.fillRect(0, 0, 1080, 1920);
+
+  // 사선 스트라이프 코너 모티프 (ERC 로고 사선 바 에코 · 은은하게)
+  ctx.save();
+  ctx.beginPath(); ctx.rect(1080 - 300, 0, 300, 300); ctx.clip();
+  const diagGrad = ctx.createLinearGradient(1080, 0, 1080 - 260, 260);
+  diagGrad.addColorStop(0, isSail ? "rgba(255,77,28,0.14)" : "rgba(255,90,42,0.16)");
+  diagGrad.addColorStop(0.55, isSail ? "rgba(255,77,28,0.07)" : "rgba(255,90,42,0.08)");
+  diagGrad.addColorStop(1, "rgba(255,77,28,0)");
+  ctx.strokeStyle = diagGrad; ctx.lineWidth = 12;
+  for (let diagX = 1080 - 300 - 300; diagX < 1080 + 300; diagX += 44) {
+    ctx.beginPath(); ctx.moveTo(diagX, 0); ctx.lineTo(diagX + 300, 300); ctx.stroke();
+  }
+  ctx.restore();
 
   const M = 96; // margin
   ctx.textBaseline = "alphabetic";
@@ -6808,7 +7113,7 @@ async function initSupabase() {
 // =====================================================================
 // ERC 웹앱 정보 · 도움말·정보(사용 설명/문의/버그 제보/약관) · 알림 설정(Web Push 준비)
 // =====================================================================
-const ERC_APP_VERSION = "2026.12.25";
+const ERC_APP_VERSION = "1.06";
 const ERC_SUPPORT_EMAIL = "polo0966@naver.com";
 // 웹 푸시 VAPID 공개키 (2026-12-25 발급 · Supabase Edge Function Secrets의 VAPID_PUBLIC_KEY와 같은 값)
 const ERC_VAPID_PUBLIC_KEY = "BEsomETCC2yN4tHbEHGuz2lIxLJrYXJIlytoymkH3n53JVglAKWQ-IyIFOjvAXbahP-12-hSe7YxTOUZh2QU5_g";
@@ -7177,9 +7482,88 @@ const DOC_PAGES = {
   guide: { title: "사용 설명", href: "guide.html" },
   privacy: { title: "개인정보 처리방침", href: "privacy.html" }
 };
+// ---------- 업데이트 기록 (설정 → 도움말 · 정보) · 최신이 맨 위 ----------
+const CHANGELOG = [
+  { ver: "v1.06", tag: "최신 · 6차", date: "2026.12.26", title: "크루다운 홈 — 단체 사진 · 프로필 사진 · 응원",
+    items: [
+      "‘다음 정기런’ 카드에 실제 ERC 크루 단체 사진 배너 적용",
+      "크루 순위표 · 참석/불참/미정 명단에 카카오 프로필 사진 연동 (없으면 이니셜)",
+      "오늘운동 피드에 🔥 응원 기능 추가 — 누르면 바로 반영",
+      "나의 이번 달 누적 거리 트랙 · 인증 카드에 ERC 사선 모티프",
+      "기어에 아이폰식 선택 삭제 모드 (카드가 오른쪽으로 → 동그라미로 선택)",
+      "회원 탈퇴 링크를 설정 → 도움말 · 정보 → 개인정보 처리방침 맨 아래로 이동",
+      "설정 → 도움말 · 정보에 ‘업데이트 기록’ 추가",
+      "탈퇴 화면 문구 정리 — 가민 커넥트 연동 정보(접근 토큰 · 비밀번호 미저장)"
+    ] },
+  { ver: "v1.05", tag: "5차 + 웹 검색", date: "2026.12.26", title: "정기런 마감 + 웹에서 신발 사진 찾기",
+    items: [
+      "LSD/정기런 일정 등록 전 화면 분리 — 투표·페이싱 칩 숨김",
+      "+1km/+5km 6초 되돌리기 토스트",
+      "신발 썸네일 탭으로 사진 변경 + ‘웹에서 사진 찾기’(Brave 연동)",
+      "미정 참석 뉴트럴 그레이 · 공지 작성 버튼 축소",
+      "페이싱 칩 5열 균등 · 다종목 14종 선택 · 예시 플랜 배지"
+    ] },
+  { ver: "v1.04", tag: "4차", date: "2026.12.26", title: "대회 · 순위 홈 다듬기",
+    items: [
+      "대회 ‘접수중’ 오렌지 뱃지/테두리",
+      "필터 칩 크기·순서 통일",
+      "첫 화면 다음 정기런 원탭 바 · 페이싱 가로 칩",
+      "슈블3 자동완성 수정",
+      "+1km/+5km 거리 바로 더하기"
+    ] },
+  { ver: "v1.03", tag: "3차", date: "2026.12.26", title: "공지·댓글과 정기런 자동 알림",
+    items: [
+      "크루 공지(푸시 선택)·댓글",
+      "수요일 정기런 1시간 전 자동 푸시 (LSD 제외)",
+      "우천취소 수동 푸시",
+      "PC 520px 중앙 프레임",
+      "러닝 후 신발 선택 시트"
+    ] },
+  { ver: "v1.02", tag: "2차", date: "2026.12.26", title: "러닝화 11켤레 사진",
+    items: [
+      "러닝화 11켤레 공식/교체 사진",
+      "카탈로그 자동완성",
+      "내 사진 업로드"
+    ] },
+  { ver: "v1.01", tag: "1차", date: "2026.12.26", title: "오늘운동 피드 시작",
+    items: [
+      "오늘운동 날짜별 피드 · 기기명 · 공유 팝오버",
+      "주말 LSD 통일",
+      "PC 데이모드 수정",
+      "첫 화면 나의 이번 달 누적 거리"
+    ] }
+];
+function renderChangelog() {
+  const list = document.getElementById("changelog-list");
+  if (!list) return;
+  list.innerHTML = CHANGELOG.map((c, i) => `<section class="cl-item${i === 0 ? " is-latest" : ""}" data-cl-ver="${escapeHtml(c.ver)}">
+    <div class="cl-head"><span class="cl-ver">${escapeHtml(c.ver)}</span><span class="cl-tag">${escapeHtml(c.tag)}</span><span class="cl-date">${escapeHtml(c.date)}</span></div>
+    <div class="cl-title">${escapeHtml(c.title)}</div>
+    <ul class="cl-list-ul">${c.items.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+  </section>`).join("");
+}
+const clVer = document.getElementById("changelog-row-ver");
+if (clVer) clVer.textContent = CHANGELOG[0].ver + " ›";
 let docLoadSeq = 0;
 function closeExtraSheets() { closeAllSubSheets(); }
 function docContentEl() { return document.getElementById("doc-content"); }
+// 개인정보 처리방침(데이터 관리) 맨 아래 — 작은 회색 텍스트 링크로만 회원 탈퇴 시트 열기 (설정 메인·계정 영역에는 노출하지 않음)
+function appendPrivacyDataFoot(box) {
+  if (!box) return;
+  const wrap = document.createElement("div");
+  wrap.className = "doc-privacy-foot";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "doc-delete-account-link";
+  btn.className = "doc-delete-link";
+  btn.textContent = "회원 탈퇴";
+  btn.addEventListener("click", () => {
+    closeDocSheet();
+    openDeleteAccountSheet();
+  });
+  wrap.appendChild(btn);
+  box.appendChild(wrap);
+}
 (function bindDocAnchorDelegation() {
   const box = docContentEl();
   if (!box) return;
@@ -7226,6 +7610,7 @@ async function openDocSheet(key) {
     if (box) {
       box.innerHTML = "";
       box.appendChild(document.importNode(root, true));
+      if (key === "privacy") appendPrivacyDataFoot(box);
       box.scrollTop = 0;
     }
   } catch (e) {
@@ -7437,7 +7822,6 @@ async function confirmDeleteAccount() {
   });
   on("apple-health-row", onAppleHealthRowClick);
   on("my-info-row", openMyInfoEditor);
-  on("delete-account-row", openDeleteAccountSheet);
   on("delete-account-close", closeDeleteAccountSheet);
   on("delete-account-cancel-btn", closeDeleteAccountSheet);
   on("delete-account-confirm-btn", confirmDeleteAccount);
@@ -7445,6 +7829,8 @@ async function confirmDeleteAccount() {
   if (daccInput) daccInput.addEventListener("input", updateDeleteAccountButton);
   on("guide-row", () => openDocSheet("guide"));
   on("privacy-row", () => openDocSheet("privacy"));
+  on("changelog-row", () => { renderChangelog(); openSubSheet("changelog-sheet"); });
+  on("changelog-close", () => closeSubSheet("changelog-sheet"));
   on("doc-close", closeDocSheet);
   on("inquiry-row", () => openSupportSheet("inquiry"));
   on("feedback-row", () => openSupportSheet("feedback"));
@@ -7456,7 +7842,7 @@ async function confirmDeleteAccount() {
       document.querySelectorAll("[data-support-kind]").forEach(b => b.classList.toggle("active", b === btn));
     });
   });
-  ["notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet"].forEach(id => {
+  ["notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet", "changelog-sheet"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.addEventListener("click", e => {
       if (e.target === el) {
@@ -7606,7 +7992,7 @@ async function saveRunEdit() {
 })();
 
 // === 오늘운동 — 날짜별 크루 러닝 피드 (기기명 · 운동 유형 · 시작 시각 · ↑ 공유 메뉴) ===
-const todayFeedState = { date: kstTodayStr(), rows: [], loading: false, error: "", loadedFor: "", seq: 0, comments: {} };
+const todayFeedState = { date: kstTodayStr(), rows: [], loading: false, error: "", loadedFor: "", seq: 0, comments: {}, cheers: {}, cheerBusy: {} };
 function kstTodayStr() {
   const k = kstParts(new Date().toISOString());
   return k ? `${k.y}-${pad2(k.m)}-${pad2(k.d)}` : localDateStr(new Date());
@@ -7656,6 +8042,50 @@ function todayFeedRowName(row) {
 function todayFeedRowAvatar(row) {
   const pf = Array.isArray(row.profiles) ? row.profiles[0] : row.profiles;
   return (pf && pf.avatar_url) || "";
+}
+// 응원(🔥) — public.run_cheers (run_id, user_id) · 로그인 크루원 전체 읽기 · 본인 행만 추가/삭제
+function todayFeedCheerIds(runId) {
+  return ((todayFeedState.cheers || {})[String(runId)]) || [];
+}
+async function reloadRunCheers(runIds) {
+  const ids = (runIds || []).filter(Boolean).map(String);
+  const map = {};
+  ids.forEach(id => { map[id] = []; });
+  if (!sb || !authState.user || !ids.length) return map;
+  try {
+    const { data, error } = await sb.from("run_cheers").select("run_id,user_id").in("run_id", ids).limit(2000);
+    if (error) return map;
+    (data || []).forEach(c => { const k = String(c.run_id); (map[k] = map[k] || []).push(c.user_id); });
+  } catch (e) {}
+  return map;
+}
+async function toggleRunCheer(runId) {
+  const rid = String(runId || "");
+  if (!rid) return;
+  if (!sb || !authState.user) { showToast("로그인이 필요해요.", 2600); return; }
+  if (todayFeedState.cheerBusy && todayFeedState.cheerBusy[rid]) return;
+  const uid = authState.user.id;
+  const cur = todayFeedCheerIds(rid).slice();
+  const has = cur.indexOf(uid) >= 0;
+  todayFeedState.cheerBusy[rid] = true;
+  // 낙관적 토글 — 먼저 화면에 반영하고 DB와 어긋나면 되돌린다
+  todayFeedState.cheers[rid] = has ? cur.filter(x => x !== uid) : cur.concat([uid]);
+  renderTodayFeed();
+  try {
+    if (has) {
+      const { error } = await sb.from("run_cheers").delete().eq("run_id", rid).eq("user_id", uid);
+      if (error) throw error;
+    } else {
+      const { error } = await sb.from("run_cheers").insert({ run_id: rid, user_id: uid });
+      if (error && String(error.code) !== "23505") throw error;
+    }
+  } catch (e) {
+    todayFeedState.cheers[rid] = cur;
+    showToast("응원 저장에 실패했어요. 잠시 후 다시 시도해 주세요.", 2600);
+  } finally {
+    delete todayFeedState.cheerBusy[rid];
+    renderTodayFeed();
+  }
 }
 function todayFeedCopyText(row) {
   const bits = ["🏃 " + todayFeedRowName(row)];
@@ -7746,7 +8176,10 @@ function renderTodayFeed() {
     const pace = todayFeedPaceSec(r);
     const indoor = type === "트레드밀";
     const cmCount = ((todayFeedState.comments || {})[r.id] || []).length;
-    const avInner = av ? `<img src="${escapeHtml(av)}" alt="" loading="lazy">` : escapeHtml(nm.slice(0, 1));
+    const cheerIds = todayFeedCheerIds(r.id);
+    const cheerCount = cheerIds.length;
+    const cheered = !!(uid && cheerIds.indexOf(uid) >= 0);
+    const avInner = `<span class="av-mono">${escapeHtml(nm.slice(0, 1))}</span>${av ? `<img src="${escapeHtml(av)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}`;
     return `<article class="tf-row${isMine ? " tf-mine" : ""}" data-tf-row="${escapeHtml(String(r.id || ""))}">
       <div class="tf-av" aria-hidden="true">${avInner}</div>
       <div class="tf-main">
@@ -7759,6 +8192,7 @@ function renderTodayFeed() {
         <div class="tf-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg><span>${escapeHtml(dev)}</span></div>
       </div>
       <div class="tf-acts">
+        <button class="tf-cheer${cheered ? " is-on" : ""}" type="button" data-tf-cheer="${escapeHtml(String(r.id || ""))}" aria-pressed="${cheered ? "true" : "false"}" aria-label="${escapeHtml(nm)} 기록 응원 ${cheerCount}개"><span class="tf-cheer-ico" aria-hidden="true">🔥</span><b>${cheerCount}</b></button>
         <button class="tf-cmt${cmCount > 0 ? " has-cm" : ""}" type="button" data-tf-comment="${escapeHtml(String(r.id || ""))}" aria-label="${escapeHtml(nm)} 기록 댓글 ${cmCount}개 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><b>${cmCount}</b></button>
         <button class="tf-share" type="button" data-tf-share="${escapeHtml(String(r.id || ""))}" aria-label="${escapeHtml(nm)} 기록 공유 메뉴" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button>
       </div>
@@ -7783,6 +8217,9 @@ function renderTodayFeed() {
   list.querySelectorAll("[data-tf-comment]").forEach(btn => {
     btn.addEventListener("click", (e) => { e.stopPropagation(); openRunCommentSheet(btn.dataset.tfComment); });
   });
+  list.querySelectorAll("[data-tf-cheer]").forEach(btn => {
+    btn.addEventListener("click", (e) => { e.stopPropagation(); toggleRunCheer(btn.dataset.tfCheer); });
+  });
   const cta = document.getElementById("tf-empty-cta");
   if (cta) cta.addEventListener("click", () => {
     const rd = document.getElementById("run-date");
@@ -7799,7 +8236,7 @@ async function loadTodayFeed(dateStr) {
   const d = dateStr || todayFeedState.date;
   todayFeedState.date = d;
   if (!sb) {
-    todayFeedState.rows = []; todayFeedState.loadedFor = d; todayFeedState.error = "";
+    todayFeedState.rows = []; todayFeedState.cheers = {}; todayFeedState.loadedFor = d; todayFeedState.error = "";
     renderTodayFeed();
     return;
   }
@@ -7821,12 +8258,14 @@ async function loadTodayFeed(dateStr) {
       return ta - tb;
     });
     todayFeedState.comments = await reloadComments("run", todayFeedState.rows.map(r => r.id).filter(Boolean));
+    todayFeedState.cheers = await reloadRunCheers(todayFeedState.rows.map(r => r.id).filter(Boolean));
     todayFeedState.loadedFor = d;
     todayFeedState.error = "";
   } catch (e) {
     if (seq !== todayFeedState.seq) return;
     todayFeedState.rows = [];
     todayFeedState.comments = {};
+    todayFeedState.cheers = {};
     todayFeedState.loadedFor = d;
     todayFeedState.error = e && e.message ? e.message : String(e);
   } finally {
@@ -7839,6 +8278,7 @@ function setTodayFeedDate(dateStr) {
   todayFeedState.date = d > today ? today : d;
   todayFeedState.rows = [];
   todayFeedState.comments = {};
+  todayFeedState.cheers = {};
   todayFeedState.loadedFor = "";
   todayFeedState.error = "";
   if (tfPopRunId) tfClosePopover();
@@ -9267,6 +9707,21 @@ initSupabase();
       ctx.font = "600 20px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
       ctx.fillText("사진을 선택하면 여기에 합성돼요", W / 2, 250);
       ctx.textAlign = "left";
+    }
+
+    if (mode === "dark") {
+      // 사선 스트라이프 코너 모티프 (ERC 로고 사선 바 에코 · 은은하게)
+      ctx.save();
+      ctx.beginPath(); ctx.rect(W - 240, 0, 240, 240); ctx.clip();
+      const sdg = ctx.createLinearGradient(W, 0, W - 220, 220);
+      sdg.addColorStop(0, "rgba(255,77,28,0.17)");
+      sdg.addColorStop(0.6, "rgba(255,77,28,0.07)");
+      sdg.addColorStop(1, "rgba(255,77,28,0)");
+      ctx.strokeStyle = sdg; ctx.lineWidth = 8;
+      for (let sdx = W - 240 - 240; sdx < W + 240; sdx += 30) {
+        ctx.beginPath(); ctx.moveTo(sdx, 0); ctx.lineTo(sdx + 240, 240); ctx.stroke();
+      }
+      ctx.restore();
     }
   }
 
