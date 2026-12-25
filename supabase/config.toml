@@ -49,3 +49,7 @@ verify_jwt = true
 # 크루 공지 등록 시 전 크루원 푸시 (owner/admin JWT 검증 · 체크했을 때만 호출)
 [functions.announcement-notify]
 verify_jwt = true
+
+# 러닝화 웹 사진 검색 (Brave Image Search 프록시 · 로그인한 크루원 JWT 검증 · 결과 저장/캐시 없음)
+[functions.shoe-image-search]
+verify_jwt = true
