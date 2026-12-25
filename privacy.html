@@ -47,7 +47,7 @@
   <div class="topbar">
     <a class="brand" href="index.html">
       <img src="erc-logo-white.png" alt="ERC">
-      <div><b>에코러닝크루</b><span>ERC EcoDelta Running Crew</span></div>
+      <div><b>에코러닝크루</b><span>ERC Eco Running Crew</span></div>
     </a>
     <a class="home-link" href="index.html">앱으로 돌아가기</a>
   </div>
@@ -61,7 +61,7 @@
       <li><b>수집 항목</b> — 로그인 정보(카카오·Apple·Google), 프로필(닉네임·사진), 러닝 기록(직접 입력), Garmin Connect 운동 기록(연결한 경우에만), 문의·버그 제보 내용과 기기 정보, 선택적 웹 푸시 구독 정보.</li>
       <li><b>이용 목적</b> — 크루 랭킹·정기런·대회 운영, 운동 기록 표시·분석, 가민 자동 연동, 알림 발송, 문의 응대. <b>광고·마케팅·프로파일링·제3자 판매에 사용하지 않습니다.</b></li>
       <li><b>건강 데이터</b> — HealthKit·Health Connect 등 건강·피트니스 데이터는 서비스 제공 목적으로만 사용하며, <b>광고·마케팅에 절대 사용하지 않고 제3자에게 판매·제공하지 않으며 AI 모델 학습에 사용하지 않습니다.</b></li>
-      <li><b>위치 정보</b> — 실시간 위치(GPS) 추적·수집은 하지 않습니다. 연동한 워치(Garmin 등)에서 받은 활동 기록의 GPX 경로·활동 요약은 이용자가 연동에 동의한 경우에만 선택적으로 저장되며, 직접 올린 GPX 파일은 기기 브라우저 안에서만 처리됩니다.</li>
+      <li><b>위치 정보</b> — 실시간 위치(GPS) 추적·수집은 하지 않습니다. 연동한 워치(Garmin 등)에서 받은 활동 기록의 GPX 경로·활동 요약은 이용자가 연동에 동의한 경우에만 선택적으로 저장됩니다. 이 중 <b>야외 러닝의 GPS 경로 좌표(route_coords · 단순화 최대 140점 · 소수 5자리 반올림)</b>는 인증 카드의 실제 지도 배경에 코스를 표시하기 위해서만 저장되며, <b>Garmin 연결 해제 또는 회원 탈퇴 시 삭제</b>됩니다. 직접 올린 GPX 파일은 기기 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</li>
       <li><b>보관·파기</b> — 회원 탈퇴 또는 삭제 요청 시 지체 없이 파기.</li>
       <li><b>권리 행사</b> — 열람·정정·삭제·처리정지·동의 철회를 언제든지 요청할 수 있으며, <b>10일 이내</b> 처리합니다. 문의: <a href="mailto:polo0966@naver.com">polo0966@naver.com</a></li>
     </ul>
@@ -69,7 +69,7 @@
 
   <h2>1. 운영자 및 개인정보 보호책임자</h2>
   <div class="box">
-    <strong>서비스명:</strong> ERC 에코러닝크루 (EcoDelta Running Crew)<br>
+    <strong>서비스명:</strong> ERC 에코러닝크루 (Eco Running Crew)<br>
     <strong>웹 주소:</strong> <a href="https://polo0966.github.io/erc/">https://polo0966.github.io/erc/</a><br>
     <strong>운영자:</strong> 에코러닝크루 운영진 (대표 이현준)<br>
     <strong>주소:</strong> 부산광역시 강서구 에코중앙1로 33 스마트수자인 101동 302호 (우편번호 46716)<br>
@@ -177,8 +177,9 @@
   <p>사용자가 설정 &gt; Garmin Connect™에서 연결하고 Garmin 동의 화면에서 허용한 경우에만, Garmin Ltd.로부터 사용자가 Garmin 기기로 기록한 활동 정보를 받습니다.</p>
   <ul>
     <li><strong>이용 목적:</strong> 러닝 기록 자동 저장, 랭킹·피드 반영, 마일리지 집계. 표시할 때 출처가 Garmin임을 함께 표시합니다.</li>
+    <li><strong>지도 배경용 경로 좌표(route_coords):</strong> 야외 러닝의 GPS 경로는 단순화한 위·경도 좌표([lat, lng] 최대 140점 · 소수 5자리 ≈ 1m 정밀도)로 저장되어 인증 카드(다크 카드)의 실제 지도 배경 위에 코스를 그리는 데에만 쓰입니다. 코스 실루엣(route_polyline)도 함께 저장되며, 지도 배경을 끄면 실루엣만으로 표시합니다. 러닝머신·실내 러닝 등 GPS가 없는 기록은 저장하지 않습니다.</li>
     <li><strong>판매·제공:</strong> 하지 않습니다. 수탁업체(Supabase)가 저장·처리합니다.</li>
-    <li><strong>동의 철회:</strong> 설정 &gt; Garmin Connect™에서 연결을 해제하거나 Garmin Connect 계정 설정에서 연결을 끊을 수 있습니다. 해제 시 Garmin에 연결 해제를 요청하고 저장된 인증 토큰을 삭제하며, 이후 새 기록 수신이 중단됩니다. 이미 저장된 러닝 기록은 그대로 남습니다.</li>
+    <li><strong>동의 철회:</strong> 설정 &gt; Garmin Connect™에서 연결을 해제하거나 Garmin Connect 계정 설정에서 연결을 끊을 수 있습니다. 해제 시 Garmin에 연결 해제를 요청하고 저장된 인증 토큰을 삭제하며, 이후 새 기록 수신이 중단됩니다. 이미 저장된 러닝 기록(거리·시간 등)은 그대로 남고, <b>지도 배경용 경로 좌표(route_coords)와 코스 실루엣(route_polyline)은 함께 삭제</b>됩니다.</li>
     <li><strong>열람·삭제:</strong> 받은 기록은 앱에서 확인·삭제할 수 있고, 회원 탈퇴 시 모두 삭제됩니다.</li>
   </ul>
 
@@ -216,7 +217,8 @@
         <tr><td>Kakao Corp.</td><td>대한민국</td><td>카카오 로그인 인증</td><td>카카오 계정 식별자, 닉네임, 프로필 사진 (동의 범위)</td><td>로그인 세션 유지 시까지</td></tr>
         <tr><td>Apple Inc.</td><td>미국</td><td>Apple로 로그인 인증(향후 활성화)</td><td>Apple 사용자 식별자, 이메일(릴레이 주소 포함), 이름</td><td>로그인 세션 유지 시까지</td></tr>
         <tr><td>Google LLC</td><td>미국</td><td>Google 로그인 인증(향후 활성화)</td><td>Google 계정 식별자, 이메일, 이름, 프로필 사진</td><td>로그인 세션 유지 시까지</td></tr>
-        <tr><td>Garmin Ltd.</td><td>미국</td><td>사용자가 연결한 경우에만 활동 데이터 수신</td><td>활동 요약, 심박수, (제공 시) GPS 경로, Garmin 사용자 식별자</td><td>연결 해제 또는 회원 탈퇴 시까지</td></tr>
+        <tr><td>Garmin Ltd.</td><td>미국</td><td>사용자가 연결한 경우에만 활동 데이터 수신</td><td>활동 요약, 심박수, (제공 시) GPS 경로(지도 배경용 단순화 좌표 포함), Garmin 사용자 식별자</td><td>연결 해제 또는 회원 탈퇴 시까지</td></tr>
+        <tr><td>CARTO (basemaps.cartocdn.com) · OpenStreetMap 재단</td><td>미국 등</td><td>인증 카드의 실제 지도 배경 타일 불러오기(지도 배경을 켠 경우에만 접속)</td><td>접속 IP·요청한 지도 타일 좌표(러닝 경로 주변 지역)·브라우저 기본 정보</td><td>요청 처리 시까지(업체 로그)</td></tr>
         <tr><td>브라우저·OS 푸시 서비스 (Apple APNs, Google FCM, Mozilla 등)</td><td>미국 등</td><td>웹 푸시 알림 전달</td><td>푸시 구독 정보, 알림 제목·내용</td><td>알림 해제 또는 회원 탈퇴 시까지</td></tr>
       </tbody>
     </table>
@@ -272,9 +274,9 @@
 
   <h2>English Summary (for App Store / Google Play review)</h2>
   <div class="box en">
-    <p><strong>ERC (EcoDelta Running Crew)</strong>, operated by the ERC organizers (representative Hyunjun Lee, Busan, Republic of Korea, contact <a href="mailto:polo0966@naver.com">polo0966@naver.com</a>), collects account information from Kakao/Apple/Google sign-in, profile details, your phone number and (optionally) date of birth (the birth year is kept private; only the month and day may be shown on the crew calendar), running records you enter, Garmin Connect activity data (only when you connect it), support/bug reports (including device/browser details), and optional web push subscription data.</p>
+    <p><strong>ERC (Eco Running Crew)</strong>, operated by the ERC organizers (representative Hyunjun Lee, Busan, Republic of Korea, contact <a href="mailto:polo0966@naver.com">polo0966@naver.com</a>), collects account information from Kakao/Apple/Google sign-in, profile details, your phone number and (optionally) date of birth (the birth year is kept private; only the month and day may be shown on the crew calendar), running records you enter, Garmin Connect activity data (only when you connect it), support/bug reports (including device/browser details), and optional web push subscription data.</p>
     <p>We use this data only to provide the service: crew leaderboards, regular-run RSVPs, race calendar, automatic Garmin sync, notifications, and support. <strong>We never use HealthKit, Health Connect, Garmin, or any health/fitness data for advertising or marketing, never sell or share it with third parties, and never use it for AI model training.</strong></p>
-    <p><strong>Account &amp; data deletion:</strong> Send a “계정 삭제 요청 (delete my account)” inquiry via in-app Settings &gt; Help &amp; Info &gt; Inquiry, or email <a href="mailto:polo0966@naver.com">polo0966@naver.com</a> from your sign-in account. We delete your account and all associated data (profile, runs, Garmin tokens, notification settings, push subscriptions, support tickets) within 7 days. We do not collect or track real-time location (GPS). GPX routes or activity summaries from a connected watch (e.g., Garmin) are stored only optionally when you consent to connecting it. You may request access, correction, deletion, or withdrawal of consent at any time (response within 10 days).</p>
+    <p><strong>Account &amp; data deletion:</strong> Send a “계정 삭제 요청 (delete my account)” inquiry via in-app Settings &gt; Help &amp; Info &gt; Inquiry, or email <a href="mailto:polo0966@naver.com">polo0966@naver.com</a> from your sign-in account. We delete your account and all associated data (profile, runs, Garmin tokens, notification settings, push subscriptions, support tickets) within 7 days. We do not collect or track real-time location (GPS). GPX routes or activity summaries from a connected watch (e.g., Garmin) are stored only optionally when you consent to connecting it. For outdoor runs, simplified GPS route coordinates (route_coords, up to 140 points rounded to 5 decimals) are stored only to draw the route on the share card's map background; they are deleted when you disconnect Garmin or delete your account. You may request access, correction, deletion, or withdrawal of consent at any time (response within 10 days).</p>
   </div>
 
   <div class="foot">

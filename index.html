@@ -1558,6 +1558,13 @@ select, textarea { font-size: 16px; }
    ERC · 가민 GPS 경로 자동 반영 + 정기런 일정 수정 (2026-12-25j)
    · 인증 카드: runs.route_polyline 실루엣 자동 렌더 (가민 GPS 경로 자동 반영 ✓)
    · 정기런: 크루장·운영진 전용 '일정 수정' 시트 + 우천 취소 DB 반영
+   ---------------------------------------------------------------------
+   ERC · 인증 카드 실제 지도 배경 (2026-12-25k)
+   · 크루 영문명 정정: ECO DELTA RUNNING CREW → ECO RUNNING CREW (에코러닝크루)
+   · 다크 카드: runs.route_coords(또는 업로드 GPX)가 있으면 Esri World Dark Gray 지도 타일 위에
+     Signal Orange 경로 + 출발점 · '© Esri · OSM' · '지도 배경 ON/OFF' 토글
+     (CartoDB Dark Matter는 API 키 없이 쓰면 'API KEY REQUIRED' 자리표시 타일이 와서 2026-12-25 확인 후 Esri 무키·CORS 공개 타일로 채택)
+   · 내 사진 합성 · 투명 스티커는 지도 없이 투명 실루엣만
    ===================================================================== */
 /* 1) Live state dot: crisp signal orange dot next to 크루 순위표 */
 .live-dot { width: 6px; height: 6px; background: var(--accent); box-shadow: none; margin-left: 7px; }
@@ -1652,7 +1659,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     <img class="erc-logo-cutout logo-for-dark auth-gate-logo" src="erc-logo-white.png" alt="ERC 에코러닝크루">
     <img class="erc-logo-cutout logo-for-light auth-gate-logo" src="erc-logo-black.png" alt="ERC 에코러닝크루">
     <h1 class="auth-gate-title">에코러닝크루</h1>
-    <p class="auth-gate-en">ERC EcoDelta Running Crew</p>
+    <p class="auth-gate-en">ERC Eco Running Crew</p>
     <p class="auth-gate-desc">크루원 전용 · 로그인 후 이용할 수 있어요</p>
     <div class="auth-stack">
       <button id="gate-kakao-btn" class="auth-btn kakao" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>카카오로 1초 시작하기</button>
@@ -2075,7 +2082,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
           <div><div class="lbl">TIME</div><div class="val" id="sp-time-val">-</div></div>
           <div><div class="lbl">KCAL</div><div class="val" id="sp-kcal">-</div></div>
         </div>
-        <div class="sp-wordmark" style="margin-top:12px;">ERC · ECO DELTA RUNNING CREW</div>
+        <div class="sp-wordmark" style="margin-top:12px;">ERC · ECO RUNNING CREW</div>
       </div>
       <div class="share-btns">
         <button class="act-btn" id="sp-theme-btn" type="button">테마 전환</button>
@@ -2331,8 +2338,11 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
         <input id="stk-gpx" type="file" accept=".gpx,application/gpx+xml,text/xml" style="display:none;">
       </label>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);">
-        <span id="stk-route-caption">* GPX가 없으면 기본 샘플 코스 라인으로 보여줘요.</span>
-        <button id="stk-route-toggle" type="button" style="border:none;background:none;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;padding:0;flex-shrink:0;">코스 숨기기</button>
+        <span id="stk-route-caption" style="min-width:0;">* GPX가 없으면 기본 샘플 코스 라인으로 보여줘요.</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">
+          <button id="stk-map-toggle" type="button" aria-pressed="true" style="display:none;align-items:center;gap:4px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:11px;font-weight:700;cursor:pointer;padding:4px 8px;border-radius:999px;font-family:inherit;line-height:1;white-space:nowrap;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>지도 배경 <span id="stk-map-toggle-state" style="color:var(--accent-text);">ON</span></button>
+          <button id="stk-route-toggle" type="button" style="border:none;background:none;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;padding:0;flex-shrink:0;white-space:nowrap;">코스 숨기기</button>
+        </span>
       </div>
     </div>
   </div>
@@ -2843,7 +2853,7 @@ async function maybeHandleShareDeepLink() {
     if (!run) {
       try {
         const { data } = await sb.from("runs")
-          .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,route_polyline,created_at,profiles(display_name)")
+          .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,route_polyline,route_coords,created_at,profiles(display_name)")
           .eq("id", req.runId).maybeSingle();
         if (data) run = data;
       } catch (e) {}
@@ -4152,7 +4162,7 @@ document.getElementById("sp-save-btn").addEventListener("click", () => {
   ctx.fillText("ERC", M, 1756);
   ctx.fillStyle = mute;
   ctx.font = "700 24px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
-  ctx.fillText("ECO DELTA RUNNING CREW", M, 1806);
+  ctx.fillText("ECO RUNNING CREW", M, 1806);
 
   c.toBlob(blob => {
     if (!blob) return;
@@ -4629,7 +4639,7 @@ async function loadRankings() {
       .select("user_id,display_name,avatar_url,week_start,total_km,run_count,avg_pace_sec_per_km,last_run_at")
       .eq("week_start", weekStartStr(now)).order("total_km", { ascending: false }).limit(100);
     const f = await sb.from("runs")
-      .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,route_polyline,created_at,profiles(display_name)")
+      .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,route_polyline,route_coords,created_at,profiles(display_name)")
       .order("created_at", { ascending: false }).limit(10);
     liveState.monthly = m.data || [];
     liveState.weekly = w.error ? [] : (w.data || []);
@@ -6230,10 +6240,47 @@ initSupabase();
     [0.52,0.84],[0.34,0.74],[0.20,0.86],[0.06,0.70]
   ];
   let autoRoutePoints = null;   // 가민 GPS 경로 정규화 실루엣 [[x,y]...] (0..1 · 북쪽이 위)
-  let gpxRoutePoints = null;    // 사용자가 고른 GPX 덮어쓰기
+  let autoRouteCoords = null;   // 가민 GPS 경로 실제 좌표 [[lat,lng]...] (runs.route_coords · 다크 카드 지도 배경용)
+  let gpxRoutePoints = null;    // 사용자가 고른 GPX 덮어쓰기 (정규화 실루엣)
+  let gpxRouteCoords = null;    // 사용자가 고른 GPX 실제 좌표
   let routeSource = "sample";   // garmin | gpx | sample
   let routePoints = SAMPLE_ROUTE_POINTS;
+  let routeCoords = null;       // 현재 코스의 실제 좌표 (지도 배경에만 사용)
+  let showMap = true;           // '지도 배경' 토글 (다크 카드 전용)
   const routeCaption = document.getElementById("stk-route-caption");
+  const mapToggle = document.getElementById("stk-map-toggle");
+  const mapToggleState = document.getElementById("stk-map-toggle-state");
+
+  // --- 다크 카드 실제 지도 배경
+  //     Esri World_Dark_Gray_Base (Canvas) — API 키 없음 · CORS access-control-allow-origin: * 확인(2026-12-25)
+  //     · CartoDB Dark Matter(basemaps.cartocdn.com)는 API 키 없이 요청하면 'API KEY REQUIRED' 자리표시 타일이 돌아와 사용 불가
+  //     · URL 경로는 ArcGIS 타일 규칙대로 {z}/{y}/{x} 순서(위도 격자 y 가 먼저) ---
+  const MAP_PANEL = { x: 56, y: 96, w: 608, h: 328 };
+  const MAP_PAD = 34;
+  const MAP_ATTR = "© Esri · OSM";
+  const mapTileUrl = (z, x, y) => "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/" + z + "/" + y + "/" + x;
+  const mapTiles = new Map();   // "z/x/y" -> { key, img, state: "loading" | "loaded" | "error" }
+  let mapFrameKeys = [];        // 이번 프레임에 필요한 타일 키
+  let mapDrawRaf = 0;
+
+  function parseRouteCoords(raw) {
+    let arr = raw;
+    if (typeof raw === "string") { try { arr = JSON.parse(raw); } catch (e) { return null; } }
+    if (!Array.isArray(arr) || arr.length < 2) return null;
+    const pts = [];
+    for (const p of arr) {
+      if (!Array.isArray(p) || p.length < 2) continue;
+      const lat = Number(p[0]), lng = Number(p[1]);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) continue;
+      if (lat === 0 && lng === 0) continue;
+      pts.push([lat, lng]);
+      if (pts.length >= 400) break;
+    }
+    if (pts.length < 2) return null;
+    const distinct = pts.some(p => Math.abs(p[0] - pts[0][0]) > 1e-6 || Math.abs(p[1] - pts[0][1]) > 1e-6);
+    return distinct ? pts : null;
+  }
 
   function parseRoutePolyline(raw) {
     let arr = raw;
@@ -6252,10 +6299,108 @@ initSupabase();
     return distinct ? pts : null;
   }
 
+  // --- 지도 배경 유틸: Douglas-Peucker · 정규화 실루엣 · Web Mercator ---
+  function mercX(lng) { return (lng + 180) / 360; }
+  function mercY(lat) {
+    const s = Math.sin(lat * Math.PI / 180);
+    return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI);
+  }
+  function dpSimplify(pts, tol) {
+    if (pts.length <= 2) return pts.slice();
+    const keep = new Uint8Array(pts.length);
+    keep[0] = 1; keep[pts.length - 1] = 1;
+    const stack = [[0, pts.length - 1]];
+    while (stack.length) {
+      const [s, e] = stack.pop();
+      const ax = pts[s][0], ay = pts[s][1], bx = pts[e][0], by = pts[e][1];
+      const dx = bx - ax, dy = by - ay;
+      const den = Math.hypot(dx, dy);
+      let maxD = -1, idx = -1;
+      for (let i = s + 1; i < e; i++) {
+        const px = pts[i][0], py = pts[i][1];
+        const d = den > 0 ? Math.abs(dx * (ay - py) - dy * (ax - px)) / den : Math.hypot(px - ax, py - ay);
+        if (d > maxD) { maxD = d; idx = i; }
+      }
+      if (idx >= 0 && maxD > tol) { keep[idx] = 1; stack.push([s, idx], [idx, e]); }
+    }
+    const res = [];
+    for (let i = 0; i < pts.length; i++) if (keep[i]) res.push(pts[i]);
+    return res;
+  }
+  // 실제 좌표(GPX) → 단순화([[lat,lng]...] ≤ max점 · 소수 5자리) — garmin-webhook 과 같은 방식
+  function simplifyLatLng(raw, max) {
+    const dedup = [];
+    for (const p of raw) {
+      const q = dedup[dedup.length - 1];
+      if (!q || Math.abs(p[0] - q[0]) > 1e-7 || Math.abs(p[1] - q[1]) > 1e-7) dedup.push([p[0], p[1]]);
+    }
+    if (dedup.length < 2) return null;
+    let meanLat = 0;
+    for (const p of dedup) meanLat += p[0];
+    meanLat /= dedup.length;
+    const kx = Math.cos(meanLat * Math.PI / 180) || 1;
+    const local = dedup.map(p => [p[1] * kx, p[0]]);
+    let pts = local;
+    if (pts.length > max) {
+      let lo = 0;
+      let tol = 1e-5;
+      let simp = dpSimplify(pts, tol);
+      while (simp.length > max && tol < 0.05) { lo = tol; tol *= 1.6; simp = dpSimplify(pts, tol); }
+      if (simp.length <= max && lo > 0) {
+        for (let k = 0; k < 3; k++) {
+          const mid = (lo + tol) / 2;
+          const sp = dpSimplify(pts, mid);
+          if (sp.length <= max) { simp = sp; tol = mid; } else { lo = mid; }
+        }
+      }
+      if (simp.length > max) {
+        const step = Math.ceil(simp.length / max);
+        const picked = [];
+        for (let i = 0; i < simp.length; i += step) picked.push(simp[i]);
+        if (picked[picked.length - 1] !== simp[simp.length - 1]) picked.push(simp[simp.length - 1]);
+        simp = picked;
+      }
+      pts = simp;
+    }
+    const out = [];
+    for (const p of pts) {
+      const lat = Math.round(p[1] * 1e5) / 1e5;
+      const lng = Math.round((p[0] / kx) * 1e5) / 1e5;
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) continue;
+      const q = out[out.length - 1];
+      if (q && q[0] === lat && q[1] === lng) continue;
+      out.push([lat, lng]);
+    }
+    return out.length >= 2 ? out : null;
+  }
+  // 실제 좌표 → 정규화 실루엣([[x,y]...] 0..1 · 북쪽이 위 · cos(평균위도) 균등 스케일) — garmin-webhook 과 같은 방식
+  function normalizeCoords(coords) {
+    if (!Array.isArray(coords) || coords.length < 2) return null;
+    let meanLat = 0;
+    for (const c of coords) meanLat += c[0];
+    meanLat /= coords.length;
+    const kx = Math.cos(meanLat * Math.PI / 180) || 1;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const c of coords) {
+      const x = c[1] * kx, y = c[0];
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+      minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+    }
+    const spanX = maxX - minX, spanY = maxY - minY;
+    const span = Math.max(spanX, spanY);
+    if (!(span > 5e-5)) return null;
+    const offX = (span - spanX) / 2, offY = (span - spanY) / 2;
+    return coords.map(c => [
+      Math.round(Math.max(0, Math.min(1, (c[1] * kx - minX + offX) / span)) * 10000) / 10000,
+      Math.round(Math.max(0, Math.min(1, 1 - (c[0] - minY + offY) / span)) * 10000) / 10000,
+    ]);
+  }
+
   function applyRouteSource() {
-    if (gpxRoutePoints) { routePoints = gpxRoutePoints; routeSource = "gpx"; }
-    else if (autoRoutePoints) { routePoints = autoRoutePoints; routeSource = "garmin"; }
-    else { routePoints = SAMPLE_ROUTE_POINTS; routeSource = "sample"; }
+    if (gpxRoutePoints) { routePoints = gpxRoutePoints; routeSource = "gpx"; routeCoords = gpxRouteCoords; }
+    else if (autoRoutePoints) { routePoints = autoRoutePoints; routeSource = "garmin"; routeCoords = autoRouteCoords; }
+    else { routePoints = SAMPLE_ROUTE_POINTS; routeSource = "sample"; routeCoords = null; }
     if (routeCaption) {
       if (routeSource === "garmin") {
         routeCaption.textContent = "가민 GPS 경로 자동 반영 ✓";
@@ -6272,6 +6417,223 @@ initSupabase();
       }
     }
     if (gpxStatus) gpxStatus.textContent = gpxRoutePoints ? "적용됨 ✓" : (autoRoutePoints ? "가민 자동" : "선택");
+    updateMapToggleUI();
+  }
+
+  function hasRealCoords() { return !!(routeCoords && routeCoords.length >= 2); }
+
+  // '지도 배경 ON/OFF' 토글 — 다크 카드 + 코스 보임 + 실제 좌표가 있을 때만 표시
+  function updateMapToggleUI() {
+    if (!mapToggle) return;
+    const visible = mode === "dark" && showRoute && hasRealCoords();
+    mapToggle.style.display = visible ? "inline-flex" : "none";
+    mapToggle.setAttribute("aria-pressed", showMap ? "true" : "false");
+    if (mapToggleState) {
+      mapToggleState.textContent = showMap ? "ON" : "OFF";
+      mapToggleState.style.color = showMap ? "var(--accent-text)" : "var(--muted)";
+    }
+  }
+
+  function getMapTile(z, x, y) {
+    const key = z + "/" + x + "/" + y;
+    let t = mapTiles.get(key);
+    if (t) return t;
+    const img = new Image();
+    t = { key, img, state: "loading" };
+    mapTiles.set(key, t);
+    img.crossOrigin = "anonymous"; // CORS taint 방지 — Esri 타일 응답에 access-control-allow-origin: * 확인됨
+    img.onload = () => {
+      t.state = img.naturalWidth > 0 ? "loaded" : "error";
+      scheduleMapRedraw();
+    };
+    img.onerror = () => { t.state = "error"; scheduleMapRedraw(); };
+    img.src = mapTileUrl(z, x, y);
+    return t;
+  }
+  function scheduleMapRedraw() {
+    if (mapDrawRaf) return;
+    mapDrawRaf = requestAnimationFrame(() => { mapDrawRaf = 0; draw(); });
+  }
+  function mapTilesPending() {
+    if (!(mode === "dark" && showRoute && showMap && hasRealCoords())) return false;
+    for (const k of mapFrameKeys) {
+      const t = mapTiles.get(k);
+      if (t && t.state === "loading") return true;
+    }
+    return false;
+  }
+  function waitForMapTiles(ms) {
+    return new Promise(resolve => {
+      const start = Date.now();
+      const tick = () => {
+        if (!mapTilesPending() || Date.now() - start >= ms) { draw(); resolve(); return; }
+        setTimeout(tick, 40);
+      };
+      tick();
+    });
+  }
+
+  // 좌표 묶음 → Web Mercator 프레임(패널 안에 꽉 차게 + 여백) · 타일 줌은 정수 z, 타일은 소수 줌으로 스케일
+  function computeMapFrame(coords) {
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const c of coords) {
+      const x = mercX(c[1]), y = mercY(c[0]);
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+    }
+    const spanX = Math.max(maxX - minX, 1e-7), spanY = Math.max(maxY - minY, 1e-7);
+    const fit = Math.min((MAP_PANEL.w - MAP_PAD * 2) / spanX, (MAP_PANEL.h - MAP_PAD * 2) / spanY);
+    // 256px 타일 기준 소수 줌 → 정수 타일 줌은 올림(ceil)해서 128~256px 로 축소해 그린다(레티나에서도 선명하게)
+    const zoomF = Math.max(1.5, Math.min(18.7, Math.log2(fit / 256)));
+    const s = 256 * Math.pow(2, zoomF);
+    const z = Math.max(0, Math.min(19, Math.ceil(zoomF)));
+    return { cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, s, z };
+  }
+
+  function roundRectPath(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  // 실제 지도 타일 배경을 패널에 그림. 타일을 하나도 못 불러왔으면 false(→ 매트 블랙 실루엣으로 폴백)
+  function drawMapBackground(coords) {
+    const P = MAP_PANEL;
+    const frame = computeMapFrame(coords);
+    const pcx = P.x + P.w / 2, pcy = P.y + P.h / 2;
+    const n = Math.pow(2, frame.z);
+    const drawSize = frame.s / n; // 타일 1장을 그릴 크기 (512 * 2^(zoomF - z) px)
+    const tx0 = Math.floor((frame.cx - (P.w / 2) / frame.s) * n);
+    const tx1 = Math.floor((frame.cx + (P.w / 2) / frame.s) * n);
+    const ty0 = Math.max(0, Math.floor((frame.cy - (P.h / 2) / frame.s) * n));
+    const ty1 = Math.min(n - 1, Math.floor((frame.cy + (P.h / 2) / frame.s) * n));
+
+    const keys = [];
+    const visible = [];
+    let loaded = 0, error = 0;
+    for (let ty = ty0; ty <= ty1; ty++) {
+      for (let tx = tx0; tx <= tx1; tx++) {
+        const wx = ((tx % n) + n) % n;
+        const t = getMapTile(frame.z, wx, ty);
+        keys.push(t.key);
+        if (t.state === "error") { error++; continue; }
+        const dx = pcx + (tx / n - frame.cx) * frame.s;
+        const dy = pcy + (ty / n - frame.cy) * frame.s;
+        if (dx + drawSize < P.x || dx > P.x + P.w || dy + drawSize < P.y || dy > P.y + P.h) continue;
+        if (t.state === "loaded") loaded++;
+        visible.push([t, dx, dy]);
+      }
+    }
+    mapFrameKeys = keys;
+    if (loaded === 0 && error > 0) return false; // 타일 실패·오프라인 → 실루엣 폴백
+
+    ctx.save();
+    roundRectPath(ctx, P.x, P.y, P.w, P.h, 22);
+    ctx.clip();
+    ctx.fillStyle = "#141418";
+    ctx.fillRect(P.x, P.y, P.w, P.h);
+    for (const [t, dx, dy] of visible) {
+      if (t.state === "loaded") ctx.drawImage(t.img, dx, dy, drawSize + 0.75, drawSize + 0.75);
+    }
+    // 지도 톤 다운 — Signal Orange 경로가 또렷하게 (위·아래는 카드 배경으로 자연스럽게)
+    const shade = ctx.createLinearGradient(0, P.y, 0, P.y + P.h);
+    shade.addColorStop(0, "rgba(11,11,13,0.26)");
+    shade.addColorStop(0.45, "rgba(11,11,13,0.08)");
+    shade.addColorStop(1, "rgba(11,11,13,0.46)");
+    ctx.fillStyle = shade;
+    ctx.fillRect(P.x, P.y, P.w, P.h);
+    ctx.restore();
+
+    ctx.save();
+    roundRectPath(ctx, P.x, P.y, P.w, P.h, 22);
+    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+
+    if (loaded > 0) {
+      ctx.save();
+      ctx.font = "700 11px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "alphabetic";
+      setSpacing("0.2px");
+      const tw = ctx.measureText(MAP_ATTR).width;
+      const ax = P.x + P.w - 10, ay = P.y + P.h - 9;
+      roundRectPath(ctx, ax - tw - 14, ay - 15, tw + 14, 20, 6);
+      ctx.fillStyle = "rgba(11,11,13,0.58)";
+      ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.68)";
+      ctx.fillText(MAP_ATTR, ax - 4, ay);
+      setSpacing("0px");
+      ctx.restore();
+    }
+    return true;
+  }
+
+  // 지도 위 Signal Orange 경로 + 출발점
+  function drawMapRoute(coords) {
+    const P = MAP_PANEL;
+    const frame = computeMapFrame(coords);
+    const pcx = P.x + P.w / 2, pcy = P.y + P.h / 2;
+    const xy = (c) => [pcx + (mercX(c[1]) - frame.cx) * frame.s, pcy + (mercY(c[0]) - frame.cy) * frame.s];
+    ctx.save();
+    roundRectPath(ctx, P.x, P.y, P.w, P.h, 22);
+    ctx.clip();
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    coords.forEach((c, i) => { const [x, y] = xy(c); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+    ctx.strokeStyle = "rgba(11,11,13,0.62)";
+    ctx.lineWidth = 17;
+    ctx.stroke();
+    ctx.strokeStyle = "#FF4D1C";
+    ctx.lineWidth = 10;
+    ctx.stroke();
+    const [sx, sy] = xy(coords[0]);
+    ctx.fillStyle = "#FF4D1C";
+    ctx.beginPath(); ctx.arc(sx, sy, 10.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#0B0B0D";
+    ctx.beginPath(); ctx.arc(sx, sy, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  // 정규화 실루엣([[x,y]...] 0..1) → 매트 블랙 배경 위 오렌지 코스 라인 (지도 배경 OFF·미지원·폴백)
+  function drawSilhouetteRoute(accent) {
+    if (!(routePoints.length >= 2)) return;
+    const W = canvas.width;
+    const M = 56;
+    const rx = M + 14, ry = 112, rw = W - M * 2 - 28, rh = 224;
+    let minX = 1, maxX = 0, minY = 1, maxY = 0;
+    routePoints.forEach(pt => { minX = Math.min(minX, pt[0]); maxX = Math.max(maxX, pt[0]); minY = Math.min(minY, pt[1]); maxY = Math.max(maxY, pt[1]); });
+    const sx = (maxX - minX) > 0 ? rw / (maxX - minX) : 1;
+    const sy = (maxY - minY) > 0 ? rh / (maxY - minY) : 1;
+    const sc = Math.min(sx, sy);
+    const ox = rx + (rw - (maxX - minX) * sc) / 2;
+    const oy = ry + (rh - (maxY - minY) * sc) / 2;
+    const toXY = pt => [ox + (pt[0] - minX) * sc, oy + (pt[1] - minY) * sc];
+    ctx.save();
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 11;
+    ctx.beginPath();
+    routePoints.forEach((pt, idx) => {
+      const [px, py] = toXY(pt);
+      if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    const [sx0, sy0] = toXY(routePoints[0]);
+    ctx.fillStyle = accent;
+    ctx.beginPath(); ctx.arc(sx0, sy0, 11, 0, Math.PI * 2); ctx.fill();
+    const inner = mode === "sticker" ? (colorMode === "orange" ? "#FF4D1C" : (colorMode === "black" ? "#111111" : "#FFFFFF")) : "#0B0B0D";
+    ctx.fillStyle = inner;
+    ctx.beginPath(); ctx.arc(sx0, sy0, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
   }
 
   function calcPace(dist, timeStr) {
@@ -6330,7 +6692,17 @@ initSupabase();
   }
 
   function canvasBlobSync() {
-    const dataUrl = canvas.toDataURL("image/png");
+    let dataUrl;
+    try {
+      dataUrl = canvas.toDataURL("image/png");
+    } catch (e) {
+      // 지도 타일이 캔버스를 오염시킨 경우(정상적으론 crossOrigin="anonymous" + CORS 로 막힘)
+      //   → 지도 배경을 끄고 매트 블랙 실루엣으로 다시 그려 저장한다(경고창 없음)
+      showMap = false;
+      updateMapToggleUI();
+      draw();
+      dataUrl = canvas.toDataURL("image/png");
+    }
     const comma = dataUrl.indexOf(",");
     const head = dataUrl.slice(0, comma), b64 = dataUrl.slice(comma + 1);
     const mime = (/data:([^;]+)/.exec(head) || [null, "image/png"])[1];
@@ -6365,6 +6737,7 @@ initSupabase();
     if (modeTabs) modeTabs.querySelectorAll("[data-stk-mode]").forEach(b => b.classList.toggle("active", b.dataset.stkMode === mode));
     if (colorRow) colorRow.style.display = mode === "sticker" ? "flex" : "none";
     updatePreviewBg();
+    updateMapToggleUI();
   }
 
   function prefillTodayLog() {
@@ -6396,10 +6769,15 @@ initSupabase();
       distEl.value = ""; timeEl.value = ""; metaEl.value = ""; hrEl.value = "";
       prefillTodayLog();
     }
-    // 가민 GPS 경로 실루엣 자동 반영 (기록을 새로 열 때마다 수동 GPX 덮어쓰기는 초기화)
+    // 가민 GPS 경로 실루엣 + 실제 좌표 자동 반영 (기록을 새로 열 때마다 수동 GPX 덮어쓰기는 초기화)
     gpxRoutePoints = null;
+    gpxRouteCoords = null;
     try { if (gpxEl) gpxEl.value = ""; } catch (e) {}
-    autoRoutePoints = run ? parseRoutePolyline(run.route_polyline) : null;
+    autoRouteCoords = run ? parseRouteCoords(run.route_coords) : null;
+    autoRoutePoints = run
+      ? (parseRoutePolyline(run.route_polyline) || (autoRouteCoords ? normalizeCoords(autoRouteCoords) : null))
+      : null;
+    showMap = true;
     if (autoRoutePoints) { showRoute = true; if (routeToggle) routeToggle.textContent = "코스 숨기기"; }
     applyRouteSource();
     let targetMode = opts.forceMode || null;
@@ -6452,43 +6830,21 @@ initSupabase();
     ctx.textBaseline = "alphabetic";
     ctx.textAlign = "left";
 
-    // 1) Route silhouette — 가민 GPS 자동 반영 / GPX 업로드 → signal orange line (기본 샘플 루프)
-    //    route_polyline 은 [0..1] 정규화 · 북쪽이 위(y=1 이 북쪽) → 캔버스에 그대로 그리면 북쪽이 위로 간다.
-    if (showRoute && routePoints.length >= 2) {
-      const rx = M + 14, ry = 112, rw = W - M * 2 - 28, rh = 224;
-      let minX = 1, maxX = 0, minY = 1, maxY = 0;
-      routePoints.forEach(pt => { minX = Math.min(minX, pt[0]); maxX = Math.max(maxX, pt[0]); minY = Math.min(minY, pt[1]); maxY = Math.max(maxY, pt[1]); });
-      const sx = (maxX - minX) > 0 ? rw / (maxX - minX) : 1;
-      const sy = (maxY - minY) > 0 ? rh / (maxY - minY) : 1;
-      const sc = Math.min(sx, sy);
-      const ox = rx + (rw - (maxX - minX) * sc) / 2;
-      const oy = ry + (rh - (maxY - minY) * sc) / 2;
-      const toXY = pt => [ox + (pt[0] - minX) * sc, oy + (pt[1] - minY) * sc];
-      ctx.save();
-      ctx.lineJoin = "round";
-      ctx.lineCap = "round";
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 11;
-      ctx.beginPath();
-      routePoints.forEach((pt, idx) => {
-        const [px, py] = toXY(pt);
-        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      });
-      ctx.stroke();
-      const [sx0, sy0] = toXY(routePoints[0]);
-      ctx.fillStyle = accent;
-      ctx.beginPath(); ctx.arc(sx0, sy0, 11, 0, Math.PI * 2); ctx.fill();
-      const inner = mode === "sticker" ? (colorMode === "orange" ? "#FF4D1C" : (colorMode === "black" ? "#111111" : "#FFFFFF")) : "#0B0B0D";
-      ctx.fillStyle = inner;
-      ctx.beginPath(); ctx.arc(sx0, sy0, 4.5, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
+    // 1) Route — 다크 카드 + 지도 배경 ON + 실제 좌표가 있으면 실제 지도 타일 위에 경로를,
+    //    그 외(지도 OFF · 좌표 없음 · 타일 실패/오프라인 · 내 사진 합성 · 투명 스티커)에는
+    //    기존 매트 블랙 실루엣만 그린다. (사진·스티커 모드는 지도 타일을 절대 그리지 않음)
+    let mapped = false;
+    if (showRoute && mode === "dark" && showMap && hasRealCoords()) {
+      mapped = drawMapBackground(routeCoords);
+      if (mapped) drawMapRoute(routeCoords);
     }
+    if (showRoute && !mapped) drawSilhouetteRoute(accent);
 
     // 2) Top label + meta (date · course)
     setSpacing("3px");
     ctx.fillStyle = sub;
     ctx.font = "800 15px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
-    ctx.fillText("ECO DELTA RUNNING CREW", M, 62);
+    ctx.fillText("ECO RUNNING CREW", M, 62);
     setSpacing("0px");
     const metaTxt = (metaEl.value || "").trim();
     if (metaTxt) {
@@ -6567,21 +6923,20 @@ initSupabase();
     const doc = new DOMParser().parseFromString(text, "text/xml");
     const pts = Array.from(doc.querySelectorAll("trkpt"));
     if (pts.length < 2) return null;
-    const raw = pts.map(el => [parseFloat(el.getAttribute("lat")), parseFloat(el.getAttribute("lon"))]);
-    const lats = raw.map(p => p[0]), lons = raw.map(p => p[1]);
-    const minLat = Math.min(...lats), maxLat = Math.max(...lats);
-    const minLon = Math.min(...lons), maxLon = Math.max(...lons);
-    const span = Math.max(maxLat - minLat, maxLon - minLon, 1e-6);
-    const offX = (span - (maxLon - minLon)) / 2;
-    const offY = (span - (maxLat - minLat)) / 2;
-    const step = Math.max(1, Math.floor(raw.length / 180));
-    const norm = [];
-    for (let i = 0; i < raw.length; i += step) {
-      const x = (raw[i][1] - minLon + offX) / span;
-      const y = 1 - (raw[i][0] - minLat + offY) / span;
-      norm.push([x, y]);
+    const raw = [];
+    for (const el of pts) {
+      const lat = parseFloat(el.getAttribute("lat")), lng = parseFloat(el.getAttribute("lon"));
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) continue;
+      raw.push([lat, lng]);
     }
-    return norm;
+    if (raw.length < 2) return null;
+    // 단순화 좌표(≤140점 · 소수 5자리) — 다크 카드 실제 지도 배경에 사용
+    const coords = simplifyLatLng(raw, 140);
+    if (!coords) return null;
+    const points = normalizeCoords(coords);
+    if (!points) return null;
+    return { coords, points };
   }
 
   if (openRow) openRow.addEventListener("click", () => openShareSheetForRun(null, { fromSettings: true }));
@@ -6609,6 +6964,12 @@ initSupabase();
   routeToggle.addEventListener("click", () => {
     showRoute = !showRoute;
     routeToggle.textContent = showRoute ? "코스 숨기기" : "코스 보이기";
+    updateMapToggleUI();
+    draw();
+  });
+  if (mapToggle) mapToggle.addEventListener("click", () => {
+    showMap = !showMap;
+    updateMapToggleUI();
     draw();
   });
   gpxEl.addEventListener("change", () => {
@@ -6618,8 +6979,10 @@ initSupabase();
     reader.onload = () => {
       const parsed = parseGPX(String(reader.result || ""));
       if (parsed) {
-        gpxRoutePoints = parsed;
+        gpxRoutePoints = parsed.points;
+        gpxRouteCoords = parsed.coords;
         showRoute = true;
+        showMap = true;
         routeToggle.textContent = "코스 숨기기";
         applyRouteSource();
         draw();
@@ -6652,21 +7015,25 @@ initSupabase();
 
   // 톡방에 공유 — Web Share API(files) → 미지원 시 PNG 저장 + 문구 복사 폴백
   if (primaryBtn) primaryBtn.addEventListener("click", () => {
-    const text = buildShareText();
-    let file = null, blob = null;
-    try { blob = canvasBlobSync(); file = new File([blob], canvasFileName(), { type: "image/png" }); } catch (e) {}
-    let canFiles = false;
-    try { canFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canFiles = false; }
-    if (canFiles) {
-      navigator.share({ files: [file], text }).catch(err => {
-        if (err && err.name === "AbortError") return;
-        downloadCanvas();
-        copyText(text).then(ok => showToast(ok ? "이미지를 저장하고 문구를 복사했어요. 톡방에 붙여넣어 주세요." : "이미지를 저장했어요. 문구는 '오운완 문구 복사'로 복사해 주세요.", 4200));
-      });
-      return;
-    }
-    downloadCanvas();
-    copyText(text).then(ok => showToast(ok ? "이미지를 저장하고 문구를 복사했어요. 톡방에 붙여넣어 주세요." : "이미지를 저장했어요. 문구는 '오운완 문구 복사'로 복사해 주세요.", 4200));
+    const doShare = () => {
+      const text = buildShareText();
+      let file = null, blob = null;
+      try { blob = canvasBlobSync(); file = new File([blob], canvasFileName(), { type: "image/png" }); } catch (e) {}
+      let canFiles = false;
+      try { canFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canFiles = false; }
+      if (canFiles) {
+        navigator.share({ files: [file], text }).catch(err => {
+          if (err && err.name === "AbortError") return;
+          downloadCanvas();
+          copyText(text).then(ok => showToast(ok ? "이미지를 저장하고 문구를 복사했어요. 톡방에 붙여넣어 주세요." : "이미지를 저장했어요. 문구는 '오운완 문구 복사'로 복사해 주세요.", 4200));
+        });
+        return;
+      }
+      downloadCanvas();
+      copyText(text).then(ok => showToast(ok ? "이미지를 저장하고 문구를 복사했어요. 톡방에 붙여넣어 주세요." : "이미지를 저장했어요. 문구는 '오운완 문구 복사'로 복사해 주세요.", 4200));
+    };
+    // 지도 타일이 아직 로딩 중일 때만 최대 0.4초 기다렸다가 공유(타일이 더 늦으면 지금 캔버스 그대로)
+    if (mapTilesPending()) waitForMapTiles(400).then(doShare); else doShare();
   });
 
   // 오운완 문구 복사
@@ -6677,8 +7044,11 @@ initSupabase();
 
   // PNG 저장
   if (saveBtn) saveBtn.addEventListener("click", () => {
-    downloadCanvas();
-    showToast("PNG 이미지를 저장했어요.", 2400);
+    const doSave = () => {
+      downloadCanvas();
+      showToast("PNG 이미지를 저장했어요.", 2400);
+    };
+    if (mapTilesPending()) waitForMapTiles(400).then(doSave); else doSave();
   });
 
   setMode("dark");
