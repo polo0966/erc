@@ -219,7 +219,7 @@ body.logged-out .hero, body.logged-out main.wrap, body.logged-out .bottom-nav {
 .search-box {
   width: 100%; min-height: 44px; border-radius: 12px;
   border: 1px solid var(--border); background: var(--surface);
-  color: var(--text); font-size: 14px; font-family: inherit;
+  color: var(--text); font-size: 16px; font-family: inherit;
   padding: 0 14px; margin-bottom: 12px; outline: none;
 }
 .search-box:focus { border-color: var(--accent); }
@@ -376,7 +376,7 @@ body.logged-out .hero, body.logged-out main.wrap, body.logged-out .bottom-nav {
   min-height: 44px; border-radius: 11px;
   -webkit-appearance: none; appearance: none;
   border: 1px solid var(--border); background: var(--surface-2);
-  color: var(--text); font-size: 14px; font-family: inherit; padding: 0 12px; outline: none;
+  color: var(--text); font-size: 16px; font-family: inherit; padding: 0 12px; outline: none;
 }
 .field input[type="date"] {
   -webkit-appearance: none; appearance: none;
@@ -490,7 +490,7 @@ body.logged-out .hero, body.logged-out main.wrap, body.logged-out .bottom-nav {
 .cal-editor-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 .cal-editor-row input {
   flex: 1; min-width: 0; min-height: 38px; padding: 0 10px; border-radius: 10px;
-  border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 14px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 16px;
 }
 .bar-chart {
   display: flex; align-items: flex-end; gap: 2px; height: 92px; padding: 10px 4px 4px;
@@ -864,7 +864,7 @@ body.logged-out .auth-gate { display: flex; }
 .field textarea {
   display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box;
   min-height: 120px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2);
-  color: var(--text); font-size: 14px; font-family: inherit; padding: 10px 12px; outline: none; resize: vertical; line-height: 1.55;
+  color: var(--text); font-size: 16px; font-family: inherit; padding: 10px 12px; outline: none; resize: vertical; line-height: 1.55;
 }
 .field textarea:focus { border-color: var(--accent); }
 .support-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin: 2px 2px 6px; }
@@ -879,7 +879,7 @@ body.logged-out .auth-gate { display: flex; }
    · tabular numerals, line icons (1.75px stroke)
    ===================================================================== */
 html, body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-.num, .month-head h2, .log-km, .lb-rank, .lb-km, .feed-stat .d, .crew-badge span, .sport-chip .sf, .cal-month-lbl, .vdot-hero .big, .mom-box .val, .pmc-box .v, .route-stat .v { font-family: "Barlow Condensed", "Pretendard Variable", Pretendard, -apple-system, sans-serif; }
+.num, .month-head h2, .log-km, .lb-rank, .lb-km, .feed-stat .d, .crew-badge span, .sport-chip .sf, .cal-month-lbl, .vdot-hero .big, .mom-box .val, .pmc-box .v, .route-stat .v { font-family: "Barlow Condensed", "Pretendard Variable", 'Pretendard Variable', Pretendard, -apple-system, sans-serif; }
 body { background: var(--bg); }
 
 /* Hero header */
@@ -1056,7 +1056,7 @@ body { background: var(--bg); }
 .route-svg-wrap { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; }
 .recap-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; }
 .chal-bar > i { background: var(--accent); }
-.recap-podium .podium-item { background: var(--surface); border: 1px solid var(--border); }
+ .recap-podium .podium-item { background: var(--surface); border: 1px solid var(--border); }
 .podium-item .rk { color: var(--accent); font-weight: 800; letter-spacing: 0.04em; }
 .fer-badge, .fee-badge { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
 
@@ -1239,7 +1239,7 @@ select, input { font-family: inherit; }
 }
 .ob-fields { display: grid; gap: 8px; }
 .ob-fields .field label { font-size: 11px; margin-bottom: 4px; }
-.ob-fields .field input, .ob-fields .field select { min-height: 40px; font-size: 14px; padding: 0 10px; }
+.ob-fields .field input, .ob-fields .field select { min-height: 44px; font-size: 16px; padding: 0 10px; }
 .ob-birth-row { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 6px; align-items: center; }
 .ob-birth-row select { min-width: 0; width: 100%; }
 .ob-toggle-row {
@@ -1259,6 +1259,312 @@ select, input { font-family: inherit; }
   font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px;
   padding: 6px 10px; cursor: pointer;
 }
+
+/* =====================================================================
+   ERC · Editorial 75:20:5 (2026-12-25)
+   75% matte surface · 20% ink & hairline · 5% signal orange #FF4D1C
+   · iOS fixes: safe-area top (sticky opaque header) + 16px form controls
+   ===================================================================== */
+:root {
+  --bg: #0B0B0D;
+  --surface: #121214;
+  --surface-2: #1A1A1D;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --rule: rgba(255, 255, 255, 0.08);
+  --rule-soft: rgba(255, 255, 255, 0.045);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #FFFFFF;
+  --muted: #8C8C92;
+  --peach: #FF4D1C;
+  --grey: #8C8C92;
+  --accent: #FF4D1C;
+  --accent-ink: #FFFFFF;
+  --accent-text: #FF6A3D;
+  --accent-soft: rgba(255, 77, 28, 0.12);
+  --cta-bg: #FFFFFF;
+  --cta-fg: #0B0B0D;
+  --seg-active-bg: rgba(255, 255, 255, 0.14);
+  --seg-active-fg: #FFFFFF;
+  --nav-bg: #111114;
+  --nav-solid: #111114;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #FAFAFA; --surface: #FFFFFF; --surface-2: #F0F0EE;
+    --border: rgba(17, 17, 17, 0.08); --border-strong: rgba(17, 17, 17, 0.18);
+    --rule: rgba(17, 17, 17, 0.09); --rule-soft: rgba(17, 17, 17, 0.045); --line-strong: rgba(17, 17, 17, 0.16);
+    --text: #111113; --muted: #6E6E73; --peach: #FF4D1C; --grey: #6E6E73;
+    --accent: #FF4D1C; --accent-ink: #FFFFFF; --accent-text: #C43A0E; --accent-soft: rgba(255, 77, 28, 0.10);
+    --cta-bg: #111113; --cta-fg: #FFFFFF;
+    --seg-active-bg: #111113; --seg-active-fg: #FFFFFF;
+    --nav-bg: #FFFFFF; --nav-solid: #FFFFFF;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #FAFAFA; --surface: #FFFFFF; --surface-2: #F0F0EE;
+  --border: rgba(17, 17, 17, 0.08); --border-strong: rgba(17, 17, 17, 0.18);
+  --rule: rgba(17, 17, 17, 0.09); --rule-soft: rgba(17, 17, 17, 0.045); --line-strong: rgba(17, 17, 17, 0.16);
+  --text: #111113; --muted: #6E6E73; --peach: #FF4D1C; --grey: #6E6E73;
+  --accent: #FF4D1C; --accent-ink: #FFFFFF; --accent-text: #C43A0E; --accent-soft: rgba(255, 77, 28, 0.10);
+  --cta-bg: #111113; --cta-fg: #FFFFFF;
+  --seg-active-bg: #111113; --seg-active-fg: #FFFFFF;
+  --nav-bg: #FFFFFF; --nav-solid: #FFFFFF;
+}
+
+html, body { background: var(--bg); color: var(--text); }
+body { background: var(--bg); }
+
+/* iOS Safari auto-zoom 방지: 모든 입력 요소 16px 이상 */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]):not([type="range"]),
+select, textarea { font-size: 16px; }
+
+/* ── Header: sticky · opaque · clear of the iOS status bar ── */
+.hero {
+  position: sticky; top: 0; z-index: 45;
+  background: var(--bg);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  padding: calc(12px + var(--safe-top)) 20px 10px;
+  border-bottom: none;
+}
+.hero-inner { max-width: 920px; gap: 12px; }
+.brand { gap: 10px; }
+.brand-mark { height: 28px; }
+.brand h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.brand p { font-size: 11.5px; }
+.hero-right { gap: 2px; }
+.theme-btn {
+  width: 40px; height: 40px; background: transparent; border: none;
+  color: var(--text); backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.theme-btn svg { width: 21px; height: 21px; }
+.crew-badge { background: transparent; border: none; padding: 0; }
+
+.wrap { padding: 0 20px; }
+
+/* ── Flat editorial sections: hairlines, no nested boxes ── */
+.card {
+  background: transparent; border: none; border-radius: 0; box-shadow: none;
+  padding: 22px 0 24px; margin: 0;
+  border-top: 1px solid var(--rule);
+}
+.card:first-child { border-top: none; }
+.card h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 4px; }
+.card p.desc { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.55; }
+.card-head-row { margin-bottom: 8px; }
+
+/* ── 랭킹 서브탭: underline tabs (2px signal orange on active) ── */
+#rank-subtabs.seg-toggle {
+  display: flex; width: auto; gap: 0; align-items: stretch;
+  margin: 0 -20px 0; padding: 0 20px;
+  background: transparent; border: none; border-radius: 0;
+  border-bottom: 1px solid var(--rule);
+}
+#rank-subtabs .seg-btn {
+  position: relative; flex: 1; min-height: 46px; padding: 0 4px;
+  border-radius: 0; background: transparent; color: var(--muted);
+  font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+}
+#rank-subtabs .seg-btn.active {
+  background: transparent; color: var(--text); font-weight: 800;
+}
+#rank-subtabs .seg-btn.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--accent); border-radius: 2px;
+}
+
+/* ── Hero cumulative km: floating on matte, massive Barlow, 1px track + dot ── */
+.rank-hero.card {
+  background: transparent; border: none; border-radius: 0; box-shadow: none;
+  padding: 18px 0 20px; margin: 0;
+}
+.rh-top { align-items: baseline; }
+.rh-label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.rh-value { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; }
+.rh-value .n {
+  font-family: "Barlow Condensed", 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+  font-size: 76px; font-weight: 800; line-height: 0.86; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; color: var(--text);
+}
+.rh-value .u { font-size: 19px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.rh-track { position: relative; height: 14px; margin: 22px 0 10px; }
+.rh-track::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -0.5px;
+  background: var(--line-strong);
+}
+.rh-track > i {
+  position: absolute; left: 0; top: 50%; height: 1px; margin-top: -0.5px; max-width: 100%;
+  background: var(--accent); border-radius: 1px; transition: width .3s ease;
+}
+.rh-track .rh-dot {
+  position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), 0 0 12px rgba(255, 77, 28, 0.55);
+  transition: left .3s ease;
+}
+.rh-meta { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+.rh-summary { margin-top: 8px; font-size: 12px; color: var(--muted); gap: 2px 6px; }
+.rh-summary b { color: var(--text); font-weight: 700; }
+
+/* ── Segmented pill toggles (monochrome) ── */
+.seg-toggle {
+  background: var(--surface-2); border: 1px solid transparent; border-radius: 999px;
+  padding: 3px; gap: 2px; margin-bottom: 12px;
+}
+.seg-btn { border-radius: 999px; min-height: 34px; padding: 0 14px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.seg-btn.active { background: var(--seg-active-bg); color: var(--seg-active-fg); }
+#lb-card .seg-toggle { margin-bottom: 0; }
+#lb-card .card-head-row { align-items: center; }
+#lb-card .card-head-row h2 { margin: 0; }
+
+/* ── Buttons: high-contrast monochrome (white-on-black / black-on-white) ── */
+.primary-btn { background: var(--cta-bg); color: var(--cta-fg); border-radius: 999px; letter-spacing: -0.01em; }
+.primary-btn:active { opacity: .88; }
+.danger-btn { background: var(--closed); color: #FFFFFF; }
+.act-btn.is-joined { background: var(--cta-bg); color: var(--cta-fg); border-color: transparent; }
+.act-btn.is-star { background: var(--surface-2); color: var(--text); border-color: transparent; }
+.chip { background: transparent; border-color: var(--border); }
+.chip.active { background: var(--text); color: var(--bg); border-color: transparent; }
+.sub-chip { border-color: var(--border); }
+.sub-chip.active { background: var(--surface-2); color: var(--text); border-color: transparent; }
+.mini-btn.primary { background: var(--cta-bg); color: var(--cta-fg); border-color: transparent; }
+.empty-cta-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: auto; min-height: 48px; padding: 0 26px; border-radius: 999px; border: none;
+  background: var(--cta-bg); color: var(--cta-fg);
+  font-size: 15px; font-weight: 800; letter-spacing: -0.01em; font-family: inherit; cursor: pointer;
+}
+.empty-cta-btn:active { transform: scale(0.97); }
+.empty-cta-btn svg { display: none; }
+.empty-line { font-size: 15px; font-weight: 500; color: var(--muted); margin: 0 0 20px; }
+#lb-list .empty.lb-empty { padding: 22px 0 10px; text-align: center; }
+.empty-track { width: 228px; max-width: 70%; height: auto; display: block; margin: 0 auto 16px; color: var(--line-strong); opacity: 0.95; }
+
+/* ── KPI strip: flat numerals ── */
+.kpi-row { gap: 14px; margin: 12px 0 16px; }
+.kpi {
+  background: transparent; border: none; border-radius: 0; padding: 0; text-align: left;
+  box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.kpi .val { font-size: 30px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; line-height: 1.02; }
+.kpi.highlight .val { color: var(--text); }
+.kpi .lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* ── Leaderboard ── */
+.lb-row { padding: 13px 0; border-bottom: 1px solid var(--rule); }
+.lb-row.top3 .lb-rank { color: var(--muted); }
+.lb-row:first-child .lb-rank { color: var(--accent); }
+.lb-rank { font-size: 19px; font-weight: 800; letter-spacing: 0.02em; }
+.lb-name { font-size: 14.5px; font-weight: 700; }
+.lb-me-tag { background: transparent; color: var(--muted); border: 1px solid var(--border-strong); font-weight: 700; padding: 0 5px; }
+.lb-bar { height: 2px; background: var(--rule); border-radius: 999px; margin-top: 8px; }
+.lb-bar > i { background: var(--muted); border-radius: 999px; }
+.lb-row:first-child .lb-bar > i { background: var(--accent); }
+.lb-row.me { background: var(--rule-soft); border-radius: 10px; border-left: none; padding-left: 8px; padding-right: 8px; margin: 0 -8px; }
+.lb-km { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 21px; font-weight: 800; letter-spacing: 0.01em; }
+.lb-sync { font-size: 11px; }
+
+/* ── Feed (최근 러닝) + 공유 action ── */
+.feed-item { padding: 13px 0; border-bottom: 1px solid var(--rule); }
+.feed-title { font-size: 14px; }
+.feed-stat .d { color: var(--text); font-size: 21px; letter-spacing: 0.01em; }
+.feed-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.share-mini-btn {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 13px;
+  border-radius: 999px; border: 1px solid var(--border-strong); background: transparent;
+  color: var(--text); font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer; white-space: nowrap;
+}
+.share-mini-btn:active { background: var(--surface-2); }
+.share-mini-btn svg { width: 13px; height: 13px; }
+
+/* ── Garmin CTA row: hairline, no box ── */
+#garmin-rank-row {
+  background: transparent; border: none; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  border-radius: 0; padding: 13px 0; margin: 0;
+}
+.garmin-cta-wrap { margin-bottom: 0; }
+
+/* ── Calendar ── */
+.cal-cell { background: var(--surface-2); }
+.cal-cell.has-run { background: var(--text); color: var(--bg); box-shadow: none; }
+.cal-cell.has-run .k { color: var(--bg); }
+.cal-cell.today { border-color: var(--text); }
+.cal-bday-banner { background: var(--surface-2); border: 1px solid transparent; color: var(--text); }
+.bar-fill.has-run { background: var(--text); }
+.bar-fill { background: var(--rule); }
+.cal-nav-btn { border-color: var(--border); background: transparent; border-radius: 999px; }
+.log-card { background: transparent; border: 1px solid var(--rule); border-radius: 14px; padding: 12px; }
+.log-bar > i { background: var(--muted); }
+.log-pill { background: var(--surface-2); color: var(--muted); }
+
+/* ── Other accent neutralisation (75:20:5) ── */
+.pace-label { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.pace-count .c { color: var(--text); }
+.pace-row.selected { background: var(--surface-2); border-color: var(--text); }
+.vdot-hero .big, .route-stat .v, .podium-item .km, .podium-item .rk, .pred-box .p, .zone-code { color: var(--text); }
+.zone-code { background: var(--surface-2); }
+.pill-switch.on { background: var(--text); border-color: transparent; }
+.pill-switch.on::after { background: var(--bg); }
+.live-dot { box-shadow: none; }
+
+/* ── Floating bottom nav: frosted pill, thin icons, active = orange icon+dot ── */
+.bottom-nav {
+  left: 12px; right: 12px; bottom: calc(10px + var(--safe-bottom));
+  background: var(--nav-solid);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 1px solid var(--border);
+  border-radius: 30px; padding: 5px 6px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.32);
+}
+.nav-btn { min-height: 56px; gap: 3px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.nav-btn .ico svg { width: 22px; height: 22px; stroke-width: 1.5px; }
+.nav-btn.active { color: var(--accent); background: transparent; box-shadow: none; }
+.nav-btn.active .nav-dot { background: var(--accent); box-shadow: 0 0 8px rgba(255, 77, 28, 0.7); }
+
+/* ── Recap: flat ── */
+.recap-card { background: transparent; border: none; border-radius: 0; padding: 0; }
+.recap-podium .podium-item { background: transparent; border: 1px solid var(--rule); border-radius: 12px; }
+
+/* ── 인증 카드 · 공유 시트 ── */
+#sticker-sheet .sheet { max-width: 480px; }
+#stk-preview {
+  position: relative; border-radius: 18px; overflow: hidden; padding: 10px;
+  background: #0B0B0D; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+}
+#stk-preview.light-bg { background: repeating-conic-gradient(#d8dde4 0% 25%, #f4f6f9 0% 50%) 0 0/18px 18px; }
+#stk-preview canvas { width: 100%; max-width: 248px; height: auto; display: block; border-radius: 8px; }
+#stk-preview.light-bg canvas { border-radius: 2px; }
+.share-mode-tabs { display: flex; width: 100%; margin: 12px 0 10px; }
+.share-mode-tabs .seg-btn { flex: 1; min-height: 38px; font-size: 13px; padding: 0 6px; white-space: nowrap; }
+.share-photo-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.share-photo-btn, .share-secondary-btn {
+  min-height: 46px; border-radius: 999px; border: 1px solid var(--border-strong);
+  background: transparent; color: var(--text); font-size: 14px; font-weight: 700; font-family: inherit;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 16px;
+}
+.share-photo-btn { flex: 1; }
+.share-photo-btn svg, .share-secondary-btn svg { width: 16px; height: 16px; }
+.share-photo-btn:active, .share-secondary-btn:active { background: var(--surface-2); }
+.share-photo-name {
+  font-size: 12px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.share-actions { display: grid; gap: 8px; margin-top: 12px; }
+.share-primary-btn {
+  width: 100%; min-height: 52px; border-radius: 999px; border: none;
+  background: var(--cta-bg); color: var(--cta-fg);
+  font-size: 16px; font-weight: 800; font-family: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.share-primary-btn svg { width: 18px; height: 18px; }
+.share-primary-btn:active { transform: scale(0.98); }
+.share-secondary-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.share-secondary-row .share-secondary-btn { padding: 0 8px; font-size: 13.5px; }
+#sticker-sheet .sheet-group { border-radius: 16px; }
+#sticker-sheet input { font-family: inherit; width: 100%; min-width: 0; box-sizing: border-box; }
+#sticker-sheet .seg-btn { min-height: 38px; }
+#stk-route-toggle { color: var(--muted) !important; }
 </style>
 </head>
 <body class="auth-pending">
@@ -1358,7 +1664,7 @@ select, input { font-family: inherit; }
           <div style="font-size:12px;font-weight:700;color:var(--muted);" id="vote-hc-label">총 참가인원</div>
           <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="vote-hc-sub">내 투표 상태: 미정</div>
         </div>
-        <div class="num" style="font-size:34px;font-weight:800;line-height:1;color:var(--accent);" id="vote-hc-num">0명</div>
+        <div class="num" style="font-size:34px;font-weight:800;line-height:1;color:var(--text);" id="vote-hc-num">0명</div>
       </div>
       <div class="seg-toggle" id="run-mode-tabs" style="display:flex;width:100%;margin-bottom:14px;">
         <button class="seg-btn active" data-runmode="wed" type="button" style="flex:1;min-height:42px;font-size:14px;">수요일 정기런</button>
@@ -1546,7 +1852,7 @@ select, input { font-family: inherit; }
   </section>
   <!-- TAB 5: CREW RANKINGS & DASHBOARD -->
   <section id="panel-rank" class="panel">
-    <div class="seg-toggle" id="rank-subtabs" style="margin-bottom:14px;">
+    <div class="seg-toggle" id="rank-subtabs">
       <button class="seg-btn active" type="button" data-rsub="lb">순위</button>
       <button class="seg-btn" type="button" data-rsub="cal">달력</button>
       <button class="seg-btn" type="button" data-rsub="ins">인사이트</button>
@@ -1706,13 +2012,13 @@ select, input { font-family: inherit; }
 
     <div id="rsub-lb">
     <!-- 히어로: 이번 달 ERC 누적 거리 -->
-    <div class="card rank-hero" id="rank-hero">
+    <div class="rank-hero card" id="rank-hero">
       <div class="rh-top">
         <span class="rh-label">이번 달 ERC 누적 거리</span>
-        <span class="rh-period" id="rh-period">12월</span>
       </div>
       <div class="rh-value"><span class="n" id="rh-total">0.00</span><span class="u">km</span></div>
-      <div class="rh-bar" aria-hidden="true"><i id="rh-bar-fill" style="width:0%"></i></div>
+      <div class="rh-track" aria-hidden="true"><i id="rh-bar-fill" style="width:0%"></i><span class="rh-dot" id="rh-bar-dot" style="left:0%"></span></div>
+      <div class="rh-meta"><span id="rh-period">2026.12</span> · 목표 <span id="rh-goal">500</span>km</div>
       <div class="rh-summary" id="rh-summary">불러오는 중…</div>
     </div>
 
@@ -1727,12 +2033,12 @@ select, input { font-family: inherit; }
     <div class="card" id="lb-card">
       <div class="card-head-row">
         <h2>크루 순위표 <span id="live-state-dot" class="live-dot" title="Supabase 실시간"></span></h2>
+        <div class="seg-toggle" id="lb-period-toggle">
+          <button class="seg-btn active" type="button" data-lb="month" id="lb-month-btn">12월 누적</button>
+          <button class="seg-btn" type="button" data-lb="week" id="lb-week-btn">이번 주</button>
+        </div>
       </div>
       <p class="desc" id="lb-desc">실시간 순위표를 불러오는 중…</p>
-      <div class="seg-toggle">
-        <button class="seg-btn active" type="button" data-lb="month" id="lb-month-btn">12월 누적</button>
-        <button class="seg-btn" type="button" data-lb="week" id="lb-week-btn">이번 주</button>
-      </div>
       <div id="lb-list"></div>
     </div>
 
@@ -1740,6 +2046,10 @@ select, input { font-family: inherit; }
     <div class="card" id="live-card">
       <div class="card-head-row">
         <h2>내 러닝 기록</h2>
+        <button class="share-mini-btn" id="my-latest-share-btn" type="button" style="display:none;" aria-label="최근 러닝 기록 공유">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+          공유
+        </button>
       </div>
       <p class="desc" id="live-desc">로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.</p>
       <div id="live-login-box">
@@ -1885,48 +2195,70 @@ select, input { font-family: inherit; }
 </div>
 
 <!-- Transparent Story Sticker Generator Sheet -->
-<div id="sticker-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="투명 인증 스티커 만들기">
+<div id="sticker-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="인증 카드 공유">
   <div class="sheet">
     <div class="sheet-head">
-      <h2>투명 인증 스티커</h2>
+      <h2>인증 카드 · 공유</h2>
       <button id="sticker-close" class="sheet-close" type="button" aria-label="닫기">×</button>
     </div>
     <div id="stk-preview">
       <canvas id="sticker-canvas" width="720" height="900"></canvas>
     </div>
-    <div class="sheet-group" style="padding:12px;display:grid;gap:8px;">
+    <div class="seg-toggle share-mode-tabs" id="stk-mode-tabs" role="tablist" aria-label="인증 카드 모드">
+      <button class="seg-btn" type="button" data-stk-mode="photo" role="tab">내 사진 합성</button>
+      <button class="seg-btn" type="button" data-stk-mode="sticker" role="tab">투명 스티커</button>
+      <button class="seg-btn active" type="button" data-stk-mode="dark" role="tab">다크 카드</button>
+    </div>
+    <div class="share-photo-row">
+      <button id="stk-photo-btn" class="share-photo-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        사진 선택
+      </button>
+      <span id="stk-photo-name" class="share-photo-name">사진을 고르면 배경에 합성돼요</span>
+      <input id="stk-photo" type="file" accept="image/*" style="display:none;">
+    </div>
+    <div class="share-actions" id="share-actions-top">
+      <button id="share-primary-btn" class="share-primary-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+        톡방에 공유
+      </button>
+      <div class="share-secondary-row">
+        <button id="share-copy-btn" class="share-secondary-btn" type="button">오운완 문구 복사</button>
+        <button id="share-save-btn" class="share-secondary-btn" type="button">PNG 저장</button>
+      </div>
+    </div>
+    <div class="sheet-group" style="padding:12px;display:grid;gap:8px;margin-top:10px;">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">거리 (km)
-          <input id="stk-dist" type="number" step="0.01" value="" placeholder="0.00" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:14px;font-weight:700;font-family:inherit;">
+          <input id="stk-dist" type="number" step="0.01" value="" placeholder="0.00" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:16px;font-weight:700;font-family:inherit;">
         </label>
         <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">시간 (분:초)
-          <input id="stk-time" type="text" value="" placeholder="예: 52:14" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:14px;font-weight:700;font-family:inherit;">
+          <input id="stk-time" type="text" value="" placeholder="예: 52:14" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:16px;font-weight:700;font-family:inherit;">
         </label>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">날짜 · 코스
-          <input id="stk-meta" type="text" value="" placeholder="날짜 · 코스 (예: 오늘 · 에코델타시티)" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit;">
+          <input id="stk-meta" type="text" value="" placeholder="날짜 · 코스 (예: 오늘 · 에코델타시티)" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:16px;font-family:inherit;">
         </label>
         <label style="font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">심박 (선택)
-          <input id="stk-hr" type="text" value="" placeholder="예: 148 bpm" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-family:inherit;">
+          <input id="stk-hr" type="text" value="" placeholder="예: 148 bpm" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:16px;font-family:inherit;">
         </label>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;">
-        <button type="button" class="seg-btn active" data-stk-color="white" style="flex:1;padding:8px;font-size:12px;">화이트</button>
-        <button type="button" class="seg-btn" data-stk-color="black" style="flex:1;padding:8px;font-size:12px;">블랙</button>
-        <button type="button" class="seg-btn" data-stk-color="orange" style="flex:1;padding:8px;font-size:12px;">오렌지</button>
+      <div id="stk-color-row" style="display:none;gap:6px;flex-wrap:wrap;margin-top:2px;">
+        <button type="button" class="seg-btn active" data-stk-color="white" style="flex:1;padding:8px;font-size:13px;">화이트</button>
+        <button type="button" class="seg-btn" data-stk-color="black" style="flex:1;padding:8px;font-size:13px;">블랙</button>
+        <button type="button" class="seg-btn" data-stk-color="orange" style="flex:1;padding:8px;font-size:13px;">오렌지</button>
       </div>
       <label style="margin-top:2px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;border:1px dashed var(--border-strong);cursor:pointer;font-size:12px;">
         <span>GPX 파일 불러오기 (코스 라인 · 오렌지 실루엣)</span>
-        <span id="stk-gpx-status" style="color:var(--accent-text);font-weight:700;">선택</span>
+        <span id="stk-gpx-status" style="color:var(--muted);font-weight:700;">선택</span>
         <input id="stk-gpx" type="file" accept=".gpx,application/gpx+xml,text/xml" style="display:none;">
       </label>
       <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);">
         <span>* GPX가 없으면 기본 샘플 코스 라인으로 보여줘요.</span>
-        <button id="stk-route-toggle" type="button" style="border:none;background:none;color:var(--accent-text);font-size:11px;font-weight:700;cursor:pointer;padding:0;">코스 숨기기</button>
+        <button id="stk-route-toggle" type="button" style="border:none;background:none;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;padding:0;">코스 숨기기</button>
       </div>
     </div>
-    <a id="stk-download" download="erc-sticker.png" style="display:block;text-align:center;margin-top:12px;padding:13px;border-radius:14px;background:var(--accent);color:#121212;font-size:14px;font-weight:800;text-decoration:none;cursor:pointer;">투명 PNG 저장 / 인스타 공유</a>
   </div>
 </div>
 
@@ -2359,6 +2691,55 @@ function liveRankRows(mode) {
   }));
 }
 
+// ── 공유 딥링크 (?share=latest · ?run=<id>) ──
+let shareDeepLinkDone = false;
+function pendingShareRequest() {
+  try {
+    const q = new URLSearchParams(location.search);
+    const runId = q.get("run");
+    const latest = q.get("share");
+    if (!runId && !(latest === "latest" || latest === "1")) return null;
+    return { runId: runId || "", latest: !runId };
+  } catch (e) { return null; }
+}
+function clearShareQueryParams() {
+  try {
+    const u = new URL(location.href);
+    const had = u.searchParams.has("share") || u.searchParams.has("run");
+    u.searchParams.delete("share");
+    u.searchParams.delete("run");
+    if (had) history.replaceState(null, "", u.pathname + (u.search || "") + (u.hash || ""));
+  } catch (e) {}
+}
+async function maybeHandleShareDeepLink() {
+  if (shareDeepLinkDone) return;
+  const req = pendingShareRequest();
+  if (!req || !sb) return;
+  if (document.body.classList.contains("auth-pending") || document.body.classList.contains("logged-out")) return;
+  if (!liveState.loaded && !liveState.error) return;
+  const onboarding = document.getElementById("onboarding-overlay");
+  if (onboarding && onboarding.classList.contains("open")) { shareDeepLinkDone = true; clearShareQueryParams(); return; }
+  shareDeepLinkDone = true;
+  const feed = liveState.feed || [];
+  let run = null;
+  if (req.runId) {
+    run = feed.find(r => String(r.id) === String(req.runId)) || null;
+    if (!run) {
+      try {
+        const { data } = await sb.from("runs")
+          .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,created_at,profiles(display_name)")
+          .eq("id", req.runId).maybeSingle();
+        if (data) run = data;
+      } catch (e) {}
+    }
+  } else {
+    const uid = authState.user && authState.user.id;
+    run = (uid && feed.find(r => r.user_id === uid)) || feed[0] || null;
+  }
+  clearShareQueryParams();
+  if (typeof window.openShareSheetForRun === "function") window.openShareSheetForRun(run || null, { deepLink: true, fallbackToday: !run });
+}
+
 const MONTHLY_CREW_GOAL = 500;
 function renderRankHero() {
   const now = new Date();
@@ -2372,6 +2753,8 @@ function renderRankHero() {
   if (totEl) totEl.textContent = total.toFixed(2);
   const pct = Math.max(0, Math.min(100, (total / MONTHLY_CREW_GOAL) * 100));
   if (fill) fill.style.width = pct.toFixed(1) + "%";
+  const dot = document.getElementById("rh-bar-dot");
+  if (dot) dot.style.left = pct.toFixed(1) + "%";
   if (!sum) return;
   if (!sb) { sum.textContent = "온라인 연결 후 누적 거리를 불러와요"; return; }
   if (!liveState.loaded) { sum.textContent = "불러오는 중…"; return; }
@@ -2393,7 +2776,7 @@ function renderRank() {
   const mBtn = document.getElementById("lb-month-btn");
   const wBtn = document.getElementById("lb-week-btn");
   if (mBtn) mBtn.textContent = `${now.getMonth() + 1}월 누적`;
-  if (wBtn) wBtn.textContent = `이번 주 (${weekRangeLabel(now)})`;
+  if (wBtn) { wBtn.textContent = "이번 주"; wBtn.title = `이번 주 (${weekRangeLabel(now)})`; }
   const lbDesc = document.getElementById("lb-desc");
   const isEmptyLoaded = !!(sb && liveState.loaded && !liveState.error && !rows.length);
   if (lbDesc) {
@@ -2414,22 +2797,26 @@ function renderRank() {
     } else if (liveState.error) {
       lbList.innerHTML = "";
     } else {
-      const connected = garminState.connected && !garminState.reconnectRequired;
       lbList.innerHTML = `<div class="empty lb-empty">
-        <div class="empty-line">${lbMode === "month" ? `${periodLabel}에 올라온 러닝 기록이 아직 없어요.` : "이번 주 기록이 아직 없어요."}</div>
-        <button class="empty-cta-btn" type="button" id="rank-empty-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg>${connected ? "첫 기록 올리기" : "가민 연동하고 첫 기록 올리기"}</button>
+        <svg class="empty-track" viewBox="0 0 260 190" fill="none" aria-hidden="true">
+          <g transform="rotate(-28 130 95)" stroke="currentColor" stroke-width="1.4">
+            <rect x="42" y="48" width="176" height="94" rx="47"/>
+            <rect x="57" y="61" width="146" height="68" rx="34"/>
+            <rect x="72" y="74" width="116" height="42" rx="21"/>
+          </g>
+          <circle cx="181" cy="93" r="10" fill="#FF4D1C" opacity="0.16"/>
+          <circle cx="181" cy="93" r="4.5" fill="#FF4D1C"/>
+        </svg>
+        <div class="empty-line">첫 기록을 기다리고 있어요</div>
+        <button class="empty-cta-btn" type="button" id="rank-empty-cta">첫 기록 올리기</button>
       </div>`;
       const ctaBtn = document.getElementById("rank-empty-cta");
       if (ctaBtn) ctaBtn.addEventListener("click", () => {
-        if (garminState.connected) {
-          const box = document.getElementById("manual-log-box");
-          const tg = document.getElementById("log-toggle-btn");
-          if (box && box.hidden && tg) tg.click();
-          const lc = document.getElementById("live-card");
-          if (lc) lc.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else {
-          onGarminRowClick();
-        }
+        const box = document.getElementById("manual-log-box");
+        const tg = document.getElementById("log-toggle-btn");
+        if (box && box.hidden && tg) tg.click();
+        const lc = document.getElementById("live-card");
+        if (lc) lc.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
   } else {
@@ -2465,19 +2852,36 @@ function renderRank() {
           <div class="feed-title">${escapeHtml(nm)} · ${escapeHtml(r.notes || "러닝")}</div>
           <div class="feed-sub">${escapeHtml(r.run_date || "")}${r.source ? " · " + escapeHtml(r.source === "garmin" ? "가민 커넥트" : r.source === "strava" ? "Strava" : r.source) : ""}</div>
         </div>
-        <div class="feed-stat">
-          <div class="d">${Number(r.distance_km).toFixed(2)} km</div>
-          <div class="p">${[pace, dur].filter(Boolean).join(" · ") || "-"}</div>
+        <div class="feed-actions">
+          <div class="feed-stat">
+            <div class="d">${Number(r.distance_km).toFixed(2)} km</div>
+            <div class="p">${[pace, dur].filter(Boolean).join(" · ") || "-"}</div>
+          </div>
+          <button class="share-mini-btn" type="button" data-share-run="${escapeHtml(String(r.id || ""))}" aria-label="이 러닝 기록 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>공유</button>
         </div>
       </div>`;
     }).join("");
+    feedEl.querySelectorAll("[data-share-run]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const run = (liveState.feed || []).find(x => String(x.id) === btn.dataset.shareRun);
+        if (run && typeof window.openShareSheetForRun === "function") window.openShareSheetForRun(run);
+      });
+    });
   } else {
     feedEl.innerHTML = "";
+  }
+
+  const myLatest = (authState.user && liveState.feed || []).find(r => authState.user && r.user_id === authState.user.id) || null;
+  const myShareBtn = document.getElementById("my-latest-share-btn");
+  if (myShareBtn) {
+    myShareBtn.style.display = (sb && liveState.loaded && myLatest) ? "" : "none";
+    myShareBtn.onclick = () => { if (myLatest && typeof window.openShareSheetForRun === "function") window.openShareSheetForRun(myLatest); };
   }
 
   const ctaWrap = document.getElementById("garmin-cta-wrap");
   if (ctaWrap) ctaWrap.style.display = isEmptyLoaded ? "none" : "";
   renderLiveCard();
+  if (typeof window.maybeHandleShareDeepLink === "function") window.maybeHandleShareDeepLink();
 }
 
 function nextWednesdayLabel() {
@@ -3093,7 +3497,7 @@ function renderWorkoutList() {
       <div class="log-bar" aria-hidden="true"><i style="width:${Math.min(100, Math.max(4, Math.round((r.km / 30) * 100)))}%"></i></div>
       <div class="log-foot">
         <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${noteText}</span>
-        <button class="log-share-btn" type="button" data-sharekey="${r.key}" data-sharekm="${r.km}" data-shared="${dateShort}" data-sharenote="${(r.note || "").replace(/"/g, "&quot;")}">인증</button>
+        <button class="log-share-btn" type="button" data-sharekey="${r.key}" data-sharekm="${r.km}" data-shared="${dateShort}" data-sharenote="${(r.note || "").replace(/"/g, "&quot;")}">공유</button>
       </div>
     </div>`;
   }).join("");
@@ -3101,16 +3505,10 @@ function renderWorkoutList() {
     btn.onclick = () => {
       const kmVal = Number(btn.dataset.sharekm) || 0;
       const noteVal = btn.dataset.sharenote || "";
-      const paceMatch = noteVal.match(/(\d{1,2}:\d{2})\s*\/?\s*km/i);
-      document.getElementById("sp-title").value = `${btn.dataset.shared} 러닝`;
-      document.getElementById("sp-km").value = kmVal.toFixed(1);
-      document.getElementById("sp-pace-in").value = paceMatch ? paceMatch[1] : "";
-      document.getElementById("sp-note-in").value = noteVal;
       const keyParts = btn.dataset.sharekey.split("-");
-      if (keyParts.length === 3) document.getElementById("sp-date").textContent = `${keyParts[0]}.${keyParts[1]}.${keyParts[2]}`;
-      updateShareCard();
-      setRankSub("ins");
-      setTimeout(() => document.getElementById("share-preview")?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+      const dateIso = keyParts.length === 3 ? `${keyParts[0]}-${keyParts[1]}-${keyParts[2]}` : "";
+      const logRun = { run_date: dateIso, distance_km: kmVal, notes: noteVal, duration_sec: null, pace_sec_per_km: null };
+      if (typeof window.openShareSheetForRun === "function") window.openShareSheetForRun(logRun, { fromLog: true });
     };
   });
 }
@@ -3378,7 +3776,7 @@ function renderRecap() {
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:baseline;">
       <strong style="font-size:15px;">${now.getFullYear()}년 ${now.getMonth() + 1}월 ERC 결산</strong>
-      <span class="num" style="font-size:20px;font-weight:800;color:var(--accent);">${total.toFixed(1)} km</span>
+      <span class="num" style="font-size:20px;font-weight:800;color:var(--text);">${total.toFixed(1)} km</span>
     </div>
     <div class="recap-podium">
       ${top3.map((r, i) => `<div class="podium-item">
@@ -3490,30 +3888,30 @@ document.getElementById("sp-save-btn").addEventListener("click", () => {
   ctx.textBaseline = "alphabetic";
   // Top row: wordmark + date
   ctx.fillStyle = ink;
-  ctx.font = "900 40px Pretendard, -apple-system, sans-serif";
+  ctx.font = "900 40px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
   ctx.textAlign = "left";
   ctx.fillText("ERC", M, 168);
   ctx.fillStyle = mute;
-  ctx.font = "700 26px Pretendard, -apple-system, sans-serif";
+  ctx.font = "700 26px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
   ctx.textAlign = "right";
   ctx.fillText(dateStr, 1080 - M, 164);
 
   // Label + title
   ctx.textAlign = "left";
   ctx.fillStyle = mute;
-  ctx.font = "700 28px Pretendard, -apple-system, sans-serif";
+  ctx.font = "700 28px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
   ctx.fillText("TODAY'S RUN", M, 340);
   ctx.fillStyle = ink;
-  ctx.font = "800 64px Pretendard, -apple-system, sans-serif";
+  ctx.font = "800 64px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
   ctx.fillText(t.slice(0, 14), M, 420);
 
   // Huge distance
   ctx.fillStyle = accent;
-  ctx.font = "800 330px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+  ctx.font = "800 330px 'Barlow Condensed', 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
   ctx.fillText(km, M - 8, 800);
   const kmW = ctx.measureText(km).width;
   ctx.fillStyle = ink;
-  ctx.font = "800 96px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+  ctx.font = "800 96px 'Barlow Condensed', 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
   ctx.fillText("km", M + kmW + 16, 800);
 
   // Hairline
@@ -3531,17 +3929,17 @@ document.getElementById("sp-save-btn").addEventListener("click", () => {
   cols.forEach(([label, val], i) => {
     const x = M + colW * i;
     ctx.fillStyle = mute;
-    ctx.font = "800 24px Pretendard, -apple-system, sans-serif";
+    ctx.font = "800 24px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
     ctx.fillText(label, x, 1000);
     ctx.fillStyle = ink;
-    ctx.font = "800 72px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+    ctx.font = "800 72px 'Barlow Condensed', 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
     ctx.fillText(val, x, 1086);
   });
 
   // Note
   if (note) {
     ctx.fillStyle = mute;
-    ctx.font = "600 30px Pretendard, -apple-system, sans-serif";
+    ctx.font = "600 30px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
     ctx.fillText(note.slice(0, 32), M, 1220);
   }
 
@@ -3549,10 +3947,10 @@ document.getElementById("sp-save-btn").addEventListener("click", () => {
   ctx.fillStyle = accent;
   ctx.fillRect(M, 1640, 120, 6);
   ctx.fillStyle = ink;
-  ctx.font = "900 54px Pretendard, -apple-system, sans-serif";
+  ctx.font = "900 54px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
   ctx.fillText("ERC", M, 1756);
   ctx.fillStyle = mute;
-  ctx.font = "700 24px Pretendard, -apple-system, sans-serif";
+  ctx.font = "700 24px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
   ctx.fillText("ECO DELTA RUNNING CREW", M, 1806);
 
   c.toBlob(blob => {
@@ -4154,6 +4552,12 @@ async function saveRunFromForm() {
     document.getElementById("run-note").value = "";
     await loadRankings();
     renderRank();
+    const savedRun = {
+      id: "", run_date: (dateEl && dateEl.value) || localDateStr(new Date()),
+      distance_km: Math.round(km * 100) / 100, duration_sec: duration,
+      pace_sec_per_km: Math.round(duration / km), notes: notes || null, source: "manual"
+    };
+    if (typeof window.openShareSheetForRun === "function") window.openShareSheetForRun(savedRun, { fromSave: true });
   } catch (e) {
     show("저장 실패: " + (e && e.message ? e.message : e), false);
   } finally {
@@ -5485,7 +5889,7 @@ if (ERC_IS_NATIVE) setupNativePush();
 registerServiceWorker();
 initSupabase();
 
-// === ERC Transparent Story Sticker — Editorial Signal Orange (no wave) ===
+// === ERC 인증 카드 · 공유 (내 사진 합성 / 투명 스티커 / 다크 카드) — 1-tap 톡방 공유 ===
 (function() {
   const sheet = document.getElementById("sticker-sheet");
   const openRow = document.getElementById("open-sticker-row");
@@ -5493,18 +5897,28 @@ initSupabase();
   const canvas = document.getElementById("sticker-canvas");
   if (!sheet || !canvas) return;
   const ctx = canvas.getContext("2d");
-
+  const previewWrap = document.getElementById("stk-preview");
+  const modeTabs = document.getElementById("stk-mode-tabs");
+  const colorRow = document.getElementById("stk-color-row");
   const distEl = document.getElementById("stk-dist");
   const timeEl = document.getElementById("stk-time");
   const metaEl = document.getElementById("stk-meta");
   const hrEl = document.getElementById("stk-hr");
   const gpxEl = document.getElementById("stk-gpx");
   const gpxStatus = document.getElementById("stk-gpx-status");
-  const dlLink = document.getElementById("stk-download");
   const routeToggle = document.getElementById("stk-route-toggle");
+  const photoBtn = document.getElementById("stk-photo-btn");
+  const photoInput = document.getElementById("stk-photo");
+  const photoName = document.getElementById("stk-photo-name");
+  const primaryBtn = document.getElementById("share-primary-btn");
+  const copyBtn = document.getElementById("share-copy-btn");
+  const saveBtn = document.getElementById("share-save-btn");
 
-  let colorMode = "white";
+  let mode = "dark";            // photo | sticker | dark
+  let colorMode = "white";      // sticker only: white | black | orange
   let showRoute = true;
+  let photoImg = null;
+  let photoUrl = "";
   let routePoints = [
     [0.06,0.70],[0.12,0.48],[0.22,0.34],[0.36,0.28],[0.50,0.40],
     [0.62,0.24],[0.76,0.18],[0.90,0.32],[0.84,0.58],[0.70,0.76],
@@ -5526,28 +5940,174 @@ initSupabase();
 
   function setSpacing(v) { try { ctx.letterSpacing = v; } catch (_) {} }
 
+  function myDisplayName() {
+    const p = authState.profile;
+    const meta = (authState.user && authState.user.user_metadata) || {};
+    return (p && (p.nickname || p.display_name)) || meta.name || meta.full_name || meta.nickname || "";
+  }
+
+  function formatRunDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+    if (!m) return "";
+    return `${m[1]}.${m[2]}.${m[3]}`;
+  }
+
+  function buildShareText() {
+    const dist = parseFloat(distEl.value) || 0;
+    const name = myDisplayName() || "ERC";
+    const pace = calcPace(distEl.value, timeEl.value);
+    const bits = ["🏃 " + name];
+    if (dist > 0) bits.push(dist.toFixed(2) + "km");
+    if (pace !== "-:--") bits.push(pace + "/km");
+    bits.push("ERC");
+    return bits.join(" · ");
+  }
+
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy"); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+      }
+    } catch (e) {}
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function canvasBlobSync() {
+    const dataUrl = canvas.toDataURL("image/png");
+    const comma = dataUrl.indexOf(",");
+    const head = dataUrl.slice(0, comma), b64 = dataUrl.slice(comma + 1);
+    const mime = (/data:([^;]+)/.exec(head) || [null, "image/png"])[1];
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+  function canvasFileName() {
+    const d = (parseFloat(distEl.value) || 0).toFixed(2);
+    const part = mode === "photo" ? "photo" : mode === "sticker" ? "sticker" : "card";
+    return `erc-${part}-${d}km.png`;
+  }
+  function downloadCanvas() {
+    try {
+      const blob = canvasBlobSync();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = canvasFileName();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+    } catch (e) {}
+  }
+
+  function updatePreviewBg() {
+    if (!previewWrap) return;
+    previewWrap.classList.toggle("light-bg", mode === "sticker" && colorMode === "black");
+  }
+
+  function setMode(next) {
+    mode = (next === "photo" || next === "sticker") ? next : "dark";
+    if (modeTabs) modeTabs.querySelectorAll("[data-stk-mode]").forEach(b => b.classList.toggle("active", b.dataset.stkMode === mode));
+    if (colorRow) colorRow.style.display = mode === "sticker" ? "flex" : "none";
+    updatePreviewBg();
+  }
+
+  function prefillTodayLog() {
+    try {
+      const now = new Date();
+      const key = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+      const raw = lsGet("erc_log_" + key, "");
+      if (raw) {
+        const obj = JSON.parse(raw);
+        if (obj && obj.km) {
+          distEl.value = Number(obj.km).toFixed(2);
+          metaEl.value = [formatRunDate(key), obj.note || ""].filter(Boolean).join(" · ").slice(0, 40);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function openShareSheetForRun(run, opts) {
+    opts = opts || {};
+    if (run) {
+      const km = Number(run.distance_km) || 0;
+      distEl.value = km > 0 ? km.toFixed(2) : "";
+      timeEl.value = run.duration_sec ? fmtTime(Number(run.duration_sec)) : "";
+      const dateTxt = formatRunDate(run.run_date);
+      const note = String(run.notes || "").trim();
+      metaEl.value = [dateTxt, note].filter(Boolean).join(" · ").slice(0, 40);
+      hrEl.value = "";
+    } else if (opts.fallbackToday || (!distEl.value && !metaEl.value)) {
+      distEl.value = ""; timeEl.value = ""; metaEl.value = ""; hrEl.value = "";
+      prefillTodayLog();
+    }
+    let targetMode = opts.forceMode || null;
+    if (!targetMode) {
+      if (opts.fromSettings) targetMode = photoImg ? "photo" : "sticker";
+      else targetMode = photoImg ? "photo" : "dark";
+    }
+    setMode(targetMode);
+    if (typeof openSubSheet === "function") openSubSheet("sticker-sheet"); else sheet.classList.add("open");
+    draw();
+    if (opts.deepLink && !run) showToast("최근 기록을 불러오지 못해 오늘 기록으로 열었어요.", 3200);
+  }
+  window.openShareSheetForRun = openShareSheetForRun;
+
   function draw() {
     const W = canvas.width, H = canvas.height;
     ctx.clearRect(0, 0, W, H);
-    const fg = colorMode === "black" ? "#111111" : (colorMode === "orange" ? "#FF4D1C" : "#FFFFFF");
-    const sub = colorMode === "black" ? "rgba(17,17,17,0.62)" : (colorMode === "orange" ? "rgba(255,77,28,0.82)" : "rgba(255,255,255,0.72)");
-    const hair = colorMode === "black" ? "rgba(17,17,17,0.16)" : (colorMode === "orange" ? "rgba(255,77,28,0.28)" : "rgba(255,255,255,0.22)");
-    const accent = colorMode === "orange" ? "#FFFFFF" : "#FF4D1C";
+    let fg, sub, hair, accent;
+
+    if (mode === "photo") {
+      fg = "#FFFFFF"; sub = "rgba(255,255,255,0.82)"; hair = "rgba(255,255,255,0.26)"; accent = "#FF4D1C";
+      if (photoImg && photoImg.naturalWidth) {
+        const iw = photoImg.naturalWidth, ih = photoImg.naturalHeight;
+        const scale = Math.max(W / iw, H / ih);
+        const dw = iw * scale, dh = ih * scale;
+        ctx.drawImage(photoImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      } else {
+        const g0 = ctx.createLinearGradient(0, 0, W, H);
+        g0.addColorStop(0, "#1A1A1D"); g0.addColorStop(1, "#0B0B0D");
+        ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H);
+      }
+      const gt = ctx.createLinearGradient(0, 0, 0, 150);
+      gt.addColorStop(0, "rgba(0,0,0,0.55)"); gt.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = gt; ctx.fillRect(0, 0, W, 150);
+      const gb = ctx.createLinearGradient(0, H * 0.30, 0, H);
+      gb.addColorStop(0, "rgba(0,0,0,0)"); gb.addColorStop(0.45, "rgba(0,0,0,0.62)"); gb.addColorStop(1, "rgba(0,0,0,0.88)");
+      ctx.fillStyle = gb; ctx.fillRect(0, H * 0.30, W, H * 0.70);
+    } else if (mode === "dark") {
+      ctx.fillStyle = "#0B0B0D"; ctx.fillRect(0, 0, W, H);
+      fg = "#FFFFFF"; sub = "rgba(255,255,255,0.62)"; hair = "rgba(255,255,255,0.16)"; accent = "#FF4D1C";
+      ctx.strokeStyle = "rgba(255,255,255,0.10)"; ctx.lineWidth = 1.5; ctx.strokeRect(16, 16, W - 32, H - 32);
+    } else {
+      fg = colorMode === "black" ? "#111111" : (colorMode === "orange" ? "#FF4D1C" : "#FFFFFF");
+      sub = colorMode === "black" ? "rgba(17,17,17,0.62)" : (colorMode === "orange" ? "rgba(255,77,28,0.82)" : "rgba(255,255,255,0.72)");
+      hair = colorMode === "black" ? "rgba(17,17,17,0.16)" : (colorMode === "orange" ? "rgba(255,77,28,0.28)" : "rgba(255,255,255,0.22)");
+      accent = colorMode === "orange" ? "#FFFFFF" : "#FF4D1C";
+    }
+
     const M = 56;
     ctx.textBaseline = "alphabetic";
     ctx.textAlign = "left";
 
-    // 1) Route silhouette — GPX upload → signal orange line
+    // 1) Route silhouette — GPX upload → signal orange line (기본 샘플 루프)
     if (showRoute && routePoints.length >= 2) {
-      const rx = M, ry = 104, rw = W - M * 2, rh = 250;
+      const rx = M, ry = 104, rw = W - M * 2, rh = 240;
       let minX = 1, maxX = 0, minY = 1, maxY = 0;
       routePoints.forEach(pt => { minX = Math.min(minX, pt[0]); maxX = Math.max(maxX, pt[0]); minY = Math.min(minY, pt[1]); maxY = Math.max(maxY, pt[1]); });
       const sx = (maxX - minX) > 0 ? rw / (maxX - minX) : 1;
       const sy = (maxY - minY) > 0 ? rh / (maxY - minY) : 1;
-      const s = Math.min(sx, sy);
-      const ox = rx + (rw - (maxX - minX) * s) / 2;
-      const oy = ry + (rh - (maxY - minY) * s) / 2;
-      const toXY = pt => [ox + (pt[0] - minX) * s, oy + (pt[1] - minY) * s];
+      const sc = Math.min(sx, sy);
+      const ox = rx + (rw - (maxX - minX) * sc) / 2;
+      const oy = ry + (rh - (maxY - minY) * sc) / 2;
+      const toXY = pt => [ox + (pt[0] - minX) * sc, oy + (pt[1] - minY) * sc];
       ctx.save();
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
@@ -5562,7 +6122,7 @@ initSupabase();
       const [sx0, sy0] = toXY(routePoints[0]);
       ctx.fillStyle = accent;
       ctx.beginPath(); ctx.arc(sx0, sy0, 11, 0, Math.PI * 2); ctx.fill();
-      const inner = colorMode === "orange" ? "#FF4D1C" : (colorMode === "black" ? "#111111" : "#FFFFFF");
+      const inner = mode === "sticker" ? (colorMode === "orange" ? "#FF4D1C" : (colorMode === "black" ? "#111111" : "#FFFFFF")) : "#0B0B0D";
       ctx.fillStyle = inner;
       ctx.beginPath(); ctx.arc(sx0, sy0, 4.5, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
@@ -5571,36 +6131,37 @@ initSupabase();
     // 2) Top label + meta (date · course)
     setSpacing("3px");
     ctx.fillStyle = sub;
-    ctx.font = "800 15px Pretendard, -apple-system, sans-serif";
+    ctx.font = "800 15px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
     ctx.fillText("ECO DELTA RUNNING CREW", M, 62);
     setSpacing("0px");
     const metaTxt = (metaEl.value || "").trim();
     if (metaTxt) {
       ctx.textAlign = "right";
       ctx.fillStyle = fg;
-      ctx.font = "700 20px Pretendard, -apple-system, sans-serif";
-      ctx.fillText(metaTxt.slice(0, 26), W - M, 64);
+      ctx.font = "700 17px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
+      const metaShown = metaTxt.length > 24 ? metaTxt.slice(0, 23) + "…" : metaTxt;
+      ctx.fillText(metaShown, W - M, 64);
       ctx.textAlign = "left";
     }
 
-    // 3) Huge bold fixed-width distance number
+    // 3) Huge condensed distance number
     const dVal = (parseFloat(distEl.value) || 0).toFixed(2);
     let size = 268;
-    ctx.font = `900 ${size}px 'Barlow Condensed', Pretendard, -apple-system, sans-serif`;
+    ctx.font = `900 ${size}px 'Barlow Condensed', 'Pretendard Variable', Pretendard, -apple-system, sans-serif`;
     const kmFont = 62;
     const measure = () => ctx.measureText(dVal).width + 14 + (kmFont * 1.25);
     while (size > 120 && measure() > (W - M * 2)) {
       size -= 8;
-      ctx.font = `900 ${size}px 'Barlow Condensed', Pretendard, -apple-system, sans-serif`;
+      ctx.font = `900 ${size}px 'Barlow Condensed', 'Pretendard Variable', Pretendard, -apple-system, sans-serif`;
     }
     const baseY = showRoute ? 640 : 520;
     ctx.fillStyle = fg;
-    ctx.font = `900 ${size}px 'Barlow Condensed', Pretendard, -apple-system, sans-serif`;
+    ctx.font = `900 ${size}px 'Barlow Condensed', 'Pretendard Variable', Pretendard, -apple-system, sans-serif`;
     setSpacing("-4px");
     ctx.fillText(dVal, M - 4, baseY);
     const dW = ctx.measureText(dVal).width;
     setSpacing("0px");
-    ctx.font = `800 ${kmFont}px 'Barlow Condensed', Pretendard, -apple-system, sans-serif`;
+    ctx.font = `800 ${kmFont}px 'Barlow Condensed', 'Pretendard Variable', Pretendard, -apple-system, sans-serif`;
     ctx.fillStyle = sub;
     ctx.fillText("km", M + dW + 12, baseY);
 
@@ -5610,7 +6171,7 @@ initSupabase();
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(M, divY); ctx.lineTo(W - M, divY); ctx.stroke();
 
-    // 5) 3-column metrics: PACE / TIME / HR
+    // 5) 3-column metrics: PACE / TIME / HEART RATE
     const pace = calcPace(distEl.value, timeEl.value);
     const timeTxt = (timeEl.value || "").trim() || "-:--";
     const hrTxt = (hrEl.value || "").trim() || "-";
@@ -5620,26 +6181,30 @@ initSupabase();
       const x = M + colW * i;
       setSpacing("1.5px");
       ctx.fillStyle = sub;
-      ctx.font = "800 14px Pretendard, -apple-system, sans-serif";
+      ctx.font = "800 14px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
       ctx.fillText(label, x, divY + 38);
       setSpacing("0px");
       ctx.fillStyle = fg;
-      ctx.font = "800 42px 'Barlow Condensed', Pretendard, -apple-system, sans-serif";
+      ctx.font = "800 42px 'Barlow Condensed', 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
       ctx.fillText(val, x, divY + 86);
     });
 
-    // 6) Bottom ERC transparent wordmark
+    // 6) Bottom ERC wordmark
     setSpacing("10px");
     ctx.textAlign = "center";
     ctx.fillStyle = fg;
-    ctx.font = "900 46px Pretendard, -apple-system, sans-serif";
-    ctx.fillText("ERC", W / 2 + 5, H - 30);
+    ctx.font = "900 46px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
+    ctx.fillText("ERC", W / 2 + 5, H - 34);
     setSpacing("0px");
     ctx.textAlign = "left";
 
-    try {
-      dlLink.href = canvas.toDataURL("image/png");
-    } catch (_) {}
+    if (mode === "photo" && !photoImg) {
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(255,255,255,0.55)";
+      ctx.font = "600 20px 'Pretendard Variable', Pretendard, -apple-system, sans-serif";
+      ctx.fillText("사진을 선택하면 여기에 합성돼요", W / 2, 250);
+      ctx.textAlign = "left";
+    }
   }
 
   function parseGPX(text) {
@@ -5653,7 +6218,6 @@ initSupabase();
     const span = Math.max(maxLat - minLat, maxLon - minLon, 1e-6);
     const offX = (span - (maxLon - minLon)) / 2;
     const offY = (span - (maxLat - minLat)) / 2;
-    // Downsample to ~180 points for crisp rendering
     const step = Math.max(1, Math.floor(raw.length / 180));
     const norm = [];
     for (let i = 0; i < raw.length; i += step) {
@@ -5664,10 +6228,7 @@ initSupabase();
     return norm;
   }
 
-  if (openRow) openRow.addEventListener("click", () => {
-    if (typeof openSubSheet === "function") openSubSheet("sticker-sheet"); else sheet.classList.add("open");
-    draw();
-  });
+  if (openRow) openRow.addEventListener("click", () => openShareSheetForRun(null, { fromSettings: true }));
   closeBtn.addEventListener("click", () => {
     if (typeof closeSubSheet === "function") closeSubSheet("sticker-sheet"); else sheet.classList.remove("open");
   });
@@ -5676,16 +6237,19 @@ initSupabase();
   });
 
   [distEl, timeEl, metaEl, hrEl].forEach(el => el.addEventListener("input", draw));
-  const previewWrap = document.getElementById("stk-preview");
+  if (modeTabs) modeTabs.querySelectorAll("[data-stk-mode]").forEach(btn => {
+    btn.addEventListener("click", () => { setMode(btn.dataset.stkMode); draw(); });
+  });
   document.querySelectorAll("[data-stk-color]").forEach(btn => {
     btn.addEventListener("click", () => {
       colorMode = btn.dataset.stkColor;
       document.querySelectorAll("[data-stk-color]").forEach(b => b.classList.toggle("active", b === btn));
-      if (previewWrap) previewWrap.classList.toggle("light-bg", colorMode === "black");
+      updatePreviewBg();
       draw();
     });
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());
+  try { if (document.fonts && document.fonts.load) document.fonts.load("900 46px 'Pretendard Variable'").then(() => draw()).catch(() => {}); } catch (e) {}
   routeToggle.addEventListener("click", () => {
     showRoute = !showRoute;
     routeToggle.textContent = showRoute ? "코스 숨기기" : "코스 보이기";
@@ -5709,6 +6273,60 @@ initSupabase();
     };
     reader.readAsText(file);
   });
+
+  // 사진 선택 → 배경 합성 (클라이언트 전용 · 업로드 없음)
+  if (photoBtn && photoInput) {
+    photoBtn.addEventListener("click", () => photoInput.click());
+    photoInput.addEventListener("change", () => {
+      const file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      if (photoUrl) { try { URL.revokeObjectURL(photoUrl); } catch (e) {} }
+      photoUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        photoImg = img;
+        if (photoName) photoName.textContent = file.name || "사진 적용됨";
+        setMode("photo");
+        draw();
+      };
+      img.onerror = () => showToast("사진을 불러오지 못했어요. 다른 사진으로 시도해 주세요.", 3200);
+      img.src = photoUrl;
+    });
+  }
+
+  // 톡방에 공유 — Web Share API(files) → 미지원 시 PNG 저장 + 문구 복사 폴백
+  if (primaryBtn) primaryBtn.addEventListener("click", () => {
+    const text = buildShareText();
+    let file = null, blob = null;
+    try { blob = canvasBlobSync(); file = new File([blob], canvasFileName(), { type: "image/png" }); } catch (e) {}
+    let canFiles = false;
+    try { canFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canFiles = false; }
+    if (canFiles) {
+      navigator.share({ files: [file], text }).catch(err => {
+        if (err && err.name === "AbortError") return;
+        downloadCanvas();
+        copyText(text).then(ok => showToast(ok ? "이미지를 저장하고 문구를 복사했어요. 톡방에 붙여넣어 주세요." : "이미지를 저장했어요. 문구는 '오운완 문구 복사'로 복사해 주세요.", 4200));
+      });
+      return;
+    }
+    downloadCanvas();
+    copyText(text).then(ok => showToast(ok ? "이미지를 저장하고 문구를 복사했어요. 톡방에 붙여넣어 주세요." : "이미지를 저장했어요. 문구는 '오운완 문구 복사'로 복사해 주세요.", 4200));
+  });
+
+  // 오운완 문구 복사
+  if (copyBtn) copyBtn.addEventListener("click", () => {
+    const text = buildShareText();
+    copyText(text).then(ok => showToast(ok ? `문구를 복사했어요 · ${text}` : "복사에 실패했어요. 문구를 길게 눌러 복사해 주세요.", 3400));
+  });
+
+  // PNG 저장
+  if (saveBtn) saveBtn.addEventListener("click", () => {
+    downloadCanvas();
+    showToast("PNG 이미지를 저장했어요.", 2400);
+  });
+
+  setMode("dark");
+  updatePreviewBg();
   draw();
 })();
 </script>
