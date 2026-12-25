@@ -43,6 +43,12 @@ Deno.serve(async (req) => {
       return json({ error: "delete_failed" }, 500);
     }
     await admin.from("profiles").update({ garmin_connected: false }).eq("id", user.id);
+    // 경로 데이터(지도 배경 좌표 route_coords · 실루엣 route_polyline)는 가민 연결이 유지되는 동안에만 보관
+    // — 연결 해제 시 이 사용자의 러닝에서 함께 지운다(기록·거리·시간은 유지).
+    const { error: routeErr } = await admin.from("runs")
+      .update({ route_coords: null, route_polyline: null })
+      .eq("user_id", user.id);
+    if (routeErr) console.error("garmin-disconnect runs route clear:", routeErr.message);
     return json({ ok: true });
   } catch (e) {
     console.error("garmin-disconnect:", e instanceof Error ? e.message : String(e));

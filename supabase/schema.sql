@@ -34,6 +34,7 @@ create table if not exists public.runs (
   source text not null default 'manual',
   external_id text,
   route_polyline jsonb,
+  route_coords jsonb,
   notes text,
   created_at timestamptz not null default now()
 );
@@ -744,7 +745,38 @@ alter table public.runs
     )
   );
 comment on column public.runs.route_polyline is
-  '가민 GPS 경로에서 추출한 정규화 실루엣 [[x,y],...] (0..1 · 북쪽이 위 · 종횡비 보존 · 원본 좌표 미저장). GPS 없는 기록은 NULL';
+  '가민 GPS 경로에서 추출한 정규화 실루엣 [[x,y],...] (0..1 · 북쪽이 위 · 종횡비 보존). GPS 없는 기록은 NULL';
+
+-- runs.route_coords : 다크 카드 실제 지도 배경용 단순화 실좌표 [[lat,lng],...]
+--   최대 140점 · 소수 5자리 · lat -90..90 · lng -180..180 · 크루장 승인(출발지 노출 허용)
+--   ※ 상세 마이그레이션: supabase/migrations/2026-12-25_runs_route_coords.sql
+alter table public.runs add column if not exists route_coords jsonb;
+create or replace function public.runs_route_coords_valid(v jsonb) returns boolean
+language sql immutable
+as $$
+  select v is null or (
+    jsonb_typeof(v) = 'array'
+    and jsonb_array_length(v) between 2 and 140
+    and not exists (
+      select 1
+      from jsonb_array_elements(v) as e
+      where case
+        when jsonb_typeof(e) is distinct from 'array' then true
+        when jsonb_array_length(e) <> 2 then true
+        when jsonb_typeof(e -> 0) is distinct from 'number' then true
+        when jsonb_typeof(e -> 1) is distinct from 'number' then true
+        else (e ->> 0)::numeric not between -90 and 90
+          or (e ->> 1)::numeric not between -180 and 180
+      end
+    )
+  )
+$$;
+alter table public.runs drop constraint if exists runs_route_coords_shape;
+alter table public.runs
+  add constraint runs_route_coords_shape
+  check (public.runs_route_coords_valid(route_coords));
+comment on column public.runs.route_coords is
+  '가민 GPS 경로에서 추출한 단순화 실제 좌표 [[lat,lng],...] (최대 140점 · 소수 5자리 · lat -90..90 · lng -180..180). 다크 카드 실제 지도 배경용. GPS 없는 기록은 NULL';
 
 -- 크루장 부트스트랩: owner/admin 이 한 명도 없으면 가장 먼저 가입한 계정(앱 개설자)을 owner 로 지정
 update public.profiles

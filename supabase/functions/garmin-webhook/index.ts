@@ -9,10 +9,12 @@
 //  · 활동이 도착하면 해당 사용자의 가민 토큰 만료를 점검해 임박 시 자동 갱신(_shared/garmin-token.ts)
 //  · 신규 러닝이 실제로 새로 반영되면 send-push 로 garmin_sync 웹 푸시 발송(베스트 에포트)
 //  · activityDetails 푸시의 samples[].latitudeInDegree/longitudeInDegree 에서 GPS 경로를
-//    "정규화 실루엣"([[x,y],...] 0..1 · 북쪽이 위 · 종횡비 보존)으로만 뽑아 runs.route_polyline 에 저장.
-//    원본 위·경도 좌표는 DB/API 어디에도 남기지 않는다.
+//    "정규화 실루엣"([[x,y],...] 0..1 · 북쪽이 위 · 종횡비 보존)으로 뽑아 runs.route_polyline 에,
+//    단순화한 실제 좌표([[lat,lng],...] ≤140점 · 소수 5자리)를 runs.route_coords 에 함께 저장.
+//    route_coords 는 인증 카드(다크 카드)의 실제 지도 배경 위에 경로를 그리는 용도
+//    (크루장 승인 2026-12-25: "러닝은 출발지 노출되어도 돼").
 //  · activities(요약, 샘플 없음) 와 activityDetails(샘플 포함) 푸시는 순서 없이 따로 도착한다:
-//    샘플이 없는 푸시는 route_polyline 컬럼을 payload 에 넣지 않아 기존 실루엣을 절대 덮어쓰지 않는다.
+//    샘플이 없는 푸시는 route_polyline·route_coords 컬럼을 payload 에 넣지 않아 기존 경로를 절대 덮어쓰지 않는다.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { refreshGarminConnection } from "../_shared/garmin-token.ts";
 
@@ -162,6 +164,83 @@ export function extractNormalizedRoute(a: AnyObj): Array<[number, number]> | nul
   return pts.map((p) => [round(p[0]), round(p[1])] as [number, number]);
 }
 
+// ---------------------------------------------------------------------
+// GPS 경로 → 단순화 실제 좌표 (지도 배경용)
+//   · 같은 raw GPS 점에서 출발해 연속 중복점 제거 → 위도 보정 로컬 평면에서
+//     Douglas-Peucker 로 ≤140점 단순화 → 원래 lat/lng 로 되돌려 소수 5자리(≈1m) 반올림
+//   · 결과: [[lat, lng], ...] · lat ∈ [-90,90], lng ∈ [-180,180]
+//   · 5m 미만 스팬(노이즈)·GPS 없는 러닝머신/실내 러닝 → null
+// ---------------------------------------------------------------------
+const MAX_ROUTE_COORDS = 140;
+const round5 = (v: number) => Math.round(v * 1e5) / 1e5;
+
+export function extractRouteCoords(a: AnyObj): Array<[number, number]> | null {
+  const raw = rawGpsPoints(a);
+  if (raw.length < 2) return null;
+
+  // 연속 중복점 제거 (정지 구간)
+  const dedup: Array<[number, number]> = [raw[0]];
+  for (let i = 1; i < raw.length; i++) {
+    const p = raw[i], q = dedup[dedup.length - 1];
+    if (Math.abs(p[0] - q[0]) > 1e-7 || Math.abs(p[1] - q[1]) > 1e-7) dedup.push(p);
+  }
+  if (dedup.length < 2) return null;
+
+  // 위도 보정 로컬 평면 (x = 경도·cos(평균위도), y = 위도 · 도 단위) — 실제 거리 비율로 단순화
+  let meanLat = 0;
+  for (const p of dedup) meanLat += p[0];
+  meanLat /= dedup.length;
+  const kx = Math.cos(meanLat * Math.PI / 180) || 1;
+  const local: number[][] = dedup.map((p) => [p[1] * kx, p[0]]);
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const p of local) {
+    minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]);
+    minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]);
+  }
+  if (!(Math.max(maxX - minX, maxY - minY) > 5e-5)) return null; // 약 5m 미만 = GPS 없음/노이즈
+
+  let pts = local;
+  if (pts.length > MAX_ROUTE_COORDS) {
+    let lo = 0;               // 이 허용오차 이하면 > max
+    let tol = 1e-5;           // ≈ 1.1m
+    let simp = dpSimplify(pts, tol);
+    while (simp.length > MAX_ROUTE_COORDS && tol < 0.05) {
+      lo = tol;
+      tol *= 1.6;
+      simp = dpSimplify(pts, tol);
+    }
+    // 처음 ≤ max 가 된 구간 [lo, tol] 에서 3번 더 이분 탐색 → 모양 디테일을 최대한 보존
+    if (simp.length <= MAX_ROUTE_COORDS && lo > 0) {
+      for (let k = 0; k < 3; k++) {
+        const mid = (lo + tol) / 2;
+        const s = dpSimplify(pts, mid);
+        if (s.length <= MAX_ROUTE_COORDS) { simp = s; tol = mid; } else { lo = mid; }
+      }
+    }
+    if (simp.length > MAX_ROUTE_COORDS) {
+      const step = Math.ceil(simp.length / MAX_ROUTE_COORDS);
+      const picked: number[][] = [];
+      for (let i = 0; i < simp.length; i += step) picked.push(simp[i]);
+      if (picked[picked.length - 1] !== simp[simp.length - 1]) picked.push(simp[simp.length - 1]);
+      simp = picked;
+    }
+    pts = simp;
+  }
+
+  // 로컬 좌표 → 원래 lat/lng 로 되돌려 5자리 반올림, 반올림 후 연속 중복 제거
+  const out: Array<[number, number]> = [];
+  for (const p of pts) {
+    const lat = round5(p[1]);
+    const lng = round5(p[0] / kx);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+    if (lat < -90 || lat > 90 || lng < -180 || lng > 180) continue;
+    const q = out[out.length - 1];
+    if (q && q[0] === lat && q[1] === lng) continue;
+    out.push([lat, lng]);
+  }
+  return out.length >= 2 ? out : null;
+}
+
 function activityTypeOf(a: AnyObj): string {
   const raw = a.activityType ?? (a.activityTypeDTO as AnyObj | undefined)?.typeKey ??
     (a.summary as AnyObj | undefined)?.activityType;
@@ -205,6 +284,7 @@ function toRunRow(a: AnyObj, userId: string) {
     external_id: string;
     notes: string;
     route_polyline?: Array<[number, number]>;
+    route_coords?: Array<[number, number]>;
   } = {
     user_id: userId,
     run_date: runDate,
@@ -214,11 +294,16 @@ function toRunRow(a: AnyObj, userId: string) {
     external_id: `garmin:${activityId || `${startSec}:${distanceMeters}`}`,
     notes,
   };
-  // 샘플이 있는 activityDetails 푸시에서만 route_polyline 키를 넣는다.
-  // (키가 없으면 upsert 의 ON CONFLICT DO UPDATE 가 그 컬럼을 건드리지 않아 기존 실루엣이 보존된다)
+  // 샘플이 있는 activityDetails 푸시에서만 route_polyline·route_coords 키를 넣는다.
+  // (키가 없으면 upsert 의 ON CONFLICT DO UPDATE 가 그 컬럼을 건드리지 않아 기존 경로가 보존된다)
+  // 두 값은 같은 raw 점에서 나오므로 항상 짝으로 넣는다(한쪽만 있으면 빠진 키가 null 로 채워질 위험).
   try {
     const route = extractNormalizedRoute(a);
-    if (route) row.route_polyline = route;
+    const coords = extractRouteCoords(a);
+    if (route && coords) {
+      row.route_polyline = route;
+      row.route_coords = coords;
+    }
   } catch (e) {
     console.error("garmin-webhook route extract:", e instanceof Error ? e.message : String(e));
   }
@@ -286,6 +371,10 @@ Deno.serve(async (req) => {
         if (c?.user_id) {
           await admin.from("garmin_connections").delete().eq("user_id", c.user_id);
           await admin.from("profiles").update({ garmin_connected: false }).eq("id", c.user_id);
+          // 연결 해제 시 경로 데이터(지도 배경 좌표 · 실루엣)도 함께 삭제
+          await admin.from("runs")
+            .update({ route_coords: null, route_polyline: null })
+            .eq("user_id", c.user_id);
         }
       }
     }
@@ -308,7 +397,11 @@ Deno.serve(async (req) => {
       distance_km: number;
       external_id: string;
       route_polyline?: Array<[number, number]>;
+      route_coords?: Array<[number, number]>;
     };
+    const hasRoute = (r: RunRow) =>
+      Array.isArray(r.route_polyline) && r.route_polyline!.length >= 2 &&
+      Array.isArray(r.route_coords) && r.route_coords!.length >= 2;
     const byExt = new Map<string, RunRow>();
     const matchedGids = new Set<string>();
     for (const a of items) {
@@ -319,7 +412,7 @@ Deno.serve(async (req) => {
       const row = toRunRow(a, userId) as RunRow | null;
       if (!row) continue;
       const prev = byExt.get(row.external_id);
-      if (!prev || (row.route_polyline && !prev.route_polyline)) byExt.set(row.external_id, row);
+      if (!prev || (hasRoute(row) && !hasRoute(prev))) byExt.set(row.external_id, row);
     }
     const rows = [...byExt.values()];
 
@@ -333,11 +426,11 @@ Deno.serve(async (req) => {
       const have = new Set((existing ?? []).map((r: { external_id: string }) => String(r.external_id)));
       newRows = rows.filter((r) => !have.has(r.external_id));
 
-      // 중요: route_polyline 이 있는 행과 없는 행을 나눠 upsert 한다.
+      // 중요: 경로(route_polyline·route_coords)가 있는 행과 없는 행을 나눠 upsert 한다.
       //   한 배열에 서로 다른 키를 섞으면 PostgREST 가 빠진 키를 null 로 채워
-      //   샘플 없는 activities 푸시가 이미 저장된 실루엣을 지울 수 있다.
-      const withRoute = rows.filter((r) => Array.isArray(r.route_polyline) && r.route_polyline!.length >= 2);
-      const withoutRoute = rows.filter((r) => !(Array.isArray(r.route_polyline) && r.route_polyline!.length >= 2));
+      //   샘플 없는 activities 푸시가 이미 저장된 경로를 지울 수 있다.
+      const withRoute = rows.filter(hasRoute);
+      const withoutRoute = rows.filter((r) => !hasRoute(r));
       let failed = false;
       for (const batch of [withoutRoute, withRoute]) {
         if (!batch.length) continue;
@@ -383,7 +476,7 @@ Deno.serve(async (req) => {
     if (er && typeof er.waitUntil === "function") er.waitUntil(followUp);
     else await followUp;
 
-    console.log(`garmin-webhook: items=${items.length} matched=${map.size} runs=${rows.length} new=${newRows.length} route=${rows.filter((r) => r.route_polyline).length}`);
+    console.log(`garmin-webhook: items=${items.length} matched=${map.size} runs=${rows.length} new=${newRows.length} route=${rows.filter((r) => r.route_polyline).length} coords=${rows.filter((r) => r.route_coords).length}`);
   } catch (e) {
     console.error("garmin-webhook:", e instanceof Error ? e.message : String(e));
   }
