@@ -6883,11 +6883,11 @@ initSupabase();
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(M, divY); ctx.lineTo(W - M, divY); ctx.stroke();
 
-    // 5) 3-column metrics: PACE / TIME / HEART RATE
+    // 5) 3-column metrics: PACE / TIME / AVG HR
     const pace = calcPace(distEl.value, timeEl.value);
     const timeTxt = (timeEl.value || "").trim() || "-:--";
     const hrTxt = (hrEl.value || "").trim() || "-";
-    const cols = [["PACE /KM", pace], ["TIME", timeTxt], ["HEART RATE", hrTxt.slice(0, 14)]];
+    const cols = [["PACE /KM", pace], ["TIME", timeTxt], ["AVG HR", hrTxt.slice(0, 14)]];
     const colW = (W - M * 2) / 3;
     cols.forEach(([label, val], i) => {
       const x = M + colW * i;
