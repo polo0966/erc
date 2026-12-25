@@ -67,6 +67,23 @@ Deno.serve(async (req) => {
       console.error("delete-account strava deauthorize skipped:", e instanceof Error ? e.message : String(e));
     }
 
+    // 1-1) 공지·댓글 정리 (author_id 기준 · profiles 삭제 cascade 보다 먼저)
+    //      + 내 러닝 기록에 달린 다른 사람의 댓글도 함께 삭제해 고아 댓글을 남기지 않는다
+    try {
+      const { data: myRuns } = await admin.from("runs").select("id").eq("user_id", userId);
+      const runIds = (myRuns ?? []).map((r: { id: string }) => r.id);
+      if (runIds.length) {
+        const { error } = await admin.from("comments").delete().eq("target_type", "run").in("target_id", runIds);
+        if (error) console.error("delete-account comments(on runs) delete:", error.message);
+      }
+    } catch (e) {
+      console.error("delete-account comments(on runs) skipped:", e instanceof Error ? e.message : String(e));
+    }
+    for (const table of ["comments", "announcements"]) {
+      const { error } = await admin.from(table).delete().eq("author_id", userId);
+      if (error) console.error(`delete-account ${table} delete:`, error.message);
+    }
+
     // 2) 본인 데이터 순서대로 삭제
     for (const table of USER_TABLES) {
       const { error } = await admin.from(table).delete().eq("user_id", userId);

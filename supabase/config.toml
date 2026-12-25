@@ -37,3 +37,15 @@ verify_jwt = false
 
 [functions.strava-disconnect]
 verify_jwt = true
+
+# 수요일 정기런 1시간 전 자동 푸시 (pg_cron → pg_net · 함수 안에서 서비스키 또는 x-erc-cron-secret 검사)
+[functions.regular-run-reminder]
+verify_jwt = false
+
+# 우천 취소 시 참석(going) 크루원 전체 푸시 (owner/admin JWT 검증)
+[functions.rain-cancel-notify]
+verify_jwt = true
+
+# 크루 공지 등록 시 전 크루원 푸시 (owner/admin JWT 검증 · 체크했을 때만 호출)
+[functions.announcement-notify]
+verify_jwt = true

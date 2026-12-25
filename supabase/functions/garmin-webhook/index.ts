@@ -346,18 +346,22 @@ export function toRunRow(a: AnyObj, userId: string): GarminRunRow | null {
   return row;
 }
 
-/** 신규 러닝 반영 푸시 발송 (send-push 호출, 베스트 에포트 — 실패해도 웹훅 응답에 영향 없음) */
+/** 신규 러닝 반영 푸시 발송 (send-push 호출, 베스트 에포트 — 실패해도 웹훅 응답에 영향 없음)
+ *  · 문구: "ERC · 러닝 기록 도착" / "${km}km 러닝이 반영됐어요. 어떤 신발에 추가할까요?"
+ *  · 딥링크: /?assign_gear=<run_id> — 앱이 열리면 '어떤 신발에 추가할까요?' 신발 선택 시트가 열린다 */
 async function notifyGarminSynced(
   supabaseUrl: string,
   serviceKey: string,
   userId: string,
   runs: Array<{ distance_km: number }>,
+  assignRunId?: string | null,
 ) {
   try {
     const km = Math.round(runs.reduce((s, r) => s + Number(r.distance_km || 0), 0) * 100) / 100;
     const body = runs.length > 1
-      ? `${runs.length}건(${km}km) 러닝이 랭킹에 반영됐어요.`
-      : `${km}km 러닝이 랭킹에 반영됐어요.`;
+      ? `${runs.length}건(${km}km) 러닝이 반영됐어요. 어떤 신발에 추가할까요?`
+      : `${km}km 러닝이 반영됐어요. 어떤 신발에 추가할까요?`;
+    const url = assignRunId ? `/?assign_gear=${encodeURIComponent(assignRunId)}` : "./index.html?assign_gear=latest";
     const res = await fetch(`${supabaseUrl}/functions/v1/send-push`, {
       method: "POST",
       headers: {
@@ -368,9 +372,9 @@ async function notifyGarminSynced(
       body: JSON.stringify({
         user_id: userId,
         category: "garmin_sync",
-        title: "가민 러닝 반영",
+        title: "ERC · 러닝 기록 도착",
         body,
-        url: "./index.html",
+        url,
         tag: "garmin_sync",
       }),
       signal: AbortSignal.timeout(8000),
@@ -465,6 +469,7 @@ Deno.serve(async (req) => {
 
     // 3-1) 이미 있던 external_id 를 먼저 확인 → "신규 반영"만 푸시 알림 대상
     let newRows: typeof rows = [];
+    let newRunRefs: Array<{ user_id: string; distance_km: number; id: string | null; at: string }> = [];
     if (rows.length) {
       const ids = rows.map((r) => r.external_id);
       const { data: existing, error: exErr } = await admin.from("runs")
@@ -504,6 +509,21 @@ Deno.serve(async (req) => {
           .is("device_name", null);
         if (devErr) console.error("garmin-webhook device fallback:", devErr.message);
       }
+
+      // 신규 반영된 러닝의 DB id 확보 → 푸시 딥링크 ?assign_gear=<run_id> 에 사용
+      if (newRows.length) {
+        const newExtIds = newRows.map((r) => r.external_id);
+        const { data: saved, error: savedErr } = await admin.from("runs")
+          .select("id,external_id").in("external_id", newExtIds);
+        if (savedErr) console.error("garmin-webhook saved run ids:", savedErr.message);
+        const idByExt = new Map((saved ?? []).map((x: { id: string; external_id: string }) => [String(x.external_id), String(x.id)]));
+        newRunRefs = newRows.map((r) => ({
+          user_id: r.user_id,
+          distance_km: r.distance_km,
+          id: idByExt.get(r.external_id) ?? null,
+          at: r.started_at ?? "",
+        }));
+      }
     }
     if (matchedGids.size) {
       await admin.from("garmin_connections").update({ last_synced_at: new Date().toISOString() })
@@ -522,14 +542,17 @@ Deno.serve(async (req) => {
           console.error("garmin-webhook token refresh failed:", e instanceof Error ? e.message : String(e));
         }
       }
-      const byUser = new Map<string, Array<{ distance_km: number }>>();
-      for (const r of newRows) {
+      const byUser = new Map<string, Array<{ distance_km: number; id: string | null; at: string }>>();
+      for (const r of newRunRefs) {
         const arr = byUser.get(r.user_id) ?? [];
-        arr.push({ distance_km: r.distance_km });
+        arr.push(r);
         byUser.set(r.user_id, arr);
       }
       for (const [userId, list] of byUser) {
-        await notifyGarminSynced(SUPABASE_URL, SERVICE_KEY, userId, list);
+        // 여러 건이면 가장 최근 기록으로 딥링크 (앱의 신발 선택 시트가 그 기록을 배정)
+        const sorted = list.slice().sort((a, b) => String(a.at || "").localeCompare(String(b.at || "")));
+        const latest = sorted[sorted.length - 1];
+        await notifyGarminSynced(SUPABASE_URL, SERVICE_KEY, userId, list, latest ? latest.id : null);
       }
     })();
 

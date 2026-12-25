@@ -1785,6 +1785,183 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 .rh-label::before { content:""; display:inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 1px; }
 .rh-value .u { color: var(--accent); font-weight: 700; }
 .rh-meta #rh-my-pct { color: var(--accent-text); font-weight: 800; }
+
+/* =====================================================================
+   ERC · 크루 공지 · 댓글 · 우천 취소 확인 · 정기런 현황 최상단 · 명단 색 (2026-12-26c)
+   ===================================================================== */
+/* 0) 참석 / 불참 / 미정 명단 색 — 참석 Signal Orange · 불참 Cool Blue(레드 없음) · 미정 Amber */
+:root {
+  --rsvp-going: #FF4D1C; --rsvp-going-bg: rgba(255, 77, 28, 0.12);
+  --rsvp-absent: #60A5FA; --rsvp-absent-bg: rgba(96, 165, 250, 0.12);
+  --rsvp-undecided: #FBBF24; --rsvp-undecided-bg: rgba(251, 191, 36, 0.12);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --rsvp-going: #E03E10; --rsvp-going-bg: rgba(224, 62, 16, 0.10);
+    --rsvp-absent: #2563EB; --rsvp-absent-bg: rgba(37, 99, 235, 0.10);
+    --rsvp-undecided: #B45309; --rsvp-undecided-bg: rgba(180, 83, 9, 0.10);
+  }
+}
+:root[data-theme="light"] {
+  --rsvp-going: #E03E10; --rsvp-going-bg: rgba(224, 62, 16, 0.10);
+  --rsvp-absent: #2563EB; --rsvp-absent-bg: rgba(37, 99, 235, 0.10);
+  --rsvp-undecided: #B45309; --rsvp-undecided-bg: rgba(180, 83, 9, 0.10);
+}
+.rsvp-list-row.going .rsvp-list-k { color: var(--rsvp-going); }
+.rsvp-list-row.absent .rsvp-list-k { color: var(--rsvp-absent); }
+.rsvp-list-row.undecided .rsvp-list-k { color: var(--rsvp-undecided); }
+.rsvp-list-row.absent .rsvp-list-k::before, .rsvp-list-row.undecided .rsvp-list-k::before { content: ""; width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px; background: currentColor; opacity: 0.9; }
+.rsvp-list-row.going .rsvp-name { border-color: var(--rsvp-going); background: var(--rsvp-going-bg); color: var(--rsvp-going); }
+.rsvp-list-row.absent .rsvp-name { border-color: var(--rsvp-absent); background: var(--rsvp-absent-bg); color: var(--rsvp-absent); }
+.rsvp-list-row.undecided .rsvp-name { border-color: var(--rsvp-undecided); background: var(--rsvp-undecided-bg); color: var(--rsvp-undecided); }
+.rsvp-list-row.going .rsvp-name em, .rsvp-list-row.absent .rsvp-name em, .rsvp-list-row.undecided .rsvp-name em { color: inherit; opacity: 0.8; }
+
+/* 1) 정기런 현황 최상단 — 상태 배너 + 총 참가인원 바 */
+.run-headcount-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border); margin: 10px 0 14px; }
+.rhc-l { font-size: 12px; font-weight: 700; color: var(--muted); }
+.rhc-s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.rhc-num { font-family: "Barlow Condensed", Pretendard, -apple-system, sans-serif; font-variant-numeric: tabular-nums; font-size: 34px; font-weight: 800; line-height: 1; color: var(--text); white-space: nowrap; letter-spacing: -0.02em; }
+.rhc-unit { font-size: 0.56em; font-weight: 800; color: var(--accent); margin-left: 3px; letter-spacing: 0; }
+#panel-run .rain-banner { margin-bottom: 0; }
+
+/* 2) 랭킹 상단 공지 스트립 */
+.nt-strip-row { display: flex; align-items: stretch; gap: 6px; margin: 0 0 10px; }
+.nt-strip-row[hidden] { display: none; }
+.nt-strip { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+.nt-strip:active { background: var(--surface-2); }
+.nt-strip-tag { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 900; letter-spacing: 0.05em; color: var(--accent-text); }
+.nt-strip-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.nt-strip-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.nt-strip-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nt-strip-sub { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nt-strip-arrow { flex: 0 0 auto; font-size: 17px; line-height: 1; color: var(--muted); font-weight: 700; }
+.nt-strip-empty .nt-strip-title { color: var(--muted); font-weight: 700; }
+.nt-strip-write { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.nt-strip-write[hidden] { display: none; }
+
+/* 3) 공지 Sheet · 작성 */
+.nt-new-btn { width: 100%; min-height: 42px; border-radius: 12px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.nt-list { display: flex; flex-direction: column; gap: 10px; }
+.nt-empty { padding: 34px 8px; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.6; }
+.nt-item { padding: 14px 14px 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+.nt-item.is-pinned { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.nt-head { display: flex; align-items: flex-start; gap: 8px; }
+.nt-pin { flex: 0 0 auto; margin-top: 2px; font-size: 10px; font-weight: 900; letter-spacing: 0.04em; padding: 2px 7px; border-radius: 999px; background: var(--accent); color: #0B0B0D; line-height: 1.4; }
+.nt-title { margin: 0; font-size: 16px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+.nt-body { margin-top: 8px; font-size: 14px; line-height: 1.62; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.nt-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.nt-who { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.nt-av { width: 22px; height: 22px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); font-size: 10px; font-weight: 800; color: var(--text); flex: 0 0 22px; }
+.nt-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nt-name { font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nt-time { white-space: nowrap; }
+.nt-acts { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.nt-cmt { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.nt-cmt svg { width: 15px; height: 15px; }
+.nt-cmt[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.nt-mini { min-height: 32px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.nt-mini.is-armed { border-color: var(--closed); background: var(--closed-soft); color: var(--closed); }
+.nt-thread { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.nt-thread[hidden] { display: none; }
+.nt-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.nt-form .field textarea { min-height: 132px; resize: vertical; line-height: 1.55; }
+.nt-form-note { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+/* 4) 댓글 (오늘운동 · 공지 공통) */
+.tf-acts { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0; margin: -6px -8px 0 0; }
+.tf-acts .tf-share { margin: 0; }
+.tf-cmt { display: inline-flex; align-items: center; gap: 3px; min-width: 40px; height: 32px; padding: 0 7px; border: none; border-radius: 999px; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; justify-content: center; }
+.tf-cmt svg { width: 15px; height: 15px; }
+.tf-cmt b { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 800; line-height: 1; }
+.tf-cmt.has-cm { color: var(--accent-text); }
+.tf-cmt:active { background: var(--accent-soft); }
+.cm-list { display: flex; flex-direction: column; gap: 10px; }
+.cm-item { display: flex; align-items: flex-start; gap: 8px; }
+.cm-av { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; flex: 0 0 28px; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); font-size: 11px; font-weight: 800; color: var(--text); }
+.cm-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cm-main { flex: 1 1 auto; min-width: 0; }
+.cm-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cm-name { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cm-time { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.cm-del { margin-left: auto; border: none; background: none; padding: 4px 2px; color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.cm-del:active { color: var(--closed); }
+.cm-body { margin-top: 2px; font-size: 13.5px; line-height: 1.5; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cm-empty { padding: 10px 0 4px; font-size: 12px; color: var(--muted); text-align: center; }
+.cm-form { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+.cm-input { flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-family: inherit; font-size: 16px; line-height: 1.2; }
+.cm-input:focus { outline: none; border-color: var(--accent); }
+.cm-input::placeholder { color: var(--muted); }
+.cm-submit { flex: 0 0 auto; height: 42px; padding: 0 14px; border-radius: 12px; border: none; background: var(--cta-bg, var(--accent)); color: var(--cta-fg, var(--accent-ink)); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.cm-submit:disabled { opacity: 0.55; }
+.cm-sheet { display: flex; flex-direction: column; max-height: 82vh; }
+.cm-sheet-target { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 12px; }
+.cm-t-av { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex: 0 0 36px; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); font-size: 13px; font-weight: 800; }
+.cm-t-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cm-t-body { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cm-t-name { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cm-t-meta { font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cm-sheet .cm-list { overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 60px; max-height: 38vh; padding-right: 2px; }
+.cm-form-sheet { margin-top: 12px; }
+
+/* 5) 우천 취소 확인 모달 */
+#rain-confirm-sheet { z-index: 130; }
+.rc-sheet { max-width: 440px; }
+.rc-body { font-size: 15px; font-weight: 700; line-height: 1.55; padding: 4px 2px 16px; color: var(--text); }
+.rc-body b { color: var(--accent-text); font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 0 2px; }
+.rc-sub { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
+/* 6) 러닝 후 신발 선택 Sheet */
+.ga-head { margin-bottom: 12px; }
+.ga-title { font-size: 19px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; word-break: keep-all; }
+.ga-sub { margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.ga-list { display: flex; flex-direction: column; gap: 8px; max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-bottom: 12px; }
+.ga-empty { padding: 26px 8px; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.6; }
+.ga-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+.ga-item:active { background: var(--surface-2); }
+.ga-item.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.ga-thumb { width: 56px; height: 44px; flex: 0 0 56px; border-radius: 9px; overflow: hidden; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); }
+.ga-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ga-thumb-ph { font-size: 16px; font-weight: 800; color: var(--muted); }
+.ga-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.ga-name { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ga-km { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ga-km b { color: var(--accent-text); font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 15px; font-weight: 800; }
+.ga-km em { font-style: normal; opacity: 0.8; }
+.ga-check { flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border-strong); display: grid; place-items: center; font-size: 13px; font-weight: 900; color: transparent; }
+.ga-item.selected .ga-check { background: var(--accent); border-color: var(--accent); color: #0B0B0D; }
+
+/* 7) 헤더 브랜드 — ERC 로고를 2줄 텍스트(에코러닝크루 + 크루원 N명) 높이에 맞게 키우고 클릭 시 랭킹 홈 */
+.hero .brand { gap: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hero .brand-mark { height: 40px; }
+.hero .brand-mark img { height: 100%; width: auto; }
+.hero .brand:active { opacity: 0.82; }
+.hero .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 10px; }
+
+/* 8) PC 데스크톱(≥640px) — 520px 중앙 앱 프레임 (모바일은 그대로 전체 폭) */
+@media (min-width: 640px) {
+  :root { --pc-outer: #060607; --bg: #0B0B0D; --app-line: rgba(255, 255, 255, 0.07); }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { --pc-outer: #F0F0EE; --bg: #FAFAFA; --app-line: rgba(17, 17, 17, 0.08); }
+  }
+  :root[data-theme="light"] { --pc-outer: #F0F0EE; --bg: #FAFAFA; --app-line: rgba(17, 17, 17, 0.08); }
+  html { background: var(--pc-outer) !important; }
+  body { background: transparent !important; }
+  body::before { content: ""; position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 520px; background: var(--bg); border-left: 1px solid var(--app-line); border-right: 1px solid var(--app-line); z-index: -1; pointer-events: none; }
+  .hero { max-width: 520px; margin-left: auto; margin-right: auto; border-left: 1px solid var(--app-line); border-right: 1px solid var(--app-line); }
+  .wrap { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .bottom-fade { left: 50%; right: auto; width: 520px; transform: translateX(-50%); }
+  .bottom-nav { left: 50%; right: auto; transform: translateX(-50%); width: 496px; max-width: 496px; margin: 0; }
+  .sheet-backdrop .sheet { max-width: 496px; }
+  .tf-pop { max-width: calc(520px - 20px); }
+}
+
+/* 9) 카피 · 빈 상태 · 다종목 2열 · 하단 탭바 여백 (2026-12-26c) */
+.auth-gate-legal, .auth-gate-desc, .auth-gate-title { word-break: keep-all; }
+#signup-sheet .sheet-group, #signup-sheet .auth-stack { word-break: keep-all; }
+.pmc-box.is-empty .v { font-size: 30px; font-weight: 800; line-height: 1; color: var(--muted) !important; }
+.pmc-box .e { margin-top: 4px; font-size: 10.5px; font-weight: 600; color: var(--muted); opacity: 0.9; word-break: keep-all; }
+.multi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.panel { padding-bottom: calc(140px + env(safe-area-inset-bottom)); }
 </style>
 </head>
 <body class="auth-pending">
@@ -1810,7 +1987,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     </div>
     <div id="gate-login-msg" class="notice auth-gate-msg" style="display:none;"></div>
     <div class="auth-gate-legal">
-      카카오·Apple·Google 계정으로 로그인하면 ERC Supabase에 기록이 저장돼요.<br>
+      카카오·Apple·Google 계정으로 로그인하면 에코러닝크루에 기록이 안전하게 저장돼요.<br>
       <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a> · <a href="guide.html" target="_blank" rel="noopener">사용 설명</a>
     </div>
   </div>
@@ -1818,7 +1995,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 
 <header class="hero">
   <div class="hero-inner">
-    <div class="brand">
+    <div class="brand" id="brand-home" role="button" tabindex="0" aria-label="랭킹 홈으로 이동">
       <div class="brand-mark"><img class="erc-logo-cutout logo-for-dark" src="erc-logo-white.png" alt="ERC"><img class="erc-logo-cutout logo-for-light" src="erc-logo-black.png" alt="ERC"></div>
       <div>
         <h1>에코러닝크루</h1>
@@ -1878,20 +2055,14 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 
   <!-- TAB 2: REGULAR RUN & PACING -->
   <section id="panel-run" class="panel">
-    <div class="card">
-      <div id="vote-headcount-bar" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:12px;">
-        <div>
-          <div style="font-size:12px;font-weight:700;color:var(--muted);" id="vote-hc-label">총 참가인원</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="vote-hc-sub">내 투표 상태: 미정</div>
-        </div>
-        <div class="num" style="font-size:34px;font-weight:800;line-height:1;color:var(--text);" id="vote-hc-num">0명</div>
-      </div>
+    <div class="card" id="run-main-card">
       <div class="seg-toggle" id="run-mode-tabs" role="tablist" aria-label="정기런 종류" style="display:flex;width:100%;margin-bottom:14px;">
         <button class="seg-btn active" data-runmode="wed" type="button">수요일 정기런</button>
-        <button class="seg-btn" data-runmode="lsd" type="button">주말 LSD (토 06:00)</button>
+        <button class="seg-btn" data-runmode="lsd" type="button">주말 LSD</button>
       </div>
 
-      <!-- 수요일 정기런 · 주말 LSD = 같은 컴포넌트 (renderRun 이 공통 템플릿 runPaneHtml 로 채운다) -->
+      <!-- 수요일 정기런 · 주말 LSD = 같은 컴포넌트 (renderRun 이 공통 템플릿 runPaneHtml 로 채운다)
+           맨 위부터: 정기런 현황(상태 배너 + 총 참가인원) → 투표 → 참석 명단 → 페이싱 -->
       <div id="run-wed-pane" class="run-pane"></div>
       <div id="run-lsd-pane" class="run-pane" style="display:none;"></div>
     </div>
@@ -1902,34 +2073,13 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <div class="pain-grid" id="pain-grid"></div>
       <div class="race-note" id="pain-note" style="margin-top:10px;">현재 체크된 통증 부위가 없어요. 편안하게 달리세요!</div>
     </div>
-
-    <div class="card">
-      <h2 id="run-summary-heading">정기런 현황</h2>
-      <div class="kpi-row" style="margin:8px 0 0;">
-        <div class="kpi">
-          <div class="val num" id="run-total-count">0</div>
-          <div class="lbl">참석 인원</div>
-        </div>
-        <div class="kpi highlight">
-          <div class="val num" id="run-my-group">-</div>
-          <div class="lbl">내 그룹</div>
-        </div>
-        <div class="kpi">
-          <div class="val num" id="run-summary-time">20:00</div>
-          <div class="lbl" id="run-summary-spot">수자인 집결</div>
-        </div>
-      </div>
-      <div class="race-note" id="run-summary-note" style="margin-top:12px;">
-        정기런은 매주 수요일 20:00 수자인 버스정류장에서 출발해요.
-      </div>
-    </div>
   </section>
 
   <!-- TAB 3: GEAR & SHOE MILEAGE -->
   <section id="panel-gear" class="panel">
     <div class="card">
       <h2>내 러닝화 마일리지</h2>
-      <p class="desc">500km 교체 알림 기준이에요. 러닝을 마칠 때마다 거리를 바로 더할 수 있어요.</p>
+      <p class="desc">신발별 목표 수명 기준이에요. 러닝을 마칠 때마다 거리를 바로 더할 수 있어요.</p>
       <div id="shoe-list"></div>
       <div class="form-grid" style="margin-top:14px;">
         <div class="field shoe-suggest-wrap">
@@ -2030,6 +2180,14 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
   </section>
   <!-- TAB 5: CREW RANKINGS & DASHBOARD -->
   <section id="panel-rank" class="panel">
+    <div id="nt-strip-row" class="nt-strip-row" hidden>
+      <button id="nt-strip-btn" class="nt-strip" type="button" aria-label="크루 공지 열기">
+        <span class="nt-strip-tag">공지</span>
+        <span class="nt-strip-body"><span class="nt-strip-title" id="nt-strip-title"></span><span class="nt-strip-sub" id="nt-strip-sub"></span></span>
+        <span class="nt-strip-arrow" aria-hidden="true">›</span>
+      </button>
+      <button id="nt-strip-write" class="nt-strip-write" type="button" hidden>＋ 작성</button>
+    </div>
     <div class="seg-toggle" id="rank-subtabs">
       <button class="seg-btn active" type="button" data-rsub="lb">순위</button>
       <button class="seg-btn" type="button" data-rsub="today">오늘운동</button>
@@ -2538,7 +2696,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <div class="sheet-row"><span class="l">수요일 정기런 참석 투표</span><span class="r ok">크루 전체와 공유</span></div>
       <div class="sheet-row"><span class="l">대회 참가·관심 등록</span><span class="r ok">내 선택 저장</span></div>
     </div>
-    <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">카카오·Apple·Google 계정으로 로그인하면 ERC Supabase에 기록이 저장돼요. <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--accent);">개인정보 처리방침</a></div>
+    <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">카카오·Apple·Google 계정으로 로그인하면 에코러닝크루에 기록이 안전하게 저장돼요. <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--accent);">개인정보 처리방침</a></div>
   </div>
 </div>
 
@@ -2650,6 +2808,97 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
   </div>
 </div>
 
+<!-- 크루 공지 Sheet -->
+<div id="notice-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="크루 공지">
+  <div class="sheet nt-sheet">
+    <div class="sheet-head">
+      <h2>크루 공지</h2>
+      <button id="notice-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="notice-admin-bar" style="display:none;margin-bottom:10px;">
+      <button id="notice-new-btn" class="nt-new-btn" type="button">＋ 공지 작성</button>
+    </div>
+    <div id="notice-list" class="nt-list"></div>
+  </div>
+</div>
+
+<!-- 공지 작성·수정 Sheet (크루장 owner · 운영진 admin 전용) -->
+<div id="notice-compose-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="공지 작성">
+  <div class="sheet nt-compose-sheet">
+    <div class="sheet-head">
+      <h2 id="notice-compose-title">공지 작성</h2>
+      <button id="notice-compose-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="nt-form">
+      <div class="field">
+        <label for="notice-input-title">제목</label>
+        <input id="notice-input-title" type="text" maxlength="120" placeholder="공지 제목을 입력해 주세요" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="notice-input-body">내용</label>
+        <textarea id="notice-input-body" rows="7" maxlength="4000" placeholder="크루원에게 전달할 내용을 적어 주세요"></textarea>
+      </div>
+      <div class="sheet-row" id="notice-pin-row" style="cursor:pointer;border:1px solid var(--border);border-radius:12px;padding:10px 12px;">
+        <span class="l" style="flex:1;min-width:0;"><span style="min-width:0;flex:1;"><span style="white-space:nowrap;">상단 고정</span><span class="row-sub">켜면 공지 목록과 랭킹 상단에 가장 먼저 보여요</span></span></span>
+        <span class="pill-switch" id="notice-pin-switch" role="switch" aria-checked="false" aria-label="상단 고정" style="flex-shrink:0;"></span>
+      </div>
+      <div class="sheet-row" id="notice-push-row" style="cursor:pointer;border:1px solid var(--border);border-radius:12px;padding:10px 12px;">
+        <span class="l" style="flex:1;min-width:0;"><span style="min-width:0;flex:1;"><span style="white-space:nowrap;">푸시 알림 보내기</span><span class="row-sub">체크하면 등록과 동시에 전 크루원에게 푸시가 발송돼요 (기본 꺼짐)</span></span></span>
+        <span class="pill-switch" id="notice-push-switch" role="switch" aria-checked="false" aria-label="푸시 알림 보내기" style="flex-shrink:0;"></span>
+      </div>
+      <div class="nt-form-note">공지 작성·수정은 크루장·운영진만 할 수 있어요.</div>
+    </div>
+    <button id="notice-submit" class="primary-btn" type="button">공지 등록</button>
+    <button id="notice-cancel" class="text-btn" type="button">취소</button>
+  </div>
+</div>
+
+<!-- 오늘운동 댓글 Sheet -->
+<div id="comment-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="댓글">
+  <div class="sheet cm-sheet">
+    <div class="sheet-head">
+      <h2>댓글</h2>
+      <button id="comment-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="cm-sheet-target" class="cm-sheet-target"></div>
+    <div id="cm-sheet-list" class="cm-list"></div>
+    <div class="cm-form cm-form-sheet">
+      <input id="cm-sheet-input" class="cm-input" type="text" maxlength="500" placeholder="댓글 입력..." autocomplete="off" aria-label="댓글 입력" style="font-size:16px;">
+      <button id="cm-sheet-submit" class="cm-submit" type="button">등록</button>
+    </div>
+  </div>
+</div>
+
+<!-- 우천 취소 확인 (참석자 전원 푸시 안내) -->
+<div id="rain-confirm-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="우천 취소 확인">
+  <div class="sheet rc-sheet">
+    <div class="sheet-head">
+      <h2 id="rain-confirm-title">우천 취소</h2>
+      <button id="rain-confirm-x" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div id="rain-confirm-body" class="rc-body"></div>
+    <button id="rain-confirm-ok" class="primary-btn" type="button">우천 취소 · 푸시 발송</button>
+    <button id="rain-confirm-cancel" class="text-btn" type="button">취소</button>
+  </div>
+</div>
+
+<!-- 러닝 후 신발 선택 Sheet (?assign_gear=<run_id> 푸시 딥링크) -->
+<div id="gear-assign-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="어떤 신발에 추가할까요?">
+  <div class="sheet ga-sheet">
+    <div class="sheet-head">
+      <h2>신발 선택</h2>
+      <button id="gear-assign-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="ga-head">
+      <div class="ga-title" id="ga-title">방금 뛴 러닝, 어떤 신발에 추가할까요?</div>
+      <div class="ga-sub" id="ga-sub"></div>
+    </div>
+    <div id="ga-list" class="ga-list"></div>
+    <button id="ga-apply" class="primary-btn" type="button" disabled>신발을 선택해 주세요</button>
+    <button id="ga-skip" class="text-btn" type="button">건너뛰기 · 나중에</button>
+  </div>
+</div>
+
 <div id="erc-toast" class="toast" role="status" aria-live="polite"></div>
 
 <div class="bottom-fade" aria-hidden="true"></div>
@@ -2752,7 +3001,7 @@ let searchQuery = "";
 
 // 설정 시트에서 연 하위 시트는 닫을 때(X·배경 탭) 설정으로 복귀한다.
 const subSheetReturn = new Set();
-const SUB_SHEETS = ["signup-sheet", "notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet", "sticker-sheet", "onboarding-overlay", "run-edit-sheet"];
+const SUB_SHEETS = ["signup-sheet", "notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet", "sticker-sheet", "onboarding-overlay", "run-edit-sheet", "notice-sheet", "notice-compose-sheet", "comment-sheet", "rain-confirm-sheet", "gear-assign-sheet"];
 function openSubSheet(id) {
   const prof = document.getElementById("profile-sheet");
   if (prof && prof.classList.contains("open")) subSheetReturn.add(id);
@@ -3215,11 +3464,18 @@ function runPaneHtml(mode) {
     <button class="rsvp-btn undecided" data-rsvp="undecided" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>미정</button>`;
   return `
     <div id="${p}rain-banner" class="rain-banner">
-      <div>
+      <div style="min-width:0;flex:1 1 auto;">
         <div class="t" id="${p}rain-title">${escapeHtml(m.label)} 정상 진행</div>
         <div class="s" id="${p}run-schedule-line">${m.scheduleDefault}</div>
       </div>
       <button id="${p}rain-toggle-btn" class="rain-toggle" type="button" style="display:none;">우천 취소</button>
+    </div>
+    <div id="${p}vote-headcount-bar" class="run-headcount-bar">
+      <div style="min-width:0;">
+        <div class="rhc-l" id="${p}vote-hc-label"><span class="hc-dot" aria-hidden="true"></span>${escapeHtml(m.label)} · 총 참가인원</div>
+        <div class="rhc-s" id="${p}vote-hc-sub">내 상태: 미투표</div>
+      </div>
+      <div class="num rhc-num" id="${p}vote-hc-num">0<span class="rhc-unit">명</span></div>
     </div>
     <div class="card-head-row">
       <h2 id="${p}run-heading">${escapeHtml(m.label)} 투표</h2>
@@ -3272,8 +3528,6 @@ function renderRun() {
   // 카드 제목 (+ Signal Orange 6px dot) · 현황 카드 제목
   const runHeading = $("run-heading");
   if (runHeading) runHeading.innerHTML = `<span class="sec-dot" aria-hidden="true"></span>${escapeHtml(runLabel)} 투표`;
-  const runSummaryHeading = document.getElementById("run-summary-heading");
-  if (runSummaryHeading) runSummaryHeading.textContent = `${runLabel} 현황`;
   // 일정 수정 버튼 — 크루장(owner)·운영진(admin)에게만 노출
   const runEditBtn = $("run-edit-btn");
   if (runEditBtn) {
@@ -3417,20 +3671,13 @@ function renderRun() {
     });
   });
 
-  // 상단 참가인원 바 + 현황 카드 (두 모드 공통)
-  const hcLabel = document.getElementById("vote-hc-label");
-  const hcSub = document.getElementById("vote-hc-sub");
-  const hcNum = document.getElementById("vote-hc-num");
+  // 정기런 현황(맨 위) — 총 참가인원 바 (수요일 정기런 · 주말 LSD 공통, 모드별 prefix)
+  const hcLabel = $("vote-hc-label");
+  const hcSub = $("vote-hc-sub");
+  const hcNum = $("vote-hc-num");
   if (hcLabel) hcLabel.innerHTML = `<span class="hc-dot" aria-hidden="true"></span>${escapeHtml(runLabel)} · 총 참가인원`;
-  if (hcSub) hcSub.textContent = `내 상태: ${rsvpLabel === "-" ? "미투표" : rsvpLabel}`;
-  if (hcNum) hcNum.innerHTML = `${total}<span class="hc-unit">명</span>`;
-  document.getElementById("run-total-count").textContent = total;
-  document.getElementById("run-my-group").textContent = myRsvp === "absent" ? "불참" : myLabel;
-  document.getElementById("run-summary-time").textContent = liveKp ? `${pad2(liveKp.hh)}:${pad2(liveKp.mm)}` : meta.defaultTime;
-  const spotShort = (liveRun ? String(liveRun.location || meta.defaultLocation) : "수자인").replace(/\s*버스정류장\s*/g, " ").trim() || "수자인";
-  document.getElementById("run-summary-spot").textContent = `${spotShort} 집결`;
-  const summaryNote = document.getElementById("run-summary-note");
-  if (summaryNote) summaryNote.textContent = meta.summaryNote;
+  if (hcSub) hcSub.textContent = `내 상태: ${rsvpLabel === "-" ? "미투표" : rsvpLabel}` + (myLabel ? ` · 내 그룹: ${myLabel}` : "");
+  if (hcNum) hcNum.innerHTML = `${total}<span class="rhc-unit">명</span>`;
 
   const syncNote = $("run-sync-note");
   if (syncNote) {
@@ -3561,8 +3808,7 @@ function renderGear() {
             <span class="shoe-left">${pct >= 100 ? "교체 권장 시점 도달" : `${(s.goal - km).toFixed(1)}km 남음 (${pct}%)`}</span>
             <div class="shoe-actions">
               ${s.db ? `<button class="mini-btn shoe-photo-btn" data-photo-shoe="${s.id}" type="button">사진 변경</button>` : ""}
-              <button class="mini-btn" data-shoe="${s.id}" data-add="5">+5km</button>
-              <button class="mini-btn primary" data-shoe="${s.id}" data-add="10">+10km</button>
+              <button class="mini-btn primary" data-shoe="${s.id}" data-add="1">+1km</button>
             </div>
           </div>
         </div>
@@ -3961,10 +4207,17 @@ async function toggleRunRainCancel(mode) {
   if (liveRun && sb) {
     if (!canEditRegularRun()) { showToast("우천 취소 변경은 크루장·운영진만 할 수 있어요.", 3200); return; }
     const prev = !!liveRun.is_rain_cancelled;
-    liveRun.is_rain_cancelled = !prev;
+    const next = !prev;
+    if (next) {
+      // 우천 취소로 전환할 때만 확인 모달 — 참석(going) 크루원 전원에게 즉시 푸시
+      const going = liveRsvpsFor(m).filter(r => r.status === "going").length;
+      const ok = await confirmRainCancel(runLabelFor(m, liveRun), going);
+      if (!ok) return;
+    }
+    liveRun.is_rain_cancelled = next;
     renderRun();
     const { data, error } = await sb.from("regular_runs")
-      .update({ is_rain_cancelled: !prev }).eq("id", liveRun.id)
+      .update({ is_rain_cancelled: next }).eq("id", liveRun.id)
       .select("id,is_rain_cancelled").maybeSingle();
     if (error || !data) {
       liveRun.is_rain_cancelled = prev;
@@ -3974,7 +4227,13 @@ async function toggleRunRainCancel(mode) {
     }
     liveRun.is_rain_cancelled = !!data.is_rain_cancelled;
     renderRun();
-    showToast(data.is_rain_cancelled ? (m === "lsd" ? "모닝 LSD 우천 취소로 저장했어요." : "우천 취소로 저장했어요.") : (m === "lsd" ? "모닝 LSD 정상 진행으로 되돌렸어요." : "정상 진행으로 되돌렸어요."), 3000);
+    if (next) {
+      const res = await notifyRainCancel(liveRun.id);
+      if (res.ok) showToast(`우천 취소 완료 · 참석자 ${res.going}명 중 ${res.notified}명에게 푸시 발송`, 3800);
+      else showToast(`우천 취소 완료 · 푸시 발송 실패(${res.error || "오류"})`, 3800);
+    } else {
+      showToast(m === "lsd" ? "모닝 LSD 정상 진행으로 되돌렸어요." : "정상 진행으로 되돌렸어요.", 3000);
+    }
     return;
   }
   if (!canEditRegularRun()) { showToast("우천 취소 변경은 크루장·운영진만 할 수 있어요.", 3200); return; }
@@ -4697,9 +4956,9 @@ function renderPMC() {
   const base = Number(baseRaw) || 0;
   if (wkRaw === "" && baseRaw === "") {
     document.getElementById("pmc-row").innerHTML = `
-      <div class="pmc-box ctl"><div class="v num">-</div><div class="l">체력 (CTL 42일)</div></div>
-      <div class="pmc-box atl"><div class="v num">-</div><div class="l">피로 (ATL 7일)</div></div>
-      <div class="pmc-box tsb"><div class="v num">-</div><div class="l">컨디션 (TSB)</div></div>`;
+      <div class="pmc-box ctl is-empty"><div class="v num">-</div><div class="l">체력 (CTL 42일)</div><div class="e">기록 누적 후 계산</div></div>
+      <div class="pmc-box atl is-empty"><div class="v num">-</div><div class="l">피로 (ATL 7일)</div><div class="e">기록 누적 후 계산</div></div>
+      <div class="pmc-box tsb is-empty"><div class="v num">-</div><div class="l">컨디션 (TSB)</div><div class="e">기록 누적 후 계산</div></div>`;
     document.getElementById("pmc-note").textContent = "주간 거리와 6주 평균 거리를 입력하면 체력·피로·컨디션을 계산해요.";
     return;
   }
@@ -5022,6 +5281,8 @@ async function signOutNow() {
   liveState.lsdRun = null; liveState.lsdRsvps = []; liveState.gears = []; liveState.gearsLoaded = false;
   liveState.shoeCatalog = []; liveState.shoeCatalogLoaded = false;
   crewBirthdays = []; onboardingState.mode = "onboarding";
+  noticeState.rows = []; noticeState.comments = {}; noticeState.loaded = false; noticeState.error = ""; noticeState.openThread = null;
+  renderNotice();
   garminState.connected = false; garminState.connectedAt = null; garminState.lastSyncedAt = null;
   stravaState.connected = false; stravaState.reconnectRequired = false;
   closeAllSubSheets();
@@ -5312,7 +5573,7 @@ async function saveRunFromForm() {
 }
 
 async function refreshAllLiveData() {
-  await Promise.all([loadRankings(), loadRegularRun(), loadRaceInterests(), loadCrewCount(), loadCrewBirthdays(), loadGears()]);
+  await Promise.all([loadRankings(), loadRegularRun(), loadRaceInterests(), loadCrewCount(), loadCrewBirthdays(), loadGears(), loadAnnouncements()]);
   renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary(); renderGear();
 }
 
@@ -5868,6 +6129,7 @@ async function initSupabase() {
       await loadStravaStatus();
       await loadNotificationPrefs();
       renderAuthUI();
+      ercHandleStartupParams();
     }
     sb.auth.onAuthStateChange((event, s) => {
       if (signOutInFlight) return;
@@ -5880,6 +6142,8 @@ async function initSupabase() {
         stravaState.connected = false; stravaState.reconnectRequired = false;
         resetNotificationState();
         crewBirthdays = []; onboardingState.mode = "onboarding";
+        noticeState.rows = []; noticeState.comments = {}; noticeState.loaded = false; noticeState.error = ""; noticeState.openThread = null;
+        renderNotice();
         renderGarminRow(); renderStravaRow();
         renderAuthUI(); renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary(); renderWorkoutCal();
         return;
@@ -5893,6 +6157,7 @@ async function initSupabase() {
           await loadStravaStatus();
           await loadNotificationPrefs();
           renderAuthUI(); renderRank(); renderRun(); renderCalendar();
+          ercHandleStartupParams();
         });
       } else {
         loadProfile(next).then(() => { renderAuthUI(); loadGarminStatus(); });
@@ -6688,6 +6953,14 @@ async function saveRunEdit() {
   const iso = kstToIsoUtc(dateStr, timeStr);
   if (!iso) { show("날짜와 시간을 모두 입력해 주세요.", false); return; }
   if (km !== null && (!Number.isFinite(km) || km <= 0 || km > 200)) { show("거리는 0보다 크고 200km 이하로 입력해 주세요.", false); return; }
+  const liveRunPrev = liveRunFor(runEditMode);
+  const prevRain = !!(liveRunPrev && liveRunPrev.is_rain_cancelled);
+  const turningRainOn = runEditRain && !prevRain;
+  if (turningRainOn) {
+    const goingCount = liveRsvpsFor(runEditMode).filter(r => r.status === "going").length;
+    const okRain = await confirmRainCancel(runLabelFor(runEditMode, liveRunPrev), goingCount);
+    if (!okRain) return;
+  }
   const btn = document.getElementById("run-edit-save");
   runEditSaving = true;
   if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
@@ -6708,7 +6981,13 @@ async function saveRunEdit() {
     closeSubSheet("run-edit-sheet");
     await loadRegularRun();
     renderRun();
-    showToast(`${runEditMode === "lsd" ? "주말 LSD" : "정기런"} 일정을 저장했어요 · ${runLabelFor(runEditMode, data)}`, 3400);
+    if (turningRainOn) {
+      const res = await notifyRainCancel(data.id);
+      if (res.ok) showToast(`우천 취소 완료 · 참석자 ${res.going}명 중 ${res.notified}명에게 푸시 발송`, 3800);
+      else showToast(`우천 취소 저장 · 푸시 발송 실패(${res.error || "오류"})`, 3800);
+    } else {
+      showToast(`${runEditMode === "lsd" ? "주말 LSD" : "정기런"} 일정을 저장했어요 · ${runLabelFor(runEditMode, data)}`, 3400);
+    }
   } catch (e) {
     show("저장 실패: " + (e && e.message ? e.message : e), false);
   } finally {
@@ -6728,7 +7007,7 @@ async function saveRunEdit() {
 })();
 
 // === 오늘운동 — 날짜별 크루 러닝 피드 (기기명 · 운동 유형 · 시작 시각 · ↑ 공유 메뉴) ===
-const todayFeedState = { date: kstTodayStr(), rows: [], loading: false, error: "", loadedFor: "", seq: 0 };
+const todayFeedState = { date: kstTodayStr(), rows: [], loading: false, error: "", loadedFor: "", seq: 0, comments: {} };
 function kstTodayStr() {
   const k = kstParts(new Date().toISOString());
   return k ? `${k.y}-${pad2(k.m)}-${pad2(k.d)}` : localDateStr(new Date());
@@ -6867,6 +7146,7 @@ function renderTodayFeed() {
     const km = Number(r.distance_km) || 0;
     const pace = todayFeedPaceSec(r);
     const indoor = type === "트레드밀";
+    const cmCount = ((todayFeedState.comments || {})[r.id] || []).length;
     const avInner = av ? `<img src="${escapeHtml(av)}" alt="" loading="lazy">` : escapeHtml(nm.slice(0, 1));
     return `<article class="tf-row${isMine ? " tf-mine" : ""}" data-tf-row="${escapeHtml(String(r.id || ""))}">
       <div class="tf-av" aria-hidden="true">${avInner}</div>
@@ -6879,7 +7159,10 @@ function renderTodayFeed() {
         </div>
         <div class="tf-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg><span>${escapeHtml(dev)}</span></div>
       </div>
-      <button class="tf-share" type="button" data-tf-share="${escapeHtml(String(r.id || ""))}" aria-label="${escapeHtml(nm)} 기록 공유 메뉴" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button>
+      <div class="tf-acts">
+        <button class="tf-cmt${cmCount > 0 ? " has-cm" : ""}" type="button" data-tf-comment="${escapeHtml(String(r.id || ""))}" aria-label="${escapeHtml(nm)} 기록 댓글 ${cmCount}개 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><b>${cmCount}</b></button>
+        <button class="tf-share" type="button" data-tf-share="${escapeHtml(String(r.id || ""))}" aria-label="${escapeHtml(nm)} 기록 공유 메뉴" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button>
+      </div>
     </article>`;
   };
 
@@ -6897,6 +7180,9 @@ function renderTodayFeed() {
 
   list.querySelectorAll("[data-tf-share]").forEach(btn => {
     btn.addEventListener("click", (e) => { e.stopPropagation(); tfOpenPopover(btn, btn.dataset.tfShare); });
+  });
+  list.querySelectorAll("[data-tf-comment]").forEach(btn => {
+    btn.addEventListener("click", (e) => { e.stopPropagation(); openRunCommentSheet(btn.dataset.tfComment); });
   });
   const cta = document.getElementById("tf-empty-cta");
   if (cta) cta.addEventListener("click", () => {
@@ -6935,11 +7221,13 @@ async function loadTodayFeed(dateStr) {
       const tb = Date.parse(b.started_at || b.created_at || "") || 0;
       return ta - tb;
     });
+    todayFeedState.comments = await reloadComments("run", todayFeedState.rows.map(r => r.id).filter(Boolean));
     todayFeedState.loadedFor = d;
     todayFeedState.error = "";
   } catch (e) {
     if (seq !== todayFeedState.seq) return;
     todayFeedState.rows = [];
+    todayFeedState.comments = {};
     todayFeedState.loadedFor = d;
     todayFeedState.error = e && e.message ? e.message : String(e);
   } finally {
@@ -6951,6 +7239,7 @@ function setTodayFeedDate(dateStr) {
   const d = dateStrParts(dateStr) ? dateStr : today;
   todayFeedState.date = d > today ? today : d;
   todayFeedState.rows = [];
+  todayFeedState.comments = {};
   todayFeedState.loadedFor = "";
   todayFeedState.error = "";
   if (tfPopRunId) tfClosePopover();
@@ -6998,6 +7287,648 @@ function setTodayFeedDate(dateStr) {
   try {
     if (sessionStorage.getItem("erc_rank_sub") === "today" && sb && authState.ready) loadTodayFeed(todayFeedState.date);
   } catch (e) {}
+})();
+
+// === 크루 공지 · 댓글 · 우천 취소 확인 · 알림 딥링크 (2026-12-26c) ===
+function relTimeKo(iso) {
+  const t = Date.parse(iso || "");
+  if (!Number.isFinite(t)) return "";
+  const diff = Date.now() - t;
+  if (diff < 55000) return "방금 전";
+  if (diff < 3600000) return Math.max(1, Math.floor(diff / 60000)) + "분 전";
+  if (diff < 86400000) return Math.floor(diff / 3600000) + "시간 전";
+  if (diff < 172800000) return "어제";
+  const kp = kstParts(iso);
+  if (!kp) return "";
+  const nowK = kstParts(new Date().toISOString());
+  if (nowK && kp.y === nowK.y) return `${kp.m}월 ${kp.d}일`;
+  return `${kp.y}.${kp.m}.${kp.d}`;
+}
+
+// ---------- 댓글 공통 (오늘운동 기록 · 공지) ----------
+function commentAuthorName(c) { const pf = Array.isArray(c.profiles) ? c.profiles[0] : c.profiles; return String((pf && (pf.nickname || pf.display_name)) || "크루원"); }
+function commentAuthorAvatar(c) { const pf = Array.isArray(c.profiles) ? c.profiles[0] : c.profiles; return (pf && pf.avatar_url) || ""; }
+function commentHtml(c, type, targetId) {
+  const uid = authState.user && authState.user.id;
+  const canDel = !!(uid && (String(c.author_id) === String(uid) || canEditRegularRun()));
+  const nm = commentAuthorName(c);
+  const av = commentAuthorAvatar(c);
+  const avInner = av ? `<img src="${escapeHtml(av)}" alt="" loading="lazy">` : escapeHtml(nm.slice(0, 1));
+  return `<div class="cm-item" data-cm-id="${escapeHtml(String(c.id || ""))}">
+    <div class="cm-av" aria-hidden="true">${avInner}</div>
+    <div class="cm-main">
+      <div class="cm-top"><span class="cm-name">${escapeHtml(nm)}</span><span class="cm-time">${escapeHtml(relTimeKo(c.created_at))}</span>${canDel ? `<button class="cm-del" type="button" data-cm-del="${escapeHtml(String(c.id || ""))}" data-cm-type="${escapeHtml(type)}" data-cm-target="${escapeHtml(String(targetId))}">삭제</button>` : ""}</div>
+      <div class="cm-body">${escapeHtml(c.body)}</div>
+    </div>
+  </div>`;
+}
+function commentListHtml(list, type, targetId) {
+  if (!list || !list.length) return `<div class="cm-empty">아직 댓글이 없어요. 첫 댓글을 남겨 보세요.</div>`;
+  return list.map(c => commentHtml(c, type, targetId)).join("");
+}
+function commentFormHtml(type, targetId) {
+  return `<div class="cm-form">
+    <input class="cm-input" type="text" maxlength="500" placeholder="댓글 입력..." data-cm-input="${escapeHtml(type)}" data-cm-target="${escapeHtml(String(targetId))}" aria-label="댓글 입력" style="font-size:16px;">
+    <button class="cm-submit" type="button" data-cm-submit="${escapeHtml(type)}" data-cm-target="${escapeHtml(String(targetId))}">등록</button>
+  </div>`;
+}
+async function reloadComments(type, ids) {
+  const list = (ids || []).filter(Boolean);
+  const map = {};
+  list.forEach(id => { map[id] = []; });
+  if (!sb || !authState.user || !list.length) return map;
+  try {
+    const { data, error } = await sb.from("comments")
+      .select("id,target_type,target_id,author_id,body,created_at,profiles(display_name,nickname,avatar_url)")
+      .eq("target_type", type).in("target_id", list)
+      .order("created_at", { ascending: true }).limit(1000);
+    if (error) return map;
+    (data || []).forEach(c => { (map[c.target_id] = map[c.target_id] || []).push(c); });
+  } catch (e) {}
+  return map;
+}
+async function insertComment(type, targetId, text, inputEl) {
+  if (!sb || !authState.user) { showToast("로그인이 필요해요.", 2600); return false; }
+  const body = String(text || "").trim();
+  if (!body) return false;
+  if (body.length > 500) { showToast("댓글은 500자까지 쓸 수 있어요.", 2600); return false; }
+  try {
+    const { data, error } = await sb.from("comments")
+      .insert({ target_type: type, target_id: targetId, author_id: authState.user.id, body })
+      .select("id,target_type,target_id,author_id,body,created_at,profiles(display_name,nickname,avatar_url)").maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error("댓글을 저장하지 못했어요.");
+    const store = (type === "run") ? todayFeedState.comments : noticeState.comments;
+    store[targetId] = (store[targetId] || []).concat([data]);
+    if (inputEl) inputEl.value = "";
+    return true;
+  } catch (e) {
+    showToast("댓글 등록 실패: " + (e && e.message ? e.message : e), 3000);
+    return false;
+  }
+}
+async function removeComment(commentId, type, targetId) {
+  if (!sb || !authState.user) return;
+  try {
+    const { error } = await sb.from("comments").delete().eq("id", commentId);
+    if (error) throw error;
+  } catch (e) { showToast("댓글 삭제 실패: " + (e && e.message ? e.message : e), 3000); return; }
+  const store = (type === "run") ? todayFeedState.comments : noticeState.comments;
+  if (store && store[targetId]) store[targetId] = store[targetId].filter(c => String(c.id) !== String(commentId));
+  if (type === "run") { renderTodayFeed(); renderRunCommentSheet(); }
+  else { renderNotice(); }
+  showToast("댓글을 삭제했어요.", 2000);
+}
+async function handleCommentSubmit(type, targetId, inputEl, btnEl) {
+  if (!inputEl) return;
+  const text = inputEl.value.trim();
+  if (!text) { showToast("댓글 내용을 입력해 주세요.", 2200); return; }
+  if (btnEl) btnEl.disabled = true;
+  const ok = await insertComment(type, targetId, text, inputEl);
+  if (btnEl) btnEl.disabled = false;
+  if (!ok) return;
+  if (type === "run") { renderRunCommentSheet(); renderTodayFeed(); }
+  else { renderNotice(); }
+}
+
+// ---------- 오늘운동 댓글 Sheet ----------
+const runCommentSheet = { runId: null };
+function renderRunCommentSheet() {
+  const run = (todayFeedState.rows || []).find(r => String(r.id) === String(runCommentSheet.runId));
+  const targetEl = document.getElementById("cm-sheet-target");
+  const listEl = document.getElementById("cm-sheet-list");
+  if (!run || !targetEl || !listEl) return;
+  const km = Number(run.distance_km) || 0;
+  const pace = todayFeedPaceSec(run);
+  const av = todayFeedRowAvatar(run);
+  targetEl.innerHTML = `<span class="cm-t-av" aria-hidden="true">${av ? `<img src="${escapeHtml(av)}" alt="">` : escapeHtml(todayFeedRowName(run).slice(0, 1))}</span>
+    <span class="cm-t-body"><span class="cm-t-name">${escapeHtml(todayFeedRowName(run))}</span><span class="cm-t-meta">${km.toFixed(2)}km${pace > 0 ? " · " + fmtPace(pace) + "/km" : ""} · ${escapeHtml(todayFeedActivity(run))}</span></span>`;
+  listEl.innerHTML = commentListHtml((todayFeedState.comments || {})[run.id] || [], "run", run.id);
+  const input = document.getElementById("cm-sheet-input");
+  const submit = document.getElementById("cm-sheet-submit");
+  if (input) { input.value = ""; input.dataset.cmInput = "run"; input.dataset.cmTarget = String(run.id); }
+  if (submit) { submit.dataset.cmSubmit = "run"; submit.dataset.cmTarget = String(run.id); }
+}
+function openRunCommentSheet(runId) {
+  if (!sb || !authState.user) { showToast("로그인이 필요해요.", 2600); return; }
+  const run = (todayFeedState.rows || []).find(r => String(r.id) === String(runId));
+  if (!run) return;
+  runCommentSheet.runId = String(runId);
+  renderRunCommentSheet();
+  openSubSheet("comment-sheet");
+}
+
+// ---------- 크루 공지 ----------
+const noticeState = { rows: [], comments: {}, loaded: false, error: "", seq: 0, openThread: null, deleteArmed: null };
+let noticeDeleteArmTimer = null;
+let noticeEditId = null;
+let noticeComposePinned = false;
+let noticeComposePush = false;
+let noticeComposeBusy = false;
+let rainConfirmResolve = null;
+
+function noticeAuthorName(a) { const pf = Array.isArray(a.profiles) ? a.profiles[0] : a.profiles; return String((pf && (pf.nickname || pf.display_name)) || "운영진"); }
+function noticeAuthorAvatar(a) { const pf = Array.isArray(a.profiles) ? a.profiles[0] : a.profiles; return (pf && pf.avatar_url) || ""; }
+
+async function loadAnnouncements() {
+  if (!sb || !authState.user) { noticeState.rows = []; noticeState.comments = {}; noticeState.loaded = false; noticeState.error = ""; renderNotice(); return; }
+  const seq = ++noticeState.seq;
+  try {
+    const { data, error } = await sb.from("announcements")
+      .select("id,author_id,title,body,pinned,created_at,updated_at,profiles(display_name,nickname,avatar_url)")
+      .order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(100);
+    if (error) throw error;
+    if (seq !== noticeState.seq) return;
+    noticeState.rows = data || [];
+    noticeState.error = "";
+    noticeState.loaded = true;
+    noticeState.comments = await reloadComments("announcement", noticeState.rows.map(a => a.id));
+  } catch (e) {
+    if (seq !== noticeState.seq) return;
+    noticeState.error = e && e.message ? e.message : String(e);
+    noticeState.loaded = true;
+  }
+  renderNotice();
+}
+
+function renderNotice() {
+  const admin = canEditRegularRun();
+  const rows = (sb && authState.user) ? (noticeState.rows || []) : [];
+  const stripRow = document.getElementById("nt-strip-row");
+  const stripBtn = document.getElementById("nt-strip-btn");
+  const stripTitle = document.getElementById("nt-strip-title");
+  const stripSub = document.getElementById("nt-strip-sub");
+  const stripWrite = document.getElementById("nt-strip-write");
+  const adminBar = document.getElementById("notice-admin-bar");
+  const listEl = document.getElementById("notice-list");
+  const top = rows[0];
+
+  if (stripRow) stripRow.hidden = !(rows.length || admin);
+  if (stripWrite) stripWrite.hidden = !admin;
+  if (stripBtn) {
+    stripBtn.classList.toggle("nt-strip-empty", !top);
+    if (top) {
+      if (stripTitle) stripTitle.textContent = top.title;
+      if (stripSub) stripSub.textContent = `${top.pinned ? "고정 · " : ""}${noticeAuthorName(top)} · ${relTimeKo(top.created_at)}`;
+    } else {
+      if (stripTitle) stripTitle.textContent = admin ? "아직 공지가 없어요 — 첫 공지를 남겨 보세요" : "아직 공지가 없어요";
+      if (stripSub) stripSub.textContent = "";
+    }
+  }
+  if (adminBar) adminBar.style.display = admin ? "" : "none";
+  if (!listEl) return;
+
+  if (!sb || !authState.user) { listEl.innerHTML = `<div class="nt-empty">로그인하면 크루 공지를 볼 수 있어요.</div>`; return; }
+  if (noticeState.error) { listEl.innerHTML = `<div class="nt-empty">공지를 불러오지 못했어요: ${escapeHtml(noticeState.error)}</div>`; return; }
+  if (!noticeState.loaded && !rows.length) { listEl.innerHTML = `<div class="nt-empty">공지를 불러오는 중…</div>`; return; }
+  if (!rows.length) {
+    listEl.innerHTML = `<div class="nt-empty">아직 등록된 공지가 없어요.${admin ? "<br>위의 <b>＋ 공지 작성</b>으로 첫 공지를 올려 보세요." : ""}</div>`;
+    return;
+  }
+  const sheetEl = listEl.closest(".sheet");
+  const keepScroll = sheetEl ? sheetEl.scrollTop : 0;
+  listEl.innerHTML = rows.map(a => {
+    const list = noticeState.comments[a.id] || [];
+    const open = noticeState.openThread === String(a.id);
+    const armed = noticeState.deleteArmed === String(a.id);
+    const av = noticeAuthorAvatar(a);
+    const nm = noticeAuthorName(a);
+    return `<article class="nt-item${a.pinned ? " is-pinned" : ""}" data-nt-id="${escapeHtml(String(a.id))}">
+      <div class="nt-head">
+        ${a.pinned ? `<span class="nt-pin">고정</span>` : ""}
+        <h3 class="nt-title">${escapeHtml(a.title)}</h3>
+      </div>
+      <div class="nt-body">${escapeHtml(a.body)}</div>
+      <div class="nt-meta">
+        <span class="nt-who"><span class="nt-av" aria-hidden="true">${av ? `<img src="${escapeHtml(av)}" alt="" loading="lazy">` : escapeHtml(nm.slice(0, 1))}</span><span class="nt-name">${escapeHtml(nm)}</span><span class="nt-time">${escapeHtml(relTimeKo(a.created_at))}</span></span>
+        <span class="nt-acts">
+          <button class="nt-cmt" type="button" data-nt-comment="${escapeHtml(String(a.id))}" aria-expanded="${open ? "true" : "false"}" aria-label="댓글 ${list.length}개"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><b>${list.length}</b></button>
+          ${admin ? `<button class="nt-mini" type="button" data-nt-edit="${escapeHtml(String(a.id))}">수정</button><button class="nt-mini${armed ? " is-armed" : ""}" type="button" data-nt-del="${escapeHtml(String(a.id))}">${armed ? "정말 삭제?" : "삭제"}</button>` : ""}
+        </span>
+      </div>
+      <div class="nt-thread" id="nt-thread-${escapeHtml(String(a.id))}"${open ? "" : " hidden"}>
+        <div class="cm-list">${commentListHtml(list, "announcement", a.id)}</div>
+        ${commentFormHtml("announcement", a.id)}
+      </div>
+    </article>`;
+  }).join("");
+  if (sheetEl) sheetEl.scrollTop = keepScroll;
+}
+
+function toggleNoticeThread(id) {
+  const sid = String(id);
+  noticeState.openThread = (noticeState.openThread === sid) ? null : sid;
+  renderNotice();
+  if (noticeState.openThread) {
+    const th = document.getElementById("nt-thread-" + sid);
+    if (th) { try { th.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }
+  }
+}
+
+function handleNoticeDeleteTap(id) {
+  const sid = String(id);
+  if (noticeState.deleteArmed !== sid) {
+    noticeState.deleteArmed = sid;
+    if (noticeDeleteArmTimer) clearTimeout(noticeDeleteArmTimer);
+    noticeDeleteArmTimer = setTimeout(() => { noticeState.deleteArmed = null; renderNotice(); }, 3500);
+    renderNotice();
+    return;
+  }
+  noticeState.deleteArmed = null;
+  if (noticeDeleteArmTimer) clearTimeout(noticeDeleteArmTimer);
+  deleteNotice(sid);
+}
+async function deleteNotice(id) {
+  if (!canEditRegularRun()) { showToast("공지 삭제는 크루장·운영진만 할 수 있어요.", 2600); return; }
+  try {
+    const { error } = await sb.from("announcements").delete().eq("id", id);
+    if (error) throw error;
+  } catch (e) { showToast("공지 삭제 실패: " + (e && e.message ? e.message : e), 3000); return; }
+  if (noticeState.openThread === id) noticeState.openThread = null;
+  await loadAnnouncements();
+  showToast("공지를 삭제했어요.", 2200);
+}
+
+function syncNoticeComposeSwitches() {
+  const ps = document.getElementById("notice-pin-switch");
+  if (ps) { ps.classList.toggle("on", noticeComposePinned); ps.setAttribute("aria-checked", noticeComposePinned ? "true" : "false"); }
+  const pu = document.getElementById("notice-push-switch");
+  if (pu) { pu.classList.toggle("on", noticeComposePush); pu.setAttribute("aria-checked", noticeComposePush ? "true" : "false"); }
+}
+function openNoticeCompose(ann) {
+  if (!canEditRegularRun()) { showToast("공지 작성은 크루장·운영진만 할 수 있어요.", 2600); return; }
+  noticeEditId = ann ? String(ann.id) : null;
+  noticeComposePinned = !!(ann && ann.pinned);
+  // "공지는 올릴 때 푸시 체크하면 나가고 안 하면 그냥 올라가는 걸로" → 기본 꺼짐(OFF)
+  noticeComposePush = false;
+  const t = document.getElementById("notice-compose-title");
+  if (t) t.textContent = ann ? "공지 수정" : "공지 작성";
+  const ti = document.getElementById("notice-input-title");
+  const bd = document.getElementById("notice-input-body");
+  if (ti) ti.value = ann ? (ann.title || "") : "";
+  if (bd) bd.value = ann ? (ann.body || "") : "";
+  const pushRow = document.getElementById("notice-push-row");
+  if (pushRow) pushRow.style.display = ann ? "none" : "";
+  const submit = document.getElementById("notice-submit");
+  if (submit) { submit.disabled = false; submit.textContent = ann ? "수정 저장" : "공지 등록"; }
+  syncNoticeComposeSwitches();
+  openSubSheet("notice-compose-sheet");
+}
+async function submitNotice() {
+  if (noticeComposeBusy) return;
+  if (!canEditRegularRun()) { showToast("공지 작성은 크루장·운영진만 할 수 있어요.", 2600); return; }
+  if (!sb || !authState.user) { showToast("로그인이 필요해요.", 2600); return; }
+  const titleEl = document.getElementById("notice-input-title");
+  const bodyEl = document.getElementById("notice-input-body");
+  const title = (titleEl ? titleEl.value : "").trim();
+  const body = (bodyEl ? bodyEl.value : "").trim();
+  if (!title) { showToast("공지 제목을 입력해 주세요.", 2400); return; }
+  if (!body) { showToast("공지 내용을 입력해 주세요.", 2400); return; }
+  if (title.length > 120 || body.length > 4000) { showToast("제목 120자 · 내용 4000자까지 입력할 수 있어요.", 2600); return; }
+  const btn = document.getElementById("notice-submit");
+  noticeComposeBusy = true;
+  if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
+  try {
+    if (noticeEditId) {
+      const { data, error } = await sb.from("announcements")
+        .update({ title, body, pinned: noticeComposePinned }).eq("id", noticeEditId)
+        .select("id").maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error("공지를 수정할 권한이 없어요.");
+      closeSubSheet("notice-compose-sheet");
+      await loadAnnouncements();
+      showToast("공지를 수정했어요.", 2600);
+    } else {
+      const { data, error } = await sb.from("announcements")
+        .insert({ author_id: authState.user.id, title, body, pinned: noticeComposePinned })
+        .select("id").maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Error("공지를 등록할 권한이 없어요.");
+      const newId = data.id;
+      const wantPush = noticeComposePush;
+      closeSubSheet("notice-compose-sheet");
+      await loadAnnouncements();
+      if (wantPush) {
+        const r = await notifyAnnouncement(newId);
+        if (r.ok) showToast(`공지 등록 완료 (푸시 발송됨 · ${r.notified}명)`, 3600);
+        else showToast("공지 등록 완료 (푸시 발송 실패: " + (r.error || "오류") + ")", 4000);
+      } else {
+        showToast("공지 등록 완료", 2600);
+      }
+    }
+  } catch (e) {
+    showToast("공지 저장 실패: " + (e && e.message ? e.message : e), 3600);
+  } finally {
+    noticeComposeBusy = false;
+    if (btn) { btn.disabled = false; btn.textContent = noticeEditId ? "수정 저장" : "공지 등록"; }
+  }
+}
+
+// ---------- Edge Function 호출 (공지 푸시 · 우천 취소 푸시) ----------
+async function notifyAnnouncement(id) {
+  try {
+    const jwt = await getAccessToken();
+    if (!jwt) return { ok: false, error: "로그인 필요", notified: 0, recipients: 0 };
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/announcement-notify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + jwt, "apikey": SUPABASE_PUBLISHABLE_KEY },
+      body: JSON.stringify({ announcement_id: id }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) return { ok: false, error: (data && (data.error || data.message)) || ("HTTP " + res.status), notified: 0, recipients: 0 };
+    return { ok: true, notified: Number(data.notified) || 0, recipients: Number(data.recipients) || 0 };
+  } catch (e) { return { ok: false, error: String(e && e.message || e), notified: 0, recipients: 0 }; }
+}
+async function notifyRainCancel(runId) {
+  try {
+    const jwt = await getAccessToken();
+    if (!jwt) return { ok: false, error: "로그인 필요", going: 0, notified: 0 };
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/rain-cancel-notify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + jwt, "apikey": SUPABASE_PUBLISHABLE_KEY },
+      body: JSON.stringify({ run_id: runId }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) return { ok: false, error: (data && (data.error || data.message)) || ("HTTP " + res.status), going: Number(data.going) || 0, notified: Number(data.notified) || 0 };
+    return { ok: true, going: Number(data.going) || 0, notified: Number(data.notified) || 0 };
+  } catch (e) { return { ok: false, error: String(e && e.message || e), going: 0, notified: 0 }; }
+}
+
+// ---------- 우천 취소 확인 모달 ----------
+function confirmRainCancel(label, going) {
+  return new Promise(resolve => {
+    const titleEl = document.getElementById("rain-confirm-title");
+    const bodyEl = document.getElementById("rain-confirm-body");
+    const okBtn = document.getElementById("rain-confirm-ok");
+    if (titleEl) titleEl.textContent = `${label} 우천 취소`;
+    if (bodyEl) {
+      bodyEl.innerHTML = going > 0
+        ? `우천 취소로 전환하고 참석자 <b>${going}명</b>에게 즉시 푸시 알림을 보낼까요?`
+        : `우천 취소로 전환할까요?<div class="rc-sub">지금 참석으로 응답한 크루원이 없어 푸시 알림은 발송되지 않아요.</div>`;
+    }
+    if (okBtn) okBtn.textContent = going > 0 ? `우천 취소 · 참석자 ${going}명에게 푸시` : "우천 취소로 전환";
+    rainConfirmResolve = resolve;
+    openSubSheet("rain-confirm-sheet");
+  });
+}
+
+// ---------- 알림 클릭 딥링크 (?open=notice | ?open=run) ----------
+function ercHandleOpenParam() {
+  try {
+    const url = new URL(window.location.href);
+    const open = url.searchParams.get("open");
+    if (!open) return;
+    url.searchParams.delete("open");
+    window.history.replaceState(null, "", url.pathname + (url.search ? url.search : "") + (url.hash || ""));
+    if (!authState.user) return;
+    if (open === "notice") {
+      switchTab("rank");
+      setRankSub("lb");
+      openSubSheet("notice-sheet");
+      loadAnnouncements();
+    } else if (open === "run") {
+      switchTab("run");
+      try { sessionStorage.setItem("erc_run_mode_picked", "wed"); } catch (e) {}
+      renderRun();
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  } catch (e) {}
+}
+
+(function initNoticeAndComments() {
+  const on = (id, fn) => { const x = document.getElementById(id); if (x) x.addEventListener("click", fn); };
+  on("nt-strip-btn", () => { openSubSheet("notice-sheet"); loadAnnouncements(); });
+  on("nt-strip-write", () => { openNoticeCompose(null); });
+  on("notice-new-btn", () => { openNoticeCompose(null); });
+  on("notice-close", () => closeSubSheet("notice-sheet"));
+  on("notice-compose-close", () => closeSubSheet("notice-compose-sheet"));
+  on("notice-cancel", () => closeSubSheet("notice-compose-sheet"));
+  on("notice-submit", submitNotice);
+  on("notice-pin-row", () => { noticeComposePinned = !noticeComposePinned; syncNoticeComposeSwitches(); });
+  on("notice-push-row", () => { noticeComposePush = !noticeComposePush; syncNoticeComposeSwitches(); });
+  on("comment-close", () => closeSubSheet("comment-sheet"));
+  ["notice-sheet", "notice-compose-sheet", "comment-sheet"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", e => { if (e.target === el) closeSubSheet(id); });
+  });
+
+  // 우천 취소 확인 모달 버튼
+  const rcSheet = document.getElementById("rain-confirm-sheet");
+  const finishRain = (ok) => {
+    closeSubSheet("rain-confirm-sheet");
+    const r = rainConfirmResolve;
+    rainConfirmResolve = null;
+    if (r) r(!!ok);
+  };
+  on("rain-confirm-ok", () => finishRain(true));
+  on("rain-confirm-cancel", () => finishRain(false));
+  on("rain-confirm-x", () => finishRain(false));
+  if (rcSheet) rcSheet.addEventListener("click", e => { if (e.target === rcSheet) finishRain(false); });
+
+  // 공지 · 댓글 위임 클릭
+  document.addEventListener("click", e => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const cmtBtn = t.closest("[data-nt-comment]");
+    if (cmtBtn) { toggleNoticeThread(cmtBtn.dataset.ntComment); return; }
+    const editBtn = t.closest("[data-nt-edit]");
+    if (editBtn) {
+      const a = (noticeState.rows || []).find(x => String(x.id) === String(editBtn.dataset.ntEdit));
+      if (a) openNoticeCompose(a);
+      return;
+    }
+    const delBtn = t.closest("[data-nt-del]");
+    if (delBtn) { handleNoticeDeleteTap(delBtn.dataset.ntDel); return; }
+    const cdel = t.closest("[data-cm-del]");
+    if (cdel) { removeComment(cdel.dataset.cmDel, cdel.dataset.cmType, cdel.dataset.cmTarget); return; }
+    const csub = t.closest("[data-cm-submit]");
+    if (csub) {
+      const form = csub.closest(".cm-form");
+      const input = form ? form.querySelector(".cm-input") : null;
+      handleCommentSubmit(csub.dataset.cmSubmit, csub.dataset.cmTarget, input, csub);
+      return;
+    }
+  });
+  // 공지 인라인 댓글 입력 Enter
+  document.addEventListener("keydown", e => {
+    const t = e.target;
+    if (e.key !== "Enter" || !t || !t.classList || !t.classList.contains("cm-input")) return;
+    if (t.id === "cm-sheet-input") return; // 시트 입력은 별도 핸들러
+    e.preventDefault();
+    const form = t.closest(".cm-form");
+    const btn = form ? form.querySelector(".cm-submit") : null;
+    handleCommentSubmit(t.dataset.cmInput || "announcement", t.dataset.cmTarget, t, btn);
+  });
+  // 오늘운동 댓글 시트 입력 Enter
+  const sheetInput = document.getElementById("cm-sheet-input");
+  if (sheetInput) {
+    sheetInput.addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      const sheetSubmit = document.getElementById("cm-sheet-submit");
+      handleCommentSubmit("run", runCommentSheet.runId, sheetInput, sheetSubmit);
+    });
+  }
+})();
+
+// === 러닝 후 신발 선택 (?assign_gear=<run_id> | latest) — garmin_sync 푸시 딥링크 (2026-12-26c) ===
+const gearAssignState = { run: null, runId: null, gears: [], selectedId: null, busy: false };
+function gearDisplayName(g) { return [g.brand, g.model].filter(Boolean).join(" ").replace(/\s+/g, " ").trim() || "러닝화"; }
+function clearGearAssignParam() {
+  try {
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("assign_gear")) {
+      url.searchParams.delete("assign_gear");
+      window.history.replaceState(null, "", url.pathname + (url.search ? url.search : "") + (url.hash || ""));
+    }
+  } catch (e) {}
+}
+async function openGearAssignSheet(runIdParam) {
+  if (!sb || !authState.user) return false;
+  try {
+    let run = null;
+    const cols = "id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,started_at,created_at,gear_id,activity_type";
+    if (!runIdParam || runIdParam === "latest") {
+      const { data, error } = await sb.from("runs").select(cols)
+        .eq("user_id", authState.user.id).is("gear_id", null)
+        .order("created_at", { ascending: false }).limit(1);
+      if (error) return false;
+      run = (data || [])[0] || null;
+    } else {
+      const { data, error } = await sb.from("runs").select(cols).eq("id", runIdParam).maybeSingle();
+      if (error || !data) return false;
+      run = data;
+    }
+    if (!run) return false;
+    if (String(run.user_id) !== String(authState.user.id)) return false; // 내 기록만
+    if (run.gear_id) return false; // 이미 신발이 배정된 기록 → 다시 묻지 않음
+    let gears = [];
+    try {
+      const { data: gs, error: gErr } = await sb.from("gears")
+        .select("id,brand,model,distance_km,goal_km,photo_url,retired")
+        .eq("user_id", authState.user.id).eq("retired", false)
+        .order("created_at", { ascending: true });
+      if (!gErr) gears = gs || [];
+    } catch (e) {}
+    gearAssignState.run = run;
+    gearAssignState.runId = String(run.id);
+    gearAssignState.gears = gears;
+    gearAssignState.selectedId = null;
+    gearAssignState.busy = false;
+    renderGearAssignSheet();
+    openSubSheet("gear-assign-sheet");
+    return true;
+  } catch (e) { return false; }
+}
+function renderGearAssignSheet() {
+  const run = gearAssignState.run;
+  const titleEl = document.getElementById("ga-title");
+  const subEl = document.getElementById("ga-sub");
+  const listEl = document.getElementById("ga-list");
+  const applyBtn = document.getElementById("ga-apply");
+  if (!run || !listEl) return;
+  const km = Number(run.distance_km) || 0;
+  if (titleEl) titleEl.textContent = `방금 뛴 ${km.toFixed(1)}km, 어떤 신발에 추가할까요?`;
+  if (subEl) {
+    const kp = kstParts(run.started_at || run.created_at || "");
+    const dateTxt = kp ? `${kp.m}월 ${kp.d}일 ${pad2(kp.hh)}:${pad2(kp.mm)}` : (run.run_date || "");
+    const pace = todayFeedPaceSec(run);
+    subEl.textContent = `${dateTxt}${pace > 0 ? " · " + fmtPace(pace) + "/km" : ""}${km > 0 ? " · " + km.toFixed(2) + "km" : ""}`;
+  }
+  const gears = gearAssignState.gears || [];
+  if (!gears.length) {
+    listEl.innerHTML = `<div class="ga-empty">등록된 러닝화가 없어요.<br><b>기어</b> 탭에서 러닝화를 먼저 등록해 주세요.</div>`;
+  } else {
+    listEl.innerHTML = gears.map(g => {
+      const sel = gearAssignState.selectedId === String(g.id);
+      const dist = Number(g.distance_km) || 0, goal = Number(g.goal_km) || 500;
+      const next = Math.round((dist + km) * 10) / 10;
+      const nm = gearDisplayName(g);
+      const photo = g.photo_url ? `<img src="${escapeHtml(g.photo_url)}" alt="" loading="lazy">` : `<span class="ga-thumb-ph">${escapeHtml(nm.slice(0, 1))}</span>`;
+      return `<button class="ga-item${sel ? " selected" : ""}" type="button" data-ga-gear="${escapeHtml(String(g.id))}" aria-pressed="${sel ? "true" : "false"}">
+        <span class="ga-thumb">${photo}</span>
+        <span class="ga-info"><span class="ga-name">${escapeHtml(nm)}</span><span class="ga-km">${dist.toFixed(1)} → <b>${next.toFixed(1)}</b> km <em>/ ${goal}km</em></span></span>
+        <span class="ga-check" aria-hidden="true">${sel ? "✓" : ""}</span>
+      </button>`;
+    }).join("");
+  }
+  if (applyBtn) {
+    applyBtn.disabled = !gearAssignState.selectedId || gearAssignState.busy;
+    applyBtn.textContent = gearAssignState.busy ? "반영 중…" : (gearAssignState.selectedId ? "반영하기" : "신발을 선택해 주세요");
+  }
+}
+async function applyGearAssign() {
+  if (gearAssignState.busy) return;
+  const run = gearAssignState.run;
+  const gearId = gearAssignState.selectedId;
+  if (!run || !gearId) return;
+  gearAssignState.busy = true;
+  renderGearAssignSheet();
+  try {
+    const { data, error } = await sb.rpc("assign_run_gear", { p_run_id: run.id, p_gear_id: gearId });
+    if (error) throw error;
+    const row = Array.isArray(data) ? data[0] : data;
+    if (!row || !row.ok) throw new Error((row && row.reason) || "반영하지 못했어요");
+    const g = (gearAssignState.gears || []).find(x => String(x.id) === String(gearId));
+    const nm = g ? gearDisplayName(g) : "러닝화";
+    const km = Number(run.distance_km) || 0;
+    gearAssignState.busy = false;
+    closeGearAssignSheet();
+    try { await loadGears(); } catch (e) {}
+    try { if (todayFeedState.loadedFor) loadTodayFeed(todayFeedState.date); } catch (e) {}
+    if (row.applied === false) showToast("이미 신발이 반영된 기록이에요.", 2800);
+    else showToast(`${nm}에 +${km.toFixed(1)}km 반영했어요!`, 3200);
+  } catch (e) {
+    gearAssignState.busy = false;
+    renderGearAssignSheet();
+    showToast("신발 반영 실패: " + (e && e.message ? e.message : e), 3400);
+  }
+}
+function closeGearAssignSheet() {
+  closeSubSheet("gear-assign-sheet");
+  clearGearAssignParam();
+  gearAssignState.run = null; gearAssignState.runId = null; gearAssignState.selectedId = null; gearAssignState.gears = []; gearAssignState.busy = false;
+}
+function ercHandleAssignGearParam() {
+  try {
+    const url = new URL(window.location.href);
+    const v = url.searchParams.get("assign_gear");
+    if (!v || !authState.user || !sb) return;
+    openGearAssignSheet(v).then(opened => { if (!opened) clearGearAssignParam(); });
+  } catch (e) {}
+}
+function ercHandleStartupParams() {
+  ercHandleOpenParam();
+  ercHandleAssignGearParam();
+}
+(function initGearAssignSheet() {
+  const on = (id, fn) => { const x = document.getElementById(id); if (x) x.addEventListener("click", fn); };
+  on("gear-assign-close", () => closeGearAssignSheet());
+  on("ga-skip", () => closeGearAssignSheet());
+  on("ga-apply", applyGearAssign);
+  const sheet = document.getElementById("gear-assign-sheet");
+  if (sheet) sheet.addEventListener("click", e => { if (e.target === sheet) closeGearAssignSheet(); });
+  document.addEventListener("click", e => {
+    const item = (e.target && e.target.closest) ? e.target.closest("[data-ga-gear]") : null;
+    if (!item) return;
+    gearAssignState.selectedId = String(item.dataset.gaGear);
+    renderGearAssignSheet();
+  });
+})();
+
+// === 헤더 브랜드(ERC 로고 + 에코러닝크루) 클릭 → 랭킹 홈(순위)으로 ===
+function ercGoRankHome() {
+  switchTab("rank");
+  setRankSub("lb");
+  try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+}
+(function initBrandHome() {
+  const b = document.getElementById("brand-home");
+  if (!b) return;
+  b.addEventListener("click", ercGoRankHome);
+  b.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ercGoRankHome(); }
+  });
 })();
 
 // Init

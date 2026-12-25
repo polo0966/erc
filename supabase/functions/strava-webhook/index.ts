@@ -61,14 +61,18 @@ function toRunRow(a: AnyObj, userId: string) {
   };
 }
 
-/** 신규 러닝 반영 푸시 발송 (send-push 호출, 베스트 에포트 — 실패해도 웹훅 응답에 영향 없음) */
+/** 신규 러닝 반영 푸시 발송 (send-push 호출, 베스트 에포트 — 실패해도 웹훅 응답에 영향 없음)
+ *  · 문구: "ERC · 러닝 기록 도착" / "${km}km 러닝이 반영됐어요. 어떤 신발에 추가할까요?"
+ *  · 딥링크: /?assign_gear=<run_id> — 앱의 신발 선택 시트로 이어진다 */
 async function notifyStravaSynced(
   supabaseUrl: string,
   serviceKey: string,
   userId: string,
   km: number,
+  runId?: string | null,
 ) {
   try {
+    const url = runId ? `/?assign_gear=${encodeURIComponent(runId)}` : "./index.html?assign_gear=latest";
     const res = await fetch(`${supabaseUrl}/functions/v1/send-push`, {
       method: "POST",
       headers: {
@@ -79,9 +83,9 @@ async function notifyStravaSynced(
       body: JSON.stringify({
         user_id: userId,
         category: "garmin_sync", // 자동 연동 알림 카테고리(가민·Strava 공용)
-        title: "Strava 러닝 반영",
-        body: `${km}km 러닝이 랭킹에 반영됐어요.`,
-        url: "./index.html",
+        title: "ERC · 러닝 기록 도착",
+        body: `${km}km 러닝이 반영됐어요. 어떤 신발에 추가할까요?`,
+        url,
         tag: "garmin_sync",
       }),
       signal: AbortSignal.timeout(8000),
@@ -153,7 +157,12 @@ async function handleEvent(admin: AnyObj, supabaseUrl: string, serviceKey: strin
   }
   await admin.from("strava_connections").update({ last_synced_at: new Date().toISOString() }).eq("user_id", userId);
 
-  if (isNew) await notifyStravaSynced(supabaseUrl, serviceKey, userId, row.distance_km);
+  let savedRunId: string | null = null;
+  if (isNew) {
+    const { data: saved } = await admin.from("runs").select("id").eq("external_id", row.external_id).maybeSingle();
+    savedRunId = saved?.id ?? null;
+    await notifyStravaSynced(supabaseUrl, serviceKey, userId, row.distance_km, savedRunId);
+  }
   console.log(`strava-webhook: run ${isNew ? "new" : "updated"} user=${userId.slice(0, 8)}… km=${row.distance_km}`);
 }
 
