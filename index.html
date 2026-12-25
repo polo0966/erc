@@ -297,6 +297,17 @@ body.logged-out .hero, body.logged-out main.wrap, body.logged-out .bottom-nav {
   border-radius: 10px; padding: 8px 10px; line-height: 1.45;
 }
 .race-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.race-actions .race-link-btn {
+  grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 42px; padding: 0 12px; text-decoration: none; text-align: center;
+  border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); font-size: 13px; font-weight: 700; line-height: 1.2;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.race-actions .race-link-btn:active { transform: scale(0.98); }
+.race-actions .race-link-btn.is-open { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.race-actions .race-link-btn.is-search { color: var(--muted); background: transparent; border-style: dashed; font-weight: 600; }
 .act-btn {
   min-height: 44px; border-radius: 11px; border: 1px solid var(--border);
   background: var(--surface-2); color: var(--text);
@@ -3005,7 +3016,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     <div class="sheet-sec">도움말 · 정보</div>
     <div class="sheet-group">
       <div class="sheet-row" id="guide-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="lbl-wrap">사용 설명</span></span><span class="r">›</span></div>
-      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.12 ›</span></div>
+      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.13 ›</span></div>
       <div class="sheet-row" id="inquiry-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="lbl-wrap">문의하기<span class="row-sub">1:1 문의 · 답변은 카카오톡·알림으로</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="feedback-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></span><span class="lbl-wrap">수정 요청 / 버그 제보</span></span><span class="r">›</span></div>
       <div class="sheet-row" id="privacy-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="lbl-wrap">개인정보 처리방침</span></span><span class="r">›</span></div>
@@ -3016,7 +3027,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lbl-wrap" id="auth-row-label">카카오 로그인</span></span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span><span class="lbl-wrap">로그아웃</span></span><span class="r" id="logout-row-status">›</span></div>
     </div>
-    <div class="settings-ver">ERC 에코러닝크루 · v1.12<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
+    <div class="settings-ver">ERC 에코러닝크루 · v1.13<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
     <button id="open-signup-btn" type="button" style="display:none;">가입 · 로그인 화면 미리보기</button>
   </div>
 </div>
@@ -3453,66 +3464,66 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 // 2027 Gyeongsangnam-do, Busan/Ulsan & National Major Marathon Calendar (verified as of 2026-12-23)
 const RACES = [
   // January 2027
-  { id: "geoje-santago-2027", date: "2027-01-01", month: "2027-01", title: "2027 거제산타고 P200", region: "gyeongnam", regionLabel: "경남 거제", courses: "200K·64.6K·53.2K·42.6K", status: "open", regNote: "선착순 접수중 (2026.11.03~)" },
-  { id: "geoje-sanbang-2027", date: "2027-01-02", month: "2027-01", title: "거제 산방산 임도런", region: "gyeongnam", regionLabel: "경남 거제", courses: "35K·25K·15K", status: "soon", regNote: "접수 일정 추후 공개 (선착순)" },
+  { id: "geoje-santago-2027", date: "2027-01-01", month: "2027-01", title: "2027 거제산타고 P200", region: "gyeongnam", regionLabel: "경남 거제", courses: "200K·64.6K·53.2K·42.6K", status: "open", regNote: "선착순 접수중 (2026.11.03~)", url: "https://santago200.creatorlink.net/" },
+  { id: "geoje-sanbang-2027", date: "2027-01-02", month: "2027-01", title: "거제 산방산 임도런", region: "gyeongnam", regionLabel: "경남 거제", courses: "35K·25K·15K", status: "soon", regNote: "접수 일정 추후 공개 (선착순)", url: "https://imdorun.creatorlink.net/" },
 
   // February 2027
-  { id: "miryang-2027", date: "2027-02-20", month: "2027-02", title: "제23회 밀양아리랑마라톤", region: "gyeongnam", regionLabel: "경남 밀양", courses: "하프·10K·5K", status: "open", regNote: "접수중/마감 혼재 · 밀양종합운동장 (안내: 11.02~01.10)" },
+  { id: "miryang-2027", date: "2027-02-20", month: "2027-02", title: "제23회 밀양아리랑마라톤", region: "gyeongnam", regionLabel: "경남 밀양", courses: "하프·10K·5K", status: "open", regNote: "접수중/마감 혼재 · 밀양종합운동장 (안내: 11.02~01.10)", url: "https://www.miryangmarathon.com/" },
   { id: "busan-northport-2027", date: "2027-02-27", month: "2027-02", title: "해양수도 부산 런페스타", region: "busan", regionLabel: "부산 북항", courses: "10K", status: "soon", regNote: "공개 예정 · 부산 북항 친수공원" },
-  { id: "daegu-2027", date: "2027-02-28", month: "2027-02", title: "2027 대구마라톤", region: "major", regionLabel: "대구 (메이저)", courses: "풀·10K·5K", status: "closed", major: true, regNote: "1·2·3차 접수 마감 · 국채보상공원 출발 (3차 결제 ~12.24)" },
+  { id: "daegu-2027", date: "2027-02-28", month: "2027-02", title: "2027 대구마라톤", region: "major", regionLabel: "대구 (메이저)", courses: "풀·10K·5K", status: "closed", major: true, regNote: "1·2·3차 접수 마감 · 국채보상공원 출발 (3차 결제 ~12.24)", url: "https://daegumarathon.daegu.go.kr/" },
 
   // March 2027
-  { id: "gimhae-buchu-2027", date: "2027-03-06", month: "2027-03", title: "2027 김해 부추 마라톤", region: "gyeongnam", regionLabel: "경남 김해", courses: "하프·10K·5K", status: "open", regNote: "선착순 접수중 (2026.12.22 ~ 2027.02.20)" },
+  { id: "gimhae-buchu-2027", date: "2027-03-06", month: "2027-03", title: "2027 김해 부추 마라톤", region: "gyeongnam", regionLabel: "경남 김해", courses: "하프·10K·5K", status: "open", regNote: "선착순 접수중 (2026.12.22 ~ 2027.02.20)", url: "https://www.gimhae-buchu.kr/" },
   { id: "geoje-mbn-2027", date: "2027-03-07", month: "2027-03", title: "MBN 블루레이스 거제", region: "gyeongnam", regionLabel: "경남 거제", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "changnyeong-2027", date: "2027-03-13", month: "2027-03", title: "제21회 창녕부곡온천마라톤", region: "gyeongnam", regionLabel: "경남 창녕", courses: "하프·10K·5K", status: "closed", regNote: "6,000명 선착순 조기 마감 · 창녕스포츠파크" },
-  { id: "busan-dadaepo-2027", date: "2027-03-14", month: "2027-03", title: "2027 부산 다대포 마라톤", region: "busan", regionLabel: "부산 사하구", courses: "하프·10K·5K", status: "closed", regNote: "접수 마감 (2026.11.17 ~ 12.04) · 다대포해수욕장" },
-  { id: "busan-nanum-2027", date: "2027-03-14", month: "2027-03", title: "2027 나눔레이스 in 부산", region: "busan", regionLabel: "부산 벡스코", courses: "10K", status: "soon", regNote: "접수 일정 추후 공지 · 벡스코 제2전시장 예정" },
-  { id: "namhae-trail-spring-2027", date: "2027-03-20", month: "2027-03", title: "남해트레일레이스 (봄)", region: "gyeongnam", regionLabel: "경남 남해", courses: "40K·28K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "seoul-donga-2027", date: "2027-03-21", month: "2027-03", title: "2027 서울마라톤 (제97회 동아)", region: "major", regionLabel: "서울 (메이저)", courses: "풀·10K", status: "closed", major: true, regNote: "본접수 조기 마감 · 광화문~잠실" },
-  { id: "busan-knn-env-2027", date: "2027-03-21", month: "2027-03", title: "제25회 성우하이텍배 KNN 환경마라톤 (예상)", region: "busan", regionLabel: "부산 벡스코", courses: "10K·5K", status: "tentative", regNote: "공식 발표 전 (2026년 3/22·BEXCO 1전시장 3홀·8,000명 기준, 얼리버드 1월 말 오픈 예상)" },
-  { id: "ulsan-taehwagang-2027", date: "2027-03-27", month: "2027-03", title: "제24회 태화강국제마라톤", region: "busan", regionLabel: "울산", courses: "풀·하프·10K·5K", status: "soon", regNote: "접수 예정: 2027.01.01 ~ 02.21 · 태화강국가정원" },
+  { id: "changnyeong-2027", date: "2027-03-13", month: "2027-03", title: "제21회 창녕부곡온천마라톤", region: "gyeongnam", regionLabel: "경남 창녕", courses: "하프·10K·5K", status: "closed", regNote: "6,000명 선착순 조기 마감 · 창녕스포츠파크", url: "https://www.cngmarathon.co.kr/ko/" },
+  { id: "busan-dadaepo-2027", date: "2027-03-14", month: "2027-03", title: "2027 부산 다대포 마라톤", region: "busan", regionLabel: "부산 사하구", courses: "하프·10K·5K", status: "closed", regNote: "접수 마감 (2026.11.17 ~ 12.04) · 다대포해수욕장", url: "https://dadaeporun.kr/" },
+  { id: "busan-nanum-2027", date: "2027-03-14", month: "2027-03", title: "2027 나눔레이스 in 부산", region: "busan", regionLabel: "부산 벡스코", courses: "10K", status: "soon", regNote: "접수 일정 추후 공지 · 벡스코 제2전시장 예정", url: "https://k-player.or.kr/busan2027" },
+  { id: "namhae-trail-spring-2027", date: "2027-03-20", month: "2027-03", title: "남해트레일레이스 (봄)", region: "gyeongnam", regionLabel: "경남 남해", courses: "40K·28K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://rocknrun.kr/" },
+  { id: "seoul-donga-2027", date: "2027-03-21", month: "2027-03", title: "2027 서울마라톤 (제97회 동아)", region: "major", regionLabel: "서울 (메이저)", courses: "풀·10K", status: "closed", major: true, regNote: "본접수 조기 마감 · 광화문~잠실", url: "https://seoul-marathon.com/" },
+  { id: "busan-knn-env-2027", date: "2027-03-21", month: "2027-03", title: "제25회 성우하이텍배 KNN 환경마라톤 (예상)", region: "busan", regionLabel: "부산 벡스코", courses: "10K·5K", status: "tentative", regNote: "공식 발표 전 (2026년 3/22·BEXCO 1전시장 3홀·8,000명 기준, 얼리버드 1월 말 오픈 예상)", url: "https://marathon.knn.co.kr/" },
+  { id: "ulsan-taehwagang-2027", date: "2027-03-27", month: "2027-03", title: "제24회 태화강국제마라톤", region: "busan", regionLabel: "울산", courses: "풀·하프·10K·5K", status: "soon", regNote: "접수 예정: 2027.01.01 ~ 02.21 · 태화강국가정원", url: "https://marathon.iusm.co.kr/" },
   { id: "miryang-night-2027", date: "2027-03-27", month: "2027-03", title: "Night Run&Walk in 밀양", region: "gyeongnam", regionLabel: "경남 밀양", courses: "5K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "changwon-315-2027", date: "2027-03-28", month: "2027-03", title: "제34회 3·15마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "10K·5K", status: "open", regNote: "접수중 (12.21 ~ 02.28) · 마산 3·15해양누리공원" },
-  { id: "hapcheon-2027", date: "2027-03-28", month: "2027-03", title: "제26회 합천벚꽃마라톤", region: "gyeongnam", regionLabel: "경남 합천", courses: "풀·하프·10K·5K", status: "closed", regNote: "조기 마감 · 합천공설운동장 100리 벚꽃코스" },
+  { id: "changwon-315-2027", date: "2027-03-28", month: "2027-03", title: "제34회 3·15마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "10K·5K", status: "open", regNote: "접수중 (12.21 ~ 02.28) · 마산 3·15해양누리공원", url: "https://www.masanmarathon.or.kr/" },
+  { id: "hapcheon-2027", date: "2027-03-28", month: "2027-03", title: "제26회 합천벚꽃마라톤", region: "gyeongnam", regionLabel: "경남 합천", courses: "풀·하프·10K·5K", status: "closed", regNote: "조기 마감 · 합천공설운동장 100리 벚꽃코스", url: "https://hcmrt.or.kr/ko/" },
 
   // April 2027
-  { id: "jinju-namgang-2027", date: "2027-04-04", month: "2027-04", title: "진주남강 마라톤", region: "gyeongnam", regionLabel: "경남 진주", courses: "풀·하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "changwon-mbc-2027", date: "2027-04-04", month: "2027-04", title: "창원대 MBC경남 벚꽃마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "gyeongju-cherry-2027", date: "2027-04-03", month: "2027-04", title: "제34회 경주벚꽃마라톤 (예상)", region: "major", regionLabel: "경북 경주 (메이저)", courses: "하프·10K·5K", status: "tentative", major: true, regNote: "2026 기준 12월 말 오픈(당일 마감!) — 공지 주시" },
-  { id: "changwon-yacheol-2027", date: "2027-04-11", month: "2027-04", title: "창원야철마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "jinju-namgang-2027", date: "2027-04-04", month: "2027-04", title: "진주남강 마라톤", region: "gyeongnam", regionLabel: "경남 진주", courses: "풀·하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://www.gnmarathon.co.kr/ko/" },
+  { id: "changwon-mbc-2027", date: "2027-04-04", month: "2027-04", title: "창원대 MBC경남 벚꽃마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://run.cwnu.ac.kr/site/cwnurun" },
+  { id: "gyeongju-cherry-2027", date: "2027-04-03", month: "2027-04", title: "제34회 경주벚꽃마라톤 (예상)", region: "major", regionLabel: "경북 경주 (메이저)", courses: "하프·10K·5K", status: "tentative", major: true, regNote: "2026 기준 12월 말 오픈(당일 마감!) — 공지 주시", url: "https://cherrymarathon.co.kr/" },
+  { id: "changwon-yacheol-2027", date: "2027-04-11", month: "2027-04", title: "창원야철마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://www.kcmarathon.co.kr/ko/" },
   { id: "ulsan-whale-2027", date: "2027-04-11", month: "2027-04", title: "2027 울산 고래마라톤", region: "busan", regionLabel: "울산", courses: "하프·10K·5K", status: "soon", regNote: "접수 일정 추후 공개" },
-  { id: "busan-gijang-2027", date: "2027-04-18", month: "2027-04", title: "제9회 오션뷰 기장바다마라톤", region: "busan", regionLabel: "부산 기장", courses: "하프·10K·3K", status: "open", regNote: "접수중 · 부산 오시리아 일원" },
-  { id: "ulsan-couple-2027", date: "2027-04-25", month: "2027-04", title: "제25회 울산커플마라톤", region: "busan", regionLabel: "울산", courses: "10K·5K", status: "soon", regNote: "접수 일정 추후 공개" },
-  { id: "seoul-half-2027", date: "2027-04-25", month: "2027-04", title: "서울하프마라톤 (예상)", region: "major", regionLabel: "서울 (메이저)", courses: "하프·10K", status: "tentative", major: true, regNote: "예년 12월 중순 선착순 접수 · 공식 공지 확인" },
+  { id: "busan-gijang-2027", date: "2027-04-18", month: "2027-04", title: "제9회 오션뷰 기장바다마라톤", region: "busan", regionLabel: "부산 기장", courses: "하프·10K·3K", status: "closed", regNote: "정원 마감 (2026.11.04 공지) · 취소자 발생 시 추가모집 예정 · 부산 오시리아 일원", url: "https://badarun.co.kr/ko/" },
+  { id: "ulsan-couple-2027", date: "2027-04-25", month: "2027-04", title: "제25회 울산커플마라톤", region: "busan", regionLabel: "울산", courses: "10K·5K", status: "soon", regNote: "접수 일정 추후 공개", url: "http://run.ksilbo.co.kr/main.html" },
+  { id: "seoul-half-2027", date: "2027-04-25", month: "2027-04", title: "서울하프마라톤 (예상)", region: "major", regionLabel: "서울 (메이저)", courses: "하프·10K", status: "tentative", major: true, regNote: "예년 12월 중순 선착순 접수 · 공식 공지 확인", url: "https://www.seoulhalfmarathon.com/" },
 
   // May 2027
   { id: "namhae-darang-2027", date: "2027-05-01", month: "2027-05", title: "남해다랑논마라톤", region: "gyeongnam", regionLabel: "경남 남해", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "uiryeong-2027", date: "2027-05-02", month: "2027-05", title: "전국의병마라톤", region: "gyeongnam", regionLabel: "경남 의령", courses: "풀·하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "yangsan-justrun-2027", date: "2027-05-15", month: "2027-05", title: "JUST RUN10 양산", region: "gyeongnam", regionLabel: "경남 양산", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "ulsan-urun-2027", date: "2027-05-16", month: "2027-05", title: "2027 울산 런 페스타 (U-RUN)", region: "busan", regionLabel: "울산", courses: "하프·10K·5K", status: "soon", regNote: "접수 일정 추후 공개" },
-  { id: "geoje-100k-2027", date: "2027-05-22", month: "2027-05", title: "제14회 파노라마 거제100K", region: "gyeongnam", regionLabel: "경남 거제", courses: "100K·62K·37K·27K·15K", status: "soon", regNote: "접수 예정 · 거제 파노라마케이블카" },
-  { id: "busan-baekyang-2027", date: "2027-05-30", month: "2027-05", title: "2027 백양산 숲길건강달리기", region: "busan", regionLabel: "부산", courses: "하프·10K·6K", status: "soon", regNote: "접수 일정 추후 공개" },
+  { id: "uiryeong-2027", date: "2027-05-02", month: "2027-05", title: "전국의병마라톤", region: "gyeongnam", regionLabel: "경남 의령", courses: "풀·하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://www.urmarathon.com/ko/" },
+  { id: "yangsan-justrun-2027", date: "2027-05-15", month: "2027-05", title: "JUST RUN10 양산", region: "gyeongnam", regionLabel: "경남 양산", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://runten.co.kr/" },
+  { id: "ulsan-urun-2027", date: "2027-05-16", month: "2027-05", title: "2027 울산 런 페스타 (U-RUN)", region: "busan", regionLabel: "울산", courses: "하프·10K·5K", status: "soon", regNote: "접수 일정 추후 공개", url: "https://www.ulsanrunfesta.com/" },
+  { id: "geoje-100k-2027", date: "2027-05-22", month: "2027-05", title: "제14회 파노라마 거제100K", region: "gyeongnam", regionLabel: "경남 거제", courses: "100K·62K·37K·27K·15K", status: "soon", regNote: "접수 예정 · 거제 파노라마케이블카", url: "https://www.geoje100k.kr/" },
+  { id: "busan-baekyang-2027", date: "2027-05-30", month: "2027-05", title: "2027 백양산 숲길건강달리기", region: "busan", regionLabel: "부산", courses: "하프·10K·6K", status: "soon", regNote: "접수 일정 추후 공개", url: "http://www.bsama.co.kr/" },
 
   // June - September 2027
-  { id: "gimhae-forest-2027", date: "2027-06-13", month: "2027-06", title: "김해숲길마라톤", region: "gyeongnam", regionLabel: "경남 김해", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "gimhae-justrun-2027", date: "2027-09-18", month: "2027-09", title: "JUST RUN10 김해", region: "gyeongnam", regionLabel: "경남 김해", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "gimhae-forest-2027", date: "2027-06-13", month: "2027-06", title: "김해숲길마라톤", region: "gyeongnam", regionLabel: "경남 김해", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://www.supgil.com/ko/" },
+  { id: "gimhae-justrun-2027", date: "2027-09-18", month: "2027-09", title: "JUST RUN10 김해", region: "gyeongnam", regionLabel: "경남 김해", courses: "10K·5K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://runten.co.kr/" },
 
   // October 2027
-  { id: "changwon-gn-2027", date: "2027-10-03", month: "2027-10", title: "경남마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "10K·3K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "changwon-gn-2027", date: "2027-10-03", month: "2027-10", title: "경남마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "10K·3K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://knmarathon.co.kr/ko/" },
   { id: "geoje-flower-2027", date: "2027-10-09", month: "2027-10", title: "거제시장배 섬꽃 전국마라톤", region: "gyeongnam", regionLabel: "경남 거제", courses: "하프·10K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "gyeongju-intl-2027", date: "2027-10-16", month: "2027-10", title: "경주국제마라톤 (동아, 예상)", region: "major", regionLabel: "경북 경주 (메이저)", courses: "풀·하프·10K", status: "tentative", major: true, regNote: "예년 5월 우선/일반 접수(당일 마감)" },
-  { id: "chuncheon-2027", date: "2027-10-24", month: "2027-10", title: "춘천마라톤 (예상)", region: "major", regionLabel: "강원 춘천 (메이저)", courses: "풀·10K", status: "tentative", major: true, regNote: "예년 7월 중순 선착순 접수" },
-  { id: "busan-bada-2027", date: "2027-10-24", month: "2027-10", title: "부산바다마라톤 (예상)", region: "busan", regionLabel: "부산 해운대", courses: "15K·10K·5K", status: "tentative", major: true, regNote: "예년 7월 말 선착순 접수" },
-  { id: "sacheon-sunset-2027", date: "2027-10-30", month: "2027-10", title: "사천노을마라톤", region: "gyeongnam", regionLabel: "경남 사천", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
+  { id: "gyeongju-intl-2027", date: "2027-10-16", month: "2027-10", title: "경주국제마라톤 (동아, 예상)", region: "major", regionLabel: "경북 경주 (메이저)", courses: "풀·하프·10K", status: "tentative", major: true, regNote: "예년 5월 우선/일반 접수(당일 마감)", url: "https://www.gyeongjumarathon.com/" },
+  { id: "chuncheon-2027", date: "2027-10-24", month: "2027-10", title: "춘천마라톤 (예상)", region: "major", regionLabel: "강원 춘천 (메이저)", courses: "풀·10K", status: "tentative", major: true, regNote: "예년 7월 중순 선착순 접수", url: "https://www.chuncheonmarathon.com/" },
+  { id: "busan-bada-2027", date: "2027-10-24", month: "2027-10", title: "부산바다마라톤 (예상)", region: "busan", regionLabel: "부산 해운대", courses: "15K·10K·5K", status: "tentative", major: true, regNote: "예년 7월 말 선착순 접수", url: "https://busan.wizrun.com/" },
+  { id: "sacheon-sunset-2027", date: "2027-10-30", month: "2027-10", title: "사천노을마라톤", region: "gyeongnam", regionLabel: "경남 사천", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://sunset.or.kr/ko/" },
 
   // November - December 2027
-  { id: "jtbc-seoul-2027", date: "2027-11-07", month: "2027-11", title: "JTBC 서울마라톤 (예상)", region: "major", regionLabel: "서울 (메이저)", courses: "풀·10K", status: "tentative", major: true, regNote: "예년 4월 중순 기록 기반 추첨 접수" },
-  { id: "busan-intl-2027", date: "2027-11-14", month: "2027-11", title: "제29회 부산국제마라톤 (예상)", region: "busan", regionLabel: "부산 사하구", courses: "하프·10K·5K", status: "tentative", major: true, regNote: "예년 7월 20일경 1만 명 선착순 접수" },
-  { id: "jinhae-2027", date: "2027-11-14", month: "2027-11", title: "진해마라톤", region: "gyeongnam", regionLabel: "경남 창원(진해)", courses: "11.11K·5K", status: "soon", regNote: "상시 접수 예정" },
-  { id: "changwon-gwangryeo-2027", date: "2027-11-21", month: "2027-11", title: "창원특례시장배 광려천마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "하프·10K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "gimhae-gaya-2027", date: "2027-11-28", month: "2027-11", title: "가야왕도 김해 전국어울림마라톤", region: "gyeongnam", regionLabel: "경남 김해", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "yangsan-half-2027", date: "2027-12-05", month: "2027-12", title: "양산전국하프마라톤", region: "gyeongnam", regionLabel: "경남 양산", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" },
-  { id: "jinju-2027", date: "2027-12-12", month: "2027-12", title: "진주마라톤", region: "gyeongnam", regionLabel: "경남 진주", courses: "풀·하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" }
+  { id: "jtbc-seoul-2027", date: "2027-11-07", month: "2027-11", title: "JTBC 서울마라톤 (예상)", region: "major", regionLabel: "서울 (메이저)", courses: "풀·10K", status: "tentative", major: true, regNote: "예년 4월 중순 기록 기반 추첨 접수", url: "https://marathon.jtbc.com/" },
+  { id: "busan-intl-2027", date: "2027-11-14", month: "2027-11", title: "제29회 부산국제마라톤 (예상)", region: "busan", regionLabel: "부산 사하구", courses: "하프·10K·5K", status: "tentative", major: true, regNote: "예년 7월 20일경 1만 명 선착순 접수", url: "https://kjmarathon.com/ko/" },
+  { id: "jinhae-2027", date: "2027-11-14", month: "2027-11", title: "진해마라톤", region: "gyeongnam", regionLabel: "경남 창원(진해)", courses: "11.11K·5K", status: "soon", regNote: "상시 접수 예정", url: "https://www.jinhaemarathon.co.kr/ko/" },
+  { id: "changwon-gwangryeo-2027", date: "2027-11-21", month: "2027-11", title: "창원특례시장배 광려천마라톤", region: "gyeongnam", regionLabel: "경남 창원", courses: "하프·10K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://cwaaf.kr/" },
+  { id: "gimhae-gaya-2027", date: "2027-11-28", month: "2027-11", title: "가야왕도 김해 전국어울림마라톤", region: "gyeongnam", regionLabel: "경남 김해", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://gimhaemarathon.imweb.me/" },
+  { id: "yangsan-half-2027", date: "2027-12-05", month: "2027-12", title: "양산전국하프마라톤", region: "gyeongnam", regionLabel: "경남 양산", courses: "하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)", url: "https://www.ysmarathon.kr/" },
+  { id: "jinju-2027", date: "2027-12-12", month: "2027-12", title: "진주마라톤", region: "gyeongnam", regionLabel: "경남 진주", courses: "풀·하프·10K·5K", status: "soon", regNote: "일정 미공개 (선착순)" , url: "https://www.jinma.co.kr/ko/" }
 ];
 
 const PACE_GROUPS = [
@@ -3612,7 +3623,12 @@ function raceState(id) {
 }
 
 function toggleRaceState(id, next) {
+  const prev = raceState(id);
   toggleRaceInterest(id, next);
+  if (next === "join" && prev !== "join") {
+    const r = RACES.find(x => x.id === id);
+    if (r && r.url) showToast("참가 예정으로 체크했어요", 2200);
+  }
 }
 
 function renderCalendar() {
@@ -3685,6 +3701,12 @@ function renderCalendar() {
         <div class="race-actions">
           <button class="act-btn ${st === "join" ? "is-joined" : ""}" data-act="join" data-id="${r.id}">${st === "join" ? "✓ 참가 예정" : "참가 체크"}</button>
           <button class="act-btn ${st === "star" ? "is-star" : ""}" data-act="star" data-id="${r.id}">${st === "star" ? "★ 관심 등록됨" : "관심·알림"}</button>
+          ${(() => {
+            const href = r.url ? r.url : `https://search.naver.com/search.naver?query=${encodeURIComponent(r.title)}`;
+            const cls = r.url ? (r.status === "open" ? "is-open" : "is-official") : "is-search";
+            const label = r.url ? (r.status === "open" ? "접수 바로가기 ↗" : "공식 홈페이지 ↗") : "대회 검색 ↗";
+            return `<a class="act-btn race-link-btn ${cls}" href="${escapeHtml(href)}" target="_blank" rel="noopener">${label}</a>`;
+          })()}
         </div>
       </article>`;
     });
@@ -3692,7 +3714,7 @@ function renderCalendar() {
   });
   container.innerHTML = html;
 
-  container.querySelectorAll(".act-btn").forEach(btn => {
+  container.querySelectorAll("button.act-btn[data-act]").forEach(btn => {
     btn.addEventListener("click", () => toggleRaceState(btn.dataset.id, btn.dataset.act));
   });
 }
@@ -7375,7 +7397,7 @@ async function initSupabase() {
 // =====================================================================
 // ERC 웹앱 정보 · 도움말·정보(사용 설명/문의/버그 제보/약관) · 알림 설정(Web Push 준비)
 // =====================================================================
-const ERC_APP_VERSION = "1.12";
+const ERC_APP_VERSION = "1.13";
 const ERC_SUPPORT_EMAIL = "polo0966@naver.com";
 // 웹 푸시 VAPID 공개키 (2026-12-25 발급 · Supabase Edge Function Secrets의 VAPID_PUBLIC_KEY와 같은 값)
 const ERC_VAPID_PUBLIC_KEY = "BEsomETCC2yN4tHbEHGuz2lIxLJrYXJIlytoymkH3n53JVglAKWQ-IyIFOjvAXbahP-12-hSe7YxTOUZh2QU5_g";
@@ -7948,7 +7970,12 @@ function closeProofViewer() {
 
 // ---------- 업데이트 기록 (설정 → 도움말 · 정보) · 최신이 맨 위 ----------
 const CHANGELOG = [
-  { ver: "v1.12", tag: "최신 · 12차", date: "2026.12.26", title: "오늘운동 · 최근 러닝 피드 조회 오류 수정",
+  { ver: "v1.13", tag: "최신 · 13차", date: "2026.12.26", title: "대회 공식 접수·홈페이지 링크 추가",
+    items: [
+      "접수중·메이저·주요 대회 공식 사이트 바로가기 버튼 추가",
+      "공식 페이지 미공개 대회는 '대회 검색 ↗' 연결"
+    ] },
+  { ver: "v1.12", tag: "12차", date: "2026.12.26", title: "오늘운동 · 최근 러닝 피드 조회 오류 수정",
     items: [
       "오늘운동·최근 러닝 피드 조회 오류 수정 (runs↔profiles 관계 명시)"
     ] },
