@@ -1563,6 +1563,10 @@ select, textarea { font-size: 16px; }
 }
 .share-mini-btn:active { background: var(--surface-2); }
 .share-mini-btn svg { width: 13px; height: 13px; }
+/* v1.09) 내 러닝 기록 옆 인증 카드 버튼 강조 */
+.share-mini-btn.cert-pill { height: 28px; min-height: 28px; padding: 0 10px; gap: 4px; border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-size: 12px; font-weight: 800; }
+.share-mini-btn.cert-pill:active { background: var(--accent-soft); opacity: 0.8; }
+.share-mini-btn.cert-pill svg { width: 12px; height: 12px; }
 
 /* ── Garmin CTA row: hairline, no box ── */
 #garmin-rank-row {
@@ -2854,9 +2858,9 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     <div class="card" id="live-card">
       <div class="card-head-row">
         <h2>내 러닝 기록</h2>
-        <button class="share-mini-btn" id="my-latest-share-btn" type="button" style="display:none;" aria-label="최근 러닝 기록 공유">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
-          공유
+        <button class="share-mini-btn cert-pill" id="my-latest-share-btn" type="button" style="display:none;" aria-label="최근 러닝 기록으로 인증 카드 만들기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+          인증 카드
         </button>
       </div>
       <p class="desc" id="live-desc">로그인하면 내 러닝 기록을 올리고 랭킹에 바로 반영돼요.</p>
@@ -2984,7 +2988,6 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <div class="sheet-row" id="dark-mode-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="lbl-wrap">다크 모드<span class="row-sub"><span id="dark-mode-label">화면 테마 전환</span></span></span></span><span id="dark-mode-switch" class="pill-switch" role="switch" aria-checked="false" aria-label="다크 모드 전환"></span></div>
       <div class="sheet-row" id="notif-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></span><span class="lbl-wrap">알림 설정<span class="row-sub">푸시 · 정기런 · 댓글 · 문의 답변</span></span></span><span class="r" id="notif-row-status">›</span></div>
       <div class="sheet-row"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="lbl-wrap">아침 날씨 알림<span class="row-sub">집 근처 미세먼지 · 기온 · 풍속</span></span></span><span class="pill-switch on"></span></div>
-      <div class="sheet-row" id="open-sticker-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><span class="lbl-wrap">인증 카드 (투명 스티커)<span class="row-sub">거리·페이스·심박·GPX 코스 라인 투명 PNG</span></span></span><span class="r ok">열기 ›</span></div>
       <div class="sheet-row" id="auto-share-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></span><span class="lbl-wrap">운동 후 카톡 공유 창<span class="row-sub">기록을 올린 뒤 공유 창을 자동으로 띄워요</span></span></span><span id="auto-share-switch" class="pill-switch on" role="switch" aria-checked="true" aria-label="운동 후 카톡 공유 창" tabindex="0"></span></div>
     </div>
     <div class="sheet-sec">내 기록 · 멤버</div>
@@ -5165,12 +5168,17 @@ document.getElementById("race-search").addEventListener("input", e => {
   renderCalendar();
 });
 
+function ercScrollToTop() {
+  try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+  try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {}
+}
 function switchTab(tab) {
   activeTab = tab;
   sessionStorage.setItem("erc_ui_tab", tab);
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   if (tab === "gear" && typeof loadShoeCatalog === "function") loadShoeCatalog();
+  ercScrollToTop();
 }
 document.querySelectorAll(".nav-btn").forEach(btn => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -6088,7 +6096,7 @@ document.querySelectorAll("#plan-tabs .chip").forEach(btn => {
   sheet.addEventListener("click", e => { if (e.target === sheet) closeSubSheet("signup-sheet"); });
 })();
 
-function setRankSub(sub) {
+function setRankSub(sub, opts) {
   if (["lb", "cal", "ins", "today"].indexOf(sub) < 0) sub = "lb";
   ["lb", "cal", "ins", "today"].forEach(k => {
     const el = document.getElementById("rsub-" + k);
@@ -6100,6 +6108,7 @@ function setRankSub(sub) {
   try { sessionStorage.setItem("erc_rank_sub", sub); } catch {}
   if (sub !== "today") { try { if (typeof tfClosePopover === "function") tfClosePopover(); } catch (e) {} }
   if (sub === "today") { try { if (window.ercTodayOnShow) window.ercTodayOnShow(); } catch (e) {} }
+  if (!(opts && opts.noScroll)) ercScrollToTop();
 }
 document.querySelectorAll("#rank-subtabs .seg-btn").forEach(btn => {
   btn.addEventListener("click", () => setRankSub(btn.dataset.rsub));
@@ -6109,7 +6118,7 @@ try {
   const rs = sessionStorage.getItem("erc_rank_sub");
   if (rs === "lb" || rs === "cal" || rs === "ins" || rs === "today") initRankSub = rs;
 } catch {}
-setRankSub(initRankSub);
+setRankSub(initRankSub, { noScroll: true });
 
 // =====================================================================
 // Supabase 실시간 연결 · 카카오 로그인 (ERC DB · kmkokevukiwckbyrtcjw)
@@ -7937,7 +7946,9 @@ const CHANGELOG = [
   { ver: "v1.09", tag: "최신 · 9차", date: "2026.12.26", title: "문의하기 카카오톡 ID 입력",
     items: [
       "문의하기 연락처를 카카오톡 ID(또는 단톡방 닉네임) 입력으로 변경",
-      "문의 답변 안내 문구를 카카오톡 기준으로 정리"
+      "문의 답변 안내 문구를 카카오톡 기준으로 정리",
+      "설정의 중복 '인증 카드' 메뉴 제거 · '내 러닝 기록' 인증 카드 버튼 강조",
+      "하단 탭 전환 시 항상 맨 위(상단)로 스크롤 이동"
     ] },
   { ver: "v1.08", tag: "8차", date: "2026.12.26", title: "인증 사진 · 운영진 관리 탭",
     items: [
