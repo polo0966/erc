@@ -1240,14 +1240,14 @@ select, input { font-family: inherit; }
 .ob-fields { display: grid; gap: 8px; }
 .ob-fields .field label { font-size: 11px; margin-bottom: 4px; }
 .ob-fields .field input, .ob-fields .field select { min-height: 40px; font-size: 14px; padding: 0 10px; }
-.ob-birth-row { display: flex; gap: 8px; align-items: center; }
-.ob-birth-row select { flex: 1; min-width: 0; }
+.ob-birth-row { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 6px; align-items: center; }
+.ob-birth-row select { min-width: 0; width: 100%; }
 .ob-toggle-row {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   margin-top: 3px; padding: 0 2px; font-size: 12px; font-weight: 700; color: var(--muted);
 }
 .ob-toggle-row .pill-switch { cursor: pointer; }
-.ob-note { font-size: 11px; color: var(--muted); line-height: 1.5; margin: 9px 2px 0; }
+.ob-note { font-size: 11px; color: var(--muted); line-height: 1.5; margin: 9px 2px 0; word-break: keep-all; }
 .ob-error {
   display: none; margin-top: 8px; padding: 8px 10px; border-radius: 10px;
   background: var(--closed-soft); color: var(--closed); font-size: 12px; font-weight: 700; text-align: left;
@@ -1801,19 +1801,22 @@ select, input { font-family: inherit; }
       <div class="field"><label for="ob-name">닉네임 / 이름</label><input id="ob-name" type="text" maxlength="30" autocomplete="name" placeholder="크루에서 보일 이름"></div>
       <div class="field"><label for="ob-phone">휴대폰 번호</label><input id="ob-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"></div>
       <div class="field">
-        <label for="ob-birth-month">생일 (선택)</label>
+        <label for="ob-birth-year">생년월일 (선택)</label>
         <div class="ob-birth-row">
-          <select id="ob-birth-month" aria-label="생일 월">
+          <select id="ob-birth-year" aria-label="생년월일 년">
+            <option value="">년</option><option value="2015">2015년</option><option value="2014">2014년</option><option value="2013">2013년</option><option value="2012">2012년</option><option value="2011">2011년</option><option value="2010">2010년</option><option value="2009">2009년</option><option value="2008">2008년</option><option value="2007">2007년</option><option value="2006">2006년</option><option value="2005">2005년</option><option value="2004">2004년</option><option value="2003">2003년</option><option value="2002">2002년</option><option value="2001">2001년</option><option value="2000">2000년</option><option value="1999">1999년</option><option value="1998">1998년</option><option value="1997">1997년</option><option value="1996">1996년</option><option value="1995">1995년</option><option value="1994">1994년</option><option value="1993">1993년</option><option value="1992">1992년</option><option value="1991">1991년</option><option value="1990">1990년</option><option value="1989">1989년</option><option value="1988">1988년</option><option value="1987">1987년</option><option value="1986">1986년</option><option value="1985">1985년</option><option value="1984">1984년</option><option value="1983">1983년</option><option value="1982">1982년</option><option value="1981">1981년</option><option value="1980">1980년</option><option value="1979">1979년</option><option value="1978">1978년</option><option value="1977">1977년</option><option value="1976">1976년</option><option value="1975">1975년</option><option value="1974">1974년</option><option value="1973">1973년</option><option value="1972">1972년</option><option value="1971">1971년</option><option value="1970">1970년</option><option value="1969">1969년</option><option value="1968">1968년</option><option value="1967">1967년</option><option value="1966">1966년</option><option value="1965">1965년</option><option value="1964">1964년</option><option value="1963">1963년</option><option value="1962">1962년</option><option value="1961">1961년</option><option value="1960">1960년</option><option value="1959">1959년</option><option value="1958">1958년</option><option value="1957">1957년</option><option value="1956">1956년</option><option value="1955">1955년</option><option value="1954">1954년</option><option value="1953">1953년</option><option value="1952">1952년</option><option value="1951">1951년</option><option value="1950">1950년</option><option value="1949">1949년</option><option value="1948">1948년</option><option value="1947">1947년</option><option value="1946">1946년</option><option value="1945">1945년</option><option value="1944">1944년</option><option value="1943">1943년</option><option value="1942">1942년</option><option value="1941">1941년</option><option value="1940">1940년</option>
+          </select>
+          <select id="ob-birth-month" aria-label="생년월일 월">
             <option value="">월</option><option value="1">1월</option><option value="2">2월</option><option value="3">3월</option><option value="4">4월</option><option value="5">5월</option><option value="6">6월</option><option value="7">7월</option><option value="8">8월</option><option value="9">9월</option><option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
           </select>
-          <select id="ob-birth-day" aria-label="생일 일">
+          <select id="ob-birth-day" aria-label="생년월일 일">
             <option value="">일</option><option value="1">1일</option><option value="2">2일</option><option value="3">3일</option><option value="4">4일</option><option value="5">5일</option><option value="6">6일</option><option value="7">7일</option><option value="8">8일</option><option value="9">9일</option><option value="10">10일</option><option value="11">11일</option><option value="12">12일</option><option value="13">13일</option><option value="14">14일</option><option value="15">15일</option><option value="16">16일</option><option value="17">17일</option><option value="18">18일</option><option value="19">19일</option><option value="20">20일</option><option value="21">21일</option><option value="22">22일</option><option value="23">23일</option><option value="24">24일</option><option value="25">25일</option><option value="26">26일</option><option value="27">27일</option><option value="28">28일</option><option value="29">29일</option><option value="30">30일</option><option value="31">31일</option>
           </select>
         </div>
       </div>
       <div class="ob-toggle-row"><span>달력에 내 생일 표시</span><span id="ob-birthday-switch" class="pill-switch on" role="switch" aria-checked="true" aria-label="달력에 내 생일 표시" tabindex="0"></span></div>
     </div>
-    <p class="ob-note">휴대폰 번호는 본인(및 운영진)만 볼 수 있고, 크루 달력에는 생일(월/일)만 표시돼요.</p>
+    <p class="ob-note">휴대폰 번호·출생연도는 본인(및 운영진)만 볼 수 있고, 크루 달력에는 생일(월/일)만 표시돼요.</p>
     <div id="ob-error" class="ob-error" role="alert"></div>
     <button id="ob-submit" class="primary-btn ob-submit" type="button" disabled>동의하고 시작하기</button>
     <button id="ob-logout" class="ob-logout" type="button">로그아웃</button>
@@ -1871,7 +1874,7 @@ select, input { font-family: inherit; }
     </div>
     <div class="sheet-sec">계정</div>
     <div class="sheet-group">
-      <div class="sheet-row" id="my-info-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span><span class="lbl-wrap">내 정보 · 생일 수정<span class="row-sub">이름 · 휴대폰 · 생일 · 달력 표시</span></span></span><span class="r">›</span></div>
+      <div class="sheet-row" id="my-info-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span><span class="lbl-wrap">내 정보 · 생일 수정<span class="row-sub">이름 · 휴대폰 · 생년월일 · 달력 표시</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lbl-wrap" id="auth-row-label">카카오 로그인</span></span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span><span class="lbl-wrap">로그아웃</span></span><span class="r" id="logout-row-status">›</span></div>
       <div class="sheet-row" id="delete-account-row" style="cursor:pointer;"><span class="l"><span class="rico" style="color:var(--closed);"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></span><span class="lbl-wrap" style="color:var(--closed);">회원 탈퇴<span class="row-sub">계정과 모든 기록·연동을 영구 삭제</span></span></span><span class="r" style="color:var(--closed);">›</span></div>
@@ -3914,7 +3917,7 @@ async function signOutNow() {
 }
 
 // profiles 공개 컬럼(누구나 읽기 가능) — 생일·약관·온보딩 컬럼은 my_profile 뷰(본인 전용)로만 읽는다.
-const PROFILE_PUBLIC_COLS = "id,display_name,nickname,birth_year,role,avatar_url,kakao_id,garmin_connected,created_at,updated_at";
+const PROFILE_PUBLIC_COLS = "id,display_name,nickname,role,avatar_url,kakao_id,garmin_connected,created_at,updated_at";
 const MY_PROFILE_COLS = "id,birth_month,birth_day,birthday_public,terms_agreed_at,privacy_agreed_at,location_terms_agreed_at,onboarding_completed_at";
 
 async function loadProfile(user) {
@@ -4462,7 +4465,7 @@ function handleStravaReturn() {
 // =====================================================================
 // 가입 온보딩(약관 동의 + 기본 정보) · 내 정보·생일 수정
 //  · 로그인 후 profiles.onboarding_completed_at 이 null 이면 1회 열린다 (닫을 수 없음)
-//  · 휴대폰 → profile_contacts(본인 전용, 기존 email 값은 건드리지 않음) / 생일·약관·온보딩 완료 → profiles(my_profile 로 본인만 읽음)
+//  · 휴대폰·출생연도 → profile_contacts(본인 전용, 기존 email 값은 건드리지 않음) / 생일(월/일)·약관·온보딩 완료 → profiles(my_profile 로 본인만 읽음)
 // =====================================================================
 const OB_PHONE_RE = /^01[0-9]-\d{3,4}-\d{4}$/;
 const onboardingState = { mode: "onboarding", busy: false, birthdayPublic: true, contacts: null };
@@ -4485,20 +4488,21 @@ function setObBirthdaySwitch(on) {
 function onboardingDraft() {
   const name = (obEl("ob-name") ? obEl("ob-name").value : "").trim();
   const phone = (obEl("ob-phone") ? obEl("ob-phone").value : "").trim();
+  const yVal = obEl("ob-birth-year") ? obEl("ob-birth-year").value : "";
   const mVal = obEl("ob-birth-month") ? obEl("ob-birth-month").value : "";
   const dVal = obEl("ob-birth-day") ? obEl("ob-birth-day").value : "";
   const agreePrivacy = !!(obEl("ob-agree-privacy") && obEl("ob-agree-privacy").checked);
-  let birthMonth = null, birthDay = null, birthOk = true;
-  if (mVal || dVal) {
-    if (!mVal || !dVal) {
+  let birthYear = null, birthMonth = null, birthDay = null, birthOk = true;
+  if (yVal || mVal || dVal) {
+    if (!yVal || !mVal || !dVal) {
       birthOk = false;
     } else {
-      birthMonth = Number(mVal); birthDay = Number(dVal);
-      const dt = new Date(2024, birthMonth - 1, birthDay);
-      if (dt.getMonth() !== birthMonth - 1 || dt.getDate() !== birthDay) birthOk = false; // 2월 30일 같은 날짜 차단
+      birthYear = Number(yVal); birthMonth = Number(mVal); birthDay = Number(dVal);
+      const dt = new Date(birthYear, birthMonth - 1, birthDay);
+      if (birthYear < 1940 || birthYear > 2015 || dt.getMonth() !== birthMonth - 1 || dt.getDate() !== birthDay) birthOk = false; // 2월 30일 같은 날짜 차단
     }
   }
-  return { name, phone, mVal, dVal, agreePrivacy, birthMonth, birthDay, birthOk };
+  return { name, phone, yVal, mVal, dVal, agreePrivacy, birthYear, birthMonth, birthDay, birthOk };
 }
 function isValidOnboardingDraft(d) {
   return d.agreePrivacy && d.name.length > 0 && d.name.length <= 30 &&
@@ -4520,6 +4524,11 @@ function fillOnboardingForm(mode) {
   const phone = c.phone || "";
   obEl("ob-name").value = name;
   obEl("ob-phone").value = formatPhoneKR(phone);
+  const yEl = obEl("ob-birth-year");
+  if (yEl) {
+    const yv = c.birth_year ? String(c.birth_year) : "";
+    yEl.value = Array.from(yEl.options).some(o => o.value === yv) ? yv : "";
+  }
   obEl("ob-birth-month").value = p.birth_month ? String(p.birth_month) : "";
   obEl("ob-birth-day").value = p.birth_day ? String(p.birth_day) : "";
   setObBirthdaySwitch(p.birthday_public !== false);
@@ -4537,7 +4546,7 @@ function fillOnboardingForm(mode) {
 async function loadMyContacts() {
   if (!sb || !authState.user) return null;
   try {
-    const { data } = await sb.from("profile_contacts").select("phone").eq("user_id", authState.user.id).maybeSingle();
+    const { data } = await sb.from("profile_contacts").select("phone, birth_year").eq("user_id", authState.user.id).maybeSingle();
     return data || null;
   } catch (e) { return null; }
 }
@@ -4558,6 +4567,11 @@ async function openOnboarding(mode) {
     if (contacts) {
       // 사용자가 이미 타이핑한 값이 있으면 덮지 않는다
       if (obEl("ob-phone") && !obEl("ob-phone").value && contacts.phone) obEl("ob-phone").value = formatPhoneKR(contacts.phone);
+      const yEl = obEl("ob-birth-year");
+      if (yEl && !yEl.value && contacts.birth_year) {
+        const yv = String(contacts.birth_year);
+        if (Array.from(yEl.options).some(o => o.value === yv)) yEl.value = yv;
+      }
       if (obEl("ob-name") && !obEl("ob-name").value) fillOnboardingForm(onboardingState.mode);
     }
     updateOnboardingButton();
@@ -4589,7 +4603,7 @@ async function submitOnboarding() {
   if (!d.agreePrivacy) return obShowError("개인정보 처리방침에 동의해 주세요.");
   if (!d.name) return obShowError("닉네임/이름을 입력해 주세요.");
   if (!OB_PHONE_RE.test(d.phone)) return obShowError("휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.");
-  if (!d.birthOk) return obShowError(d.mVal && d.dVal ? "생일 날짜를 확인해 주세요." : "생일은 월과 일을 함께 선택해 주세요.");
+  if (!d.birthOk) return obShowError(d.yVal && d.mVal && d.dVal ? "생년월일 날짜를 확인해 주세요." : "생년월일은 년·월·일을 모두 선택해 주세요.");
   onboardingState.busy = true;
   updateOnboardingButton();
   const btn = obEl("ob-submit");
@@ -4614,7 +4628,8 @@ async function submitOnboarding() {
     // email 컬럼은 보내지 않는다: 기존 값이 있으면 그대로 보존되고, 새 행이면 null
     const { error: contactErr } = await sb.from("profile_contacts").upsert({
       user_id: authState.user.id,
-      phone: d.phone
+      phone: d.phone,
+      birth_year: d.birthYear
     }, { onConflict: "user_id" });
     if (contactErr) throw contactErr;
     await loadProfile(authState.user); // 저장된 값으로 다시 읽어 확인
@@ -4651,7 +4666,7 @@ function openMyInfoEditor() {
     }
     updateOnboardingButton();
   });
-  ["ob-name", "ob-birth-month", "ob-birth-day"].forEach(id => {
+  ["ob-name", "ob-birth-year", "ob-birth-month", "ob-birth-day"].forEach(id => {
     on(id, "input", updateOnboardingButton);
     on(id, "change", updateOnboardingButton);
   });
