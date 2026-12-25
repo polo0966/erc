@@ -5168,12 +5168,17 @@ document.getElementById("race-search").addEventListener("input", e => {
   renderCalendar();
 });
 
+function ercScrollToTop() {
+  try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
+  try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {}
+}
 function switchTab(tab) {
   activeTab = tab;
   sessionStorage.setItem("erc_ui_tab", tab);
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   if (tab === "gear" && typeof loadShoeCatalog === "function") loadShoeCatalog();
+  ercScrollToTop();
 }
 document.querySelectorAll(".nav-btn").forEach(btn => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -6091,7 +6096,7 @@ document.querySelectorAll("#plan-tabs .chip").forEach(btn => {
   sheet.addEventListener("click", e => { if (e.target === sheet) closeSubSheet("signup-sheet"); });
 })();
 
-function setRankSub(sub) {
+function setRankSub(sub, opts) {
   if (["lb", "cal", "ins", "today"].indexOf(sub) < 0) sub = "lb";
   ["lb", "cal", "ins", "today"].forEach(k => {
     const el = document.getElementById("rsub-" + k);
@@ -6103,6 +6108,7 @@ function setRankSub(sub) {
   try { sessionStorage.setItem("erc_rank_sub", sub); } catch {}
   if (sub !== "today") { try { if (typeof tfClosePopover === "function") tfClosePopover(); } catch (e) {} }
   if (sub === "today") { try { if (window.ercTodayOnShow) window.ercTodayOnShow(); } catch (e) {} }
+  if (!(opts && opts.noScroll)) ercScrollToTop();
 }
 document.querySelectorAll("#rank-subtabs .seg-btn").forEach(btn => {
   btn.addEventListener("click", () => setRankSub(btn.dataset.rsub));
@@ -6112,7 +6118,7 @@ try {
   const rs = sessionStorage.getItem("erc_rank_sub");
   if (rs === "lb" || rs === "cal" || rs === "ins" || rs === "today") initRankSub = rs;
 } catch {}
-setRankSub(initRankSub);
+setRankSub(initRankSub, { noScroll: true });
 
 // =====================================================================
 // Supabase 실시간 연결 · 카카오 로그인 (ERC DB · kmkokevukiwckbyrtcjw)
@@ -7941,7 +7947,8 @@ const CHANGELOG = [
     items: [
       "문의하기 연락처를 카카오톡 ID(또는 단톡방 닉네임) 입력으로 변경",
       "문의 답변 안내 문구를 카카오톡 기준으로 정리",
-      "설정의 중복 '인증 카드' 메뉴 제거 · '내 러닝 기록' 인증 카드 버튼 강조"
+      "설정의 중복 '인증 카드' 메뉴 제거 · '내 러닝 기록' 인증 카드 버튼 강조",
+      "하단 탭 전환 시 항상 맨 위(상단)로 스크롤 이동"
     ] },
   { ver: "v1.08", tag: "8차", date: "2026.12.26", title: "인증 사진 · 운영진 관리 탭",
     items: [
