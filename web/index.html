@@ -1789,23 +1789,23 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 /* =====================================================================
    ERC · 크루 공지 · 댓글 · 우천 취소 확인 · 정기런 현황 최상단 · 명단 색 (2026-12-26c)
    ===================================================================== */
-/* 0) 참석 / 불참 / 미정 명단 색 — 참석 Signal Orange · 불참 Cool Blue(레드 없음) · 미정 Amber */
+/* 0) 참석 / 불참 / 미정 명단 색 — 참석 Signal Orange · 불참 Cool Blue(레드 없음) · 미정 Neutral Gray */
 :root {
   --rsvp-going: #FF4D1C; --rsvp-going-bg: rgba(255, 77, 28, 0.12);
   --rsvp-absent: #60A5FA; --rsvp-absent-bg: rgba(96, 165, 250, 0.12);
-  --rsvp-undecided: #FBBF24; --rsvp-undecided-bg: rgba(251, 191, 36, 0.12);
+  --rsvp-undecided: #9CA3AF; --rsvp-undecided-bg: rgba(156, 163, 175, 0.14);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     --rsvp-going: #E03E10; --rsvp-going-bg: rgba(224, 62, 16, 0.10);
     --rsvp-absent: #2563EB; --rsvp-absent-bg: rgba(37, 99, 235, 0.10);
-    --rsvp-undecided: #B45309; --rsvp-undecided-bg: rgba(180, 83, 9, 0.10);
+    --rsvp-undecided: #52525B; --rsvp-undecided-bg: rgba(82, 82, 91, 0.10);
   }
 }
 :root[data-theme="light"] {
   --rsvp-going: #E03E10; --rsvp-going-bg: rgba(224, 62, 16, 0.10);
   --rsvp-absent: #2563EB; --rsvp-absent-bg: rgba(37, 99, 235, 0.10);
-  --rsvp-undecided: #B45309; --rsvp-undecided-bg: rgba(180, 83, 9, 0.10);
+  --rsvp-undecided: #52525B; --rsvp-undecided-bg: rgba(82, 82, 91, 0.10);
 }
 .rsvp-list-row.going .rsvp-list-k { color: var(--rsvp-going); }
 .rsvp-list-row.absent .rsvp-list-k { color: var(--rsvp-absent); }
@@ -1836,7 +1836,8 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 .nt-strip-sub { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nt-strip-arrow { flex: 0 0 auto; font-size: 17px; line-height: 1; color: var(--muted); font-weight: 700; }
 .nt-strip-empty .nt-strip-title { color: var(--muted); font-weight: 700; }
-.nt-strip-write { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.nt-strip-write { flex: 0 0 auto; align-self: center; display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap; }
+.nt-strip-write:active { background: var(--surface-2); color: var(--text); }
 .nt-strip-write[hidden] { display: none; }
 
 /* 3) 공지 Sheet · 작성 */
@@ -1997,12 +1998,13 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 .pace-head-row .sub-head { margin: 0; }
 .pace-state { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
 .pace-state.is-on { color: var(--accent-text); }
-.pace-chips { display: flex; flex-wrap: wrap; gap: 7px; }
-.pace-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease; }
+/* 5개 칩 균등 폭 — 390 모바일·520 PC 모두 100% 폭에 칼정렬 */
+.pace-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.pace-chip { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 0; min-height: 38px; padding: 0 4px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease; }
 .pace-chip:active { transform: scale(0.96); }
-.pace-chip .pc-lbl { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
-.pace-chip .pc-cnt { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 700; color: var(--muted); line-height: 1; }
-.pace-chip .pc-check { font-size: 11px; font-weight: 900; line-height: 1; }
+.pace-chip .pc-lbl { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; }
+.pace-chip .pc-cnt { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1; }
+.pace-chip .pc-check { font-size: 9px; font-weight: 900; line-height: 1; }
 .pace-chip.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
 .pace-chip.selected .pc-cnt { color: var(--accent-text); }
 .pace-names-wrap { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
@@ -2048,6 +2050,90 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
   :root:not([data-theme="dark"]) .b-open { background: rgba(255, 77, 28, 0.11); color: #D83A0E; }
 }
 :root[data-theme="light"] .b-open { background: rgba(255, 77, 28, 0.11); color: #D83A0E; }
+
+/* =====================================================================
+   ERC · 5차 UX 마감 — 일정 등록 전 카드 · 되돌리기 토스트 · 신발 버튼 ·
+   공지 작성 축소 · 미정 그레이 · 페이스 탭 정리 · 다종목 드롭다운 · 전달 동기 (2026-12-26f)
+   ===================================================================== */
+/* 1) 정기런 · 주말 LSD 일정 미등록 — 투표 버튼·페이싱 칩 없이 차분한 '일정 등록 전이에요' 카드만 */
+.run-pane.is-unreg > .rain-banner,
+.run-pane.is-unreg > .run-headcount-bar,
+.run-pane.is-unreg > .card-head-row,
+.run-pane.is-unreg > p.desc,
+.run-pane.is-unreg > .notice,
+.run-pane.is-unreg > .rsvp-row,
+.run-pane.is-unreg > .rsvp-lists,
+.run-pane.is-unreg > .pace-head-row,
+.run-pane.is-unreg > .pace-list,
+.run-pane.is-unreg > .pace-names-wrap { display: none !important; }
+.run-unreg-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 32px 18px 36px; margin: 6px 0 10px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border); }
+.run-unreg-card[hidden] { display: none; }
+.run-unreg-card .ruc-title { font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+.run-unreg-card .ruc-sub { max-width: 250px; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+.run-unreg-card .run-edit-btn { margin-top: 14px; min-height: 38px; padding: 0 14px; }
+.run-unreg-card .run-edit-btn[hidden] { display: none; }
+
+/* 2) 되돌리기 토스트 (신발 +1km · +5km) */
+.toast.has-action { display: inline-flex; align-items: center; gap: 10px; padding: 9px 10px 9px 16px; text-align: left; pointer-events: auto; }
+.toast.has-action.show { pointer-events: auto; }
+.toast-action { flex: 0 0 auto; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.toast-action:active { transform: scale(0.96); background: var(--accent); color: var(--accent-ink); }
+
+/* 3) 기어 신발 카드 — 사진은 썸네일 자체 탭(+ 카메라 배지), +1km/+5km 고스트 버튼 */
+:root { --line: rgba(255, 255, 255, 0.16); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --line: rgba(17, 17, 17, 0.18); } }
+:root[data-theme="light"] { --line: rgba(17, 17, 17, 0.18); }
+.shoe-thumb-btn { padding: 0; font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.shoe-thumb-btn:active { filter: brightness(0.9); }
+.shoe-thumb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shoe-cam { position: absolute; right: 3px; bottom: 3px; width: 18px; height: 18px; border-radius: 999px; display: grid; place-items: center; background: rgba(10, 10, 12, 0.62); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.30); pointer-events: none; }
+.shoe-cam svg { width: 10px; height: 10px; display: block; }
+.shoe-card .shoe-quick-add .mini-btn,
+.shoe-card .shoe-quick-add .mini-btn.primary {
+  min-height: 34px; padding: 0 11px; border-radius: 999px;
+  background: transparent; color: var(--text);
+  border: 1px solid var(--line);
+  font-size: 12px; font-weight: 700;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.shoe-card .shoe-quick-add .mini-btn:active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); transform: scale(0.96); }
+@media (hover: hover) {
+  .shoe-card .shoe-quick-add .mini-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+}
+
+/* 4) 공지 '+ 작성' — 컴팩트한 뉴트럴 헤어라인 필 (위 .nt-strip-write 규칙) */
+
+/* 5) 미정 RSVP — 앰버 → 차분한 뉴트럴 그레이 (참석 오렌지 · 불참 블루는 유지) */
+#panel-run .rsvp-btn.going.active { background: var(--rsvp-going-bg); border-color: var(--rsvp-going); color: var(--rsvp-going); }
+#panel-run .rsvp-btn.going.active svg { color: var(--rsvp-going); }
+#panel-run .rsvp-btn.absent.active { background: var(--rsvp-absent-bg); border-color: var(--rsvp-absent); color: var(--rsvp-absent); }
+#panel-run .rsvp-btn.absent.active svg { color: var(--rsvp-absent); }
+#panel-run .rsvp-btn.undecided.active { background: var(--rsvp-undecided-bg); border-color: var(--rsvp-undecided); color: var(--rsvp-undecided); }
+#panel-run .rsvp-btn.undecided.active svg { color: var(--rsvp-undecided); }
+
+/* 6) 페이스 탭 — 예시 플랜 배지 · 내 VDOT 페이스 범례 */
+.plan-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.plan-head h2 { margin: 0; }
+.plan-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+.plan-badge[hidden] { display: none; }
+.plan-pace-legend { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: var(--accent-text); line-height: 1.5; word-break: keep-all; }
+.plan-pace-legend[hidden] { display: none; }
+
+/* 7) 다종목 환산 — 종목 선택 드롭다운 */
+.multi-select-field { margin-top: 10px; }
+.multi-coef { margin: 8px 2px 0; font-size: 12px; font-weight: 700; color: var(--accent-text); line-height: 1.45; }
+
+/* 8) 전달 동기 대비 — 결과 먼저, 입력은 '직접 수정' 접기 */
+.mom-auto-note { margin-top: 8px; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.5; }
+.mom-auto-note:empty { display: none; }
+.mom-edit { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.mom-edit summary { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.mom-edit summary::-webkit-details-marker { display: none; }
+.mom-edit summary::after { content: "\25BE"; font-size: 10px; line-height: 1; }
+.mom-edit[open] summary { color: var(--text); border-color: var(--border-strong); }
+.mom-edit[open] summary::after { content: "\25B4"; }
+.mom-edit-grid { margin-top: 10px; }
 </style>
 </head>
 <body class="auth-pending">
@@ -2191,7 +2277,11 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     <div class="card">
       <h2>다종목 환산 마일리지 (14종 계수)</h2>
       <p class="desc">등산·수영·사이클·구기 등 다른 유산소 운동도 러닝 환산 km로 자동 계산해 누적해요.</p>
-      <div class="multi-grid" id="multi-sport-grid"></div>
+      <div class="field multi-select-field">
+        <label for="multi-sport-select">종목 선택</label>
+        <select id="multi-sport-select" aria-label="종목 선택"></select>
+      </div>
+      <div class="multi-coef" id="multi-coef"></div>
       <div class="form-grid" style="margin-top:8px;">
         <div class="field">
           <label for="multi-amount" id="multi-amount-lbl">기록 (km)</label>
@@ -2235,7 +2325,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 
     <div class="card">
       <h2>체력 · 피로 · 컨디션 (CTL / ATL / TSB)</h2>
-      <p class="desc">최근 주간 거리와 강도를 입력하면 42일 체력·7일 피로·컨디션 지표와 회색 지대 주의 여부를 계산해요. (자동 워치 연동 전 추정 계산)</p>
+      <p class="desc">최근 주간 거리와 6주 평균 거리를 입력하면 42일 체력·7일 피로·컨디션 지표와 회색 지대 주의 여부를 계산해요. (자동 워치 연동 전 추정 계산)</p>
       <div class="form-grid">
         <div class="field">
           <label for="pmc-wk-km">최근 주간 거리 (km)</label>
@@ -2251,8 +2341,11 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     </div>
 
     <div class="card">
-      <h2>5대 훈련 플랜 생성기</h2>
-      <p class="desc">위에서 계산된 내 VDOT에 맞춰 대표 마라톤 훈련법 5가지의 주간 핵심 세션을 바로 보여줘요.</p>
+      <div class="plan-head">
+        <h2>5대 훈련 플랜 생성기</h2>
+        <span class="plan-badge" id="plan-badge">예시 플랜</span>
+      </div>
+      <p class="desc">대표 마라톤 훈련법 5가지의 주간 핵심 세션을 보여줘요. <span id="plan-caption-extra">페이스를 계산하면 내 기록에 맞춰져요</span></p>
       <div class="plan-tabs" id="plan-tabs">
         <button class="chip active" type="button" data-plan="daniels">다니엘스</button>
         <button class="chip" type="button" data-plan="8020">80/20</button>
@@ -2260,6 +2353,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
         <button class="chip" type="button" data-plan="hansons">핸슨스</button>
         <button class="chip" type="button" data-plan="norwegian">노르웨이 싱글</button>
       </div>
+      <div id="plan-pace-legend" class="plan-pace-legend" hidden></div>
       <div id="plan-desc" class="race-note"></div>
       <div id="plan-list"></div>
     </div>
@@ -2372,26 +2466,30 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     <div class="card">
       <h2>전달 동기 대비</h2>
       <p class="desc" id="mom-desc">이번 달 vs 지난달 동기</p>
-      <div class="form-grid">
-        <div class="field">
-          <label for="mom-cur-km">이번 달 누적 (km)</label>
-          <input id="mom-cur-km" type="number" step="0.1" min="0" value="" placeholder="입력">
-        </div>
-        <div class="field">
-          <label for="mom-prev-km" id="mom-prev-km-lbl">지난달 동기 (km)</label>
-          <input id="mom-prev-km" type="number" step="0.1" min="0" value="" placeholder="입력">
-        </div>
-        <div class="field">
-          <label for="mom-cur-pace">이번 달 평균 페이스</label>
-          <input id="mom-cur-pace" type="text" value="" placeholder="입력 (예: 5:48)">
-        </div>
-        <div class="field">
-          <label for="mom-prev-pace">지난달 평균 페이스</label>
-          <input id="mom-prev-pace" type="text" value="" placeholder="입력 (예: 5:56)">
-        </div>
-      </div>
       <div class="mom-grid" id="mom-result"></div>
-      <div class="notice" style="padding:6px 0 0;text-align:left;">이번 달 km는 내 기록에서 자동으로 채워지고, 비교값을 입력하면 차이가 계산돼요.</div>
+      <div class="mom-auto-note" id="mom-auto-note"></div>
+      <details class="mom-edit" id="mom-edit">
+        <summary>직접 수정</summary>
+        <div class="form-grid mom-edit-grid">
+          <div class="field">
+            <label for="mom-cur-km">이번 달 누적 (km)</label>
+            <input id="mom-cur-km" type="number" step="0.1" min="0" value="" placeholder="입력">
+          </div>
+          <div class="field">
+            <label for="mom-prev-km" id="mom-prev-km-lbl">지난달 동기 (km)</label>
+            <input id="mom-prev-km" type="number" step="0.1" min="0" value="" placeholder="입력">
+          </div>
+          <div class="field">
+            <label for="mom-cur-pace">이번 달 평균 페이스</label>
+            <input id="mom-cur-pace" type="text" value="" placeholder="입력 (예: 5:48)">
+          </div>
+          <div class="field">
+            <label for="mom-prev-pace">지난달 평균 페이스</label>
+            <input id="mom-prev-pace" type="text" value="" placeholder="입력 (예: 5:56)">
+          </div>
+        </div>
+      </details>
+      <div class="notice" style="padding:8px 0 0;text-align:left;">이번 달 누적은 내 기록에서 자동으로 채워지고, 다른 값은 <b>직접 수정</b>에서 바꿀 수 있어요.</div>
     </div>
 
     <div class="card">
@@ -3563,6 +3661,11 @@ function runPaneHtml(mode) {
     <button class="rsvp-btn absent" data-rsvp="absent" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>불참</button>
     <button class="rsvp-btn undecided" data-rsvp="undecided" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>미정</button>`;
   return `
+    <div id="${p}unreg-card" class="run-unreg-card" hidden>
+      <div class="ruc-title">일정 등록 전이에요</div>
+      <div class="ruc-sub">크루장·운영진이 ${escapeHtml(m.label)} 일정을 등록하면 참석 여부를 투표할 수 있어요.</div>
+      <button id="${p}run-unreg-edit-btn" class="run-edit-btn" type="button" hidden>일정 등록</button>
+    </div>
     <div id="${p}rain-banner" class="rain-banner">
       <div style="min-width:0;flex:1 1 auto;">
         <div class="t" id="${p}rain-title">${escapeHtml(m.label)} 정상 진행</div>
@@ -3638,6 +3741,17 @@ function renderRun() {
     runEditBtn.style.display = canEditRun ? "" : "none";
     runEditBtn.textContent = liveRun ? "일정 수정" : "일정 등록";
     runEditBtn.onclick = () => openRunEditSheet(runMode);
+  }
+  // 일정 행이 없는 '일정 등록 전' 상태 — 참석/불참/미정 투표 버튼·페이싱 칩을 통째로 숨기고 차분한 카드만 (수정 버튼은 owner/admin만)
+  const isUnreg = !!(sb && liveState.runLoaded && !liveRun);
+  pane.classList.toggle("is-unreg", isUnreg);
+  const unregCard = $("unreg-card");
+  if (unregCard) unregCard.hidden = !isUnreg;
+  const unregEditBtn = $("run-unreg-edit-btn");
+  if (unregEditBtn) {
+    unregEditBtn.hidden = !(isUnreg && canEditRun);
+    unregEditBtn.textContent = "일정 등록";
+    unregEditBtn.onclick = () => openRunEditSheet(runMode);
   }
   // 저장된 일정(날짜·시간·장소·거리)을 카드에 반영
   const runSchedLine = $("run-schedule-line");
@@ -3986,9 +4100,14 @@ function renderGear() {
     const pct = Math.min(100, Math.round((km / s.goal) * 100));
     const fillCls = pct >= 95 ? "danger" : pct >= 75 ? "warn" : "";
     const photo = gearPhotoSrc(s.photoUrl);
-    const thumb = photo
-      ? `<div class="shoe-thumb"><img src="${escapeHtml(photo)}" alt="${escapeHtml(s.name)}" loading="lazy" onerror="window.__shoeImgFail&&window.__shoeImgFail(this)"></div>`
-      : `<div class="shoe-thumb"><span class="shoe-ph" aria-hidden="true">👟</span></div>`;
+    const thumbInner = photo
+      ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(s.name)}" loading="lazy" onerror="window.__shoeImgFail&&window.__shoeImgFail(this)">`
+      : `<span class="shoe-ph" aria-hidden="true">👟</span>`;
+    // 사진 변경은 썸네일 자체를 탭 — 작은 반투명 카메라 배지
+    const camBadge = `<span class="shoe-cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>`;
+    const thumb = s.db
+      ? `<button type="button" class="shoe-thumb shoe-thumb-btn" data-photo-shoe="${escapeHtml(String(s.id))}" aria-label="사진 변경" title="사진 변경">${thumbInner}${camBadge}</button>`
+      : `<div class="shoe-thumb">${thumbInner}</div>`;
     return `<div class="shoe-card">
       <div class="shoe-row">
         ${thumb}
@@ -4001,7 +4120,6 @@ function renderGear() {
           <div class="shoe-foot">
             <span class="shoe-left">${pct >= 100 ? "교체 권장 시점 도달" : `${(s.goal - km).toFixed(1)}km 남음 (${pct}%)`}</span>
             <div class="shoe-actions">
-              ${s.db ? `<button class="mini-btn shoe-photo-btn" data-photo-shoe="${s.id}" type="button">사진 변경</button>` : ""}
               <span class="shoe-quick-add"><button class="mini-btn primary" data-shoe="${s.id}" data-add="1" type="button">+1km</button><button class="mini-btn primary" data-shoe="${s.id}" data-add="5" type="button">+5km</button></span>
             </div>
           </div>
@@ -4010,11 +4128,38 @@ function renderGear() {
     </div>`;
   }).join("");
 
+  // +1km · +5km — 반영 직후 '되돌리기' 토스트(6초)로 더한 km를 정확히 되돌린다
+  async function undoGearAdd(id, added) {
+    const s = getCustomShoes().find(x => x.id === id);
+    if (s && s.db) {
+      const g = (liveState.gears || []).find(x => String(x.id) === id);
+      if (!g) return;
+      const cur = Number(g.distance_km) || 0;
+      const back = Math.max(0, Math.round((cur - added) * 10) / 10);
+      g.distance_km = back;
+      renderGear();
+      const { error } = await sb.from("gears").update({ distance_km: back }).eq("id", id);
+      if (error) {
+        g.distance_km = cur;
+        renderGear();
+        showToast("되돌리기에 실패했어요" + (error.message ? ": " + error.message : ""), 3200);
+        return;
+      }
+      showToast("취소했어요", 1800);
+      return;
+    }
+    const cur = Number(lsGet("erc_shoe_km_" + id, String(s ? s.base : 0)));
+    const back = Math.max(0, Math.round((cur - added) * 10) / 10);
+    lsSet("erc_shoe_km_" + id, String(back));
+    renderGear();
+    showToast("취소했어요", 1800);
+  }
   box.querySelectorAll(".mini-btn[data-add]").forEach(btn => {
     btn.addEventListener("click", async () => {
       const id = btn.dataset.shoe;
       const add = Number(btn.dataset.add);
       const s = getCustomShoes().find(x => x.id === id);
+      const shoeName = (s && s.name ? s.name : "러닝화").slice(0, 16);
       if (s && s.db) {
         const g = (liveState.gears || []).find(x => String(x.id) === id);
         if (!g) return;
@@ -4028,7 +4173,7 @@ function renderGear() {
           renderGear();
           showToast("거리 저장에 실패했어요" + (error.message ? ": " + error.message : ""), 3200);
         } else {
-          showToast(`+${add}km · ${(s.name || "러닝화").slice(0, 16)} ${next.toFixed(1)}km`, 1800);
+          showToast(`+${add}km 반영됨 · ${shoeName} ${next.toFixed(1)}km`, 6000, { label: "되돌리기", onAction: () => undoGearAdd(id, add) });
         }
         return;
       }
@@ -4036,10 +4181,10 @@ function renderGear() {
       const nextLocal = Math.round((cur + add) * 10) / 10;
       lsSet("erc_shoe_km_" + id, String(nextLocal));
       renderGear();
-      showToast(`+${add}km · ${(s && s.name ? s.name : "러닝화").slice(0, 16)} ${nextLocal.toFixed(1)}km`, 1800);
+      showToast(`+${add}km 반영됨 · ${shoeName} ${nextLocal.toFixed(1)}km`, 6000, { label: "되돌리기", onAction: () => undoGearAdd(id, add) });
     });
   });
-  box.querySelectorAll(".shoe-photo-btn").forEach(btn => {
+  box.querySelectorAll(".shoe-photo-btn, .shoe-thumb-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       gearPhotoTarget = btn.dataset.photoShoe;
       const fi = document.getElementById("shoe-photo-input");
@@ -4324,11 +4469,28 @@ function secPerKmForIntensity(vdot, intensity) {
 function predictRiegel(distKm, timeSec, targetKm) {
   return timeSec * Math.pow(targetKm / distKm, 1.06);
 }
+let vdotCurrent = null;
+function updatePlanContext() {
+  const badge = document.getElementById("plan-badge");
+  const extra = document.getElementById("plan-caption-extra");
+  const legend = document.getElementById("plan-pace-legend");
+  const on = !!(vdotCurrent && vdotCurrent.paces);
+  if (badge) badge.hidden = on;
+  if (extra) extra.textContent = on ? "내 VDOT 기준 페이스로 맞춰져요" : "페이스를 계산하면 내 기록에 맞춰져요";
+  if (legend) {
+    legend.hidden = !on;
+    legend.textContent = on
+      ? `내 VDOT ${vdotCurrent.vdot.toFixed(1)} 기준 · E ${vdotCurrent.paces.E} · M ${vdotCurrent.paces.M} · T ${vdotCurrent.paces.T} · I ${vdotCurrent.paces.I} · R ${vdotCurrent.paces.R}`
+      : "";
+  }
+}
 function renderVDOT() {
   const distKm = Number(document.getElementById("vdot-dist").value);
   const sec = parseTimeSec(document.getElementById("vdot-time").value);
   const out = document.getElementById("vdot-result");
   if (sec < 600) {
+    vdotCurrent = null;
+    updatePlanContext();
     out.innerHTML = `<div class="empty">정확한 기록(예: 44:30, 1:38:00)을 입력해 주세요.</div>`;
     return;
   }
@@ -4340,6 +4502,8 @@ function renderVDOT() {
     { code: "I", name: "인터벌 (Interval)", desc: "3~5분 고강도 반복 (VO2max)", pace: fmtPace(secPerKmForIntensity(vdot, 0.98)) },
     { code: "R", name: "반복 (Repetition)", desc: "200~400m 스피드·폼 훈련", pace: fmtPace(secPerKmForIntensity(vdot, 1.05)) }
   ];
+  vdotCurrent = { vdot, paces: { E: zones[0].pace, M: zones[1].pace, T: zones[2].pace, I: zones[3].pace, R: zones[4].pace } };
+  updatePlanContext();
   const preds = [
     { label: "5K", km: 5 },
     { label: "10K", km: 10 },
@@ -4765,6 +4929,7 @@ document.getElementById("cal-proof-file").addEventListener("change", e => {
 // ===== NEW CARDIOXCLUB FEATURES =====
 
 // 1. 14 Multi-sport Mileage Converter
+// 거리 종목은 km, 시간 종목(천국의계단·근력·라켓·구기·크로스핏)은 분 입력 — 계수는 시간 종목은 10분 기준
 const SPORTS_14 = [
   { id: "run", name: "러닝", factor: 1.0, unit: "km" },
   { id: "trail", name: "트레일런", factor: 1.15, unit: "km" },
@@ -4773,15 +4938,21 @@ const SPORTS_14 = [
   { id: "indoor_bike", name: "실내바이크", factor: 0.3, unit: "km" },
   { id: "swim", name: "수영", factor: 4.0, unit: "km" },
   { id: "walk", name: "걷기", factor: 0.5, unit: "km" },
-  { id: "stair", name: "천국의계단", factor: 0.6, unit: "10분" },
+  { id: "stair", name: "천국의계단", factor: 0.6, unit: "분" },
   { id: "row", name: "로잉", factor: 0.4, unit: "km" },
   { id: "ellip", name: "일립티컬", factor: 0.5, unit: "km" },
-  { id: "strength", name: "근력·웨이트", factor: 0.15, unit: "10분" },
-  { id: "racket", name: "테니스·배드민턴", factor: 0.4, unit: "10분" },
-  { id: "ball", name: "축구·농구", factor: 0.7, unit: "10분" },
-  { id: "hiit", name: "크로스핏·HIIT", factor: 0.25, unit: "10분" }
+  { id: "strength", name: "근력·웨이트", factor: 0.15, unit: "분" },
+  { id: "racket", name: "테니스·배드민턴", factor: 0.4, unit: "분" },
+  { id: "ball", name: "축구·농구", factor: 0.7, unit: "분" },
+  { id: "hiit", name: "크로스핏·HIIT", factor: 0.25, unit: "분" }
 ];
 let selSportId = "hike";
+function isMinuteSport(sp) { return !!sp && sp.unit === "분"; }
+function sportEqKm(amt, sp) {
+  const raw = isMinuteSport(sp) ? (amt * sp.factor) / 10 : amt * sp.factor;
+  return Math.round(raw * 10) / 10; // 0.1km 단위 — 미리보기와 저장값이 항상 같도록
+}
+function sportCoefText(sp) { return isMinuteSport(sp) ? `10분당 ×${sp.factor}` : `1km당 ×${sp.factor}`; }
 
 function readMultiLogs() {
   const out = [];
@@ -4801,25 +4972,29 @@ function getMultiTotalEq() {
 }
 function updateMultiPreview() {
   const sp = SPORTS_14.find(s => s.id === selSportId) || SPORTS_14[0];
-  document.getElementById("multi-amount-lbl").textContent = `기록 (${sp.unit})`;
-  const amt = Number(document.getElementById("multi-amount").value) || 0;
-  document.getElementById("multi-preview").value = `${(amt * sp.factor).toFixed(1)} km`;
+  const isMin = isMinuteSport(sp);
+  document.getElementById("multi-amount-lbl").textContent = isMin ? "시간 (분)" : "거리 (km)";
+  const amtInput = document.getElementById("multi-amount");
+  amtInput.step = isMin ? "1" : "0.1";
+  amtInput.setAttribute("inputmode", isMin ? "numeric" : "decimal");
+  amtInput.placeholder = isMin ? "예: 30" : "예: 10";
+  const coef = document.getElementById("multi-coef");
+  if (coef) coef.textContent = `${sp.name} · ${sportCoefText(sp)}`;
+  const amt = Number(amtInput.value) || 0;
+  document.getElementById("multi-preview").value = `${sportEqKm(amt, sp).toFixed(1)} km`;
 }
 function renderMultiSport() {
-  const grid = document.getElementById("multi-sport-grid");
-  if (!grid) return;
-  grid.innerHTML = SPORTS_14.map(s =>
-    `<button type="button" class="sport-chip ${s.id === selSportId ? "active" : ""}" data-sp="${s.id}">
-      <span class="sn">${s.name}</span>
-      <span class="sf">×${s.factor}</span>
-    </button>`
+  const sel = document.getElementById("multi-sport-select");
+  if (!sel) return;
+  sel.innerHTML = SPORTS_14.map(s =>
+    `<option value="${s.id}">${escapeHtml(s.name)} — ${isMinuteSport(s) ? "시간(분)" : "거리(km)"} · ${sportCoefText(s)}</option>`
   ).join("");
-  grid.querySelectorAll(".sport-chip").forEach(btn => {
-    btn.addEventListener("click", () => {
-      selSportId = btn.dataset.sp;
-      renderMultiSport();
-    });
-  });
+  if (!SPORTS_14.some(s => s.id === selSportId)) selSportId = SPORTS_14[0].id;
+  sel.value = selSportId;
+  sel.onchange = () => {
+    selSportId = sel.value;
+    renderMultiSport();
+  };
   updateMultiPreview();
 
   const logs = readMultiLogs();
@@ -4847,9 +5022,10 @@ document.getElementById("btn-add-multi").addEventListener("click", () => {
   const sp = SPORTS_14.find(s => s.id === selSportId) || SPORTS_14[0];
   const amt = Number(document.getElementById("multi-amount").value) || 0;
   if (amt <= 0) return;
-  const eqKm = Math.round(amt * sp.factor * 10) / 10;
+  const eqKm = sportEqKm(amt, sp);
   const key = "erc_multi_" + Date.now();
   lsSet(key, JSON.stringify({ name: sp.name, amt, unit: sp.unit, eqKm, ts: Date.now() }));
+  document.getElementById("multi-amount").value = "";
   renderMultiSport();
   renderDestinationViz();
 });
@@ -4944,6 +5120,17 @@ function renderMoM() {
       <div class="val num">${curSec > 0 ? fmtPace(curSec) : "-"}</div>
       ${pBadge}
     </div>`;
+  // 자동 반영 안내 — 이번 달 기록은 내 데이터에서 자동, 지난달 동기는 직접 수정에서
+  const noteEl = document.getElementById("mom-auto-note");
+  if (noteEl) {
+    const myRow = (liveState.monthly || []).find(r => authState.user && r.user_id === authState.user.id);
+    const autoKm = !!(myRow && Number(myRow.total_km) > 0 && Math.abs(curKm - Number(myRow.total_km)) < 0.05);
+    const autoPace = !!(myRow && Number(myRow.avg_pace_sec_per_km) > 0 && curSec > 0 && Math.abs(curSec - Number(myRow.avg_pace_sec_per_km)) <= 1);
+    const msgs = [];
+    if (autoKm || autoPace) msgs.push("이번 달 기록은 내 기록에서 자동으로 채워요");
+    if (prevKm === null && prevSec <= 0) msgs.push("지난달 동기 값은 직접 수정에서 입력하면 비교돼요");
+    noteEl.textContent = msgs.join(" · ");
+  }
 }
 ["mom-cur-km", "mom-prev-km", "mom-cur-pace", "mom-prev-pace"].forEach(id => {
   document.getElementById(id).addEventListener("input", () => {
@@ -5013,10 +5200,17 @@ function renderMyMonthSummary() {
     else summary.textContent = `${lbl} 내 기록 없음 · 가민 연동 또는 기록 추가로 시작해 보세요`;
   }
   const momInp = document.getElementById("mom-cur-km");
+  const momPaceInp = document.getElementById("mom-cur-pace");
+  let momAuto = false;
   if (momInp && momInp.value.trim() === "" && row && Number(row.total_km) > 0) {
     momInp.value = Number(row.total_km).toFixed(1);
-    renderMoM();
+    momAuto = true;
   }
+  if (momPaceInp && momPaceInp.value.trim() === "" && row && Number(row.avg_pace_sec_per_km) > 0) {
+    momPaceInp.value = fmtPace(Number(row.avg_pace_sec_per_km));
+    momAuto = true;
+  }
+  if (momAuto) renderMoM();
 }
 
 // 5. Proof / Share Card Generator (Today's Run Only)
@@ -5189,9 +5383,9 @@ function renderPMC() {
   const base = Number(baseRaw) || 0;
   if (wkRaw === "" && baseRaw === "") {
     document.getElementById("pmc-row").innerHTML = `
-      <div class="pmc-box ctl is-empty"><div class="v num">-</div><div class="l">체력 (CTL 42일)</div><div class="e">기록 누적 후 계산</div></div>
-      <div class="pmc-box atl is-empty"><div class="v num">-</div><div class="l">피로 (ATL 7일)</div><div class="e">기록 누적 후 계산</div></div>
-      <div class="pmc-box tsb is-empty"><div class="v num">-</div><div class="l">컨디션 (TSB)</div><div class="e">기록 누적 후 계산</div></div>`;
+      <div class="pmc-box ctl is-empty"><div class="v num">-</div><div class="l">체력 (CTL 42일)</div><div class="e">입력하면 계산</div></div>
+      <div class="pmc-box atl is-empty"><div class="v num">-</div><div class="l">피로 (ATL 7일)</div><div class="e">입력하면 계산</div></div>
+      <div class="pmc-box tsb is-empty"><div class="v num">-</div><div class="l">컨디션 (TSB)</div><div class="e">입력하면 계산</div></div>`;
     document.getElementById("pmc-note").textContent = "주간 거리와 6주 평균 거리를 입력하면 체력·피로·컨디션을 계산해요.";
     return;
   }
@@ -5836,13 +6030,31 @@ function handleAuthRedirectMessage() {
 // =====================================================================
 const garminState = { connected: false, connectedAt: null, lastSyncedAt: null, busy: false, status: "active", reconnectRequired: false, warned: false };
 let toastTimer = null;
-function showToast(message, ms = 3800) {
+function showToast(message, ms = 3800, action = null) {
   const el = document.getElementById("erc-toast");
   if (!el) return;
-  el.textContent = message;
+  el.textContent = "";
+  const msgSpan = document.createElement("span");
+  msgSpan.className = "toast-msg";
+  msgSpan.textContent = message;
+  el.appendChild(msgSpan);
+  const hasAction = !!(action && typeof action.onAction === "function");
+  el.classList.toggle("has-action", hasAction);
+  if (hasAction) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toast-action";
+    btn.textContent = action.label || "되돌리기";
+    btn.addEventListener("click", () => {
+      if (toastTimer) clearTimeout(toastTimer);
+      el.classList.remove("show", "has-action");
+      try { action.onAction(); } catch (e) {}
+    });
+    el.appendChild(btn);
+  }
   el.classList.add("show");
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), ms);
+  toastTimer = setTimeout(() => { el.classList.remove("show", "has-action"); }, ms);
 }
 
 async function getAccessToken() {
