@@ -2998,10 +2998,9 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     </div>
     <div class="sheet-sec">앱 설정</div>
     <div class="sheet-group">
-      <div class="sheet-row"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></span><span class="lbl-wrap">베타 기능 신청하기<span class="row-sub">새 기능 먼저 써 보기 · 클럽 훈련</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="dark-mode-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="lbl-wrap">다크 모드<span class="row-sub"><span id="dark-mode-label">화면 테마 전환</span></span></span></span><span id="dark-mode-switch" class="pill-switch" role="switch" aria-checked="false" aria-label="다크 모드 전환"></span></div>
       <div class="sheet-row" id="notif-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></span><span class="lbl-wrap">알림 설정<span class="row-sub">푸시 · 정기런 · 댓글 · 문의 답변</span></span></span><span class="r" id="notif-row-status">›</span></div>
-      <div class="sheet-row"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="lbl-wrap">아침 날씨 알림<span class="row-sub">집 근처 미세먼지 · 기온 · 풍속</span></span></span><span class="pill-switch on"></span></div>
+      <div class="sheet-row" id="morning-weather-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span><span class="lbl-wrap">아침 날씨 알림<span class="row-sub">매일 오전 8시 · 에코델타시티 기온·강수·미세먼지</span></span></span><span id="morning-weather-switch" class="pill-switch" role="switch" aria-checked="false" aria-label="아침 날씨 알림" tabindex="0"></span></div>
       <div class="sheet-row" id="auto-share-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></span><span class="lbl-wrap">운동 후 카톡 공유 창<span class="row-sub">기록을 올린 뒤 공유 창을 자동으로 띄워요</span></span></span><span id="auto-share-switch" class="pill-switch on" role="switch" aria-checked="true" aria-label="운동 후 카톡 공유 창" tabindex="0"></span></div>
     </div>
     <div class="sheet-sec">내 기록 · 멤버</div>
@@ -3016,7 +3015,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     <div class="sheet-sec">도움말 · 정보</div>
     <div class="sheet-group">
       <div class="sheet-row" id="guide-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="lbl-wrap">사용 설명</span></span><span class="r">›</span></div>
-      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.13 ›</span></div>
+      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.14 ›</span></div>
       <div class="sheet-row" id="inquiry-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="lbl-wrap">문의하기<span class="row-sub">1:1 문의 · 답변은 카카오톡·알림으로</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="feedback-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></span><span class="lbl-wrap">수정 요청 / 버그 제보</span></span><span class="r">›</span></div>
       <div class="sheet-row" id="privacy-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="lbl-wrap">개인정보 처리방침</span></span><span class="r">›</span></div>
@@ -3027,7 +3026,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lbl-wrap" id="auth-row-label">카카오 로그인</span></span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span><span class="lbl-wrap">로그아웃</span></span><span class="r" id="logout-row-status">›</span></div>
     </div>
-    <div class="settings-ver">ERC 에코러닝크루 · v1.13<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
+    <div class="settings-ver">ERC 에코러닝크루 · v1.14<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
     <button id="open-signup-btn" type="button" style="display:none;">가입 · 로그인 화면 미리보기</button>
   </div>
 </div>
@@ -5326,6 +5325,14 @@ if (autoShareSwitch) autoShareSwitch.addEventListener("keydown", e => {
 });
 syncAutoShareSwitch();
 
+// 아침 날씨 알림 스위치 (설정 → 앱 설정 · 기본 OFF · 로그인 시 DB 값으로 동기화)
+const morningWeatherRow = document.getElementById("morning-weather-row");
+const morningWeatherSwitch = document.getElementById("morning-weather-switch");
+if (morningWeatherRow) morningWeatherRow.addEventListener("click", toggleMorningWeather);
+if (morningWeatherSwitch) morningWeatherSwitch.addEventListener("keydown", e => {
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleMorningWeather(); }
+});
+
 function pad2(n) { return String(n).padStart(2, "0"); }
 // ISO 시각을 KST(UTC+9) 달력 요소로 분해 — 브라우저 타임존과 무관하게 한국 시간 기준으로 표시/입력한다.
 function kstParts(iso) {
@@ -7397,7 +7404,7 @@ async function initSupabase() {
 // =====================================================================
 // ERC 웹앱 정보 · 도움말·정보(사용 설명/문의/버그 제보/약관) · 알림 설정(Web Push 준비)
 // =====================================================================
-const ERC_APP_VERSION = "1.13";
+const ERC_APP_VERSION = "1.14";
 const ERC_SUPPORT_EMAIL = "polo0966@naver.com";
 // 웹 푸시 VAPID 공개키 (2026-12-25 발급 · Supabase Edge Function Secrets의 VAPID_PUBLIC_KEY와 같은 값)
 const ERC_VAPID_PUBLIC_KEY = "BEsomETCC2yN4tHbEHGuz2lIxLJrYXJIlytoymkH3n53JVglAKWQ-IyIFOjvAXbahP-12-hSe7YxTOUZh2QU5_g";
@@ -7422,7 +7429,8 @@ const NOTIF_DEFAULTS = {
   garmin_sync: true,
   regular_run_reminders: true,
   crew_social: true,
-  inquiry_replies: true
+  inquiry_replies: true,
+  morning_weather: false
 };
 const notifState = { prefs: Object.assign({}, NOTIF_DEFAULTS), loaded: false, saving: false };
 
@@ -7436,12 +7444,21 @@ function notifPermission() {
 function loadNotifLocal() {
   try {
     const raw = localStorage.getItem("erc_notif_prefs_v1");
-    if (raw) return Object.assign({}, NOTIF_DEFAULTS, JSON.parse(raw));
+    if (raw) {
+      const p = Object.assign({}, NOTIF_DEFAULTS, JSON.parse(raw));
+      // 아침 날씨 알림은 계정(DB) 값으로만 관리 — 로그인 후 loadNotificationPrefs 가 DB 값으로 덮어쓴다 (기본 OFF)
+      p.morning_weather = false;
+      return p;
+    }
   } catch (e) {}
   return Object.assign({}, NOTIF_DEFAULTS);
 }
 function saveNotifLocal() {
-  try { localStorage.setItem("erc_notif_prefs_v1", JSON.stringify(notifState.prefs)); } catch (e) {}
+  try {
+    const p = Object.assign({}, notifState.prefs);
+    delete p.morning_weather; // 계정(DB) 전용 옵트인 — 기기 로컬 캐시에는 저장하지 않는다
+    localStorage.setItem("erc_notif_prefs_v1", JSON.stringify(p));
+  } catch (e) {}
 }
 function resetNotificationState() {
   notifState.prefs = loadNotifLocal();
@@ -7460,7 +7477,8 @@ async function loadNotificationPrefs() {
           garmin_sync: data.garmin_sync !== false,
           regular_run_reminders: data.regular_run_reminders !== false,
           crew_social: data.crew_social !== false,
-          inquiry_replies: data.inquiry_replies !== false
+          inquiry_replies: data.inquiry_replies !== false,
+          morning_weather: data.morning_weather === true
         };
         saveNotifLocal();
       }
@@ -7479,7 +7497,8 @@ async function saveNotificationPrefs() {
       garmin_sync: !!notifState.prefs.garmin_sync,
       regular_run_reminders: !!notifState.prefs.regular_run_reminders,
       crew_social: !!notifState.prefs.crew_social,
-      inquiry_replies: !!notifState.prefs.inquiry_replies
+      inquiry_replies: !!notifState.prefs.inquiry_replies,
+      morning_weather: !!notifState.prefs.morning_weather
     };
     const { error } = await sb.from("notification_preferences").upsert(row, { onConflict: "user_id" });
     if (error) throw error;
@@ -7500,6 +7519,7 @@ function renderNotifUI() {
   };
   setSw("notif-master-switch", !!p.push_enabled && perm !== "denied" && perm !== "unsupported");
   NOTIF_KEYS.forEach(k => setSw("notif-sw-" + k, p[k]));
+  setSw("morning-weather-switch", !!p.morning_weather);
   const st = document.getElementById("notif-status");
   if (st) {
     const permText = perm === "granted" ? '<span class="st-ok">허용됨</span>'
@@ -7761,6 +7781,42 @@ async function toggleNotifKey(key) {
   if (!saved.ok) showToast("알림 설정 저장에 문제가 있어요. 이 기기에만 저장했어요.", 4000);
 }
 
+// 아침 날씨 알림 (매일 08:00 KST · 에코델타시티) — 계정 옵트인(notification_preferences.morning_weather · 기본 OFF)
+//   · 로그인 필요 · 켤 때 푸시 권한/푸시 알림이 꺼져 있으면 알림 설정에서 켜도록 안내
+async function toggleMorningWeather() {
+  if (notifState.saving) return;
+  if (!authState.user) {
+    showToast("아침 날씨 알림은 로그인 후 켤 수 있어요.", 3200);
+    openLoginSheet();
+    return;
+  }
+  if (!notifState.loaded) await loadNotificationPrefs();
+  const next = !notifState.prefs.morning_weather;
+  notifState.prefs.morning_weather = next;
+  notifState.saving = true;
+  renderNotifUI();
+  const saved = await saveNotificationPrefs();
+  notifState.saving = false;
+  if (!saved.ok) {
+    notifState.prefs.morning_weather = !next;
+    renderNotifUI();
+    showToast("아침 날씨 알림 저장에 문제가 있어요. 잠시 후 다시 시도해 주세요.", 4200);
+    return;
+  }
+  renderNotifUI();
+  if (next) {
+    const perm = notifPermission();
+    const pushReady = !!notifState.prefs.push_enabled && perm === "granted";
+    if (!pushReady) {
+      showToast("아침 날씨 알림을 켰어요. 실제로 받으려면 알림 설정에서 '푸시 알림 받기'를 켜 주세요.", 5200);
+    } else {
+      showToast("아침 날씨 알림을 켰어요. 매일 오전 8시에 보내 드릴게요.", 3200);
+    }
+  } else {
+    showToast("아침 날씨 알림을 껐어요.", 2000);
+  }
+}
+
 // ---------- 도움말·정보 문서 뷰어 (fetch + 안전 파싱 → 인라인 렌더, iframe 없음) ----------
 const DOC_PAGES = {
   guide: { title: "사용 설명", href: "guide.html" },
@@ -7970,7 +8026,12 @@ function closeProofViewer() {
 
 // ---------- 업데이트 기록 (설정 → 도움말 · 정보) · 최신이 맨 위 ----------
 const CHANGELOG = [
-  { ver: "v1.13", tag: "최신 · 13차", date: "2026.12.26", title: "대회 공식 접수·홈페이지 링크 추가",
+  { ver: "v1.14", tag: "최신 · 14차", date: "2026.12.26", title: "아침 8시 날씨 알림 오픈 · 베타 메뉴 정리",
+    items: [
+      "'아침 날씨 알림' 매일 오전 8시 실작동 푸시 연결 (ON 선택자만 · 기본 OFF)",
+      "설정 '베타 기능 신청하기' 빈 메뉴 제거"
+    ] },
+  { ver: "v1.13", tag: "13차", date: "2026.12.26", title: "대회 공식 접수·홈페이지 링크 추가",
     items: [
       "접수중·메이저·주요 대회 공식 사이트 바로가기 버튼 추가",
       "공식 페이지 미공개 대회는 '대회 검색 ↗' 연결"
