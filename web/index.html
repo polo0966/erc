@@ -1285,7 +1285,7 @@ select, input { font-family: inherit; }
     <div id="gate-login-msg" class="notice auth-gate-msg" style="display:none;"></div>
     <div class="auth-gate-legal">
       카카오·Apple·Google 계정으로 로그인하면 ERC Supabase에 기록이 저장돼요.<br>
-      <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a> · <a href="location-terms.html" target="_blank" rel="noopener">위치정보 이용약관</a> · <a href="guide.html" target="_blank" rel="noopener">사용 설명</a>
+      <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a> · <a href="guide.html" target="_blank" rel="noopener">사용 설명</a>
     </div>
   </div>
 </div>
@@ -1791,20 +1791,14 @@ select, input { font-family: inherit; }
     </div>
     <div class="ob-sec">약관 동의</div>
     <div class="ob-terms">
-      <label class="ob-check ob-all" for="ob-agree-all"><input type="checkbox" id="ob-agree-all"><span>필수 약관 전체 동의</span></label>
       <div class="ob-term-row">
         <label class="ob-check" for="ob-agree-privacy"><input type="checkbox" id="ob-agree-privacy"><span><b>[필수]</b> 개인정보 처리방침 동의</span></label>
         <button type="button" class="ob-view-btn" id="ob-view-privacy">보기</button>
-      </div>
-      <div class="ob-term-row">
-        <label class="ob-check" for="ob-agree-location"><input type="checkbox" id="ob-agree-location"><span><b>[필수]</b> 위치정보 이용약관 동의</span></label>
-        <button type="button" class="ob-view-btn" id="ob-view-location">보기</button>
       </div>
     </div>
     <div class="ob-sec">기본 정보</div>
     <div class="ob-fields">
       <div class="field"><label for="ob-name">닉네임 / 이름</label><input id="ob-name" type="text" maxlength="30" autocomplete="name" placeholder="크루에서 보일 이름"></div>
-      <div class="field"><label for="ob-email">이메일</label><input id="ob-email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></div>
       <div class="field"><label for="ob-phone">휴대폰 번호</label><input id="ob-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"></div>
       <div class="field">
         <label for="ob-birth-month">생일 (선택)</label>
@@ -1819,7 +1813,7 @@ select, input { font-family: inherit; }
       </div>
       <div class="ob-toggle-row"><span>달력에 내 생일 표시</span><span id="ob-birthday-switch" class="pill-switch on" role="switch" aria-checked="true" aria-label="달력에 내 생일 표시" tabindex="0"></span></div>
     </div>
-    <p class="ob-note">이메일·휴대폰 번호는 본인(및 운영진)만 볼 수 있고, 크루 달력에는 생일(월/일)만 표시돼요.</p>
+    <p class="ob-note">휴대폰 번호는 본인(및 운영진)만 볼 수 있고, 크루 달력에는 생일(월/일)만 표시돼요.</p>
     <div id="ob-error" class="ob-error" role="alert"></div>
     <button id="ob-submit" class="primary-btn ob-submit" type="button" disabled>동의하고 시작하기</button>
     <button id="ob-logout" class="ob-logout" type="button">로그아웃</button>
@@ -1874,11 +1868,10 @@ select, input { font-family: inherit; }
       <div class="sheet-row" id="inquiry-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="lbl-wrap">문의하기<span class="row-sub">1:1 문의 · 답변은 이메일·알림으로</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="feedback-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></span><span class="lbl-wrap">수정 요청 / 버그 제보</span></span><span class="r">›</span></div>
       <div class="sheet-row" id="privacy-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="lbl-wrap">개인정보 처리방침</span></span><span class="r">›</span></div>
-      <div class="sheet-row" id="location-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg></span><span class="lbl-wrap">위치정보 이용약관</span></span><span class="r">›</span></div>
     </div>
     <div class="sheet-sec">계정</div>
     <div class="sheet-group">
-      <div class="sheet-row" id="my-info-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span><span class="lbl-wrap">내 정보 · 생일 수정<span class="row-sub">이름 · 이메일 · 휴대폰 · 생일 · 달력 표시</span></span></span><span class="r">›</span></div>
+      <div class="sheet-row" id="my-info-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10h2"/><path d="M16 14h2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg></span><span class="lbl-wrap">내 정보 · 생일 수정<span class="row-sub">이름 · 휴대폰 · 생일 · 달력 표시</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lbl-wrap" id="auth-row-label">카카오 로그인</span></span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span><span class="lbl-wrap">로그아웃</span></span><span class="r" id="logout-row-status">›</span></div>
       <div class="sheet-row" id="delete-account-row" style="cursor:pointer;"><span class="l"><span class="rico" style="color:var(--closed);"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg></span><span class="lbl-wrap" style="color:var(--closed);">회원 탈퇴<span class="row-sub">계정과 모든 기록·연동을 영구 삭제</span></span></span><span class="r" style="color:var(--closed);">›</span></div>
@@ -1969,7 +1962,7 @@ select, input { font-family: inherit; }
       <div class="sheet-row"><span class="l">수요일 정기런 참석 투표</span><span class="r ok">크루 전체와 공유</span></div>
       <div class="sheet-row"><span class="l">대회 참가·관심 등록</span><span class="r ok">내 선택 저장</span></div>
     </div>
-    <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">카카오·Apple·Google 계정으로 로그인하면 ERC Supabase에 기록이 저장돼요. <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--accent);">개인정보 처리방침</a> · <a href="location-terms.html" target="_blank" rel="noopener" style="color:var(--accent);">위치정보 이용약관</a></div>
+    <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;">카카오·Apple·Google 계정으로 로그인하면 ERC Supabase에 기록이 저장돼요. <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--accent);">개인정보 처리방침</a></div>
   </div>
 </div>
 
@@ -4469,9 +4462,8 @@ function handleStravaReturn() {
 // =====================================================================
 // 가입 온보딩(약관 동의 + 기본 정보) · 내 정보·생일 수정
 //  · 로그인 후 profiles.onboarding_completed_at 이 null 이면 1회 열린다 (닫을 수 없음)
-//  · 이메일·휴대폰 → profile_contacts(본인 전용) / 생일·약관·온보딩 완료 → profiles(my_profile 로 본인만 읽음)
+//  · 휴대폰 → profile_contacts(본인 전용, 기존 email 값은 건드리지 않음) / 생일·약관·온보딩 완료 → profiles(my_profile 로 본인만 읽음)
 // =====================================================================
-const OB_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const OB_PHONE_RE = /^01[0-9]-\d{3,4}-\d{4}$/;
 const onboardingState = { mode: "onboarding", busy: false, birthdayPublic: true, contacts: null };
 function obEl(id) { return document.getElementById(id); }
@@ -4492,12 +4484,10 @@ function setObBirthdaySwitch(on) {
 }
 function onboardingDraft() {
   const name = (obEl("ob-name") ? obEl("ob-name").value : "").trim();
-  const email = (obEl("ob-email") ? obEl("ob-email").value : "").trim();
   const phone = (obEl("ob-phone") ? obEl("ob-phone").value : "").trim();
   const mVal = obEl("ob-birth-month") ? obEl("ob-birth-month").value : "";
   const dVal = obEl("ob-birth-day") ? obEl("ob-birth-day").value : "";
   const agreePrivacy = !!(obEl("ob-agree-privacy") && obEl("ob-agree-privacy").checked);
-  const agreeLocation = !!(obEl("ob-agree-location") && obEl("ob-agree-location").checked);
   let birthMonth = null, birthDay = null, birthOk = true;
   if (mVal || dVal) {
     if (!mVal || !dVal) {
@@ -4508,23 +4498,17 @@ function onboardingDraft() {
       if (dt.getMonth() !== birthMonth - 1 || dt.getDate() !== birthDay) birthOk = false; // 2월 30일 같은 날짜 차단
     }
   }
-  return { name, email, phone, mVal, dVal, agreePrivacy, agreeLocation, birthMonth, birthDay, birthOk };
+  return { name, phone, mVal, dVal, agreePrivacy, birthMonth, birthDay, birthOk };
 }
 function isValidOnboardingDraft(d) {
-  return d.agreePrivacy && d.agreeLocation && d.name.length > 0 && d.name.length <= 30 &&
-    OB_EMAIL_RE.test(d.email) && OB_PHONE_RE.test(d.phone) && d.birthOk;
+  return d.agreePrivacy && d.name.length > 0 && d.name.length <= 30 &&
+    OB_PHONE_RE.test(d.phone) && d.birthOk;
 }
 function updateOnboardingButton() {
   const btn = obEl("ob-submit");
   if (!btn) return;
   const d = onboardingDraft();
   btn.disabled = onboardingState.busy || !isValidOnboardingDraft(d);
-}
-function syncObAgreeAll() {
-  const p = !!(obEl("ob-agree-privacy") && obEl("ob-agree-privacy").checked);
-  const l = !!(obEl("ob-agree-location") && obEl("ob-agree-location").checked);
-  const all = obEl("ob-agree-all");
-  if (all) { all.checked = p && l; all.indeterminate = (p || l) && !(p && l); }
 }
 function fillOnboardingForm(mode) {
   const u = authState.user || {};
@@ -4533,19 +4517,14 @@ function fillOnboardingForm(mode) {
   const c = onboardingState.contacts || {};
   const isEdit = mode === "edit";
   const name = p.nickname || p.display_name || meta.name || meta.full_name || meta.nickname || "";
-  const email = c.email || u.email || "";
   const phone = c.phone || "";
   obEl("ob-name").value = name;
-  obEl("ob-email").value = email;
   obEl("ob-phone").value = formatPhoneKR(phone);
   obEl("ob-birth-month").value = p.birth_month ? String(p.birth_month) : "";
   obEl("ob-birth-day").value = p.birth_day ? String(p.birth_day) : "";
   setObBirthdaySwitch(p.birthday_public !== false);
   const priv = isEdit && !!p.privacy_agreed_at;
-  const loc = isEdit && !!p.location_terms_agreed_at;
   obEl("ob-agree-privacy").checked = priv;
-  obEl("ob-agree-location").checked = loc;
-  syncObAgreeAll();
   const title = obEl("ob-title"), sub = obEl("ob-sub"), btn = obEl("ob-submit"), close = obEl("ob-close"), logout = obEl("ob-logout");
   if (title) title.textContent = isEdit ? "내 정보 · 생일 수정" : "에코러닝크루 가입";
   if (sub) sub.textContent = isEdit ? "바뀐 내용만 고치고 저장하세요" : "약관 동의와 기본 정보만 입력하면 끝나요";
@@ -4558,7 +4537,7 @@ function fillOnboardingForm(mode) {
 async function loadMyContacts() {
   if (!sb || !authState.user) return null;
   try {
-    const { data } = await sb.from("profile_contacts").select("email, phone").eq("user_id", authState.user.id).maybeSingle();
+    const { data } = await sb.from("profile_contacts").select("phone").eq("user_id", authState.user.id).maybeSingle();
     return data || null;
   } catch (e) { return null; }
 }
@@ -4578,7 +4557,6 @@ async function openOnboarding(mode) {
     onboardingState.contacts = contacts;
     if (contacts) {
       // 사용자가 이미 타이핑한 값이 있으면 덮지 않는다
-      if (obEl("ob-email") && !obEl("ob-email").value && contacts.email) obEl("ob-email").value = contacts.email;
       if (obEl("ob-phone") && !obEl("ob-phone").value && contacts.phone) obEl("ob-phone").value = formatPhoneKR(contacts.phone);
       if (obEl("ob-name") && !obEl("ob-name").value) fillOnboardingForm(onboardingState.mode);
     }
@@ -4608,9 +4586,8 @@ async function submitOnboarding() {
   const d = onboardingDraft();
   const err = obEl("ob-error");
   if (err) { err.style.display = "none"; err.textContent = ""; }
-  if (!d.agreePrivacy || !d.agreeLocation) return obShowError("필수 약관에 동의해 주세요.");
+  if (!d.agreePrivacy) return obShowError("개인정보 처리방침에 동의해 주세요.");
   if (!d.name) return obShowError("닉네임/이름을 입력해 주세요.");
-  if (!OB_EMAIL_RE.test(d.email)) return obShowError("이메일 형식을 확인해 주세요.");
   if (!OB_PHONE_RE.test(d.phone)) return obShowError("휴대폰 번호를 010-0000-0000 형식으로 입력해 주세요.");
   if (!d.birthOk) return obShowError(d.mVal && d.dVal ? "생일 날짜를 확인해 주세요." : "생일은 월과 일을 함께 선택해 주세요.");
   onboardingState.busy = true;
@@ -4631,13 +4608,12 @@ async function submitOnboarding() {
     // 약관 동의 시각은 최초 동의 시각을 유지한다 (수정 시 덮어쓰지 않음)
     if (!p.terms_agreed_at) patch.terms_agreed_at = nowIso;
     if (!p.privacy_agreed_at) patch.privacy_agreed_at = nowIso;
-    if (!p.location_terms_agreed_at) patch.location_terms_agreed_at = nowIso;
     if (!wasEdit || !p.onboarding_completed_at) patch.onboarding_completed_at = nowIso;
     const { error: profErr } = await sb.from("profiles").update(patch).eq("id", authState.user.id);
     if (profErr) throw profErr;
+    // email 컬럼은 보내지 않는다: 기존 값이 있으면 그대로 보존되고, 새 행이면 null
     const { error: contactErr } = await sb.from("profile_contacts").upsert({
       user_id: authState.user.id,
-      email: d.email,
       phone: d.phone
     }, { onConflict: "user_id" });
     if (contactErr) throw contactErr;
@@ -4675,20 +4651,11 @@ function openMyInfoEditor() {
     }
     updateOnboardingButton();
   });
-  ["ob-name", "ob-email", "ob-birth-month", "ob-birth-day"].forEach(id => {
+  ["ob-name", "ob-birth-month", "ob-birth-day"].forEach(id => {
     on(id, "input", updateOnboardingButton);
     on(id, "change", updateOnboardingButton);
   });
-  on("ob-agree-all", "change", e => {
-    const v = !!e.target.checked;
-    obEl("ob-agree-privacy").checked = v;
-    obEl("ob-agree-location").checked = v;
-    syncObAgreeAll();
-    updateOnboardingButton();
-  });
-  ["ob-agree-privacy", "ob-agree-location"].forEach(id => {
-    on(id, "change", () => { syncObAgreeAll(); updateOnboardingButton(); });
-  });
+  on("ob-agree-privacy", "change", updateOnboardingButton);
   const sw = obEl("ob-birthday-switch");
   if (sw) {
     const toggle = () => setObBirthdaySwitch(!onboardingState.birthdayPublic);
@@ -4696,7 +4663,6 @@ function openMyInfoEditor() {
     sw.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
   }
   on("ob-view-privacy", "click", () => openDocSheet("privacy"));
-  on("ob-view-location", "click", () => openDocSheet("location"));
   on("ob-submit", "click", submitOnboarding);
   on("ob-logout", "click", () => { onboardingState.mode = "onboarding"; signOutNow(); });
   on("ob-close", "click", () => {
@@ -5180,8 +5146,7 @@ async function toggleNotifKey(key) {
 // ---------- 도움말·정보 문서 뷰어 (fetch + 안전 파싱 → 인라인 렌더, iframe 없음) ----------
 const DOC_PAGES = {
   guide: { title: "사용 설명", href: "guide.html" },
-  privacy: { title: "개인정보 처리방침", href: "privacy.html" },
-  location: { title: "위치정보 이용약관", href: "location-terms.html" }
+  privacy: { title: "개인정보 처리방침", href: "privacy.html" }
 };
 let docLoadSeq = 0;
 function closeExtraSheets() { closeAllSubSheets(); }
@@ -5451,7 +5416,6 @@ async function confirmDeleteAccount() {
   if (daccInput) daccInput.addEventListener("input", updateDeleteAccountButton);
   on("guide-row", () => openDocSheet("guide"));
   on("privacy-row", () => openDocSheet("privacy"));
-  on("location-row", () => openDocSheet("location"));
   on("doc-close", closeDocSheet);
   on("inquiry-row", () => openSupportSheet("inquiry"));
   on("feedback-row", () => openSupportSheet("feedback"));
