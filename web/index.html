@@ -370,7 +370,7 @@ body.logged-out .hero, body.logged-out main.wrap, body.logged-out .bottom-nav {
 }
 .shoe-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .shoe-name { font-size: 15px; font-weight: 700; }
-.shoe-km { font-size: 18px; font-weight: 800; }
+.shoe-km { font-size: 18px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
 .bar-track {
   height: 10px; border-radius: 999px; background: rgba(128,128,128,0.22);
   overflow: hidden; margin: 10px 0 8px;
@@ -385,6 +385,46 @@ body.logged-out .hero, body.logged-out main.wrap, body.logged-out .bottom-nav {
   color: var(--text); font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
 }
 .mini-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+/* Gear photo thumbnails + catalog autocomplete (2026-12-26) */
+.shoe-row { display: flex; gap: 12px; align-items: stretch; }
+.shoe-main { flex: 1; min-width: 0; }
+.shoe-thumb {
+  width: 64px; height: 48px; flex: 0 0 64px;
+  border-radius: 10px; overflow: hidden;
+  background: #161619; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.shoe-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; background: #FFFFFF; }
+.shoe-thumb .shoe-ph { font-size: 18px; line-height: 1; opacity: 0.45; }
+.shoe-thumb.sm { width: 44px; height: 33px; flex: 0 0 44px; border-radius: 8px; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .shoe-thumb { background: #F3F3F5; }
+}
+:root[data-theme="light"] .shoe-thumb { background: #F3F3F5; }
+.shoe-foot { flex-wrap: wrap; row-gap: 6px; }
+.shoe-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.shoe-photo-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.shoe-photo-name { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+.shoe-suggest-wrap { position: relative; }
+.shoe-suggest {
+  position: absolute; left: 0; right: auto; top: calc(100% + 4px); z-index: 40;
+  width: min(360px, calc(100vw - 32px));
+  background: var(--surface-2); border: 1px solid var(--border-strong);
+  border-radius: 12px; box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+  max-height: 300px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.shoe-suggest[hidden] { display: none; }
+.shoe-suggest-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 8px 10px; border: 0; background: transparent; color: var(--text);
+  font-family: inherit; text-align: left; cursor: pointer;
+}
+.shoe-suggest-item + .shoe-suggest-item { border-top: 1px solid var(--border); }
+.shoe-suggest-item:active, .shoe-suggest-item[aria-selected="true"] { background: var(--accent-soft); }
+.shoe-suggest-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.shoe-suggest-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shoe-suggest-sub { font-size: 11px; color: var(--muted); }
 
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; min-width: 0; }
 .form-grid.single { grid-template-columns: 1fr; }
@@ -1892,16 +1932,24 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <p class="desc">500km 교체 알림 기준이에요. 러닝을 마칠 때마다 거리를 바로 더할 수 있어요.</p>
       <div id="shoe-list"></div>
       <div class="form-grid" style="margin-top:14px;">
-        <div class="field">
+        <div class="field shoe-suggest-wrap">
           <label for="new-shoe-name">새 러닝화 추가</label>
-          <input id="new-shoe-name" type="text" placeholder="예: 아디제로 에보 SL 2">
+          <input id="new-shoe-name" type="text" placeholder="예: 노바5, 슈블3, 에보슬" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="shoe-suggest">
+          <div id="shoe-suggest" class="shoe-suggest" role="listbox" aria-label="러닝화 추천" hidden></div>
         </div>
         <div class="field">
           <label for="new-shoe-goal">목표 수명 (km)</label>
           <input id="new-shoe-goal" type="number" inputmode="numeric" value="500" min="100" max="2000">
         </div>
       </div>
+      <div class="shoe-photo-row" id="new-shoe-photo-row">
+        <div class="shoe-thumb sm" id="new-shoe-preview"><span class="shoe-ph" aria-hidden="true">👟</span></div>
+        <button class="mini-btn" id="btn-new-shoe-photo" type="button">내 사진 올리기</button>
+        <span class="shoe-photo-name" id="new-shoe-photo-name">사진은 선택이에요</span>
+        <input id="new-shoe-photo" type="file" accept="image/*" style="display:none">
+      </div>
       <button class="primary-btn" id="btn-add-shoe" type="button">러닝화 등록</button>
+      <input id="shoe-photo-input" type="file" accept="image/*" style="display:none">
     </div>
 
     <div class="card">
@@ -3394,13 +3442,36 @@ function renderRun() {
 }
 
 // Gear / Shoes — Supabase public.gears (로그인 시) · 로컬 저장소(비로그인/오프라인) 폴백
+function gearPhotoSrc(url) {
+  const u = String(url || "").trim();
+  return u;
+}
+function gearDisplayName(g) {
+  return [g.brand, g.model].filter(Boolean).join(" ").replace(/\s+/g, " ").trim() || "러닝화";
+}
+function shoeCatalogLabel(c) {
+  return [c.brand, [c.model, c.colorway ? `(${c.colorway})` : ""].filter(Boolean).join(" ")].filter(Boolean).join(" ");
+}
+window.__shoeImgFail = function (img) {
+  try {
+    img.style.display = "none";
+    const p = img.parentNode;
+    if (p && !p.querySelector(".shoe-ph")) {
+      const s = document.createElement("span");
+      s.className = "shoe-ph"; s.setAttribute("aria-hidden", "true"); s.textContent = "👟";
+      p.appendChild(s);
+    }
+  } catch (e) {}
+};
 function getCustomShoes() {
   if (sb && authState.user && liveState.gearsLoaded) {
     return (liveState.gears || []).map(g => ({
       id: String(g.id),
-      name: [g.brand, g.model].filter(Boolean).join(" ").replace(/\s+/g, " ").trim() || "러닝화",
+      name: gearDisplayName(g),
       goal: Number(g.goal_km) || 500,
       base: Number(g.distance_km) || 0,
+      photoUrl: g.photo_url || "",
+      catalogId: g.catalog_id || null,
       db: true
     }));
   }
@@ -3411,12 +3482,55 @@ async function loadGears() {
   if (!sb || !authState.user) { liveState.gears = []; liveState.gearsLoaded = false; renderGear(); return; }
   try {
     const { data, error } = await sb.from("gears")
-      .select("id,brand,model,distance_km,goal_km,retired")
+      .select("id,brand,model,distance_km,goal_km,retired,photo_url,catalog_id")
       .eq("user_id", authState.user.id).eq("retired", false)
       .order("created_at", { ascending: true });
     if (!error) { liveState.gears = data || []; liveState.gearsLoaded = true; }
   } catch (e) {}
   renderGear();
+  loadShoeCatalog();
+}
+async function loadShoeCatalog() {
+  if (!sb || !authState.user || liveState.shoeCatalogLoaded) return;
+  try {
+    const { data, error } = await sb.from("shoe_catalog")
+      .select("id,brand,model,colorway,aliases,default_goal_km,photo_url")
+      .order("brand", { ascending: true }).order("model", { ascending: true });
+    if (!error && Array.isArray(data)) { liveState.shoeCatalog = data; liveState.shoeCatalogLoaded = true; }
+  } catch (e) {}
+}
+function compressShoePhoto(file, maxSide = 600) {
+  return new Promise((resolve, reject) => {
+    if (!file) { reject(new Error("사진이 없어요")); return; }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+        const scale = Math.min(1, maxSide / Math.max(sw, sh));
+        const cw = Math.max(1, Math.round(sw * scale)), ch = Math.max(1, Math.round(sh * scale));
+        const cv = document.createElement("canvas");
+        cv.width = cw; cv.height = ch;
+        const cx = cv.getContext("2d");
+        cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, cw, ch);
+        cx.drawImage(img, 0, 0, cw, ch);
+        URL.revokeObjectURL(url);
+        cv.toBlob(b => b ? resolve({ blob: b, width: cw, height: ch }) : reject(new Error("사진 변환 실패")), "image/jpeg", 0.82);
+      } catch (e) { URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("이미지를 읽지 못했어요")); };
+    img.src = url;
+  });
+}
+async function uploadGearPhoto(gearId, blob) {
+  if (!sb || !authState.user) throw new Error("로그인이 필요해요");
+  const path = `${authState.user.id}/${gearId}.jpg`;
+  const up = await sb.storage.from("gear-photos").upload(path, blob, { upsert: true, contentType: "image/jpeg", cacheControl: "3600" });
+  if (up && up.error) throw up.error;
+  const pub = sb.storage.from("gear-photos").getPublicUrl(path);
+  const base = pub && pub.data ? pub.data.publicUrl : "";
+  if (!base) throw new Error("사진 주소를 만들지 못했어요");
+  return `${base}?v=${Date.now()}`;
 }
 function renderGear() {
   const shoes = getCustomShoes();
@@ -3430,23 +3544,33 @@ function renderGear() {
     const km = s.db ? (Number(s.base) || 0) : Number(lsGet("erc_shoe_km_" + s.id, String(s.base || 0)));
     const pct = Math.min(100, Math.round((km / s.goal) * 100));
     const fillCls = pct >= 95 ? "danger" : pct >= 75 ? "warn" : "";
+    const photo = gearPhotoSrc(s.photoUrl);
+    const thumb = photo
+      ? `<div class="shoe-thumb"><img src="${escapeHtml(photo)}" alt="${escapeHtml(s.name)}" loading="lazy" onerror="window.__shoeImgFail&&window.__shoeImgFail(this)"></div>`
+      : `<div class="shoe-thumb"><span class="shoe-ph" aria-hidden="true">👟</span></div>`;
     return `<div class="shoe-card">
-      <div class="shoe-head">
-        <div class="shoe-name">${escapeHtml(s.name)}</div>
-        <div class="shoe-km num">${km.toFixed(1)} <span style="font-size:12px;color:var(--muted);font-weight:500;">/ ${s.goal}km</span></div>
-      </div>
-      <div class="bar-track"><div class="bar-fill ${fillCls}" style="width:${pct}%"></div></div>
-      <div class="shoe-foot">
-        <span>${pct >= 100 ? "교체 권장 시점 도달" : `${(s.goal - km).toFixed(1)}km 남음 (${pct}%)`}</span>
-        <div style="display:flex;gap:6px;">
-          <button class="mini-btn" data-shoe="${s.id}" data-add="5">+5km</button>
-          <button class="mini-btn primary" data-shoe="${s.id}" data-add="10">+10km</button>
+      <div class="shoe-row">
+        ${thumb}
+        <div class="shoe-main">
+          <div class="shoe-head">
+            <div class="shoe-name">${escapeHtml(s.name)}</div>
+            <div class="shoe-km num">${km.toFixed(1)} <span style="font-size:12px;color:var(--muted);font-weight:500;">/ ${s.goal}km</span></div>
+          </div>
+          <div class="bar-track"><div class="bar-fill ${fillCls}" style="width:${pct}%"></div></div>
+          <div class="shoe-foot">
+            <span class="shoe-left">${pct >= 100 ? "교체 권장 시점 도달" : `${(s.goal - km).toFixed(1)}km 남음 (${pct}%)`}</span>
+            <div class="shoe-actions">
+              ${s.db ? `<button class="mini-btn shoe-photo-btn" data-photo-shoe="${s.id}" type="button">사진 변경</button>` : ""}
+              <button class="mini-btn" data-shoe="${s.id}" data-add="5">+5km</button>
+              <button class="mini-btn primary" data-shoe="${s.id}" data-add="10">+10km</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>`;
   }).join("");
 
-  box.querySelectorAll(".mini-btn").forEach(btn => {
+  box.querySelectorAll(".mini-btn[data-add]").forEach(btn => {
     btn.addEventListener("click", async () => {
       const id = btn.dataset.shoe;
       const add = Number(btn.dataset.add);
@@ -3471,25 +3595,214 @@ function renderGear() {
       renderGear();
     });
   });
+  box.querySelectorAll(".shoe-photo-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      gearPhotoTarget = btn.dataset.photoShoe;
+      const fi = document.getElementById("shoe-photo-input");
+      if (fi) { fi.value = ""; fi.click(); }
+    });
+  });
 }
+
+// 내 사진으로 기존 러닝화 사진 바꾸기 (gear-photos/{uid}/{gear_id}.jpg)
+let gearPhotoTarget = null;
+(function wireGearPhotoInput() {
+  const fi = document.getElementById("shoe-photo-input");
+  if (!fi) return;
+  fi.addEventListener("change", async () => {
+    const file = fi.files && fi.files[0];
+    const gearId = gearPhotoTarget;
+    if (!file || !gearId) return;
+    const g = (liveState.gears || []).find(x => String(x.id) === String(gearId));
+    if (!g || !sb || !authState.user) { showToast("사진을 바꾸려면 로그인이 필요해요.", 2800); return; }
+    const prev = g.photo_url || "";
+    try {
+      showToast("사진 올리는 중…", 1400);
+      const { blob } = await compressShoePhoto(file, 600);
+      const url = await uploadGearPhoto(gearId, blob);
+      const { error } = await sb.from("gears").update({ photo_url: url }).eq("id", gearId);
+      if (error) throw error;
+      g.photo_url = url;
+      renderGear();
+      showToast("사진을 바꿨어요.", 2200);
+    } catch (e) {
+      if (g) g.photo_url = prev;
+      showToast("사진 저장에 실패했어요" + (e && e.message ? ": " + e.message : ""), 3200);
+    }
+  });
+})();
+
+// 새 러닝화 자동완성 (public.shoe_catalog) ------------------------------
+let newShoePick = null;      // 선택한 카탈로그 행
+let newShoePhotoBlob = null; // '내 사진 올리기' 로 고른 사진 (압축 전 File)
+let newShoePhotoFile = null;
+let shoeSuggestItems = [];
+let shoeSuggestIndex = -1;
+
+function normalizeShoeQuery(s) {
+  return String(s || "").toLowerCase().replace(/\s+/g, "");
+}
+function filterShoeCatalog(q) {
+  const nq = normalizeShoeQuery(q);
+  if (!nq) return [];
+  const out = [];
+  for (const c of (liveState.shoeCatalog || [])) {
+    const parts = [c.brand, c.model, c.colorway, ...(Array.isArray(c.aliases) ? c.aliases : [])].filter(Boolean).map(normalizeShoeQuery);
+    let score = -1;
+    for (const p of parts) {
+      if (!p) continue;
+      if (p === nq) score = Math.max(score, 100);
+      else if (p.startsWith(nq)) score = Math.max(score, 80);
+      else if (p.includes(nq)) score = Math.max(score, 50);
+    }
+    const all = parts.join(" ");
+    if (score < 0 && all.includes(nq)) score = 30;
+    if (score >= 0) out.push({ c, score });
+  }
+  out.sort((a, b) => b.score - a.score || String(a.c.model).localeCompare(String(b.c.model)));
+  return out.map(x => x.c);
+}
+function hideShoeSuggest() {
+  const box = document.getElementById("shoe-suggest");
+  const input = document.getElementById("new-shoe-name");
+  if (box) { box.hidden = true; box.innerHTML = ""; }
+  if (input) input.setAttribute("aria-expanded", "false");
+  shoeSuggestItems = []; shoeSuggestIndex = -1;
+}
+function renderShoeSuggest(q) {
+  const box = document.getElementById("shoe-suggest");
+  const input = document.getElementById("new-shoe-name");
+  if (!box || !input) return;
+  const list = filterShoeCatalog(q).slice(0, 8);
+  if (!list.length) { hideShoeSuggest(); return; }
+  shoeSuggestItems = list;
+  shoeSuggestIndex = -1;
+  box.innerHTML = list.map((c, i) => {
+    const label = shoeCatalogLabel(c);
+    const ph = c.photo_url
+      ? `<img src="${escapeHtml(c.photo_url)}" alt="" loading="lazy" onerror="window.__shoeImgFail&&window.__shoeImgFail(this)">`
+      : `<span class="shoe-ph" aria-hidden="true">👟</span>`;
+    return `<button type="button" class="shoe-suggest-item" role="option" id="shoe-suggest-${i}" data-cat-index="${i}" aria-selected="false">
+      <span class="shoe-thumb sm">${ph}</span>
+      <span class="shoe-suggest-main">
+        <span class="shoe-suggest-name">${escapeHtml(label)}</span>
+        <span class="shoe-suggest-sub">기본 목표 ${c.default_goal_km}km</span>
+      </span>
+    </button>`;
+  }).join("");
+  box.hidden = false;
+  input.setAttribute("aria-expanded", "true");
+  box.querySelectorAll(".shoe-suggest-item").forEach(btn => {
+    btn.addEventListener("mousedown", ev => ev.preventDefault());
+    btn.addEventListener("click", () => pickShoeSuggestion(Number(btn.dataset.catIndex)));
+  });
+}
+function setNewShoePreview(url, labelText) {
+  const prev = document.getElementById("new-shoe-preview");
+  const nm = document.getElementById("new-shoe-photo-name");
+  if (prev) {
+    prev.innerHTML = url
+      ? `<img src="${escapeHtml(url)}" alt="" onerror="window.__shoeImgFail&&window.__shoeImgFail(this)">`
+      : `<span class="shoe-ph" aria-hidden="true">👟</span>`;
+  }
+  if (nm) nm.textContent = labelText || "사진은 선택이에요";
+}
+function pickShoeSuggestion(i) {
+  const c = shoeSuggestItems[i];
+  if (!c) return;
+  newShoePick = c;
+  newShoePhotoBlob = null; newShoePhotoFile = null;
+  const nameEl = document.getElementById("new-shoe-name");
+  const goalEl = document.getElementById("new-shoe-goal");
+  if (nameEl) nameEl.value = shoeCatalogLabel(c);
+  if (goalEl) goalEl.value = c.default_goal_km;
+  setNewShoePreview(c.photo_url || "", "공식 사진을 불러왔어요");
+  hideShoeSuggest();
+}
+(function wireShoeAutocomplete() {
+  const input = document.getElementById("new-shoe-name");
+  if (!input) return;
+  input.addEventListener("input", () => {
+    if (newShoePick && input.value !== shoeCatalogLabel(newShoePick)) {
+      newShoePick = null;
+      setNewShoePreview("", "사진은 선택이에요");
+    }
+    renderShoeSuggest(input.value);
+  });
+  input.addEventListener("keydown", e => {
+    const box = document.getElementById("shoe-suggest");
+    if (!box || box.hidden || !shoeSuggestItems.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      shoeSuggestIndex = e.key === "ArrowDown"
+        ? (shoeSuggestIndex + 1) % shoeSuggestItems.length
+        : (shoeSuggestIndex - 1 + shoeSuggestItems.length) % shoeSuggestItems.length;
+      box.querySelectorAll(".shoe-suggest-item").forEach((el, i) => el.setAttribute("aria-selected", i === shoeSuggestIndex ? "true" : "false"));
+    } else if (e.key === "Enter" && shoeSuggestIndex >= 0) {
+      e.preventDefault();
+      pickShoeSuggestion(shoeSuggestIndex);
+    } else if (e.key === "Escape") {
+      hideShoeSuggest();
+    }
+  });
+  input.addEventListener("blur", () => setTimeout(hideShoeSuggest, 150));
+})();
+(function wireNewShoePhoto() {
+  const btn = document.getElementById("btn-new-shoe-photo");
+  const fi = document.getElementById("new-shoe-photo");
+  if (!btn || !fi) return;
+  btn.addEventListener("click", () => { fi.value = ""; fi.click(); });
+  fi.addEventListener("change", () => {
+    const file = fi.files && fi.files[0];
+    if (!file) return;
+    newShoePick = null;
+    newShoePhotoFile = file;
+    newShoePhotoBlob = file;
+    const url = URL.createObjectURL(file);
+    setNewShoePreview(url, file.name ? file.name.slice(0, 18) : "내 사진");
+  });
+})();
 
 document.getElementById("btn-add-shoe").addEventListener("click", async () => {
   const nameEl = document.getElementById("new-shoe-name");
   const goalEl = document.getElementById("new-shoe-goal");
   const name = nameEl.value.trim();
-  const goal = Math.max(100, Math.min(2000, Number(goalEl.value) || 500));
   if (!name) return;
+  const pick = (newShoePick && name === shoeCatalogLabel(newShoePick)) ? newShoePick : null;
+  const goal = Math.max(100, Math.min(2000, Number(goalEl.value) || (pick ? Number(pick.default_goal_km) : 500)));
   if (sb && authState.user) {
+    const brand = pick ? pick.brand : null;
+    const model = pick ? [pick.model, pick.colorway ? `(${pick.colorway})` : ""].filter(Boolean).join(" ") : name;
+    const row = {
+      user_id: authState.user.id, brand, model, distance_km: 0, goal_km: goal,
+      catalog_id: pick ? pick.id : null, photo_url: pick ? (pick.photo_url || null) : null
+    };
     const { data, error } = await sb.from("gears")
-      .insert({ user_id: authState.user.id, brand: null, model: name, distance_km: 0, goal_km: goal })
-      .select("id,brand,model,distance_km,goal_km,retired").maybeSingle();
+      .insert(row)
+      .select("id,brand,model,distance_km,goal_km,retired,photo_url,catalog_id").maybeSingle();
     if (error || !data) {
       showToast("신발 저장에 실패했어요" + (error && error.message ? ": " + error.message : ""), 3200);
       return;
     }
+    if (newShoePhotoBlob) {
+      try {
+        showToast("사진 올리는 중…", 1400);
+        const { blob } = await compressShoePhoto(newShoePhotoBlob, 600);
+        const url = await uploadGearPhoto(data.id, blob);
+        const up = await sb.from("gears").update({ photo_url: url }).eq("id", data.id);
+        if (!up.error) data.photo_url = url;
+        else showToast("사진 업로드에 실패했어요: " + (up.error.message || ""), 3000);
+      } catch (e) {
+        showToast("사진 업로드에 실패했어요" + (e && e.message ? ": " + e.message : ""), 3000);
+      }
+    }
     liveState.gears = (liveState.gears || []).concat([data]);
     liveState.gearsLoaded = true;
     nameEl.value = "";
+    goalEl.value = "500";
+    newShoePick = null; newShoePhotoBlob = null; newShoePhotoFile = null;
+    setNewShoePreview("", "사진은 선택이에요");
+    hideShoeSuggest();
     renderGear();
     showToast("러닝화를 등록했어요.", 2400);
     return;
@@ -3498,6 +3811,9 @@ document.getElementById("btn-add-shoe").addEventListener("click", async () => {
   list.push({ id: "s" + Date.now(), name, goal, base: 0 });
   lsSet("erc_shoes_custom", JSON.stringify(list));
   nameEl.value = "";
+  newShoePick = null; newShoePhotoBlob = null; newShoePhotoFile = null;
+  setNewShoePreview("", "사진은 선택이에요");
+  hideShoeSuggest();
   renderGear();
 });
 
@@ -3631,6 +3947,7 @@ function switchTab(tab) {
   sessionStorage.setItem("erc_ui_tab", tab);
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tab));
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  if (tab === "gear" && typeof loadShoeCatalog === "function") loadShoeCatalog();
 }
 document.querySelectorAll(".nav-btn").forEach(btn => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -4522,7 +4839,8 @@ const liveState = {
   loaded: false, error: "",
   monthly: [], weekly: [], feed: [],
   run: null, lsdRun: null, rsvps: [], lsdRsvps: [], raceMap: {}, rsvpError: "",
-  gears: [], gearsLoaded: false
+  gears: [], gearsLoaded: false,
+  shoeCatalog: [], shoeCatalogLoaded: false
 };
 
 function escapeHtml(s) {
@@ -4702,6 +5020,7 @@ async function signOutNow() {
   liveState.rsvps = []; liveState.raceMap = {};
   liveState.monthly = []; liveState.weekly = []; liveState.feed = []; liveState.loaded = false; liveState.error = "";
   liveState.lsdRun = null; liveState.lsdRsvps = []; liveState.gears = []; liveState.gearsLoaded = false;
+  liveState.shoeCatalog = []; liveState.shoeCatalogLoaded = false;
   crewBirthdays = []; onboardingState.mode = "onboarding";
   garminState.connected = false; garminState.connectedAt = null; garminState.lastSyncedAt = null;
   stravaState.connected = false; stravaState.reconnectRequired = false;
@@ -5556,7 +5875,7 @@ async function initSupabase() {
       const next = s && s.user ? s.user : null;
       authState.user = next;
       if (event === "SIGNED_OUT" || !next) {
-        authState.profile = null; liveState.raceMap = {}; liveState.rsvps = []; liveState.lsdRun = null; liveState.lsdRsvps = []; liveState.gears = []; liveState.gearsLoaded = false;
+        authState.profile = null; liveState.raceMap = {}; liveState.rsvps = []; liveState.lsdRun = null; liveState.lsdRsvps = []; liveState.gears = []; liveState.gearsLoaded = false; liveState.shoeCatalog = []; liveState.shoeCatalogLoaded = false;
         garminState.connected = false;
         stravaState.connected = false; stravaState.reconnectRequired = false;
         resetNotificationState();
