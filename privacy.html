@@ -177,6 +177,7 @@
   <p>사용자가 설정 &gt; Garmin Connect™에서 연결하고 Garmin 동의 화면에서 허용한 경우에만, Garmin Ltd.로부터 사용자가 Garmin 기기로 기록한 활동 정보를 받습니다.</p>
   <ul>
     <li><strong>이용 목적:</strong> 러닝 기록 자동 저장, 랭킹·피드 반영, 마일리지 집계. 표시할 때 출처가 Garmin임을 함께 표시합니다.</li>
+    <li><strong>기기명·운동 유형·시작 시각(device_name · activity_type · started_at):</strong> 가민 활동 요약의 기기 모델명(예: Garmin Forerunner 965), 정규화한 운동 유형(러닝·트레드밀·트레일·트랙), 활동 시작 시각을 ‘오늘운동’ 피드 표시용으로 저장합니다. 모델명이 없으면 Garmin으로 표시하며, 수동 입력 기록은 기기명 없이 ‘직접 입력’으로 표시합니다. 연결 해제 후에도 기록의 거리·시간과 함께 남습니다.</li>
     <li><strong>지도 배경용 경로 좌표(route_coords):</strong> 야외 러닝의 GPS 경로는 단순화한 위·경도 좌표([lat, lng] 최대 140점 · 소수 5자리 ≈ 1m 정밀도)로 저장되어 인증 카드(다크 카드)의 실제 지도 배경 위에 코스를 그리는 데에만 쓰입니다. 코스 실루엣(route_polyline)도 함께 저장되며, 지도 배경을 끄면 실루엣만으로 표시합니다. 러닝머신·실내 러닝 등 GPS가 없는 기록은 저장하지 않습니다.</li>
     <li><strong>판매·제공:</strong> 하지 않습니다. 수탁업체(Supabase)가 저장·처리합니다.</li>
     <li><strong>동의 철회:</strong> 설정 &gt; Garmin Connect™에서 연결을 해제하거나 Garmin Connect 계정 설정에서 연결을 끊을 수 있습니다. 해제 시 Garmin에 연결 해제를 요청하고 저장된 인증 토큰을 삭제하며, 이후 새 기록 수신이 중단됩니다. 이미 저장된 러닝 기록(거리·시간 등)은 그대로 남고, <b>지도 배경용 경로 좌표(route_coords)와 코스 실루엣(route_polyline)은 함께 삭제</b>됩니다.</li>
