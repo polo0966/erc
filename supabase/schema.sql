@@ -42,12 +42,12 @@ create index if not exists idx_runs_user_date on public.runs (user_id, run_date 
 create index if not exists idx_runs_date on public.runs (run_date desc);
 
 -- =====================================================================
--- 3. regular_runs : 수요일 정기런 (수자인 버스정류장 · 20:00)
+-- 3. regular_runs : 정기런 (수요일 20:00 · 수자인 버스정류장) · 주말 LSD (토요일 06:00)
 -- =====================================================================
 create table if not exists public.regular_runs (
   id uuid primary key default gen_random_uuid(),
   run_at timestamptz not null,
-  title text not null default '수요일 정기런',
+  title text not null default '정기런',
   location text not null default '수자인 버스정류장',
   distance_km numeric(5,1),
   pace_group text,
@@ -415,10 +415,10 @@ grant select, update on public.profiles to service_role;
 grant select on public.garmin_connection_status to service_role;
 
 -- =====================================================================
--- 12. 다음 4주 수요일 정기런 시드 (20:00 KST · 수자인 버스정류장)
+-- 12. 다음 4주 정기런 시드 (수요일 20:00 KST · 수자인 버스정류장)
 -- =====================================================================
 insert into public.regular_runs (run_at, title, location, distance_km)
-select w, '수요일 정기런', '수자인 버스정류장', 6.0
+select w, '정기런', '수자인 버스정류장', 6.0
 from (
   select gs as w
   from generate_series(
@@ -1126,6 +1126,71 @@ grant select, insert, delete on public.run_cheers to authenticated;
 grant select, insert, update, delete on public.run_cheers to service_role;
 
 comment on table public.run_cheers is '오늘운동(runs) 응원 🔥 — 로그인 크루원 전체 읽기, 본인 행만 추가/삭제 (2026-12-26 · 6차)';
+
+-- =====================================================================
+-- 13) 정기런 · 주말 LSD 매주 자동 생성 — public.ensure_upcoming_regular_runs() + pg_cron (2026-12-26 · 7차)
+--     ※ 상세 마이그레이션: supabase/migrations/2026-12-26_auto_regular_runs.sql
+--     ※ 스케줄러: pg_cron 'erc-ensure-upcoming-runs' — 매일 00:05 KST (15:05 UTC)
+--     ※ 같은 ISO 주(월~일 KST) 안에 같은 종류(LSD 포함/미포함) 행이 있으면 만들지 않는다
+--       (운영진이 다른 요일·시간으로 옮기거나 제목·우천취소를 바꿔도 중복 생성 없음)
+-- =====================================================================
+update public.regular_runs set title = '정기런' where title = '수요일 정기런';
+alter table public.regular_runs alter column title set default '정기런';
+revoke truncate, references, trigger on public.regular_runs from anon, authenticated;
+
+create or replace function public.ensure_upcoming_regular_runs()
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_now      timestamptz := now();
+  v_mon      date;
+  v_spec     record;
+  v_i        integer;
+  v_d        date;
+  v_cand     timestamptz;
+  v_wk_start timestamptz;
+  v_wk_end   timestamptz;
+  v_exists   boolean;
+  v_found    integer;
+  v_added    integer := 0;
+begin
+  perform pg_advisory_xact_lock(hashtextextended('public.ensure_upcoming_regular_runs', 0));
+  v_mon := date_trunc('week', (v_now at time zone 'Asia/Seoul'))::date;
+  for v_spec in
+    select * from (values
+      ('wed', 2, time '20:00', '정기런',    6.0::numeric, false),
+      ('lsd', 5, time '06:00', '주말 LSD', 20.0::numeric, true)
+    ) as t(kind, dow_offset, at_time, title, km, is_lsd)
+  loop
+    v_found := 0;
+    for v_i in 0..2 loop
+      exit when v_found >= 2;
+      v_d    := v_mon + v_spec.dow_offset + (v_i * 7);
+      v_cand := (v_d + v_spec.at_time) at time zone 'Asia/Seoul';
+      continue when v_cand <= v_now;
+      v_found := v_found + 1;
+      v_wk_start := (date_trunc('week', v_d)::date)::timestamp at time zone 'Asia/Seoul';
+      v_wk_end   := ((date_trunc('week', v_d)::date) + 7)::timestamp at time zone 'Asia/Seoul';
+      select exists (
+        select 1 from public.regular_runs r
+         where r.run_at >= v_wk_start and r.run_at < v_wk_end
+           and (case when v_spec.is_lsd then r.title ilike '%LSD%' else r.title not ilike '%LSD%' end)
+      ) into v_exists;
+      continue when v_exists;
+      insert into public.regular_runs (run_at, title, location, distance_km)
+      values (v_cand, v_spec.title, '수자인 버스정류장', v_spec.km)
+      on conflict (title, run_at) do nothing;
+      if found then v_added := v_added + 1; end if;
+    end loop;
+  end loop;
+  return v_added;
+end;
+$$;
+revoke all on function public.ensure_upcoming_regular_runs() from public, anon, authenticated;
+grant execute on function public.ensure_upcoming_regular_runs() to service_role;
 
 notify pgrst, 'reload schema';
 
