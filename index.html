@@ -1803,6 +1803,13 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 .rh-label::before { content:""; display:inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 1px; }
 .rh-value .u { color: var(--accent); font-weight: 700; }
 .rh-meta #rh-my-pct { color: var(--accent-text); font-weight: 800; }
+/* v1.07) 나의 월간 목표 수정 버튼 (조용한 점선 밑줄 + ✎) · 빠른 선택 칩 */
+.rh-goal-btn { appearance: none; border: none; border-bottom: 1px dashed var(--border-strong); background: none; padding: 0 0 1px; margin: 0; font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rh-goal-btn .rh-goal-edit { font-size: 11px; opacity: 0.7; margin-left: 2px; }
+.rh-goal-btn:hover, .rh-goal-btn:active { color: var(--accent-text); border-bottom-color: var(--accent); }
+.my-goal-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.my-goal-chip { min-height: 40px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer; }
+.my-goal-chip.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
 
 /* =====================================================================
    ERC · 크루 공지 · 댓글 · 우천 취소 확인 · 정기런 현황 최상단 · 명단 색 (2026-12-26c)
@@ -2409,7 +2416,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
   <section id="panel-run" class="panel">
     <div class="card" id="run-main-card">
       <div class="seg-toggle" id="run-mode-tabs" role="tablist" aria-label="정기런 종류" style="display:flex;width:100%;margin-bottom:14px;">
-        <button class="seg-btn active" data-runmode="wed" type="button">수요일 정기런</button>
+        <button class="seg-btn active" data-runmode="wed" type="button">정기런</button>
         <button class="seg-btn" data-runmode="lsd" type="button">주말 LSD</button>
       </div>
 
@@ -2754,7 +2761,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       </div>
       <div class="rh-value"><span class="n num" id="rh-my-total">0.00</span><span class="u">km</span></div>
       <div class="rh-track" aria-hidden="true"><i id="rh-bar-fill" style="width:0%"></i><span class="rh-dot" id="rh-bar-dot" style="left:0%"></span></div>
-      <div class="rh-meta"><span id="rh-period">2026.12</span> · 나의 월간 목표 <span id="rh-my-goal">150</span>km · <span id="rh-my-pct">0%</span></div>
+      <div class="rh-meta"><span id="rh-period">2026.12</span> · <button type="button" id="rh-goal-btn" class="rh-goal-btn" aria-label="나의 월간 목표 설정"><span>나의 월간 목표</span> <span id="rh-my-goal">150</span>km<span class="rh-goal-edit" aria-hidden="true">✎</span></button> · <span id="rh-my-pct">0%</span></div>
       <div class="rh-summary" id="rh-summary">불러오는 중…</div>
     </div>
 
@@ -2923,7 +2930,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     <div class="sheet-sec">도움말 · 정보</div>
     <div class="sheet-group">
       <div class="sheet-row" id="guide-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="lbl-wrap">사용 설명</span></span><span class="r">›</span></div>
-      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.06 ›</span></div>
+      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.07 ›</span></div>
       <div class="sheet-row" id="inquiry-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="lbl-wrap">문의하기<span class="row-sub">1:1 문의 · 답변은 이메일·알림으로</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="feedback-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></span><span class="lbl-wrap">수정 요청 / 버그 제보</span></span><span class="r">›</span></div>
       <div class="sheet-row" id="privacy-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="lbl-wrap">개인정보 처리방침</span></span><span class="r">›</span></div>
@@ -2934,7 +2941,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lbl-wrap" id="auth-row-label">카카오 로그인</span></span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span><span class="lbl-wrap">로그아웃</span></span><span class="r" id="logout-row-status">›</span></div>
     </div>
-    <div class="settings-ver">ERC 에코러닝크루 · v1.06<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
+    <div class="settings-ver">ERC 에코러닝크루 · v1.07<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
     <button id="open-signup-btn" type="button" style="display:none;">가입 · 로그인 화면 미리보기</button>
   </div>
 </div>
@@ -3034,7 +3041,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
         </label>
       </div>
       <label style="min-width:0;font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">제목
-        <input id="run-edit-title-input" type="text" maxlength="60" placeholder="수요일 정기런" style="display:block;width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:16px;font-family:inherit;">
+        <input id="run-edit-title-input" type="text" maxlength="60" placeholder="정기런" style="display:block;width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:16px;font-family:inherit;">
       </label>
       <label style="min-width:0;font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">장소
         <input id="run-edit-location" type="text" maxlength="80" placeholder="수자인 버스정류장" style="display:block;width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:16px;font-family:inherit;">
@@ -3053,6 +3060,32 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     <div id="run-edit-msg" class="notice" style="display:none;margin-top:10px;padding:8px 10px;border-radius:10px;text-align:left;"></div>
     <button id="run-edit-save" class="primary-btn" type="button">저장</button>
     <button id="run-edit-cancel" class="text-btn" type="button">취소</button>
+  </div>
+</div>
+
+<!-- 나의 월간 목표 설정 Sheet (랭킹 히어로 · localStorage erc_my_monthly_goal_km) -->
+<div id="my-goal-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="나의 월간 목표 설정">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2>나의 월간 목표 설정</h2>
+      <button id="my-goal-close" class="sheet-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-group" style="padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;">
+      <label style="min-width:0;font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:4px;">목표 거리 (km · 10 ~ 1000)
+        <input id="my-goal-input" type="number" min="10" max="1000" step="10" inputmode="numeric" placeholder="150" style="display:block;width:100%;min-width:0;box-sizing:border-box;padding:9px 10px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:16px;font-weight:700;font-family:inherit;">
+      </label>
+      <div id="my-goal-chips" class="my-goal-chips" role="group" aria-label="빠른 선택">
+        <button class="my-goal-chip" type="button" data-goal="50">50</button>
+        <button class="my-goal-chip" type="button" data-goal="100">100</button>
+        <button class="my-goal-chip" type="button" data-goal="150">150</button>
+        <button class="my-goal-chip" type="button" data-goal="200">200</button>
+        <button class="my-goal-chip" type="button" data-goal="300">300</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.5;">이 폰에만 저장돼요 · 월간 누적 거리 트랙 100% 기준</div>
+    </div>
+    <div id="my-goal-msg" class="notice" style="display:none;margin-top:10px;padding:8px 10px;border-radius:10px;text-align:left;"></div>
+    <button id="my-goal-save" class="primary-btn" type="button">저장</button>
+    <button id="my-goal-cancel" class="text-btn" type="button">취소</button>
   </div>
 </div>
 
@@ -3408,7 +3441,7 @@ let searchQuery = "";
 
 // 설정 시트에서 연 하위 시트는 닫을 때(X·배경 탭) 설정으로 복귀한다.
 const subSheetReturn = new Set();
-const SUB_SHEETS = ["signup-sheet", "notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet", "changelog-sheet", "sticker-sheet", "onboarding-overlay", "run-edit-sheet", "notice-sheet", "notice-compose-sheet", "comment-sheet", "rain-confirm-sheet", "gear-assign-sheet"];
+const SUB_SHEETS = ["signup-sheet", "notif-sheet", "doc-sheet", "support-sheet", "delete-account-sheet", "changelog-sheet", "sticker-sheet", "onboarding-overlay", "run-edit-sheet", "notice-sheet", "notice-compose-sheet", "comment-sheet", "rain-confirm-sheet", "gear-assign-sheet", "my-goal-sheet"];
 function openSubSheet(id) {
   const prof = document.getElementById("profile-sheet");
   if (prof && prof.classList.contains("open")) subSheetReturn.add(id);
@@ -3647,7 +3680,58 @@ async function maybeHandleShareDeepLink() {
 }
 
 const MONTHLY_CREW_GOAL = 500;
-const MY_MONTHLY_GOAL = 150; // 나의 월간 목표 (기본값 · 개인 누적 거리 트랙 100% 기준)
+// 나의 월간 목표 (기본값 150km · 이 폰에 저장 = localStorage erc_my_monthly_goal_km · 랭킹 히어로에서 직접 수정)
+const MY_MONTHLY_GOAL_DEFAULT = 150;
+const MY_MONTHLY_GOAL_KEY = "erc_my_monthly_goal_km";
+function getMyMonthlyGoal() {
+  const v = Number(lsGet(MY_MONTHLY_GOAL_KEY, ""));
+  return Number.isFinite(v) && v >= 10 && v <= 1000 ? Math.round(v) : MY_MONTHLY_GOAL_DEFAULT;
+}
+function syncMyGoalChips() {
+  const input = document.getElementById("my-goal-input");
+  if (!input) return;
+  const cur = Number(input.value);
+  document.querySelectorAll("#my-goal-chips .my-goal-chip").forEach(b => {
+    b.classList.toggle("is-on", Number(b.dataset.goal) === cur);
+  });
+}
+function openMyGoalSheet() {
+  const input = document.getElementById("my-goal-input");
+  if (!input) return;
+  input.value = String(getMyMonthlyGoal());
+  const msg = document.getElementById("my-goal-msg");
+  if (msg) { msg.style.display = "none"; msg.textContent = ""; }
+  syncMyGoalChips();
+  openSubSheet("my-goal-sheet");
+}
+(function initMyGoalSheet() {
+  const sheet = document.getElementById("my-goal-sheet");
+  if (!sheet) return;
+  const close = () => closeSubSheet("my-goal-sheet");
+  const btn = document.getElementById("rh-goal-btn");
+  if (btn) btn.addEventListener("click", openMyGoalSheet);
+  document.getElementById("my-goal-close").addEventListener("click", close);
+  document.getElementById("my-goal-cancel").addEventListener("click", close);
+  sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
+  const input = document.getElementById("my-goal-input");
+  input.addEventListener("input", syncMyGoalChips);
+  input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); document.getElementById("my-goal-save").click(); } });
+  document.querySelectorAll("#my-goal-chips .my-goal-chip").forEach(b => {
+    b.addEventListener("click", () => { input.value = b.dataset.goal; syncMyGoalChips(); });
+  });
+  document.getElementById("my-goal-save").addEventListener("click", () => {
+    const raw = Number((input.value || "").trim().replace(",", "."));
+    const msg = document.getElementById("my-goal-msg");
+    if (!Number.isFinite(raw) || raw < 10 || raw > 1000) {
+      if (msg) { msg.style.display = "block"; msg.textContent = "10 ~ 1000km 사이로 입력해 주세요."; msg.style.color = "var(--closed)"; msg.style.background = "var(--closed-soft)"; }
+      return;
+    }
+    lsSet(MY_MONTHLY_GOAL_KEY, String(Math.round(raw)));
+    renderRankHero();
+    close();
+    showToast(`나의 월간 목표를 ${Math.round(raw)}km로 저장했어요.`, 2600);
+  });
+})();
 function renderRankHero() {
   const now = new Date();
   const rows = (liveState.monthly || []).map(r => Object.assign({}, r, { km: Number(r.total_km) || 0 }));
@@ -3664,7 +3748,10 @@ function renderRankHero() {
   if (myEl) myEl.textContent = myKm.toFixed(2);
   const rankHeroEl = document.getElementById("rank-hero");
   if (rankHeroEl) rankHeroEl.classList.toggle("is-zero", !(myKm > 0));
-  const myPct = Math.max(0, Math.min(100, (myKm / MY_MONTHLY_GOAL) * 100));
+  const myGoal = getMyMonthlyGoal();
+  const goalEl = document.getElementById("rh-my-goal");
+  if (goalEl) goalEl.textContent = String(myGoal);
+  const myPct = Math.max(0, Math.min(100, (myKm / myGoal) * 100));
   if (fill) fill.style.width = myPct.toFixed(1) + "%";
   const dot = document.getElementById("rh-bar-dot");
   if (dot) dot.style.left = myPct.toFixed(1) + "%";
@@ -3844,7 +3931,7 @@ function isLsdFirst(now) {
 // 정기런 · 주말 LSD — 완전히 같은 컴포넌트. DB 행(제목에 'LSD' 포함 여부)과 날짜·시간·장소·거리만 다르다.
 const RUN_MODE_META = {
   wed: {
-    prefix: "", label: "수요일 정기런", defaultTitle: "수요일 정기런", defaultLocation: "수자인 버스정류장", defaultKm: "6", defaultTime: "20:00",
+    prefix: "", label: "정기런", defaultTitle: "정기런", defaultLocation: "수자인 버스정류장", defaultKm: "6", defaultTime: "20:00",
     descHtml: "<strong>일요일 저녁 오픈 · 수요일 19:30 투표 마감 · 20:00 출발!</strong><br>먼저 <strong>참석 여부</strong>를 눌러 주세요.",
     scheduleDefault: "일요일 저녁 오픈 → <strong>수요일 19:30 마감</strong> → <strong>20:00 수자인 버스정류장</strong> 집결",
     summaryNote: "정기런은 매주 수요일 20:00 수자인 버스정류장에서 출발해요.",
@@ -3927,8 +4014,8 @@ function renderRun() {
   const tabsWrap = document.getElementById("run-mode-tabs");
   const wedBtn = tabsWrap.querySelector('[data-runmode="wed"]');
   const lsdBtn = tabsWrap.querySelector('[data-runmode="lsd"]');
-  if (lsdFirst) { tabsWrap.appendChild(lsdBtn); tabsWrap.appendChild(wedBtn); }
-  else { tabsWrap.appendChild(wedBtn); tabsWrap.appendChild(lsdBtn); }
+  // 탭 위치는 요일과 무관하게 고정 — 정기런(왼쪽) · 주말 LSD(오른쪽)
+  tabsWrap.appendChild(wedBtn); tabsWrap.appendChild(lsdBtn);
 
   let runMode = defaultMode;
   try {
@@ -7113,7 +7200,7 @@ async function initSupabase() {
 // =====================================================================
 // ERC 웹앱 정보 · 도움말·정보(사용 설명/문의/버그 제보/약관) · 알림 설정(Web Push 준비)
 // =====================================================================
-const ERC_APP_VERSION = "1.06";
+const ERC_APP_VERSION = "1.07";
 const ERC_SUPPORT_EMAIL = "polo0966@naver.com";
 // 웹 푸시 VAPID 공개키 (2026-12-25 발급 · Supabase Edge Function Secrets의 VAPID_PUBLIC_KEY와 같은 값)
 const ERC_VAPID_PUBLIC_KEY = "BEsomETCC2yN4tHbEHGuz2lIxLJrYXJIlytoymkH3n53JVglAKWQ-IyIFOjvAXbahP-12-hSe7YxTOUZh2QU5_g";
@@ -7484,7 +7571,15 @@ const DOC_PAGES = {
 };
 // ---------- 업데이트 기록 (설정 → 도움말 · 정보) · 최신이 맨 위 ----------
 const CHANGELOG = [
-  { ver: "v1.06", tag: "최신 · 6차", date: "2026.12.26", title: "크루다운 홈 — 단체 사진 · 프로필 사진 · 응원",
+  { ver: "v1.07", tag: "최신 · 7차", date: "2026.12.26", title: "정기런 · 주말 LSD 매주 자동 생성",
+    items: [
+      "정기런(매주 수요일 20:00) · 주말 LSD(매주 토요일 06:00) 일정 매주 자동 생성 (주 단위 중복 방지)",
+      "일정 수정 · 우천취소는 정기런·주말 LSD 모두 크루장·운영진만 가능 (주말 LSD 자동 푸시는 꺼짐 유지)",
+      "탭 · 일정 이름 ‘수요일 정기런’ → ‘정기런’ 통일 (두 탭 화면 동일)",
+      "정기런(왼쪽) · 주말 LSD(오른쪽) 탭 위치 고정",
+      "랭킹 나의 월간 목표 직접 수정 (빠른 선택 50~300km)"
+    ] },
+  { ver: "v1.06", tag: "6차", date: "2026.12.26", title: "크루다운 홈 — 단체 사진 · 프로필 사진 · 응원",
     items: [
       "‘다음 정기런’ 카드에 실제 ERC 크루 단체 사진 배너 적용",
       "크루 순위표 · 참석/불참/미정 명단에 카카오 프로필 사진 연동 (없으면 이니셜)",
