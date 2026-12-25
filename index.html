@@ -425,6 +425,24 @@ body.logged-out .hero, body.logged-out main.wrap, body.logged-out .bottom-nav {
 .shoe-suggest-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .shoe-suggest-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .shoe-suggest-sub { font-size: 11px; color: var(--muted); }
+/* 웹에서 사진 찾기 (Brave Image Search · shoe-image-search Edge Function · 2026-12-26) */
+.web-photo-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease; }
+.web-photo-btn svg { width: 13px; height: 13px; display: block; flex: 0 0 13px; }
+.web-photo-btn:active { transform: scale(0.97); background: var(--accent); color: var(--accent-ink); }
+.web-photo-btn[disabled] { opacity: 0.55; cursor: default; }
+.web-shoe-panel { margin-top: 10px; padding: 10px 10px 9px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); }
+.web-shoe-panel[hidden] { display: none; }
+.web-shoe-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.web-shoe-title { min-width: 0; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.web-shoe-close { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-size: 16px; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.web-shoe-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.web-shoe-thumb { position: relative; aspect-ratio: 4 / 3; padding: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #FFFFFF; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.web-shoe-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; background: #FFFFFF; }
+.web-shoe-thumb:active { border-color: var(--accent); transform: scale(0.97); }
+.web-shoe-thumb .web-shoe-src { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 5px 2px; font-size: 9px; font-weight: 700; color: #FFFFFF; background: linear-gradient(transparent, rgba(0,0,0,0.66)); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.web-shoe-empty { grid-column: 1 / -1; padding: 14px 6px; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.5; }
+.web-shoe-loading { grid-column: 1 / -1; padding: 16px 6px; text-align: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+.web-shoe-note { margin: 8px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.45; }
 
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; min-width: 0; }
 .form-grid.single { grid-template-columns: 1fr; }
@@ -2254,15 +2272,26 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <p class="desc">신발별 목표 수명 기준이에요. 러닝을 마칠 때마다 거리를 바로 더할 수 있어요.</p>
       <div id="shoe-list"></div>
       <div class="form-grid" style="margin-top:14px;">
-        <div class="field shoe-suggest-wrap">
+        <div class="field">
           <label for="new-shoe-name">새 러닝화 추가</label>
-          <input id="new-shoe-name" type="text" placeholder="예: 노바5, 슈블3, 에보슬" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="shoe-suggest">
-          <div id="shoe-suggest" class="shoe-suggest" role="listbox" aria-label="러닝화 추천" hidden></div>
+          <div class="shoe-suggest-wrap">
+            <input id="new-shoe-name" type="text" placeholder="예: 노바5, 슈블3, 에보슬" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="shoe-suggest">
+            <div id="shoe-suggest" class="shoe-suggest" role="listbox" aria-label="러닝화 추천" hidden></div>
+          </div>
+          <button class="web-photo-btn" id="btn-web-shoe-photo" type="button" aria-controls="web-shoe-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>웹에서 사진 찾기</button>
         </div>
         <div class="field">
           <label for="new-shoe-goal">목표 수명 (km)</label>
           <input id="new-shoe-goal" type="number" inputmode="numeric" value="500" min="100" max="2000">
         </div>
+      </div>
+      <div class="web-shoe-panel" id="web-shoe-panel" hidden>
+        <div class="web-shoe-head">
+          <span class="web-shoe-title" id="web-shoe-title">웹에서 사진을 찾는 중…</span>
+          <button class="web-shoe-close" id="web-shoe-close" type="button" aria-label="웹 사진 검색 닫기">×</button>
+        </div>
+        <div class="web-shoe-grid" id="web-shoe-grid" aria-label="웹에서 찾은 사진 후보"></div>
+        <p class="web-shoe-note">검색 결과는 저장하지 않고, 고른 사진만 내 신발에 저장돼요.</p>
       </div>
       <div class="shoe-photo-row" id="new-shoe-photo-row">
         <div class="shoe-thumb sm" id="new-shoe-preview"><span class="shoe-ph" aria-hidden="true">👟</span></div>
@@ -4301,6 +4330,7 @@ function pickShoeSuggestion(i) {
   if (!c) return;
   newShoePick = c;
   newShoePhotoBlob = null; newShoePhotoFile = null;
+  webShoePick = null;
   const nameEl = document.getElementById("new-shoe-name");
   const goalEl = document.getElementById("new-shoe-goal");
   if (nameEl) nameEl.value = shoeCatalogLabel(c);
@@ -4329,6 +4359,7 @@ function pickShoeSuggestion(i) {
       newShoePick = null;
       setNewShoePreview("", "사진은 선택이에요");
     }
+    if (webShoePick) { webShoePick = null; setNewShoePreview("", "사진은 선택이에요"); }
     if (!liveState.shoeCatalogLoaded && typeof loadShoeCatalog === "function") loadShoeCatalog();
     renderShoeSuggest(input.value);
   });
@@ -4337,6 +4368,7 @@ function pickShoeSuggestion(i) {
       newShoePick = null;
       setNewShoePreview("", "사진은 선택이에요");
     }
+    if (webShoePick) { webShoePick = null; setNewShoePreview("", "사진은 선택이에요"); }
     if (!liveState.shoeCatalogLoaded && typeof loadShoeCatalog === "function") loadShoeCatalog();
     renderShoeSuggest(input.value);
   });
@@ -4358,6 +4390,100 @@ function pickShoeSuggestion(i) {
   });
   input.addEventListener("blur", () => setTimeout(hideShoeSuggest, 280));
 })();
+// 웹에서 사진 찾기 (Brave Image Search · shoe-image-search Edge Function) --
+let webShoeResults = [];
+let webShoePick = null;   // { title, thumbnail_url, image_url, source_domain }
+let webShoeBusy = false;
+
+function closeWebShoePanel() {
+  const panel = document.getElementById("web-shoe-panel");
+  const grid = document.getElementById("web-shoe-grid");
+  if (grid) grid.innerHTML = "";
+  if (panel) panel.hidden = true;
+}
+function showWebShoeLoading() {
+  const panel = document.getElementById("web-shoe-panel");
+  const grid = document.getElementById("web-shoe-grid");
+  const title = document.getElementById("web-shoe-title");
+  if (!panel || !grid) return;
+  if (title) title.textContent = "웹에서 사진을 찾는 중…";
+  grid.innerHTML = `<div class="web-shoe-loading">잠깐만요, 사진 찾는 중…</div>`;
+  panel.hidden = false;
+}
+async function requestWebShoePhotos(query) {
+  const jwt = await getAccessToken();
+  if (!jwt) throw new Error("로그인이 필요해요");
+  const res = await fetch(`${SUPABASE_URL}/functions/v1/shoe-image-search`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": `Bearer ${jwt}`, "apikey": SUPABASE_PUBLISHABLE_KEY },
+    body: JSON.stringify({ query })
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) {
+    if (res.status === 429) throw new Error("잠시 후 다시 시도해 주세요");
+    throw new Error((data && data.error) || "검색에 실패했어요");
+  }
+  return Array.isArray(data && data.results) ? data.results : [];
+}
+function renderWebShoeResults(items) {
+  const panel = document.getElementById("web-shoe-panel");
+  const grid = document.getElementById("web-shoe-grid");
+  const title = document.getElementById("web-shoe-title");
+  if (!panel || !grid) return;
+  webShoeResults = items;
+  if (!items.length) {
+    if (title) title.textContent = "검색 결과";
+    grid.innerHTML = `<div class="web-shoe-empty">사진을 찾지 못했어요.<br>모델 이름을 조금 더 자세히 입력해 보세요.</div>`;
+    panel.hidden = false;
+    return;
+  }
+  if (title) title.textContent = `웹 사진 ${items.length}장 · 고르면 바로 미리보기`;
+  grid.innerHTML = items.map((r, i) => {
+    const t = escapeHtml(r.title || "러닝화 사진");
+    const src = escapeHtml(r.source_domain || "");
+    return `<button type="button" class="web-shoe-thumb" data-web-shoe="${i}" aria-label="${t} 선택">
+      <img src="${escapeHtml(r.thumbnail_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">
+      ${src ? `<span class="web-shoe-src">${src}</span>` : ""}
+    </button>`;
+  }).join("");
+  panel.hidden = false;
+  grid.querySelectorAll(".web-shoe-thumb").forEach(btn => {
+    btn.addEventListener("click", () => pickWebShoePhoto(Number(btn.dataset.webShoe)));
+  });
+}
+function pickWebShoePhoto(i) {
+  const item = webShoeResults[i];
+  if (!item) return;
+  webShoePick = item;
+  newShoePick = null;
+  newShoePhotoBlob = null; newShoePhotoFile = null;
+  setNewShoePreview(item.thumbnail_url, "웹 사진 선택됨 · 등록하면 내 사진으로 저장돼요");
+  closeWebShoePanel();
+}
+(function wireWebShoePhoto() {
+  const btn = document.getElementById("btn-web-shoe-photo");
+  const closeBtn = document.getElementById("web-shoe-close");
+  if (closeBtn) closeBtn.addEventListener("click", closeWebShoePanel);
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    const input = document.getElementById("new-shoe-name");
+    const q = (input && input.value || "").trim();
+    if (!q) { showToast("먼저 신발 이름을 입력해 주세요", 2200); if (input) input.focus(); return; }
+    if (webShoeBusy) return;
+    hideShoeSuggest();
+    webShoeBusy = true; btn.disabled = true;
+    showWebShoeLoading();
+    try {
+      const items = await requestWebShoePhotos(q);
+      renderWebShoeResults(items);
+    } catch (e) {
+      closeWebShoePanel();
+      showToast("웹 사진 검색에 실패했어요" + (e && e.message ? ": " + e.message : ""), 3200);
+    } finally {
+      webShoeBusy = false; btn.disabled = false;
+    }
+  });
+})();
 (function wireNewShoePhoto() {
   const btn = document.getElementById("btn-new-shoe-photo");
   const fi = document.getElementById("new-shoe-photo");
@@ -4367,6 +4493,7 @@ function pickShoeSuggestion(i) {
     const file = fi.files && fi.files[0];
     if (!file) return;
     newShoePick = null;
+    webShoePick = null;
     newShoePhotoFile = file;
     newShoePhotoBlob = file;
     const url = URL.createObjectURL(file);
@@ -4407,13 +4534,38 @@ document.getElementById("btn-add-shoe").addEventListener("click", async () => {
         showToast("사진 업로드에 실패했어요" + (e && e.message ? ": " + e.message : ""), 3000);
       }
     }
+    if (webShoePick) {
+      try {
+        showToast("사진 저장 중…", 1400);
+        let blob = null;
+        try {
+          const ir = await fetch(webShoePick.image_url, { mode: "cors", cache: "no-store" });
+          if (ir.ok) {
+            const ib = await ir.blob();
+            if (ib && ib.size > 0 && /^image\//i.test(ib.type || "")) {
+              const { blob: jb } = await compressShoePhoto(new File([ib], "web-shoe.jpg", { type: ib.type }), 600);
+              blob = jb;
+            }
+          }
+        } catch (e) { blob = null; }
+        let url = "";
+        if (blob) { try { url = await uploadGearPhoto(data.id, blob); } catch (e) { url = ""; } }
+        if (!url) url = webShoePick.image_url || webShoePick.thumbnail_url;
+        const up = await sb.from("gears").update({ photo_url: url }).eq("id", data.id);
+        if (!up.error) data.photo_url = url;
+        else showToast("사진 저장에 실패했어요: " + (up.error.message || ""), 3000);
+      } catch (e) {
+        showToast("사진 저장에 실패했어요" + (e && e.message ? ": " + e.message : ""), 3000);
+      }
+    }
     liveState.gears = (liveState.gears || []).concat([data]);
     liveState.gearsLoaded = true;
     nameEl.value = "";
     goalEl.value = "500";
-    newShoePick = null; newShoePhotoBlob = null; newShoePhotoFile = null;
+    newShoePick = null; newShoePhotoBlob = null; newShoePhotoFile = null; webShoePick = null;
     setNewShoePreview("", "사진은 선택이에요");
     hideShoeSuggest();
+    closeWebShoePanel();
     renderGear();
     showToast("러닝화를 등록했어요.", 2400);
     return;
@@ -4422,9 +4574,10 @@ document.getElementById("btn-add-shoe").addEventListener("click", async () => {
   list.push({ id: "s" + Date.now(), name, goal, base: 0 });
   lsSet("erc_shoes_custom", JSON.stringify(list));
   nameEl.value = "";
-  newShoePick = null; newShoePhotoBlob = null; newShoePhotoFile = null;
+  newShoePick = null; newShoePhotoBlob = null; newShoePhotoFile = null; webShoePick = null;
   setNewShoePreview("", "사진은 선택이에요");
   hideShoeSuggest();
+  closeWebShoePanel();
   renderGear();
 });
 
