@@ -15,6 +15,13 @@
 //    (크루장 승인 2026-12-25: "러닝은 출발지 노출되어도 돼").
 //  · activities(요약, 샘플 없음) 와 activityDetails(샘플 포함) 푸시는 순서 없이 따로 도착한다:
 //    샘플이 없는 푸시는 route_polyline·route_coords 컬럼을 payload 에 넣지 않아 기존 경로를 절대 덮어쓰지 않는다.
+//
+// 2026-12-26 추가 — 오늘운동 피드(기기명 · 운동 유형 · 시작 시각)
+//  · runs.device_name   : summary.deviceName ?? a.deviceName (트림 · 공백 정리 · 최대 80자). 없으면 키를 싣지 않고,
+//                         upsert 뒤 device_name is null 인 가민 행만 'Garmin' 으로 보완한다(기존 기기명은 절대 덮어쓰지 않음).
+//  · runs.activity_type : activityType 정규화 — TREADMILL/INDOOR → '트레드밀', TRAIL → '트레일', TRACK → '트랙', 그 외 → '러닝'.
+//  · runs.started_at    : startTimeInSeconds(> 0) → UTC ISO timestamptz. 없으면 키를 싣지 않는다.
+//                         경로·기기명·시작시각 유무가 다른 행은 따로 묶어 upsert 해 기존 값을 지우지 않는다.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { refreshGarminConnection } from "../_shared/garmin-token.ts";
 
@@ -252,7 +259,38 @@ function activityTypeOf(a: AnyObj): string {
   return "";
 }
 
-function toRunRow(a: AnyObj, userId: string) {
+// 가민 activityType → 화면용 한국어 태그 ('러닝' | '트레드밀' | '트레일' | '트랙')
+export function normalizeActivityType(type: string): string {
+  const t = String(type || "").toUpperCase();
+  if (t.includes("TREADMILL") || t.includes("INDOOR")) return "트레드밀";
+  if (t.includes("TRAIL")) return "트레일";
+  if (t.includes("TRACK")) return "트랙";
+  return "러닝";
+}
+
+// 기기명 정리 — 트림 · 연속 공백 정리 · 최대 80자 (빈 값이면 null)
+export function cleanDeviceName(raw: unknown): string | null {
+  if (raw == null) return null;
+  const s = String(raw).replace(/\s+/g, " ").trim().slice(0, 80).trim();
+  return s || null;
+}
+
+export type GarminRunRow = {
+  user_id: string;
+  run_date: string;
+  distance_km: number;
+  duration_sec: number;
+  source: string;
+  external_id: string;
+  notes: string;
+  activity_type: string;
+  device_name?: string;
+  started_at?: string;
+  route_polyline?: Array<[number, number]>;
+  route_coords?: Array<[number, number]>;
+};
+
+export function toRunRow(a: AnyObj, userId: string): GarminRunRow | null {
   const summary = (a.summary && typeof a.summary === "object") ? (a.summary as AnyObj) : a;
   const type = activityTypeOf(a);
   if (!type.includes("RUNNING")) return null; // RUNNING · TREADMILL_RUNNING · TRAIL_RUNNING · TRACK_RUNNING 등
@@ -275,17 +313,10 @@ function toRunRow(a: AnyObj, userId: string) {
   const notes = [title || "가민 러닝", hr > 0 ? `평균 심박 ${hr}bpm` : ""]
     .filter(Boolean).join(" · ").slice(0, 300);
 
-  const row: {
-    user_id: string;
-    run_date: string;
-    distance_km: number;
-    duration_sec: number;
-    source: string;
-    external_id: string;
-    notes: string;
-    route_polyline?: Array<[number, number]>;
-    route_coords?: Array<[number, number]>;
-  } = {
+  const deviceName = cleanDeviceName(summary.deviceName ?? a.deviceName ?? "");
+  const startedAt = startSec > 0 ? new Date(startSec * 1000).toISOString() : null;
+
+  const row: GarminRunRow = {
     user_id: userId,
     run_date: runDate,
     distance_km: Math.round(distanceMeters / 10) / 100,
@@ -293,7 +324,12 @@ function toRunRow(a: AnyObj, userId: string) {
     source: "garmin",
     external_id: `garmin:${activityId || `${startSec}:${distanceMeters}`}`,
     notes,
+    activity_type: normalizeActivityType(type),
   };
+  // 기기명·시작 시각은 값이 있을 때만 키를 넣는다 — 없으면 upsert ON CONFLICT DO UPDATE 가
+  // 그 컬럼을 건드리지 않아 기존에 저장된 기기명·시각이 보존된다.
+  if (deviceName) row.device_name = deviceName;
+  if (startedAt) row.started_at = startedAt;
   // 샘플이 있는 activityDetails 푸시에서만 route_polyline·route_coords 키를 넣는다.
   // (키가 없으면 upsert 의 ON CONFLICT DO UPDATE 가 그 컬럼을 건드리지 않아 기존 경로가 보존된다)
   // 두 값은 같은 raw 점에서 나오므로 항상 짝으로 넣는다(한쪽만 있으면 빠진 키가 null 로 채워질 위험).
@@ -391,17 +427,28 @@ Deno.serve(async (req) => {
       for (const c of conns ?? []) map.set(String(c.garmin_user_id), String(c.user_id));
     }
 
-    // 3) 러닝만 추려 멱등 upsert (같은 external_id 가 한 payload 에 두 번 오면 GPS 가 있는 쪽을 남긴다)
-    type RunRow = {
-      user_id: string;
-      distance_km: number;
-      external_id: string;
-      route_polyline?: Array<[number, number]>;
-      route_coords?: Array<[number, number]>;
-    };
+    // 3) 러닝만 추려 멱등 upsert (같은 external_id 가 한 payload 에 두 번 오면 GPS 가 있는 쪽을 남기고
+    //    기기명 · 시작 시각 · 운동 유형은 빈 쪽을 다른 쪽 값으로 채운다)
+    type RunRow = GarminRunRow;
     const hasRoute = (r: RunRow) =>
       Array.isArray(r.route_polyline) && r.route_polyline!.length >= 2 &&
       Array.isArray(r.route_coords) && r.route_coords!.length >= 2;
+    const hasDevice = (r: RunRow) => typeof r.device_name === "string" && r.device_name.length > 0;
+    const hasStarted = (r: RunRow) => typeof r.started_at === "string" && r.started_at.length > 0;
+    const mergeRunRow = (a: RunRow, b: RunRow): RunRow => {
+      const primary = (hasRoute(b) && !hasRoute(a)) ? b : a;
+      const other = primary === a ? b : a;
+      const out: RunRow = { ...primary };
+      if (!hasRoute(out) && hasRoute(other)) {
+        out.route_polyline = other.route_polyline;
+        out.route_coords = other.route_coords;
+      }
+      if (!hasDevice(out) && hasDevice(other)) out.device_name = other.device_name;
+      if (!hasStarted(out) && hasStarted(other)) out.started_at = other.started_at;
+      if (!out.activity_type && other.activity_type) out.activity_type = other.activity_type;
+      if ((!out.notes || !out.notes.trim()) && other.notes) out.notes = other.notes;
+      return out;
+    };
     const byExt = new Map<string, RunRow>();
     const matchedGids = new Set<string>();
     for (const a of items) {
@@ -409,10 +456,10 @@ Deno.serve(async (req) => {
       const userId = map.get(gid);
       if (!userId) continue;
       matchedGids.add(gid);
-      const row = toRunRow(a, userId) as RunRow | null;
+      const row = toRunRow(a, userId);
       if (!row) continue;
       const prev = byExt.get(row.external_id);
-      if (!prev || (hasRoute(row) && !hasRoute(prev))) byExt.set(row.external_id, row);
+      byExt.set(row.external_id, prev ? mergeRunRow(prev, row) : row);
     }
     const rows = [...byExt.values()];
 
@@ -426,14 +473,18 @@ Deno.serve(async (req) => {
       const have = new Set((existing ?? []).map((r: { external_id: string }) => String(r.external_id)));
       newRows = rows.filter((r) => !have.has(r.external_id));
 
-      // 중요: 경로(route_polyline·route_coords)가 있는 행과 없는 행을 나눠 upsert 한다.
-      //   한 배열에 서로 다른 키를 섞으면 PostgREST 가 빠진 키를 null 로 채워
-      //   샘플 없는 activities 푸시가 이미 저장된 경로를 지울 수 있다.
-      const withRoute = rows.filter(hasRoute);
-      const withoutRoute = rows.filter((r) => !hasRoute(r));
+      // 중요: 경로(route_polyline·route_coords) · 기기명(device_name) · 시작시각(started_at) 유무가
+      //   다른 행은 배열을 나눠 upsert 한다. 한 배열에 서로 다른 키를 섞으면 PostgREST 가 빠진 키를
+      //   null 로 채워, 요약 전용 activities 푸시가 이미 저장된 경로·기기명을 지울 수 있다.
+      const buckets = new Map<string, RunRow[]>();
+      for (const r of rows) {
+        const sig = `${hasRoute(r) ? 1 : 0}${hasDevice(r) ? 1 : 0}${hasStarted(r) ? 1 : 0}`;
+        const arr = buckets.get(sig) ?? [];
+        arr.push(r);
+        buckets.set(sig, arr);
+      }
       let failed = false;
-      for (const batch of [withoutRoute, withRoute]) {
-        if (!batch.length) continue;
+      for (const batch of buckets.values()) {
         const { error } = await admin.from("runs").upsert(batch, { onConflict: "external_id" });
         if (error) {
           console.error("garmin-webhook runs upsert:", error.message);
@@ -441,6 +492,18 @@ Deno.serve(async (req) => {
         }
       }
       if (failed) newRows = [];
+
+      // 기기명이 없는 가민 푸시(예: 요약 전용)는 기기명이 비어 있는 행만 'Garmin' 으로 보완한다.
+      //   device_name is null 조건이라 이미 저장된 실제 모델명은 절대 덮어쓰지 않는다.
+      const noDeviceIds = rows.filter((r) => !hasDevice(r)).map((r) => r.external_id);
+      if (noDeviceIds.length) {
+        const { error: devErr } = await admin.from("runs")
+          .update({ device_name: "Garmin" })
+          .in("external_id", noDeviceIds)
+          .eq("source", "garmin")
+          .is("device_name", null);
+        if (devErr) console.error("garmin-webhook device fallback:", devErr.message);
+      }
     }
     if (matchedGids.size) {
       await admin.from("garmin_connections").update({ last_synced_at: new Date().toISOString() })
@@ -476,7 +539,7 @@ Deno.serve(async (req) => {
     if (er && typeof er.waitUntil === "function") er.waitUntil(followUp);
     else await followUp;
 
-    console.log(`garmin-webhook: items=${items.length} matched=${map.size} runs=${rows.length} new=${newRows.length} route=${rows.filter((r) => r.route_polyline).length} coords=${rows.filter((r) => r.route_coords).length}`);
+    console.log(`garmin-webhook: items=${items.length} matched=${map.size} runs=${rows.length} new=${newRows.length} route=${rows.filter((r) => r.route_polyline).length} coords=${rows.filter((r) => r.route_coords).length} device=${rows.filter((r) => r.device_name).length} started=${rows.filter((r) => r.started_at).length}`);
   } catch (e) {
     console.error("garmin-webhook:", e instanceof Error ? e.message : String(e));
   }

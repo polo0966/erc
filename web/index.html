@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>ERC 에코러닝크루</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A0A0B">
@@ -43,11 +44,12 @@
 */
 /* ERC · Mono + Signal Orange (#FF4D1C) — 2026-12-25 redesign */
 :root {
+  color-scheme: dark;
   --bg: #0A0A0B;
   --surface: #141416;
   --surface-2: #1D1D21;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.18);
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.22);
   --text: #F5F5F4;
   --muted: #8E8E93;
   --peach: #FF5A2A;
@@ -73,11 +75,12 @@
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
+    color-scheme: light;
     --bg: #F6F6F4;
     --surface: #FFFFFF;
     --surface-2: #EFEFEC;
-    --border: rgba(17, 17, 17, 0.08);
-    --border-strong: rgba(17, 17, 17, 0.18);
+    --border: rgba(17, 17, 17, 0.10);
+    --border-strong: rgba(17, 17, 17, 0.20);
     --text: #111111;
     --muted: #6B6B68;
     --peach: #FF4D1C;
@@ -103,11 +106,12 @@
 }
 
 :root[data-theme="light"] {
+  color-scheme: light;
   --bg: #F6F6F4;
   --surface: #FFFFFF;
   --surface-2: #EFEFEC;
-  --border: rgba(17, 17, 17, 0.08);
-  --border-strong: rgba(17, 17, 17, 0.18);
+  --border: rgba(17, 17, 17, 0.10);
+  --border-strong: rgba(17, 17, 17, 0.20);
   --text: #111111;
   --muted: #6B6B68;
   --peach: #FF4D1C;
@@ -1287,12 +1291,13 @@ select, input { font-family: inherit; }
    · iOS fixes: safe-area top (sticky opaque header) + 16px form controls
    ===================================================================== */
 :root {
+  color-scheme: dark;
   --bg: #0B0B0D;
   --surface: #121214;
   --surface-2: #1A1A1D;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --rule: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --rule: rgba(255, 255, 255, 0.12);
   --rule-soft: rgba(255, 255, 255, 0.045);
   --line-strong: rgba(255, 255, 255, 0.16);
   --text: #FFFFFF;
@@ -1314,9 +1319,10 @@ select, input { font-family: inherit; }
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
+    color-scheme: light;
     --bg: #FAFAFA; --surface: #FFFFFF; --surface-2: #F0F0EE;
-    --border: rgba(17, 17, 17, 0.08); --border-strong: rgba(17, 17, 17, 0.18);
-    --rule: rgba(17, 17, 17, 0.09); --rule-soft: rgba(17, 17, 17, 0.045); --line-strong: rgba(17, 17, 17, 0.16);
+    --border: rgba(17, 17, 17, 0.10); --border-strong: rgba(17, 17, 17, 0.22);
+    --rule: rgba(17, 17, 17, 0.10); --rule-soft: rgba(17, 17, 17, 0.045); --line-strong: rgba(17, 17, 17, 0.18);
     --text: #111113; --muted: #6E6E73; --peach: #FF4D1C; --grey: #6E6E73;
     --accent: #FF4D1C; --accent-ink: #FFFFFF; --accent-text: #C43A0E; --accent-soft: rgba(255, 77, 28, 0.10);
     --cta-bg: #111113; --cta-fg: #FFFFFF;
@@ -1325,9 +1331,10 @@ select, input { font-family: inherit; }
   }
 }
 :root[data-theme="light"] {
+  color-scheme: light;
   --bg: #FAFAFA; --surface: #FFFFFF; --surface-2: #F0F0EE;
-  --border: rgba(17, 17, 17, 0.08); --border-strong: rgba(17, 17, 17, 0.18);
-  --rule: rgba(17, 17, 17, 0.09); --rule-soft: rgba(17, 17, 17, 0.045); --line-strong: rgba(17, 17, 17, 0.16);
+  --border: rgba(17, 17, 17, 0.10); --border-strong: rgba(17, 17, 17, 0.22);
+  --rule: rgba(17, 17, 17, 0.10); --rule-soft: rgba(17, 17, 17, 0.045); --line-strong: rgba(17, 17, 17, 0.18);
   --text: #111113; --muted: #6E6E73; --peach: #FF4D1C; --grey: #6E6E73;
   --accent: #FF4D1C; --accent-ink: #FFFFFF; --accent-text: #C43A0E; --accent-soft: rgba(255, 77, 28, 0.10);
   --cta-bg: #111113; --cta-fg: #FFFFFF;
@@ -1643,6 +1650,101 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 #sticker-sheet input { font-family: inherit; width: 100%; min-width: 0; box-sizing: border-box; }
 #sticker-sheet .seg-btn { min-height: 38px; }
 #stk-route-toggle { color: var(--muted) !important; }
+
+/* =====================================================================
+   ERC · 오늘운동 피드 · 정기런/LSD 공통 패널 · Signal Orange 5% (2026-12-26a)
+   75% matte · 20% ink/hairline · 5% signal orange #FF4D1C
+   ===================================================================== */
+/* 1) 오늘운동 — 날짜 피드 */
+.tf-datebar { display:flex; align-items:center; gap:6px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.tf-nav { width: 40px; height: 40px; flex: 0 0 40px; display:inline-flex; align-items:center; justify-content:center; padding:0; border:none; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+.tf-nav svg { width: 20px; height: 20px; }
+.tf-nav:active { background: var(--rule-soft); }
+.tf-nav:disabled { color: var(--line-strong); cursor: default; }
+.tf-date-wrap { flex: 1 1 auto; min-width: 0; text-align: center; white-space: nowrap; }
+.tf-date-lbl { font-family: "Barlow Condensed", Pretendard, -apple-system, sans-serif; font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.05; color: var(--text); }
+.tf-date-dow { font-size: 12px; font-weight: 700; color: var(--accent-text); margin-left: 6px; }
+.tf-today-btn { flex: 0 0 auto; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+.tf-today-btn.is-today { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.tf-sum { display:flex; align-items:center; gap: 6px; padding: 10px 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+.tf-sum:empty { display: none; }
+.tf-sum .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: 0 0 6px; }
+.tf-sum b { color: var(--text); font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.tf-list { display:flex; flex-direction:column; }
+.tf-row { position: relative; display:flex; align-items:flex-start; gap: 12px; padding: 16px 0 14px; border-bottom: 1px solid var(--rule); }
+.tf-row.tf-mine { padding-left: 12px; }
+.tf-row.tf-mine::before { content:""; position:absolute; left:0; top: 15px; bottom: 14px; width: 3px; border-radius: 2px; background: var(--accent); }
+.tf-av { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; overflow: hidden; display:grid; place-items:center; background: var(--surface-2); color: var(--text); font-size: 16px; font-weight: 800; border: 1px solid var(--border); }
+.tf-av img { width: 100%; height: 100%; object-fit: cover; display:block; }
+.tf-mine .tf-av { border-color: var(--accent); }
+.tf-main { flex: 1 1 auto; min-width: 0; }
+.tf-top { display:flex; align-items:center; gap: 6px; min-width: 0; }
+.tf-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tf-me { flex: 0 0 auto; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: #0B0B0D; line-height: 1.5; }
+.tf-time { flex: 0 0 auto; font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+.tf-badge { flex: 0 0 auto; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--rule-soft); color: var(--text); white-space: nowrap; line-height: 1.35; }
+.tf-badge.is-indoor { color: var(--accent-text); border-color: var(--accent); background: var(--accent-soft); }
+.tf-mid { display:flex; align-items: baseline; gap: 2px; margin-top: 5px; }
+.tf-km { font-family: "Barlow Condensed", Pretendard, -apple-system, sans-serif; font-variant-numeric: tabular-nums; font-size: 32px; font-weight: 800; line-height: 0.95; letter-spacing: 0.01em; color: var(--text); }
+.tf-unit { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 3px; }
+.tf-pace { margin-left: auto; font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 700; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; padding-left: 8px; }
+.tf-dev { display:flex; align-items:center; gap: 5px; margin-top: 7px; font-size: 12px; font-weight: 600; color: var(--muted); min-width: 0; }
+.tf-dev span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tf-dev svg { width: 12px; height: 12px; flex: 0 0 12px; opacity: 0.85; }
+.tf-share { flex: 0 0 40px; width: 40px; height: 40px; margin: -6px -8px 0 0; display:grid; place-items:center; padding: 0; border: none; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+.tf-share svg { width: 20px; height: 20px; }
+.tf-share:active, .tf-share[aria-expanded="true"] { background: var(--accent-soft); color: var(--accent); }
+.tf-divider { display:flex; align-items:center; gap: 12px; padding: 16px 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.03em; color: var(--muted); }
+.tf-divider::before, .tf-divider::after { content:""; flex: 1 1 auto; height: 1px; background: var(--rule); }
+.tf-empty { padding: 44px 0 28px; text-align: center; }
+.tf-empty-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 18px; }
+.tf-empty-cta { display:inline-flex; align-items:center; justify-content:center; min-height: 46px; padding: 0 24px; border-radius: 999px; border: none; background: var(--cta-bg); color: var(--cta-fg); font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.tf-empty-cta:active { transform: scale(0.97); }
+.tf-state { padding: 36px 0; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+/* 2) 오늘운동 ↑ 공유 팝오버 */
+.tf-pop { position: fixed; z-index: 90; min-width: 188px; padding: 6px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: 0 16px 44px rgba(0,0,0,0.40); }
+.tf-pop[hidden] { display: none; }
+.tf-pop-item { display:flex; align-items:center; gap: 10px; width: 100%; padding: 11px 12px; border: none; border-radius: 11px; background: transparent; color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; text-align: left; cursor: pointer; }
+.tf-pop-item svg { width: 18px; height: 18px; flex: 0 0 18px; color: var(--accent); }
+.tf-pop-item:active, .tf-pop-item:hover { background: var(--rule-soft); }
+.tf-pop-sep { height: 1px; background: var(--rule); margin: 4px 8px; }
+:root[data-theme="light"] .tf-pop { box-shadow: 0 14px 36px rgba(17,17,17,0.16); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .tf-pop { box-shadow: 0 14px 36px rgba(17,17,17,0.16); } }
+
+/* 3) 정기런 · 주말 LSD — 동일 컴포넌트 + Signal Orange 5% */
+#run-mode-tabs.seg-toggle { display:flex; width: 100%; gap: 0; align-items: stretch; margin: 0 0 14px; padding: 0; background: transparent; border: none; border-radius: 0; border-bottom: 1px solid var(--rule); }
+#run-mode-tabs .seg-btn { position: relative; flex: 1; min-height: 44px; padding: 0 6px; border-radius: 0; background: transparent; color: var(--muted); font-size: 14px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+#run-mode-tabs .seg-btn.active { background: transparent; color: var(--text); font-weight: 800; }
+#run-mode-tabs .seg-btn.active::after { content:""; position:absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); border-radius: 2px; }
+#vote-headcount-bar .hc-label { display:inline-flex; align-items:center; gap: 6px; }
+.hc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display:inline-block; flex: 0 0 6px; margin-right: 6px; vertical-align: 1px; }
+.hc-unit { font-size: 0.56em; font-weight: 800; color: var(--accent); margin-left: 3px; letter-spacing: 0; }
+.sec-dot { display:inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 7px; vertical-align: 2px; }
+#panel-run .rsvp-btn { border: 1px solid var(--border); }
+#panel-run .rsvp-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+#panel-run .rsvp-btn.active svg { color: var(--accent); }
+#panel-run .pace-row.selected { background: var(--accent-soft); border-color: var(--accent); }
+#panel-run .pace-row.selected .pace-label, #panel-run .pace-row.selected .pace-count .c { color: var(--accent-text); }
+.rsvp-lists { display:flex; flex-direction:column; gap: 9px; margin: 14px 0 6px; }
+.rsvp-list-row { display:flex; align-items:flex-start; gap: 10px; }
+.rsvp-list-k { flex: 0 0 auto; min-width: 58px; display:inline-flex; align-items:center; gap: 4px; font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; padding-top: 2px; }
+.rsvp-list-k b { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 800; }
+.rsvp-list-row.going .rsvp-list-k { color: var(--accent-text); }
+.rsvp-list-row.going .rsvp-list-k::before { content:""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: 0 0 6px; }
+.rsvp-names { flex: 1 1 auto; min-width: 0; display:flex; flex-wrap: wrap; gap: 5px; }
+.rsvp-name { display:inline-flex; align-items:center; gap: 4px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--rule-soft); color: var(--text); line-height: 1.5; white-space: nowrap; }
+.rsvp-name em { font-style: normal; font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--muted); }
+.rsvp-list-row.going .rsvp-name { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.rsvp-list-row.going .rsvp-name em { color: var(--accent-text); opacity: 0.85; }
+.rsvp-list-row.absent .rsvp-name, .rsvp-list-row.undecided .rsvp-name { color: var(--muted); }
+.rsvp-none { font-size: 12px; color: var(--muted); padding-top: 3px; }
+.pace-names { margin-top: 5px; font-size: 12px; font-weight: 700; color: var(--accent-text); line-height: 1.45; word-break: keep-all; }
+
+/* 4) 순위 히어로 — 나의 이번 달 누적 거리 (Signal Orange 5%) */
+.rh-label::before { content:""; display:inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 1px; }
+.rh-value .u { color: var(--accent); font-weight: 700; }
+.rh-meta #rh-my-pct { color: var(--accent-text); font-weight: 800; }
 </style>
 </head>
 <body class="auth-pending">
@@ -1744,67 +1846,14 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
         </div>
         <div class="num" style="font-size:34px;font-weight:800;line-height:1;color:var(--text);" id="vote-hc-num">0명</div>
       </div>
-      <div class="seg-toggle" id="run-mode-tabs" style="display:flex;width:100%;margin-bottom:14px;">
-        <button class="seg-btn active" data-runmode="wed" type="button" style="flex:1;min-height:42px;font-size:14px;">수요일 정기런</button>
-        <button class="seg-btn" data-runmode="lsd" type="button" style="flex:1;min-height:42px;font-size:14px;">주말 LSD (토 06:00)</button>
+      <div class="seg-toggle" id="run-mode-tabs" role="tablist" aria-label="정기런 종류" style="display:flex;width:100%;margin-bottom:14px;">
+        <button class="seg-btn active" data-runmode="wed" type="button">수요일 정기런</button>
+        <button class="seg-btn" data-runmode="lsd" type="button">주말 LSD (토 06:00)</button>
       </div>
 
-      <div id="run-wed-pane">
-      <div id="rain-banner" class="rain-banner">
-        <div>
-          <div class="t" id="rain-title">정기런 정상 진행</div>
-          <div class="s" id="run-schedule-line">일요일 저녁 오픈 → <strong>수요일 19:30 마감</strong> → <strong>20:00 수자인 버스정류장</strong> 집결</div>
-        </div>
-        <button id="rain-toggle-btn" class="rain-toggle" type="button">우천 취소</button>
-      </div>
-      <div class="card-head-row">
-        <h2 id="run-heading">정기런 투표</h2>
-        <button id="run-edit-btn" class="run-edit-btn" type="button" style="display:none;">일정 수정</button>
-      </div>
-      <p class="desc"><strong>일요일 저녁 오픈 · 수요일 19:30 투표 마감 · 20:00 출발!</strong><br>먼저 <strong>참석 여부</strong>를 눌러 주세요.</p>
-      <div id="run-sync-note" class="notice" style="margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);text-align:left;"></div>
-      <div class="rsvp-row" id="rsvp-row">
-        <button class="rsvp-btn going" data-rsvp="going" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>참석</button>
-        <button class="rsvp-btn absent" data-rsvp="absent" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>불참</button>
-        <button class="rsvp-btn undecided" data-rsvp="undecided" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>미정</button>
-      </div>
-      <div class="sub-head">페이싱 그룹 (선택 · 안 골라도 돼요)</div>
-      <div class="pace-list" id="pace-list"></div>
-      </div>
-
-      <div id="run-lsd-pane" style="display:none;">
-        <h2 id="lsd-heading">토요일 06:00 모닝 LSD 투표</h2>
-        <p class="desc"><strong>매주 토요일 오전 6:00 출발</strong> 기준이에요.<br>먼저 <strong>참석 여부</strong>를 눌러 주세요.</p>
-        <div class="lsd-when" id="lsd-when-line">매주 토요일 오전 6:00 · 수자인 버스정류장</div>
-        <div class="sub-head">코스</div>
-        <div class="pain-grid" id="lsd-spot-row" style="margin-top:6px;">
-          <button type="button" class="pain-chip" data-lsdspot="수자인">수자인</button>
-          <button type="button" class="pain-chip" data-lsdspot="맥도생태공원">맥도</button>
-          <button type="button" class="pain-chip" data-lsdspot="삼락생태공원">삼락</button>
-          <button type="button" class="pain-chip" data-lsdspot="다대포">다대포</button>
-          <button type="button" class="pain-chip" data-lsdspot="을숙도">을숙도</button>
-        </div>
-        <div class="rsvp-row" id="lsd-rsvp-row" style="margin-top:14px;">
-          <button class="rsvp-btn going" data-rsvp="going" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>참석</button>
-          <button class="rsvp-btn absent" data-rsvp="absent" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>불참</button>
-          <button class="rsvp-btn undecided" data-rsvp="undecided" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>미정</button>
-        </div>
-        <div class="sub-head">목표 거리 (선택)</div>
-        <div class="pain-grid" id="lsd-dist-row" style="margin-top:6px;">
-          <button type="button" class="pain-chip" data-lsddist="10-15km">10~15km</button>
-          <button type="button" class="pain-chip" data-lsddist="20km">20km</button>
-          <button type="button" class="pain-chip" data-lsddist="25km">25km</button>
-          <button type="button" class="pain-chip" data-lsddist="30km+">30km+</button>
-        </div>
-        <div class="sub-head" style="margin-top:14px;">페이싱 그룹 (선택)</div>
-        <div class="pain-grid" id="lsd-pace-row" style="margin-top:6px;">
-          <button type="button" class="pain-chip" data-lsdpace="530">5:30</button>
-          <button type="button" class="pain-chip" data-lsdpace="600">6:00</button>
-          <button type="button" class="pain-chip" data-lsdpace="630">6:30</button>
-          <button type="button" class="pain-chip" data-lsdpace="700">7:00</button>
-          <button type="button" class="pain-chip" data-lsdpace="730">7:30</button>
-        </div>
-      </div>
+      <!-- 수요일 정기런 · 주말 LSD = 같은 컴포넌트 (renderRun 이 공통 템플릿 runPaneHtml 로 채운다) -->
+      <div id="run-wed-pane" class="run-pane"></div>
+      <div id="run-lsd-pane" class="run-pane" style="display:none;"></div>
     </div>
 
     <div class="card">
@@ -1830,7 +1879,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
           <div class="lbl" id="run-summary-spot">수자인 집결</div>
         </div>
       </div>
-      <div class="race-note" style="margin-top:12px;">
+      <div class="race-note" id="run-summary-note" style="margin-top:12px;">
         정기런은 매주 수요일 20:00 수자인 버스정류장에서 출발해요.
       </div>
     </div>
@@ -1935,8 +1984,20 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
   <section id="panel-rank" class="panel">
     <div class="seg-toggle" id="rank-subtabs">
       <button class="seg-btn active" type="button" data-rsub="lb">순위</button>
+      <button class="seg-btn" type="button" data-rsub="today">오늘운동</button>
       <button class="seg-btn" type="button" data-rsub="cal">달력</button>
       <button class="seg-btn" type="button" data-rsub="ins">인사이트</button>
+    </div>
+
+    <div id="rsub-today" style="display:none;">
+      <div class="tf-datebar">
+        <button class="tf-nav" id="tf-prev" type="button" aria-label="이전 날"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="tf-date-wrap"><span class="tf-date-lbl num" id="tf-date-lbl">12월 26일</span><span class="tf-date-dow" id="tf-date-dow">토</span></div>
+        <button class="tf-nav" id="tf-next" type="button" aria-label="다음 날"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="tf-today-btn" id="tf-today-btn" type="button">오늘</button>
+      </div>
+      <div class="tf-sum" id="tf-sum" aria-live="polite"></div>
+      <div class="tf-list" id="tf-list"></div>
     </div>
 
     <div id="rsub-cal" style="display:none;">
@@ -2094,14 +2155,14 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     </div>
 
     <div id="rsub-lb">
-    <!-- 히어로: 이번 달 ERC 누적 거리 -->
+    <!-- 히어로: 나의 이번 달 누적 거리 (크루 누적은 바로 아래 compact stats row) -->
     <div class="rank-hero card" id="rank-hero">
       <div class="rh-top">
-        <span class="rh-label">이번 달 ERC 누적 거리</span>
+        <span class="rh-label">나의 이번 달 누적 거리</span>
       </div>
-      <div class="rh-value"><span class="n" id="rh-total">0.00</span><span class="u">km</span></div>
+      <div class="rh-value"><span class="n num" id="rh-my-total">0.00</span><span class="u">km</span></div>
       <div class="rh-track" aria-hidden="true"><i id="rh-bar-fill" style="width:0%"></i><span class="rh-dot" id="rh-bar-dot" style="left:0%"></span></div>
-      <div class="rh-meta"><span id="rh-period">2026.12</span> · 월간 목표 <span id="rh-goal">500</span>km</div>
+      <div class="rh-meta"><span id="rh-period">2026.12</span> · 나의 월간 목표 <span id="rh-my-goal">150</span>km · <span id="rh-my-pct">0%</span></div>
       <div class="rh-summary" id="rh-summary">불러오는 중…</div>
     </div>
 
@@ -2278,7 +2339,14 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 </div>
 
 <!-- Transparent Story Sticker Generator Sheet -->
-<div id="sticker-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="인증 카드 공유">
+<!-- 오늘운동 ↑ 공유 팝오버 (카톡으로 공유 / 텍스트 복사) -->
+<div id="tf-pop" class="tf-pop" role="menu" aria-label="공유 메뉴" hidden>
+  <button class="tf-pop-item" type="button" role="menuitem" data-tf-act="kakao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>카톡으로 공유</button>
+  <div class="tf-pop-sep" role="separator"></div>
+  <button class="tf-pop-item" type="button" role="menuitem" data-tf-act="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>텍스트 복사</button>
+</div>
+
+    <div id="sticker-sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="인증 카드 공유">
   <div class="sheet">
     <div class="sheet-head">
       <h2>인증 카드 · 공유</h2>
@@ -2867,29 +2935,43 @@ async function maybeHandleShareDeepLink() {
 }
 
 const MONTHLY_CREW_GOAL = 500;
+const MY_MONTHLY_GOAL = 150; // 나의 월간 목표 (기본값 · 개인 누적 거리 트랙 100% 기준)
 function renderRankHero() {
   const now = new Date();
   const rows = (liveState.monthly || []).map(r => Object.assign({}, r, { km: Number(r.total_km) || 0 }));
-  const total = rows.reduce((a, r) => a + r.km, 0);
+  const crewTotal = rows.reduce((a, r) => a + r.km, 0);
+  const uid = authState.user && authState.user.id;
+  const myRow = uid ? rows.find(r => r.user_id === uid) : null;
+  const myKm = myRow ? myRow.km : 0;
   const period = document.getElementById("rh-period");
-  const totEl = document.getElementById("rh-total");
+  const myEl = document.getElementById("rh-my-total");
   const fill = document.getElementById("rh-bar-fill");
+  const pctEl = document.getElementById("rh-my-pct");
   const sum = document.getElementById("rh-summary");
   if (period) period.textContent = `${now.getFullYear()}.${pad2(now.getMonth() + 1)}`;
-  if (totEl) totEl.textContent = total.toFixed(2);
-  const pct = Math.max(0, Math.min(100, (total / MONTHLY_CREW_GOAL) * 100));
-  if (fill) fill.style.width = pct.toFixed(1) + "%";
+  if (myEl) myEl.textContent = myKm.toFixed(2);
+  const myPct = Math.max(0, Math.min(100, (myKm / MY_MONTHLY_GOAL) * 100));
+  if (fill) fill.style.width = myPct.toFixed(1) + "%";
   const dot = document.getElementById("rh-bar-dot");
-  if (dot) dot.style.left = pct.toFixed(1) + "%";
+  if (dot) dot.style.left = myPct.toFixed(1) + "%";
+  if (pctEl) pctEl.textContent = `${myPct.toFixed(0)}%`;
   if (!sum) return;
   if (!sb) { sum.textContent = "온라인 연결 후 누적 거리를 불러와요"; return; }
   if (!liveState.loaded) { sum.textContent = "불러오는 중…"; return; }
+  const crewPct = Math.max(0, Math.min(100, (crewTotal / MONTHLY_CREW_GOAL) * 100));
   const sorted = rows.slice().sort((a, b) => b.km - a.km);
-  const myIdx = authState.user ? sorted.findIndex(r => r.user_id === authState.user.id) : -1;
+  const myIdx = uid ? sorted.findIndex(r => r.user_id === uid) : -1;
   const myRank = (myIdx >= 0 && sorted[myIdx].km > 0) ? `${myIdx + 1}위` : "-";
-  const wkRow = authState.user ? (liveState.weekly || []).find(r => r.user_id === authState.user.id) : null;
+  const wkRow = uid ? (liveState.weekly || []).find(r => r.user_id === uid) : null;
   const wkKm = wkRow ? Number(wkRow.total_km) || 0 : 0;
-  sum.innerHTML = `<span>내 순위 <b>${myRank}</b></span><span class="sep">·</span><span>이번 주 <b>${wkKm.toFixed(1)} km</b></span><span class="sep">·</span><span>달성 <b>${pct.toFixed(0)}%</b></span>`;
+  const bits = [];
+  if (uid) {
+    bits.push(`<span>내 순위 <b>${myRank}</b></span>`);
+    bits.push(`<span>이번 주 <b>${wkKm.toFixed(1)} km</b></span>`);
+  }
+  bits.push(`<span>ERC 크루 누적 <b>${crewTotal.toFixed(1)} km</b></span>`);
+  bits.push(`<span>목표 ${MONTHLY_CREW_GOAL}km의 <b>${crewPct.toFixed(0)}%</b></span>`);
+  sum.innerHTML = bits.join(`<span class="sep">·</span>`);
 }
 
 function renderRank() {
@@ -3008,6 +3090,7 @@ function renderRank() {
   if (ctaWrap) ctaWrap.style.display = isEmptyLoaded ? "none" : "";
   renderLiveCard();
   if (typeof window.maybeHandleShareDeepLink === "function") window.maybeHandleShareDeepLink();
+  if (typeof renderTodayFeed === "function") renderTodayFeed();
 }
 
 function nextWednesdayLabel() {
@@ -3042,6 +3125,66 @@ function isLsdFirst(now) {
   return false;
 }
 
+// 정기런 · 주말 LSD — 완전히 같은 컴포넌트. DB 행(제목에 'LSD' 포함 여부)과 날짜·시간·장소·거리만 다르다.
+const RUN_MODE_META = {
+  wed: {
+    prefix: "", label: "수요일 정기런", defaultTitle: "수요일 정기런", defaultLocation: "수자인 버스정류장", defaultKm: "6", defaultTime: "20:00",
+    descHtml: "<strong>일요일 저녁 오픈 · 수요일 19:30 투표 마감 · 20:00 출발!</strong><br>먼저 <strong>참석 여부</strong>를 눌러 주세요.",
+    scheduleDefault: "일요일 저녁 오픈 → <strong>수요일 19:30 마감</strong> → <strong>20:00 수자인 버스정류장</strong> 집결",
+    summaryNote: "정기런은 매주 수요일 20:00 수자인 버스정류장에서 출발해요.",
+    localRsvpKey: "erc_rsvp_status", localGroupKey: "erc_rsvp_group", localRainKey: "erc_run_rain_cancel"
+  },
+  lsd: {
+    prefix: "lsd-", label: "주말 LSD", defaultTitle: "주말 LSD", defaultLocation: "수자인 버스정류장", defaultKm: "20", defaultTime: "06:00",
+    descHtml: "<strong>매주 토요일 06:00 모닝 LSD 출발</strong> · 주말엔 함께 길게 달려요.<br>먼저 <strong>참석 여부</strong>를 눌러 주세요.",
+    scheduleDefault: "매주 토요일 <strong>06:00 출발</strong> · <strong>수자인 버스정류장</strong> 집결",
+    summaryNote: "주말 LSD는 매주 토요일 06:00 수자인 버스정류장에서 출발해요.",
+    localRsvpKey: "erc_lsd_rsvp_status", localGroupKey: "erc_lsd_rsvp_group", localRainKey: "erc_lsd_rain_cancel"
+  }
+};
+function isLsdRunTitle(title) { return /LSD/i.test(String(title || "")); }
+function liveRunFor(mode) { return mode === "lsd" ? (liveState.lsdRun || null) : (liveState.run || null); }
+function liveRsvpsFor(mode) { return (mode === "lsd" ? (liveState.lsdRsvps || []) : (liveState.rsvps || [])); }
+function rsvpNameOf(r) {
+  const pf = Array.isArray(r.profiles) ? r.profiles[0] : r.profiles;
+  const nm = pf && (pf.nickname || pf.display_name);
+  return String(nm || "크루원");
+}
+function runLabelFor(mode, run) {
+  if (mode === "lsd") {
+    if (run) { const kp = kstParts(run.run_at); if (kp) return `${kp.m}월 ${kp.d}일(${DOW[kp.dow]}) 모닝 LSD`; }
+    const wk = nextWeekendDates();
+    return `${wk.sat} 모닝 LSD`;
+  }
+  return run ? runLabelFromDate(run.run_at) : nextWednesdayLabel();
+}
+function runPaneHtml(mode) {
+  const m = RUN_MODE_META[mode];
+  const p = m.prefix;
+  const rsvpBtns = `
+    <button class="rsvp-btn going" data-rsvp="going" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>참석</button>
+    <button class="rsvp-btn absent" data-rsvp="absent" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>불참</button>
+    <button class="rsvp-btn undecided" data-rsvp="undecided" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>미정</button>`;
+  return `
+    <div id="${p}rain-banner" class="rain-banner">
+      <div>
+        <div class="t" id="${p}rain-title">${escapeHtml(m.label)} 정상 진행</div>
+        <div class="s" id="${p}run-schedule-line">${m.scheduleDefault}</div>
+      </div>
+      <button id="${p}rain-toggle-btn" class="rain-toggle" type="button" style="display:none;">우천 취소</button>
+    </div>
+    <div class="card-head-row">
+      <h2 id="${p}run-heading">${escapeHtml(m.label)} 투표</h2>
+      <button id="${p}run-edit-btn" class="run-edit-btn" type="button" style="display:none;">일정 수정</button>
+    </div>
+    <p class="desc">${m.descHtml}</p>
+    <div id="${p}run-sync-note" class="notice" style="margin:4px 0 8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);text-align:left;"></div>
+    <div class="rsvp-row" id="${p}rsvp-row">${rsvpBtns}</div>
+    <div class="rsvp-lists" id="${p}rsvp-lists" aria-live="polite"></div>
+    <div class="sub-head">페이싱 그룹 (선택 · 안 골라도 돼요)</div>
+    <div class="pace-list" id="${p}pace-list"></div>`;
+}
+
 function renderRun() {
   const lsdFirst = isLsdFirst(new Date());
   const defaultMode = lsdFirst ? "lsd" : "wed";
@@ -3066,86 +3209,63 @@ function renderRun() {
   document.getElementById("run-wed-pane").style.display = runMode === "wed" ? "" : "none";
   document.getElementById("run-lsd-pane").style.display = runMode === "lsd" ? "" : "none";
 
-  // 주말 LSD는 매주 토요일 06:00 모닝 LSD 전용 (일요일 선택 제거)
-  const wk = nextWeekendDates();
-  try { if (lsGet("erc_lsd_day", "sat") !== "sat") lsDel("erc_lsd_day"); } catch {}
-  document.getElementById("lsd-heading").textContent = `${wk.sat} 06:00 모닝 LSD 투표`;
-  const lsdWhen = document.getElementById("lsd-when-line");
-  if (lsdWhen) lsdWhen.textContent = `다음 모닝 LSD · ${wk.sat} 06:00 · 수자인 집결`;
-  const lsdSpot = lsGet("erc_lsd_spot", "맥도생태공원");
-  document.querySelectorAll("[data-lsdspot]").forEach(btn => {
-    btn.classList.toggle("on", btn.dataset.lsdspot === lsdSpot);
-    btn.onclick = () => { lsSet("erc_lsd_spot", btn.dataset.lsdspot); renderRun(); };
-  });
-  const lsdRsvp = lsGet("erc_lsd_rsvp", "");
-  document.querySelectorAll("#lsd-rsvp-row .rsvp-btn").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.rsvp === lsdRsvp);
-    btn.onclick = () => {
-      const next = btn.dataset.rsvp;
-      if (lsGet("erc_lsd_rsvp", "") === next) lsDel("erc_lsd_rsvp");
-      else lsSet("erc_lsd_rsvp", next);
-      renderRun();
-    };
-  });
-  const lsdDist = lsGet("erc_lsd_dist", "");
-  document.querySelectorAll("[data-lsddist]").forEach(btn => {
-    btn.classList.toggle("on", btn.dataset.lsddist === lsdDist);
-    btn.onclick = () => {
-      if (lsGet("erc_lsd_dist", "") === btn.dataset.lsddist) lsDel("erc_lsd_dist");
-      else lsSet("erc_lsd_dist", btn.dataset.lsddist);
-      renderRun();
-    };
-  });
-  const lsdPace = lsGet("erc_lsd_pace", "");
-  document.querySelectorAll("[data-lsdpace]").forEach(btn => {
-    btn.classList.toggle("on", btn.dataset.lsdpace === lsdPace);
-    btn.onclick = () => {
-      if (lsGet("erc_lsd_pace", "") === btn.dataset.lsdpace) lsDel("erc_lsd_pace");
-      else lsSet("erc_lsd_pace", btn.dataset.lsdpace);
-      renderRun();
-    };
-  });
+  const meta = RUN_MODE_META[runMode];
+  const p = meta.prefix;
+  const pane = document.getElementById(runMode === "lsd" ? "run-lsd-pane" : "run-wed-pane");
+  pane.innerHTML = runPaneHtml(runMode);
+  const $ = (id) => document.getElementById(p + id);
 
-  const liveRun = liveState.run;
-  const runLabel = liveRun ? runLabelFromDate(liveRun.run_at) : nextWednesdayLabel();
-  const runHeading = document.getElementById("run-heading");
-  if (runHeading) runHeading.textContent = `${runLabel} 투표`;
+  const liveRun = liveRunFor(runMode);
+  const rsvps = liveRsvpsFor(runMode);
+  const runLabel = runLabelFor(runMode, liveRun);
+  const canEditRun = canEditRegularRun();
+  const liveKp = liveRun ? kstParts(liveRun.run_at) : null;
+
+  // 카드 제목 (+ Signal Orange 6px dot) · 현황 카드 제목
+  const runHeading = $("run-heading");
+  if (runHeading) runHeading.innerHTML = `<span class="sec-dot" aria-hidden="true"></span>${escapeHtml(runLabel)} 투표`;
   const runSummaryHeading = document.getElementById("run-summary-heading");
   if (runSummaryHeading) runSummaryHeading.textContent = `${runLabel} 현황`;
   // 일정 수정 버튼 — 크루장(owner)·운영진(admin)에게만 노출
-  const canEditRun = canEditRegularRun();
-  const runEditBtn = document.getElementById("run-edit-btn");
+  const runEditBtn = $("run-edit-btn");
   if (runEditBtn) {
     runEditBtn.style.display = canEditRun ? "" : "none";
     runEditBtn.textContent = liveRun ? "일정 수정" : "일정 등록";
-    runEditBtn.onclick = () => openRunEditSheet();
+    runEditBtn.onclick = () => openRunEditSheet(runMode);
   }
-  // 저장된 정기런 일정(날짜·시간·제목·장소·거리)을 카드에 반영
-  const runSchedLine = document.getElementById("run-schedule-line");
-  const liveKp = liveRun ? kstParts(liveRun.run_at) : null;
-  if (runSchedLine && liveKp) {
-    const distTxt = Number(liveRun.distance_km) > 0 ? ` · ${Number(liveRun.distance_km)}km` : "";
-    runSchedLine.innerHTML = `<strong>${liveKp.m}월 ${liveKp.d}일(${DOW[liveKp.dow]}) ${pad2(liveKp.hh)}:${pad2(liveKp.mm)}</strong> · <strong>${escapeHtml(liveRun.location || "수자인 버스정류장")}</strong> 집결${distTxt}`;
+  // 저장된 일정(날짜·시간·장소·거리)을 카드에 반영
+  const runSchedLine = $("run-schedule-line");
+  if (runSchedLine) {
+    if (liveKp) {
+      const distTxt = Number(liveRun.distance_km) > 0 ? ` · ${Number(liveRun.distance_km)}km` : "";
+      runSchedLine.innerHTML = `<strong>${liveKp.m}월 ${liveKp.d}일(${DOW[liveKp.dow]}) ${pad2(liveKp.hh)}:${pad2(liveKp.mm)}</strong> · <strong>${escapeHtml(liveRun.location || meta.defaultLocation)}</strong> 집결${distTxt}`;
+    } else {
+      runSchedLine.innerHTML = meta.scheduleDefault;
+    }
   }
   // Rain cancel banner — DB is_rain_cancelled 우선, 일정이 없을 때만 로컬 토글
-  const canceled = liveRun ? !!liveRun.is_rain_cancelled : (lsGet("erc_run_rain_cancel", "0") === "1");
-  const banner = document.getElementById("rain-banner");
-  const rTitle = document.getElementById("rain-title");
-  const rBtn = document.getElementById("rain-toggle-btn");
-  banner.classList.toggle("canceled", canceled);
-  rTitle.textContent = canceled ? `${runLabel} 우천 취소됨` : `${runLabel} 정상 진행`;
-  rBtn.textContent = canceled ? "정상 전환" : "우천 취소";
-  rBtn.style.display = (liveRun && !canEditRun) ? "none" : "";
+  const canceled = liveRun ? !!liveRun.is_rain_cancelled : (lsGet(meta.localRainKey, "0") === "1");
+  const banner = $("rain-banner");
+  const rTitle = $("rain-title");
+  const rBtn = $("rain-toggle-btn");
+  if (banner) banner.classList.toggle("canceled", canceled);
+  if (rTitle) rTitle.textContent = canceled ? `${runLabel} 우천 취소됨` : `${runLabel} 정상 진행`;
+  if (rBtn) {
+    rBtn.textContent = canceled ? "정상 전환" : "우천 취소";
+    // 우천 취소 버튼은 크루장·운영진에게만 — 일반 크루원·로딩/빈 상태에서는 절대 보이지 않는다
+    rBtn.style.display = canEditRun ? "" : "none";
+    rBtn.onclick = () => toggleRunRainCancel(runMode);
+  }
 
   // Private personal pain check (never shared with crew/admins)
   const activePains = [];
   const nowObj = new Date();
   const todayMd = `${nowObj.getMonth() + 1}/${nowObj.getDate()}`;
-  document.getElementById("pain-grid").innerHTML = PAIN_PARTS.map(p => {
-    const raw = lsGet("erc_pain_" + p.id, "0");
+  document.getElementById("pain-grid").innerHTML = PAIN_PARTS.map(p2 => {
+    const raw = lsGet("erc_pain_" + p2.id, "0");
     const on = raw !== "0" && raw !== "";
-    if (on) activePains.push(raw === "1" ? p.label : `${p.label}(${raw})`);
-    return `<button type="button" class="pain-chip ${on ? "on" : ""}" data-pain="${p.id}">${p.label}</button>`;
+    if (on) activePains.push(raw === "1" ? p2.label : `${p2.label}(${raw})`);
+    return `<button type="button" class="pain-chip ${on ? "on" : ""}" data-pain="${p2.id}">${p2.label}</button>`;
   }).join("");
   document.getElementById("pain-note").textContent = activePains.length
     ? `내 비공개 메모: ${activePains.join(", ")} — 오늘은 강도 낮추고 회복 조깅·스트레칭 권장!`
@@ -3160,44 +3280,71 @@ function renderRun() {
   });
 
   const useLiveRsvp = !!(liveRun && sb);
-  const liveMine = (useLiveRsvp && authState.user) ? (liveState.rsvps.find(r => r.user_id === authState.user.id) || null) : null;
+  const liveMine = (useLiveRsvp && authState.user) ? (rsvps.find(r => r.user_id === authState.user.id) || null) : null;
   const myRsvp = useLiveRsvp && authState.user
     ? (liveMine ? liveMine.status : "")
-    : lsGet("erc_rsvp_status", "");
+    : lsGet(meta.localRsvpKey, "");
   const dbGroup = liveMine && liveMine.pace_group ? (PACE_GROUPS.find(g => g.label === liveMine.pace_group) || null) : null;
-  const myGroup = useLiveRsvp && authState.user ? (dbGroup ? dbGroup.id : "") : lsGet("erc_rsvp_group", "");
+  const myGroup = useLiveRsvp && authState.user ? (dbGroup ? dbGroup.id : "") : lsGet(meta.localGroupKey, "");
 
-  document.querySelectorAll("#rsvp-row .rsvp-btn").forEach(btn => {
+  const rsvpRow = $("rsvp-row");
+  if (rsvpRow) rsvpRow.querySelectorAll(".rsvp-btn").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.rsvp === myRsvp);
     btn.onclick = () => {
       const next = btn.dataset.rsvp;
       if (useLiveRsvp && authState.user) {
         const cur = liveMine ? liveMine.status : "";
-        if (cur === next) saveLiveRsvp(null, undefined);
-        else saveLiveRsvp(next, liveMine ? liveMine.pace_group : null);
+        if (cur === next) saveLiveRsvp(null, undefined, runMode);
+        else saveLiveRsvp(next, liveMine ? liveMine.pace_group : null, runMode);
       } else {
-        if (lsGet("erc_rsvp_status", "") === next) lsDel("erc_rsvp_status");
-        else lsSet("erc_rsvp_status", next);
+        if (lsGet(meta.localRsvpKey, "") === next) lsDel(meta.localRsvpKey);
+        else lsSet(meta.localRsvpKey, next);
         renderRun();
       }
     };
   });
 
-  const goingRows = useLiveRsvp ? liveState.rsvps.filter(r => r.status === "going") : [];
+  // 참석 · 불참 · 미정 명단 (regular_run_rsvps + profiles)
+  const listsEl = $("rsvp-lists");
+  if (listsEl) {
+    if (useLiveRsvp) {
+      const groups = [["going", "참석"], ["absent", "불참"], ["undecided", "미정"]];
+      listsEl.innerHTML = groups.map(([st, lbl]) => {
+        const rows = rsvps.filter(r => r.status === st);
+        const names = rows.map(r => {
+          const pg = r.pace_group ? `<em>${escapeHtml(String(r.pace_group))}</em>` : "";
+          return `<span class="rsvp-name">${escapeHtml(rsvpNameOf(r))}${pg}</span>`;
+        }).join("");
+        return `<div class="rsvp-list-row ${st}">
+          <span class="rsvp-list-k">${lbl} <b>${rows.length}</b>명</span>
+          <div class="rsvp-names">${rows.length ? names : `<span class="rsvp-none">아직 없음</span>`}</div>
+        </div>`;
+      }).join("");
+    } else {
+      listsEl.innerHTML = "";
+    }
+  }
+
+  const goingRows = useLiveRsvp ? rsvps.filter(r => r.status === "going") : [];
   const rsvpLabel = myRsvp === "going" ? "참석" : myRsvp === "absent" ? "불참" : myRsvp === "undecided" ? "미정" : "-";
   let total = useLiveRsvp ? goingRows.length : (myRsvp === "going" ? 1 : 0);
   let myLabel = myGroup ? "" : rsvpLabel;
-  const list = document.getElementById("pace-list");
+  const list = $("pace-list");
   list.innerHTML = PACE_GROUPS.map(g => {
     const selected = myGroup === g.id;
+    const groupGoing = useLiveRsvp ? goingRows.filter(r => r.pace_group === g.label) : [];
     const count = useLiveRsvp
-      ? goingRows.filter(r => r.pace_group === g.label).length
+      ? groupGoing.length
       : g.base + (selected && myRsvp === "going" ? 1 : 0);
     if (selected) myLabel = g.label;
+    const namesLine = (useLiveRsvp && groupGoing.length)
+      ? `<div class="pace-names">${groupGoing.map(r => escapeHtml(rsvpNameOf(r))).join(" · ")}</div>`
+      : "";
     return `<div class="pace-row ${selected ? "selected" : ""}" data-group="${g.id}">
       <div class="pace-main">
         <div class="pace-label num">${g.label}</div>
         <div class="pace-sub">${g.desc}${selected ? " · 선택됨" : ""}</div>
+        ${namesLine}
       </div>
       <div class="pace-count">
         <div class="c num">${count}명</div>
@@ -3206,30 +3353,6 @@ function renderRun() {
     </div>`;
   }).join("");
 
-  if (runMode === "lsd") {
-    const lsdRsvpLabel = lsdRsvp === "going" ? "참석" : lsdRsvp === "absent" ? "불참" : lsdRsvp === "undecided" ? "미정" : "미투표";
-    const lsdCount = lsdRsvp === "going" ? 1 : 0;
-    const lsdPaceLabel = lsdPace ? `${lsdPace[0]}:${lsdPace.slice(1)}` : "";
-    const shortSpot = lsdSpot.replace("생태공원", "");
-    document.getElementById("vote-hc-label").textContent = `${wk.sat} 모닝 LSD · 총 참가인원`;
-    document.getElementById("vote-hc-sub").textContent = `내 상태: ${lsdRsvpLabel}${lsdDist ? " · " + lsdDist : ""}`;
-    document.getElementById("vote-hc-num").textContent = `${lsdCount}명`;
-    document.getElementById("run-summary-heading").textContent = `${wk.sat} 모닝 LSD 현황`;
-    document.getElementById("run-total-count").textContent = lsdCount;
-    document.getElementById("run-my-group").textContent = lsdRsvp === "absent" ? "불참" : (lsdPaceLabel || lsdDist || lsdRsvpLabel);
-    document.getElementById("run-summary-time").textContent = "06:00";
-    document.getElementById("run-summary-spot").textContent = `${shortSpot} 집결`;
-  } else {
-    document.getElementById("vote-hc-label").textContent = `${runLabel} · 총 참가인원`;
-    document.getElementById("vote-hc-sub").textContent = `내 상태: ${rsvpLabel === "-" ? "미투표" : rsvpLabel}`;
-    document.getElementById("vote-hc-num").textContent = `${total}명`;
-    document.getElementById("run-total-count").textContent = total;
-    document.getElementById("run-my-group").textContent = myRsvp === "absent" ? "불참" : myLabel;
-    document.getElementById("run-summary-time").textContent = liveKp ? `${pad2(liveKp.hh)}:${pad2(liveKp.mm)}` : "20:00";
-    const spotShort = (liveRun ? String(liveRun.location || "수자인 버스정류장") : "수자인").replace(/\s*버스정류장\s*/g, " ").trim() || "수자인";
-    document.getElementById("run-summary-spot").textContent = `${spotShort} 집결`;
-  }
-
   list.querySelectorAll(".pace-row").forEach(row => {
     row.addEventListener("click", () => {
       const id = row.dataset.group;
@@ -3237,38 +3360,74 @@ function renderRun() {
         const g = PACE_GROUPS.find(x => x.id === id);
         const curLabel = liveMine ? liveMine.pace_group : null;
         const status = liveMine ? liveMine.status : "undecided";
-        saveLiveRsvp(status, curLabel === g.label ? null : g.label);
+        saveLiveRsvp(status, curLabel === g.label ? null : g.label, runMode);
       } else {
-        if (lsGet("erc_rsvp_group", "") === id) lsDel("erc_rsvp_group");
-        else lsSet("erc_rsvp_group", id);
+        if (lsGet(meta.localGroupKey, "") === id) lsDel(meta.localGroupKey);
+        else lsSet(meta.localGroupKey, id);
         renderRun();
       }
     });
   });
 
-  const syncNote = document.getElementById("run-sync-note");
+  // 상단 참가인원 바 + 현황 카드 (두 모드 공통)
+  const hcLabel = document.getElementById("vote-hc-label");
+  const hcSub = document.getElementById("vote-hc-sub");
+  const hcNum = document.getElementById("vote-hc-num");
+  if (hcLabel) hcLabel.innerHTML = `<span class="hc-dot" aria-hidden="true"></span>${escapeHtml(runLabel)} · 총 참가인원`;
+  if (hcSub) hcSub.textContent = `내 상태: ${rsvpLabel === "-" ? "미투표" : rsvpLabel}`;
+  if (hcNum) hcNum.innerHTML = `${total}<span class="hc-unit">명</span>`;
+  document.getElementById("run-total-count").textContent = total;
+  document.getElementById("run-my-group").textContent = myRsvp === "absent" ? "불참" : myLabel;
+  document.getElementById("run-summary-time").textContent = liveKp ? `${pad2(liveKp.hh)}:${pad2(liveKp.mm)}` : meta.defaultTime;
+  const spotShort = (liveRun ? String(liveRun.location || meta.defaultLocation) : "수자인").replace(/\s*버스정류장\s*/g, " ").trim() || "수자인";
+  document.getElementById("run-summary-spot").textContent = `${spotShort} 집결`;
+  const summaryNote = document.getElementById("run-summary-note");
+  if (summaryNote) summaryNote.textContent = meta.summaryNote;
+
+  const syncNote = $("run-sync-note");
   if (syncNote) {
     if (useLiveRsvp && authState.user) syncNote.textContent = `실시간 크루 투표 · 참석 ${total}명 · 카카오 로그인됨 (내 선택이 크루 전체에 공유돼요)` + (liveState.rsvpError ? ` · 저장 오류: ${liveState.rsvpError}` : "");
     else if (useLiveRsvp) syncNote.textContent = `크루 공용 정기런 · 참석 ${total}명 · 카카오 로그인하면 내 참석을 크루에 공유할 수 있어요 (지금 선택은 이 폰에만 저장돼요)`;
-    else if (sb && authState.user) syncNote.textContent = "예정된 정기런 일정이 아직 없어요 · 내 선택은 이 폰에만 저장돼요.";
+    else if (sb && authState.user) syncNote.textContent = `${meta.label} 일정이 아직 없어요 · 내 선택은 이 폰에만 저장돼요.`;
     else syncNote.textContent = "온라인 연결 후 정기런 투표를 불러올 수 있어요.";
   }
 }
 
-// Gear / Shoes
+// Gear / Shoes — Supabase public.gears (로그인 시) · 로컬 저장소(비로그인/오프라인) 폴백
 function getCustomShoes() {
+  if (sb && authState.user && liveState.gearsLoaded) {
+    return (liveState.gears || []).map(g => ({
+      id: String(g.id),
+      name: [g.brand, g.model].filter(Boolean).join(" ").replace(/\s+/g, " ").trim() || "러닝화",
+      goal: Number(g.goal_km) || 500,
+      base: Number(g.distance_km) || 0,
+      db: true
+    }));
+  }
   const raw = lsGet("erc_shoes_custom", "[]");
   try { const arr = JSON.parse(raw); return Array.isArray(arr) ? arr : []; } catch { return []; }
+}
+async function loadGears() {
+  if (!sb || !authState.user) { liveState.gears = []; liveState.gearsLoaded = false; renderGear(); return; }
+  try {
+    const { data, error } = await sb.from("gears")
+      .select("id,brand,model,distance_km,goal_km,retired")
+      .eq("user_id", authState.user.id).eq("retired", false)
+      .order("created_at", { ascending: true });
+    if (!error) { liveState.gears = data || []; liveState.gearsLoaded = true; }
+  } catch (e) {}
+  renderGear();
 }
 function renderGear() {
   const shoes = getCustomShoes();
   const box = document.getElementById("shoe-list");
+  if (!box) return;
   if (!shoes.length) {
     box.innerHTML = `<div class="empty" style="padding:22px 12px;">등록된 신발이 없어요.<br>아래에서 내 러닝화를 추가해 보세요.</div>`;
     return;
   }
   box.innerHTML = shoes.map(s => {
-    const km = Number(lsGet("erc_shoe_km_" + s.id, String(s.base || 0)));
+    const km = s.db ? (Number(s.base) || 0) : Number(lsGet("erc_shoe_km_" + s.id, String(s.base || 0)));
     const pct = Math.min(100, Math.round((km / s.goal) * 100));
     const fillCls = pct >= 95 ? "danger" : pct >= 75 ? "warn" : "";
     return `<div class="shoe-card">
@@ -3288,10 +3447,25 @@ function renderGear() {
   }).join("");
 
   box.querySelectorAll(".mini-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       const id = btn.dataset.shoe;
       const add = Number(btn.dataset.add);
       const s = getCustomShoes().find(x => x.id === id);
+      if (s && s.db) {
+        const g = (liveState.gears || []).find(x => String(x.id) === id);
+        if (!g) return;
+        const prev = Number(g.distance_km) || 0;
+        const next = Math.round((prev + add) * 10) / 10;
+        g.distance_km = next;
+        renderGear();
+        const { error } = await sb.from("gears").update({ distance_km: next }).eq("id", id);
+        if (error) {
+          g.distance_km = prev;
+          renderGear();
+          showToast("거리 저장에 실패했어요" + (error.message ? ": " + error.message : ""), 3200);
+        }
+        return;
+      }
       const cur = Number(lsGet("erc_shoe_km_" + id, String(s ? s.base : 0)));
       lsSet("erc_shoe_km_" + id, String(Math.round((cur + add) * 10) / 10));
       renderGear();
@@ -3299,12 +3473,27 @@ function renderGear() {
   });
 }
 
-document.getElementById("btn-add-shoe").addEventListener("click", () => {
+document.getElementById("btn-add-shoe").addEventListener("click", async () => {
   const nameEl = document.getElementById("new-shoe-name");
   const goalEl = document.getElementById("new-shoe-goal");
   const name = nameEl.value.trim();
   const goal = Math.max(100, Math.min(2000, Number(goalEl.value) || 500));
   if (!name) return;
+  if (sb && authState.user) {
+    const { data, error } = await sb.from("gears")
+      .insert({ user_id: authState.user.id, brand: null, model: name, distance_km: 0, goal_km: goal })
+      .select("id,brand,model,distance_km,goal_km,retired").maybeSingle();
+    if (error || !data) {
+      showToast("신발 저장에 실패했어요" + (error && error.message ? ": " + error.message : ""), 3200);
+      return;
+    }
+    liveState.gears = (liveState.gears || []).concat([data]);
+    liveState.gearsLoaded = true;
+    nameEl.value = "";
+    renderGear();
+    showToast("러닝화를 등록했어요.", 2400);
+    return;
+  }
   const list = getCustomShoes();
   list.push({ id: "s" + Date.now(), name, goal, base: 0 });
   lsSet("erc_shoes_custom", JSON.stringify(list));
@@ -3447,9 +3636,11 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
   btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
 
-document.getElementById("rain-toggle-btn").addEventListener("click", async () => {
-  const liveRun = liveState.run;
-  // 저장된 정기런이 있으면 DB is_rain_cancelled를 바꾼다 (크루장·운영진만 · RLS 로도 보호)
+async function toggleRunRainCancel(mode) {
+  const m = mode === "lsd" ? "lsd" : "wed";
+  const meta = RUN_MODE_META[m];
+  const liveRun = liveRunFor(m);
+  // 저장된 일정이 있으면 DB is_rain_cancelled 를 바꾼다 (크루장·운영진만 · RLS 로도 보호)
   if (liveRun && sb) {
     if (!canEditRegularRun()) { showToast("우천 취소 변경은 크루장·운영진만 할 수 있어요.", 3200); return; }
     const prev = !!liveRun.is_rain_cancelled;
@@ -3466,13 +3657,14 @@ document.getElementById("rain-toggle-btn").addEventListener("click", async () =>
     }
     liveRun.is_rain_cancelled = !!data.is_rain_cancelled;
     renderRun();
-    showToast(data.is_rain_cancelled ? "우천 취소로 저장했어요." : "정상 진행으로 되돌렸어요.", 3000);
+    showToast(data.is_rain_cancelled ? (m === "lsd" ? "모닝 LSD 우천 취소로 저장했어요." : "우천 취소로 저장했어요.") : (m === "lsd" ? "모닝 LSD 정상 진행으로 되돌렸어요." : "정상 진행으로 되돌렸어요."), 3000);
     return;
   }
-  const cur = lsGet("erc_run_rain_cancel", "0") === "1";
-  lsSet("erc_run_rain_cancel", cur ? "0" : "1");
+  if (!canEditRegularRun()) { showToast("우천 취소 변경은 크루장·운영진만 할 수 있어요.", 3200); return; }
+  const cur = lsGet(meta.localRainKey, "0") === "1";
+  lsSet(meta.localRainKey, cur ? "0" : "1");
   renderRun();
-});
+}
 document.querySelectorAll(".seg-btn[data-lb]").forEach(btn => {
   btn.addEventListener("click", () => {
     lbMode = btn.dataset.lb;
@@ -3500,6 +3692,9 @@ function applyTheme(t) {
     document.documentElement.removeAttribute("data-theme");
     isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   }
+  // PC 브라우저 Auto Dark Mode 가 데이모드(#FAFAFA)를 회색으로 반전하지 않게 color-scheme 메타도 함께 맞춘다
+  const csMeta = document.querySelector('meta[name="color-scheme"]');
+  if (csMeta) csMeta.setAttribute("content", t === "light" ? "light" : (t === "dark" ? "dark" : "light dark"));
   if (darkModeSwitch) {
     darkModeSwitch.classList.toggle("on", isDark);
     darkModeSwitch.setAttribute("aria-checked", isDark ? "true" : "false");
@@ -4285,7 +4480,8 @@ document.querySelectorAll("#plan-tabs .chip").forEach(btn => {
 })();
 
 function setRankSub(sub) {
-  ["lb", "cal", "ins"].forEach(k => {
+  if (["lb", "cal", "ins", "today"].indexOf(sub) < 0) sub = "lb";
+  ["lb", "cal", "ins", "today"].forEach(k => {
     const el = document.getElementById("rsub-" + k);
     if (el) el.style.display = k === sub ? "" : "none";
   });
@@ -4293,6 +4489,8 @@ function setRankSub(sub) {
     b.classList.toggle("active", b.dataset.rsub === sub);
   });
   try { sessionStorage.setItem("erc_rank_sub", sub); } catch {}
+  if (sub !== "today") { try { if (typeof tfClosePopover === "function") tfClosePopover(); } catch (e) {} }
+  if (sub === "today") { try { if (window.ercTodayOnShow) window.ercTodayOnShow(); } catch (e) {} }
 }
 document.querySelectorAll("#rank-subtabs .seg-btn").forEach(btn => {
   btn.addEventListener("click", () => setRankSub(btn.dataset.rsub));
@@ -4300,7 +4498,7 @@ document.querySelectorAll("#rank-subtabs .seg-btn").forEach(btn => {
 let initRankSub = "lb";
 try {
   const rs = sessionStorage.getItem("erc_rank_sub");
-  if (rs === "lb" || rs === "cal" || rs === "ins") initRankSub = rs;
+  if (rs === "lb" || rs === "cal" || rs === "ins" || rs === "today") initRankSub = rs;
 } catch {}
 setRankSub(initRankSub);
 
@@ -4323,7 +4521,8 @@ const authState = { user: null, profile: null, ready: false };
 const liveState = {
   loaded: false, error: "",
   monthly: [], weekly: [], feed: [],
-  run: null, rsvps: [], raceMap: {}, rsvpError: ""
+  run: null, lsdRun: null, rsvps: [], lsdRsvps: [], raceMap: {}, rsvpError: "",
+  gears: [], gearsLoaded: false
 };
 
 function escapeHtml(s) {
@@ -4502,6 +4701,7 @@ async function signOutNow() {
   authState.user = null; authState.profile = null; authState.ready = true;
   liveState.rsvps = []; liveState.raceMap = {};
   liveState.monthly = []; liveState.weekly = []; liveState.feed = []; liveState.loaded = false; liveState.error = "";
+  liveState.lsdRun = null; liveState.lsdRsvps = []; liveState.gears = []; liveState.gearsLoaded = false;
   crewBirthdays = []; onboardingState.mode = "onboarding";
   garminState.connected = false; garminState.connectedAt = null; garminState.lastSyncedAt = null;
   stravaState.connected = false; stravaState.reconnectRequired = false;
@@ -4657,26 +4857,34 @@ async function loadRegularRun() {
     const since = new Date(Date.now() - 3 * 3600 * 1000).toISOString();
     const { data, error } = await sb.from("regular_runs")
       .select("id,run_at,title,location,distance_km,pace_group,is_rain_cancelled")
-      .gte("run_at", since).order("run_at", { ascending: true }).limit(1);
+      .gte("run_at", since).order("run_at", { ascending: true }).limit(30);
     if (error) throw error;
-    liveState.run = (data && data[0]) || null;
-    if (liveState.run) await loadRsvps();
-    else liveState.rsvps = [];
+    const list = data || [];
+    // 제목에 'LSD' 가 있으면 주말 LSD, 나머지는 수요일 정기런 — 둘이 절대 섞이지 않는다
+    liveState.run = list.find(r => !isLsdRunTitle(r.title)) || null;
+    liveState.lsdRun = list.find(r => isLsdRunTitle(r.title)) || null;
+    await Promise.all([
+      loadRsvps(liveState.run, "rsvps"),
+      loadRsvps(liveState.lsdRun, "lsdRsvps")
+    ]);
   } catch (e) {
-    liveState.run = null; liveState.rsvps = [];
+    liveState.run = null; liveState.lsdRun = null; liveState.rsvps = []; liveState.lsdRsvps = [];
   }
 }
 
-async function loadRsvps() {
-  if (!sb || !liveState.run) return;
+async function loadRsvps(run, key) {
+  const stateKey = key === "lsdRsvps" ? "lsdRsvps" : "rsvps";
+  if (!sb || !run) { liveState[stateKey] = []; return; }
   const { data, error } = await sb.from("regular_run_rsvps")
-    .select("user_id,status,pace_group").eq("run_id", liveState.run.id);
-  if (!error) liveState.rsvps = data || [];
+    .select("user_id,status,pace_group,profiles(display_name,nickname,avatar_url)").eq("run_id", run.id);
+  if (!error) liveState[stateKey] = data || [];
 }
 
-async function saveLiveRsvp(nextStatus, nextPaceLabel) {
-  if (!sb || !authState.user || !liveState.run) return;
-  const runId = liveState.run.id;
+async function saveLiveRsvp(nextStatus, nextPaceLabel, mode) {
+  const m = mode === "lsd" ? "lsd" : "wed";
+  const run = liveRunFor(m);
+  if (!sb || !authState.user || !run) return;
+  const runId = run.id;
   const uid = authState.user.id;
   try {
     if (nextStatus === null) {
@@ -4691,7 +4899,7 @@ async function saveLiveRsvp(nextStatus, nextPaceLabel) {
   } catch (e) {
     liveState.rsvpError = e && e.message ? e.message : String(e);
   }
-  await loadRsvps();
+  await loadRsvps(run, m === "lsd" ? "lsdRsvps" : "rsvps");
   renderRun();
 }
 
@@ -4770,6 +4978,7 @@ async function saveRunFromForm() {
     document.getElementById("run-note").value = "";
     await loadRankings();
     renderRank();
+    try { if (typeof todayFeedState !== "undefined" && todayFeedState.loadedFor) loadTodayFeed(todayFeedState.date); } catch (e) {}
     const savedRun = {
       id: "", run_date: (dateEl && dateEl.value) || localDateStr(new Date()),
       distance_km: Math.round(km * 100) / 100, duration_sec: duration,
@@ -4784,8 +4993,8 @@ async function saveRunFromForm() {
 }
 
 async function refreshAllLiveData() {
-  await Promise.all([loadRankings(), loadRegularRun(), loadRaceInterests(), loadCrewCount(), loadCrewBirthdays()]);
-  renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary();
+  await Promise.all([loadRankings(), loadRegularRun(), loadRaceInterests(), loadCrewCount(), loadCrewBirthdays(), loadGears()]);
+  renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary(); renderGear();
 }
 
 function handleAuthRedirectMessage() {
@@ -5347,7 +5556,7 @@ async function initSupabase() {
       const next = s && s.user ? s.user : null;
       authState.user = next;
       if (event === "SIGNED_OUT" || !next) {
-        authState.profile = null; liveState.raceMap = {}; liveState.rsvps = [];
+        authState.profile = null; liveState.raceMap = {}; liveState.rsvps = []; liveState.lsdRun = null; liveState.lsdRsvps = []; liveState.gears = []; liveState.gearsLoaded = false;
         garminState.connected = false;
         stravaState.connected = false; stravaState.reconnectRequired = false;
         resetNotificationState();
@@ -6085,9 +6294,10 @@ function registerServiceWorker() {
   } catch (e) {}
 }
 
-// === 정기런 일정 수정 (크루장 owner · 운영진 admin 전용) ===
+// === 정기런 · 주말 LSD 일정 수정 (크루장 owner · 운영진 admin 전용) ===
 let runEditRain = false;
 let runEditSaving = false;
+let runEditMode = "wed"; // wed | lsd
 function syncRunEditRainUi() {
   const sw = document.getElementById("run-edit-rain-switch");
   if (!sw) return;
@@ -6101,18 +6311,32 @@ function nextWednesdayRunIso() {
   const ms = Date.UTC(nowK.getUTCFullYear(), nowK.getUTCMonth(), nowK.getUTCDate() + add, 20, 0) - 9 * 3600 * 1000;
   return new Date(ms).toISOString();
 }
-function openRunEditSheet() {
+function nextSaturdayRunIso() {
+  const nowK = new Date(Date.now() + 9 * 3600 * 1000);
+  let add = (6 - nowK.getUTCDay() + 7) % 7;
+  if (add === 0 && nowK.getUTCHours() >= 6) add = 7;
+  const ms = Date.UTC(nowK.getUTCFullYear(), nowK.getUTCMonth(), nowK.getUTCDate() + add, 6, 0) - 9 * 3600 * 1000;
+  return new Date(ms).toISOString();
+}
+function openRunEditSheet(mode) {
   if (!canEditRegularRun()) { showToast("일정 수정은 크루장·운영진만 할 수 있어요.", 3200); return; }
-  const liveRun = liveState.run;
+  runEditMode = mode === "lsd" ? "lsd" : "wed";
+  const meta = RUN_MODE_META[runEditMode];
+  const liveRun = liveRunFor(runEditMode);
   const titleEl = document.getElementById("run-edit-title");
-  if (titleEl) titleEl.textContent = liveRun ? "정기런 일정 수정" : "정기런 일정 등록";
-  const baseIso = liveRun ? liveRun.run_at : nextWednesdayRunIso();
-  const kp = kstParts(baseIso) || { y: 2026, m: 1, d: 1, hh: 20, mm: 0 };
+  if (titleEl) titleEl.textContent = `${meta.label} ${liveRun ? "일정 수정" : "일정 등록"}`;
+  const baseIso = liveRun ? liveRun.run_at : (runEditMode === "lsd" ? nextSaturdayRunIso() : nextWednesdayRunIso());
+  const kp = kstParts(baseIso) || { y: 2026, m: 1, d: 1, hh: runEditMode === "lsd" ? 6 : 20, mm: 0 };
   document.getElementById("run-edit-date").value = `${kp.y}-${pad2(kp.m)}-${pad2(kp.d)}`;
   document.getElementById("run-edit-time").value = `${pad2(kp.hh)}:${pad2(kp.mm)}`;
-  document.getElementById("run-edit-title-input").value = liveRun ? (liveRun.title || "수요일 정기런") : "수요일 정기런";
-  document.getElementById("run-edit-location").value = liveRun ? (liveRun.location || "수자인 버스정류장") : "수자인 버스정류장";
-  document.getElementById("run-edit-km").value = (liveRun && liveRun.distance_km != null) ? String(Number(liveRun.distance_km)) : "6";
+  const titleInput = document.getElementById("run-edit-title-input");
+  titleInput.value = liveRun ? (liveRun.title || meta.defaultTitle) : meta.defaultTitle;
+  titleInput.placeholder = meta.defaultTitle;
+  document.getElementById("run-edit-location").value = liveRun ? (liveRun.location || meta.defaultLocation) : meta.defaultLocation;
+  document.getElementById("run-edit-location").placeholder = meta.defaultLocation;
+  const kmEl = document.getElementById("run-edit-km");
+  kmEl.placeholder = meta.defaultKm;
+  kmEl.value = (liveRun && liveRun.distance_km != null) ? String(Number(liveRun.distance_km)) : meta.defaultKm;
   runEditRain = !!(liveRun && liveRun.is_rain_cancelled);
   syncRunEditRainUi();
   const msg = document.getElementById("run-edit-msg");
@@ -6125,10 +6349,13 @@ async function saveRunEdit() {
   if (runEditSaving) return;
   if (!canEditRegularRun()) { showToast("일정 수정은 크루장·운영진만 할 수 있어요.", 3200); return; }
   if (!sb || !authState.user) { showToast("로그인이 필요해요.", 3000); return; }
+  const meta = RUN_MODE_META[runEditMode];
   const dateStr = (document.getElementById("run-edit-date").value || "").trim();
   const timeStr = (document.getElementById("run-edit-time").value || "").trim();
-  const title = (document.getElementById("run-edit-title-input").value || "").trim() || "수요일 정기런";
-  const location = (document.getElementById("run-edit-location").value || "").trim() || "수자인 버스정류장";
+  let title = (document.getElementById("run-edit-title-input").value || "").trim() || meta.defaultTitle;
+  // 주말 LSD 는 제목에 'LSD' 가 있어야 주말 LSD 로 인식된다 (수요일 정기런과 절대 섞이지 않게)
+  if (runEditMode === "lsd" && !isLsdRunTitle(title)) title = `${title} LSD`.trim();
+  const location = (document.getElementById("run-edit-location").value || "").trim() || meta.defaultLocation;
   const kmRaw = (document.getElementById("run-edit-km").value || "").trim();
   const km = kmRaw === "" ? null : Number(kmRaw);
   const msg = document.getElementById("run-edit-msg");
@@ -6146,7 +6373,7 @@ async function saveRunEdit() {
   runEditSaving = true;
   if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
   try {
-    const liveRun = liveState.run;
+    const liveRun = liveRunFor(runEditMode);
     const payload = { run_at: iso, title, location, distance_km: km, is_rain_cancelled: runEditRain };
     const cols = "id,run_at,title,location,distance_km,pace_group,is_rain_cancelled";
     let data = null, error = null;
@@ -6157,12 +6384,12 @@ async function saveRunEdit() {
     }
     if (error) throw error;
     if (!data) throw new Error("일정 저장 권한이 없어요 (크루장·운영진만 가능).");
-    liveState.run = data;
-    if (runEditRain) { try { lsSet("erc_run_rain_cancel", "0"); } catch (e) {} }
+    if (runEditMode === "lsd") liveState.lsdRun = data; else liveState.run = data;
+    if (runEditRain) { try { lsSet(meta.localRainKey, "0"); } catch (e) {} }
     closeSubSheet("run-edit-sheet");
     await loadRegularRun();
     renderRun();
-    showToast("정기런 일정을 저장했어요 · " + runLabelFromDate(iso), 3400);
+    showToast(`${runEditMode === "lsd" ? "주말 LSD" : "정기런"} 일정을 저장했어요 · ${runLabelFor(runEditMode, data)}`, 3400);
   } catch (e) {
     show("저장 실패: " + (e && e.message ? e.message : e), false);
   } finally {
@@ -6179,6 +6406,279 @@ async function saveRunEdit() {
   sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
   document.getElementById("run-edit-rain-row").addEventListener("click", () => { runEditRain = !runEditRain; syncRunEditRainUi(); });
   document.getElementById("run-edit-save").addEventListener("click", saveRunEdit);
+})();
+
+// === 오늘운동 — 날짜별 크루 러닝 피드 (기기명 · 운동 유형 · 시작 시각 · ↑ 공유 메뉴) ===
+const todayFeedState = { date: kstTodayStr(), rows: [], loading: false, error: "", loadedFor: "", seq: 0 };
+function kstTodayStr() {
+  const k = kstParts(new Date().toISOString());
+  return k ? `${k.y}-${pad2(k.m)}-${pad2(k.d)}` : localDateStr(new Date());
+}
+function shiftDateStr(dateStr, delta) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
+  if (!m) return kstTodayStr();
+  const t = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + delta));
+  return t.toISOString().slice(0, 10);
+}
+function dateStrParts(dateStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ""));
+  if (!m) return null;
+  const t = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]), dow: t.getUTCDay() };
+}
+function todayFeedActivity(row) {
+  const t = String(row.activity_type || "").trim();
+  if (t) return t;
+  if (/트레드밀|러닝머신|treadmill/i.test(String(row.notes || ""))) return "트레드밀";
+  return "러닝";
+}
+function todayFeedDevice(row) {
+  const d = String(row.device_name || "").trim();
+  if (d) return d;
+  if (row.source === "garmin") return "Garmin";
+  if (row.source === "strava") return "Strava";
+  return "직접 입력";
+}
+function todayFeedTimeKst(row) {
+  const iso = row.started_at || "";
+  if (!iso) return "";
+  const kp = kstParts(iso);
+  return kp ? `${pad2(kp.hh)}:${pad2(kp.mm)}` : "";
+}
+function todayFeedPaceSec(row) {
+  const p = Number(row.pace_sec_per_km);
+  if (Number.isFinite(p) && p > 0) return p;
+  const d = Number(row.distance_km), t = Number(row.duration_sec);
+  if (d > 0 && t > 0) return Math.round(t / d);
+  return 0;
+}
+function todayFeedRowName(row) {
+  const pf = Array.isArray(row.profiles) ? row.profiles[0] : row.profiles;
+  return String((pf && (pf.nickname || pf.display_name)) || "크루원");
+}
+function todayFeedRowAvatar(row) {
+  const pf = Array.isArray(row.profiles) ? row.profiles[0] : row.profiles;
+  return (pf && pf.avatar_url) || "";
+}
+function todayFeedCopyText(row) {
+  const bits = ["🏃 " + todayFeedRowName(row)];
+  const km = Number(row.distance_km) || 0;
+  const pace = todayFeedPaceSec(row);
+  if (km > 0) bits.push(km.toFixed(2) + "km");
+  if (pace > 0) bits.push(fmtPace(pace) + "/km");
+  bits.push("ERC");
+  return bits.join(" · ");
+}
+function tfLegacyCopy(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy"); document.body.removeChild(ta); return ok;
+  } catch (e) { return false; }
+}
+function tfCopyText(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => tfLegacyCopy(text));
+    }
+  } catch (e) {}
+  return Promise.resolve(tfLegacyCopy(text));
+}
+let tfPopRunId = null;
+let tfPopBtn = null;
+function tfClosePopover() {
+  const pop = document.getElementById("tf-pop");
+  if (pop) pop.hidden = true;
+  if (tfPopBtn) tfPopBtn.setAttribute("aria-expanded", "false");
+  tfPopRunId = null; tfPopBtn = null;
+}
+function tfOpenPopover(btn, runId) {
+  const pop = document.getElementById("tf-pop");
+  if (!pop) return;
+  if (tfPopRunId === runId && tfPopBtn === btn && !pop.hidden) { tfClosePopover(); return; }
+  tfClosePopover();
+  if (tfPopBtn) tfPopBtn.setAttribute("aria-expanded", "false");
+  tfPopRunId = runId; tfPopBtn = btn;
+  pop.hidden = false;
+  btn.setAttribute("aria-expanded", "true");
+  const r = btn.getBoundingClientRect();
+  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  let left = Math.min(vw - pw - 10, Math.max(10, r.right - pw + 6));
+  let top = r.bottom + 6;
+  if (top + ph > vh - 12) top = Math.max(10, r.top - ph - 6);
+  pop.style.left = Math.round(left) + "px";
+  pop.style.top = Math.round(top) + "px";
+}
+function renderTodayFeed() {
+  const list = document.getElementById("tf-list");
+  const lbl = document.getElementById("tf-date-lbl");
+  const dow = document.getElementById("tf-date-dow");
+  const sum = document.getElementById("tf-sum");
+  const nextBtn = document.getElementById("tf-next");
+  const todayBtn = document.getElementById("tf-today-btn");
+  if (!list) return;
+  const d = todayFeedState.date;
+  const dp = dateStrParts(d);
+  const today = kstTodayStr();
+  if (lbl) lbl.textContent = dp ? `${dp.m}월 ${dp.d}일` : "";
+  if (dow) dow.textContent = dp ? DOW[dp.dow] : "";
+  if (todayBtn) todayBtn.classList.toggle("is-today", d === today);
+  if (nextBtn) nextBtn.disabled = d >= today;
+
+  const rows = todayFeedState.rows || [];
+  const uid = authState.user && authState.user.id;
+  const mine = rows.filter(r => uid && r.user_id === uid);
+  const others = rows.filter(r => !uid || r.user_id !== uid);
+  const totalKm = rows.reduce((a, r) => a + (Number(r.distance_km) || 0), 0);
+  if (sum) {
+    if (todayFeedState.loading && !rows.length) sum.innerHTML = `<span class="dot" aria-hidden="true"></span><span>불러오는 중…</span>`;
+    else if (rows.length) sum.innerHTML = `<span class="dot" aria-hidden="true"></span><span><b>${rows.length}</b>건 · <b>${totalKm.toFixed(2)}</b> km · <b>${new Set(rows.map(r => r.user_id)).size}</b>명</span>`;
+    else sum.innerHTML = "";
+  }
+
+  const rowHtml = (r) => {
+    const isMine = !!(uid && r.user_id === uid);
+    const nm = todayFeedRowName(r);
+    const av = todayFeedRowAvatar(r);
+    const t = todayFeedTimeKst(r);
+    const type = todayFeedActivity(r);
+    const dev = todayFeedDevice(r);
+    const km = Number(r.distance_km) || 0;
+    const pace = todayFeedPaceSec(r);
+    const indoor = type === "트레드밀";
+    const avInner = av ? `<img src="${escapeHtml(av)}" alt="" loading="lazy">` : escapeHtml(nm.slice(0, 1));
+    return `<article class="tf-row${isMine ? " tf-mine" : ""}" data-tf-row="${escapeHtml(String(r.id || ""))}">
+      <div class="tf-av" aria-hidden="true">${avInner}</div>
+      <div class="tf-main">
+        <div class="tf-top">
+          <span class="tf-name">${escapeHtml(nm)}</span>${isMine ? `<span class="tf-me">나</span>` : ""}${t ? `<span class="tf-time">${escapeHtml(t)}</span>` : ""}<span class="tf-badge${indoor ? " is-indoor" : ""}">${escapeHtml(type)}</span>
+        </div>
+        <div class="tf-mid">
+          <span class="tf-km">${km.toFixed(2)}</span><span class="tf-unit">km</span>${pace > 0 ? `<span class="tf-pace">${fmtPace(pace)}/km</span>` : ""}
+        </div>
+        <div class="tf-dev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><polyline points="12 10 12 12 13 13"/><path d="m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05"/><path d="m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05"/></svg><span>${escapeHtml(dev)}</span></div>
+      </div>
+      <button class="tf-share" type="button" data-tf-share="${escapeHtml(String(r.id || ""))}" aria-label="${escapeHtml(nm)} 기록 공유 메뉴" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button>
+    </article>`;
+  };
+
+  if (todayFeedState.loading && !rows.length) {
+    list.innerHTML = `<div class="tf-state">불러오는 중…</div>`;
+  } else if (todayFeedState.error) {
+    list.innerHTML = `<div class="tf-state">기록을 불러오지 못했어요: ${escapeHtml(todayFeedState.error)}</div>`;
+  } else if (!rows.length && todayFeedState.loadedFor === d) {
+    list.innerHTML = `<div class="tf-empty"><div class="tf-empty-title">아직 이날 올라온 기록이 없어요</div><button class="tf-empty-cta" type="button" id="tf-empty-cta">첫 기록 올리기</button></div>`;
+  } else if (!rows.length) {
+    list.innerHTML = "";
+  } else {
+    list.innerHTML = mine.map(rowHtml).join("") + (mine.length && others.length ? `<div class="tf-divider">다른 멤버</div>` : "") + others.map(rowHtml).join("");
+  }
+
+  list.querySelectorAll("[data-tf-share]").forEach(btn => {
+    btn.addEventListener("click", (e) => { e.stopPropagation(); tfOpenPopover(btn, btn.dataset.tfShare); });
+  });
+  const cta = document.getElementById("tf-empty-cta");
+  if (cta) cta.addEventListener("click", () => {
+    const rd = document.getElementById("run-date");
+    if (rd && dateStrParts(todayFeedState.date)) rd.value = todayFeedState.date;
+    setRankSub("lb");
+    const box = document.getElementById("manual-log-box");
+    const tg = document.getElementById("log-toggle-btn");
+    if (box && box.hidden && tg) tg.click();
+    const lc = document.getElementById("live-card");
+    if (lc) lc.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+async function loadTodayFeed(dateStr) {
+  const d = dateStr || todayFeedState.date;
+  todayFeedState.date = d;
+  if (!sb) {
+    todayFeedState.rows = []; todayFeedState.loadedFor = d; todayFeedState.error = "";
+    renderTodayFeed();
+    return;
+  }
+  const seq = ++todayFeedState.seq;
+  todayFeedState.loading = true;
+  todayFeedState.error = "";
+  renderTodayFeed();
+  try {
+    const { data, error } = await sb.from("runs")
+      .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,device_name,activity_type,started_at,created_at,profiles(display_name,nickname,avatar_url)")
+      .eq("run_date", d)
+      .order("created_at", { ascending: true })
+      .limit(200);
+    if (seq !== todayFeedState.seq) return;
+    if (error) throw error;
+    todayFeedState.rows = (data || []).slice().sort((a, b) => {
+      const ta = Date.parse(a.started_at || a.created_at || "") || 0;
+      const tb = Date.parse(b.started_at || b.created_at || "") || 0;
+      return ta - tb;
+    });
+    todayFeedState.loadedFor = d;
+    todayFeedState.error = "";
+  } catch (e) {
+    if (seq !== todayFeedState.seq) return;
+    todayFeedState.rows = [];
+    todayFeedState.loadedFor = d;
+    todayFeedState.error = e && e.message ? e.message : String(e);
+  } finally {
+    if (seq === todayFeedState.seq) { todayFeedState.loading = false; renderTodayFeed(); }
+  }
+}
+function setTodayFeedDate(dateStr) {
+  const today = kstTodayStr();
+  const d = dateStrParts(dateStr) ? dateStr : today;
+  todayFeedState.date = d > today ? today : d;
+  todayFeedState.rows = [];
+  todayFeedState.loadedFor = "";
+  todayFeedState.error = "";
+  if (tfPopRunId) tfClosePopover();
+  renderTodayFeed();
+  loadTodayFeed(todayFeedState.date);
+}
+(function initTodayFeed() {
+  const prevBtn = document.getElementById("tf-prev");
+  const nextBtn = document.getElementById("tf-next");
+  const todayBtn = document.getElementById("tf-today-btn");
+  if (!prevBtn) return;
+  prevBtn.addEventListener("click", () => setTodayFeedDate(shiftDateStr(todayFeedState.date, -1)));
+  nextBtn.addEventListener("click", () => setTodayFeedDate(shiftDateStr(todayFeedState.date, 1)));
+  todayBtn.addEventListener("click", () => setTodayFeedDate(kstTodayStr()));
+  const pop = document.getElementById("tf-pop");
+  if (pop) {
+    pop.addEventListener("click", (e) => {
+      const item = e.target.closest("[data-tf-act]");
+      if (!item) return;
+      e.stopPropagation();
+      const runId = tfPopRunId;
+      const run = (todayFeedState.rows || []).find(r => String(r.id) === String(runId));
+      const act = item.dataset.tfAct;
+      tfClosePopover();
+      if (!run) return;
+      if (act === "copy") {
+        const text = todayFeedCopyText(run);
+        tfCopyText(text).then(ok => showToast(ok ? `텍스트를 복사했어요 · ${text}` : "복사에 실패했어요. 텍스트를 길게 눌러 복사해 주세요.", 3200));
+      } else if (act === "kakao") {
+        if (typeof window.openShareSheetForRun === "function") window.openShareSheetForRun(run, { ownerName: todayFeedRowName(run), fromToday: true });
+      }
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const popEl = document.getElementById("tf-pop");
+    if (!popEl || popEl.hidden) return;
+    if (popEl.contains(e.target)) return;
+    tfClosePopover();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && tfPopRunId) tfClosePopover(); });
+  window.addEventListener("scroll", () => { if (tfPopRunId) tfClosePopover(); }, true);
+  window.addEventListener("resize", () => { if (tfPopRunId) tfClosePopover(); });
+  window.ercTodayOnShow = () => { loadTodayFeed(todayFeedState.date); };
+  renderTodayFeed();
+  try {
+    if (sessionStorage.getItem("erc_rank_sub") === "today" && sb && authState.ready) loadTodayFeed(todayFeedState.date);
+  } catch (e) {}
 })();
 
 // Init
@@ -6229,6 +6729,7 @@ initSupabase();
   const saveBtn = document.getElementById("share-save-btn");
 
   let mode = "dark";            // photo | sticker | dark
+  let shareOwnerName = "";      // 오늘운동에서 다른 크루원 기록을 공유할 때 주인 이름 (없으면 내 이름)
   let colorMode = "white";      // sticker only: white | black | orange
   let showRoute = true;
   let photoImg = null;
@@ -6665,7 +7166,7 @@ initSupabase();
 
   function buildShareText() {
     const dist = parseFloat(distEl.value) || 0;
-    const name = myDisplayName() || "ERC";
+    const name = shareOwnerName || myDisplayName() || "ERC";
     const pace = calcPace(distEl.value, timeEl.value);
     const bits = ["🏃 " + name];
     if (dist > 0) bits.push(dist.toFixed(2) + "km");
@@ -6757,6 +7258,7 @@ initSupabase();
 
   function openShareSheetForRun(run, opts) {
     opts = opts || {};
+    shareOwnerName = (opts.ownerName != null) ? String(opts.ownerName).trim() : "";
     if (run) {
       const km = Number(run.distance_km) || 0;
       distEl.value = km > 0 ? km.toFixed(2) : "";
