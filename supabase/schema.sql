@@ -33,6 +33,7 @@ create table if not exists public.runs (
   pace_sec_per_km int check (pace_sec_per_km is null or pace_sec_per_km > 0),
   source text not null default 'manual',
   external_id text,
+  route_polyline jsonb,
   notes text,
   created_at timestamptz not null default now()
 );
@@ -229,25 +230,27 @@ drop policy if exists "runs_delete_own" on public.runs;
 create policy "runs_delete_own" on public.runs
   for delete to authenticated using (auth.uid() = user_id);
 
--- regular_runs : 공개 읽기, 로그인 크루원이 만들고(created_by = 본인) 작성자·관리자만 수정/삭제
+-- regular_runs : 공개 읽기, 일정 편집(INSERT/UPDATE/DELETE)은 크루장(owner)·운영진(admin)만
+--  (2026-12-25 강화 — 일반 member 는 직접 REST 호출로도 수정·삭제 불가)
 drop policy if exists "regular_runs_select_all" on public.regular_runs;
 create policy "regular_runs_select_all" on public.regular_runs
   for select using (true);
 
 drop policy if exists "regular_runs_insert_own" on public.regular_runs;
-create policy "regular_runs_insert_own" on public.regular_runs
-  for insert to authenticated with check (created_by = auth.uid());
+drop policy if exists "regular_runs_insert_admin" on public.regular_runs;
+create policy "regular_runs_insert_admin" on public.regular_runs
+  for insert to authenticated with check (public.is_admin() and created_by = auth.uid());
 
 drop policy if exists "regular_runs_update_owner" on public.regular_runs;
 create policy "regular_runs_update_owner" on public.regular_runs
   for update to authenticated
-  using (created_by = auth.uid() or public.is_admin())
-  with check (created_by = auth.uid() or public.is_admin());
+  using (public.is_admin())
+  with check (public.is_admin());
 
 drop policy if exists "regular_runs_delete_owner" on public.regular_runs;
 create policy "regular_runs_delete_owner" on public.regular_runs
   for delete to authenticated
-  using (created_by = auth.uid() or public.is_admin());
+  using (public.is_admin());
 
 -- regular_run_rsvps : 공개 읽기(참가 인원 집계), 본인 것만 쓰기
 drop policy if exists "regular_run_rsvps_select_all" on public.regular_run_rsvps;
@@ -716,3 +719,43 @@ grant select (
 -- 출생연도는 민감정보(나이) — 공개 profiles 에서는 SELECT 권한도 회수(비공개 테이블: profile_contacts.birth_year)
 revoke select (birth_year) on public.profiles from anon, authenticated;
 grant select, update, delete on public.profiles to service_role;
+
+-- =====================================================================
+-- 17. 가민 GPS 경로 실루엣 · 정기런 일정 편집 권한 (2026-12-25 추가)
+--     ※ 상세 마이그레이션:
+--        supabase/migrations/2026-12-25_runs_gps_route.sql
+--        supabase/migrations/2026-12-25_regular_runs_admin_edit.sql
+-- =====================================================================
+-- runs.route_polyline : 가민 activityDetails 샘플에서 추출한 정규화 실루엣
+--   [[x,y],...] (0..1 · 북쪽이 위 · 종횡비 보존 · 원본 위경도 미저장). GPS 없는 기록은 NULL.
+alter table public.runs add column if not exists route_polyline jsonb;
+alter table public.runs drop constraint if exists runs_route_polyline_shape;
+alter table public.runs
+  add constraint runs_route_polyline_shape
+  check (
+    route_polyline is null
+    or (
+      jsonb_typeof(route_polyline) = 'array'
+      and jsonb_array_length(
+        case when jsonb_typeof(route_polyline) = 'array' then route_polyline else '[]'::jsonb end
+      ) between 2 and 200
+      and jsonb_typeof(route_polyline -> 0) = 'array'
+      and jsonb_typeof(route_polyline -> -1) = 'array'
+    )
+  );
+comment on column public.runs.route_polyline is
+  '가민 GPS 경로에서 추출한 정규화 실루엣 [[x,y],...] (0..1 · 북쪽이 위 · 종횡비 보존 · 원본 좌표 미저장). GPS 없는 기록은 NULL';
+
+-- 크루장 부트스트랩: owner/admin 이 한 명도 없으면 가장 먼저 가입한 계정(앱 개설자)을 owner 로 지정
+update public.profiles
+set role = 'owner'
+where id = (select id from public.profiles order by created_at asc limit 1)
+  and not exists (select 1 from public.profiles where role in ('owner', 'admin'));
+
+-- 운영진(admin) 지정 — 2026-12-25 크루장 요청: 김현우(Sean KIM) 한 명만 해당(이름 일치 확인).
+--   ※ '최재훈'은 아직 public.profiles 에 없어 아무도 지정하지 않음.
+update public.profiles
+set role = 'admin'
+where id = 'c1d650bd-a6e8-4223-a70d-641c4d5698d1'
+  and (display_name ilike '%김현우%' or nickname ilike '%김현우%')
+  and role = 'member';
