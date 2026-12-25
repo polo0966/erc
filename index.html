@@ -6,6 +6,21 @@
 <title>ERC 에코러닝크루</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A0A0B">
+<meta name="description" content="부산 에코델타시티 러닝크루 · 매주 수요일 정기런, 크루 랭킹, 오운완 공유">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ERC 에코러닝크루">
+<meta property="og:title" content="ERC 에코러닝크루">
+<meta property="og:description" content="부산 에코델타시티 러닝크루 · 크루 랭킹, 정기런 투표, 오운완 공유">
+<meta property="og:url" content="https://polo0966.github.io/erc/">
+<meta property="og:image" content="https://polo0966.github.io/erc/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ERC 에코러닝크루 로고 — 부산 에코델타시티 러닝크루 · 매주 수요일 정기런">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ERC 에코러닝크루">
+<meta name="twitter:description" content="부산 에코델타시티 러닝크루 · 크루 랭킹, 정기런 투표, 오운완 공유">
+<meta name="twitter:image" content="https://polo0966.github.io/erc/og-image.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1527,6 +1542,52 @@ select, textarea { font-size: 16px; }
 .recap-podium .podium-item { background: transparent; border: 1px solid var(--rule); border-radius: 12px; }
 
 /* ── 인증 카드 · 공유 시트 ── */
+/* =====================================================================
+   ERC · OG + editorial polish (2026-12-25i)
+   · live dot → signal orange (no stray green)
+   · unified Barlow Condensed tabular numerals
+   · bottom fade behind floating tab bar + scroll clearance
+   · calendar toolbar + flat day cells + compact empty graph caption
+   ===================================================================== */
+/* 1) Live state dot: crisp signal orange dot next to 크루 순위표 */
+.live-dot { width: 6px; height: 6px; background: var(--accent); box-shadow: none; margin-left: 7px; }
+.live-dot.off { background: var(--muted); }
+
+/* 2) One numeric system: hero · leaderboard · calendar · log rows */
+.lb-km, .kpi .val, .cal-cell .d, .cal-cell .k, .cal-month-lbl, .log-km, .feed-stat .d, .rh-value .n {
+  font-family: "Barlow Condensed", "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1;
+}
+.kpi .val { letter-spacing: 0.01em; font-weight: 800; line-height: 1.04; }
+.lb-km { letter-spacing: 0.01em; }
+
+/* 3) Floating tab bar: graceful bottom fade + scroll clearance */
+body { padding-bottom: calc(150px + var(--safe-bottom)); }
+.bottom-fade {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 49;
+  height: calc(128px + var(--safe-bottom));
+  background: linear-gradient(to top, var(--bg) 0%, var(--bg) 42%, transparent 100%);
+  pointer-events: none;
+}
+body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !important; }
+
+/* 4) Calendar: toolbar row (month nav + 달력|목록), flat day cells, compact empty chart */
+.cal-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 14px; }
+.cal-toolbar .cal-head { flex: 1 1 auto; min-width: 0; margin-bottom: 0; justify-content: space-between; gap: 6px; }
+.cal-toolbar .cal-nav-btn { width: 32px; min-width: 32px; min-height: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.cal-toolbar .cal-month-lbl { font-size: 17px; font-weight: 800; letter-spacing: 0.01em; line-height: 1; white-space: nowrap; }
+.cal-toolbar #cal-view-tabs { margin: 0; flex: 0 0 auto; }
+.cal-toolbar #cal-view-tabs .seg-btn { min-height: 32px; padding: 0 11px; font-size: 12.5px; }
+.cal-grid { gap: 4px; }
+.cal-cell { background: transparent; border-radius: 10px; transition: background .12s ease; }
+@media (hover: hover) { .cal-cell:not(.empty):hover { background: var(--rule-soft); } }
+.cal-cell:not(.empty):active { background: var(--rule-soft); }
+.cal-cell.has-run { background: var(--text); color: var(--bg); }
+.cal-cell.today { border-color: var(--text); }
+.bar-chart.is-empty { height: auto; background: transparent; border: none; border-top: 1px solid var(--rule); border-radius: 0; margin-top: 14px; padding: 14px 0 2px; align-items: center; justify-content: center; }
+.bar-empty-note { display: block; width: 100%; text-align: center; font-size: 12.5px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; color: var(--muted); }
+
 #sticker-sheet .sheet { max-width: 480px; }
 #stk-preview {
   position: relative; border-radius: 18px; overflow: hidden; padding: 10px;
@@ -1876,14 +1937,16 @@ select, textarea { font-size: 16px; }
           <div class="lbl">평균 km</div>
         </div>
       </div>
-      <div class="cal-head">
-        <button class="cal-nav-btn" id="cal-prev" type="button" aria-label="이전 달">‹</button>
-        <div class="cal-month-lbl num" id="cal-month-lbl">2026년 12월</div>
-        <button class="cal-nav-btn" id="cal-next" type="button" aria-label="다음 달">›</button>
-      </div>
-      <div class="seg-toggle" id="cal-view-tabs" style="margin:6px 0 12px;">
-        <button class="seg-btn active" type="button" data-cview="grid">달력</button>
-        <button class="seg-btn" type="button" data-cview="list">목록</button>
+      <div class="cal-toolbar">
+        <div class="cal-head">
+          <button class="cal-nav-btn" id="cal-prev" type="button" aria-label="이전 달">‹</button>
+          <div class="cal-month-lbl num" id="cal-month-lbl">2026년 12월</div>
+          <button class="cal-nav-btn" id="cal-next" type="button" aria-label="다음 달">›</button>
+        </div>
+        <div class="seg-toggle" id="cal-view-tabs">
+          <button class="seg-btn active" type="button" data-cview="grid">달력</button>
+          <button class="seg-btn" type="button" data-cview="list">목록</button>
+        </div>
       </div>
       <div id="cal-grid-wrap">
       <div class="cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
@@ -2018,7 +2081,7 @@ select, textarea { font-size: 16px; }
       </div>
       <div class="rh-value"><span class="n" id="rh-total">0.00</span><span class="u">km</span></div>
       <div class="rh-track" aria-hidden="true"><i id="rh-bar-fill" style="width:0%"></i><span class="rh-dot" id="rh-bar-dot" style="left:0%"></span></div>
-      <div class="rh-meta"><span id="rh-period">2026.12</span> · 목표 <span id="rh-goal">500</span>km</div>
+      <div class="rh-meta"><span id="rh-period">2026.12</span> · 월간 목표 <span id="rh-goal">500</span>km</div>
       <div class="rh-summary" id="rh-summary">불러오는 중…</div>
     </div>
 
@@ -2411,6 +2474,7 @@ select, textarea { font-size: 16px; }
 
 <div id="erc-toast" class="toast" role="status" aria-live="polite"></div>
 
+<div class="bottom-fade" aria-hidden="true"></div>
 <nav class="bottom-nav">
   <div class="bottom-nav-inner">
     <button class="nav-btn active" data-tab="rank" type="button"><span class="ico"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><span>랭킹</span><span class="nav-dot"></span></button>
@@ -2763,7 +2827,7 @@ function renderRankHero() {
   const myRank = (myIdx >= 0 && sorted[myIdx].km > 0) ? `${myIdx + 1}위` : "-";
   const wkRow = authState.user ? (liveState.weekly || []).find(r => r.user_id === authState.user.id) : null;
   const wkKm = wkRow ? Number(wkRow.total_km) || 0 : 0;
-  sum.innerHTML = `<span>내 순위 <b>${myRank}</b></span><span class="sep">·</span><span>이번 주 <b>${wkKm.toFixed(1)} km</b></span><span class="sep">·</span><span>월간 목표 ${MONTHLY_CREW_GOAL} km의 <b>${pct.toFixed(0)}%</b></span>`;
+  sum.innerHTML = `<span>내 순위 <b>${myRank}</b></span><span class="sep">·</span><span>이번 주 <b>${wkKm.toFixed(1)} km</b></span><span class="sep">·</span><span>달성 <b>${pct.toFixed(0)}%</b></span>`;
 }
 
 function renderRank() {
@@ -3455,14 +3519,20 @@ function renderWorkoutCal() {
   grid.innerHTML = gridHtml;
 
   const chart = document.getElementById("cal-bar-chart");
-  chart.innerHTML = dayData.map(item => {
-    const h = item.log ? Math.max(12, Math.round((item.log.km / maxKm) * 100)) : 4;
-    const showLbl = item.d === 1 || item.d % 5 === 0 || item.d === daysInMonth;
-    return `<button type="button" class="bar-col" data-calkey="${item.key}" data-cald="${item.d}" title="${item.d}일${item.log ? " " + item.log.km + "km" : ""}">
-      <div class="bar-fill ${item.log ? "has-run" : ""} ${item.key === calSelectedKey ? "sel" : ""}" style="height:${h}%"></div>
-      <span class="bar-lbl">${showLbl ? item.d : ""}</span>
-    </button>`;
-  }).join("");
+  const chartEmpty = runDays === 0;
+  chart.classList.toggle("is-empty", chartEmpty);
+  if (chartEmpty) {
+    chart.innerHTML = `<span class="bar-empty-note">이번 달 기록이 쌓이면 거리 그래프가 그려져요</span>`;
+  } else {
+    chart.innerHTML = dayData.map(item => {
+      const h = item.log ? Math.max(12, Math.round((item.log.km / maxKm) * 100)) : 4;
+      const showLbl = item.d === 1 || item.d % 5 === 0 || item.d === daysInMonth;
+      return `<button type="button" class="bar-col" data-calkey="${item.key}" data-cald="${item.d}" title="${item.d}일${item.log ? " " + item.log.km + "km" : ""}">
+        <div class="bar-fill ${item.log ? "has-run" : ""} ${item.key === calSelectedKey ? "sel" : ""}" style="height:${h}%"></div>
+        <span class="bar-lbl">${showLbl ? item.d : ""}</span>
+      </button>`;
+    }).join("");
+  }
 
   const openEditor = (key, d) => {
     calSelectedKey = key;
