@@ -1207,5 +1207,16 @@ comment on column public.notification_preferences.morning_weather is
   '아침 날씨 푸시(매일 08:00 KST · 에코델타시티 기온·강수·미세먼지) 수신 여부 — 기본 OFF. 본인 행만 수정 가능.';
 revoke truncate, references, trigger on public.notification_preferences from anon, authenticated;
 
+-- =====================================================================
+-- 15) 운영진 관리 '크루원' 탭 · 운영진 지정/해제 + 매월 1일 전달 러닝 스냅샷 (2026-12-26 · v1.15)
+--     ※ 상세 마이그레이션: supabase/migrations/2026-12-26_admin_members_and_roles.sql
+--       · public.admin_list_members() — 크루장·운영진 전용 가입자 목록(역할·가입일·가민 연동·러닝 횟수·최근 러닝)
+--       · public.admin_set_member_role(target_user_id uuid, new_role text) — 크루장(owner) 전용 · admin/member 만 · 크루장 자신 강등 불가
+--       · profiles.role 보호 트리거(profiles_guard_role_update / profiles_guard_role_insert) — 일반 크루원의 role 직접 수정 차단
+--     ※ 상세 마이그레이션: supabase/migrations/2026-12-26_monthly_plan_refresh.sql
+--       · public.monthly_training_snapshots (본인 전용 RLS · SELECT own) — 전달 총 km·횟수·주평균 km·최선 추정 VDOT
+--       · public.vdot_from_run(dist_km, duration_sec) · public.refresh_monthly_training_snapshots(p_month)
+--       · pg_cron 'erc-monthly-plan-refresh' — 매일 15:10 UTC(00:10 KST) 중 KST 1일일 때만 실행
+-- =====================================================================
 notify pgrst, 'reload schema';
 
