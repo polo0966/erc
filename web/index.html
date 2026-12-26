@@ -2570,6 +2570,181 @@ body { padding-bottom: 0; }
 .multi-src { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-left: 4px; white-space: nowrap; }
 .multi-entry-db { align-items: flex-start; }
 
+/* =====================================================================
+   v1.18 (18차, 2026-12-26t) — 오늘운동 빈 상태 · 훈련 플랜 접이식 ·
+   목표 여행지 노선도 · 신발 80% 교체 임박 · 로그인 첫 화면
+   ===================================================================== */
+
+/* 1) 오늘운동 빈 상태 + 최근 크루 러닝 미리보기 */
+.tf-empty { padding: 32px 0 10px; text-align: center; }
+.tf-empty-ico { width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); color: var(--accent); }
+.tf-empty-ico svg { width: 28px; height: 28px; }
+.tf-empty-title { font-size: 15.5px; font-weight: 800; color: var(--text); margin-bottom: 6px; letter-spacing: -0.01em; }
+.tf-empty-sub { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.55; margin: 0 0 18px; word-break: keep-all; }
+.tf-recent { margin: 14px 0 4px; padding-top: 16px; border-top: 1px solid var(--rule); text-align: left; }
+.tf-recent-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.tf-recent-title { font-size: 12px; font-weight: 800; letter-spacing: 0.02em; color: var(--text); }
+.tf-recent-hint { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.tf-recent-row { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 2px; border: none; border-bottom: 1px solid var(--rule); background: transparent; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+.tf-recent-row:last-child { border-bottom: none; }
+.tf-recent-row:active { background: var(--surface-2); }
+.tf-recent-date { flex: 0 0 auto; min-width: 40px; font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: 0; }
+.tf-recent-av { flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; position: relative; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); }
+.tf-recent-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tf-recent-av .av-mono { font-size: 11px; font-weight: 800; color: var(--muted); }
+.tf-recent-name { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tf-recent-km { flex: 0 0 auto; font-size: 15px; font-weight: 800; letter-spacing: 0; }
+.tf-recent-km small { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+.tf-recent-pace { flex: 0 0 auto; min-width: 56px; text-align: right; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+.tf-recent-go { flex: 0 0 auto; font-size: 15px; font-weight: 800; color: var(--muted); }
+
+/* 2) 훈련 플랜 생성기 — 요약 바 · 단계형 접이식 */
+.pg-summary-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-2); }
+.pg-sum-bar-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+.pg-sum-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; color: var(--muted); }
+.pg-sum-text { font-size: 14px; font-weight: 800; color: var(--text); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-sum-toggle { flex: 0 0 auto; min-height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--text); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.pg-sum-toggle:active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+.pg-options { display: flex; flex-direction: column; gap: 8px; }
+.pg-options[hidden] { display: none !important; }
+.pg-step { border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px 12px; background: var(--surface); text-align: left; }
+.pg-step-head { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+.pg-step-no { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); font-size: 11px; font-weight: 800; font-family: "Barlow Condensed", Pretendard, sans-serif; line-height: 1; }
+.pg-step-t { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: -0.01em; }
+.pg-step .pg-row + .pg-row { margin-top: 10px; }
+.pg-step-toggle { width: 100%; display: flex; align-items: center; gap: 8px; padding: 0; border: none; background: transparent; color: var(--text); font-family: inherit; cursor: pointer; text-align: left; }
+.pg-step-head-in { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+.pg-step2-sum { margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--accent-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-step-toggle .pg-caret { flex: 0 0 auto; font-size: 12px; color: var(--muted); transition: transform .18s ease; }
+.pg-step-toggle[aria-expanded="true"] .pg-caret { transform: rotate(180deg); }
+.pg-step-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.pg-step-body[hidden] { display: none !important; }
+#btn-generate-plan { margin-top: 2px; }
+
+/* 3) 인사이트 — 목표 여행지 SVG 노선도 */
+#route-viz { padding: 12px 12px 10px; }
+.route-endpoints { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.route-endpoints .city { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: var(--text); }
+.route-endpoints .dist { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+.route-end-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+.route-end-dot.is-end { background: var(--accent); }
+.route-map { display: block; width: 100%; height: auto; margin: 2px 0; overflow: visible; }
+.route-grid-dot { fill: var(--border-strong); opacity: 0.55; }
+.route-base { fill: none; stroke: var(--border-strong); stroke-width: 3.5; stroke-dasharray: 1.5 7; stroke-linecap: round; }
+.route-progress { fill: none; stroke: var(--accent); stroke-width: 4.5; stroke-linecap: round; transition: stroke-dasharray .45s ease; }
+.route-pin-body.is-start { fill: var(--muted); }
+.route-pin-body.is-end { fill: var(--accent); }
+.route-pin-hole { fill: var(--surface-2); }
+.route-pin-label { fill: var(--text); font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+.route-pin-sub { fill: var(--muted); font-size: 10.5px; font-weight: 700; }
+.route-dist-bg { fill: var(--surface); stroke: var(--border); }
+.route-dist-txt { fill: var(--muted); font-size: 10.5px; font-weight: 800; letter-spacing: 0; }
+.route-marker-dot { fill: var(--accent); stroke: var(--surface-2); stroke-width: 2; }
+.route-marker-core { fill: #FFFFFF; }
+.route-marker-halo { fill: var(--accent); opacity: 0.3; transform-box: fill-box; transform-origin: center; animation: routePulse 1.9s ease-out infinite; }
+@keyframes routePulse { 0% { transform: scale(0.7); opacity: 0.45; } 100% { transform: scale(1.7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .route-marker-halo { animation: none; } }
+.route-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.route-stats .route-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 6px 8px; text-align: center; }
+.route-stats .route-stat .v { color: var(--text); font-size: 20px; font-weight: 800; line-height: 1.1; }
+.route-stats .route-stat.is-accent .v { color: var(--accent); }
+.route-stats .route-stat .l { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-top: 3px; }
+
+/* 4) 신발 마일리지 80% 이상 교체 임박 강조 */
+.shoe-left { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.shoe-chip { display: inline-flex; align-items: center; min-height: 19px; padding: 0 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: 0; white-space: nowrap; line-height: 1; }
+.shoe-chip.warn { background: var(--tentative-soft); color: var(--tentative); }
+.shoe-chip.danger { background: var(--accent-soft); color: var(--accent-text); }
+#shoe-list .bar-fill.warn { background: linear-gradient(90deg, #FFB020, #FF7A1A); }
+#shoe-list .bar-fill.danger { background: linear-gradient(90deg, #FF6A1A, #C2340A); box-shadow: 0 0 12px rgba(255, 90, 42, 0.35); }
+
+/* 5) 로그인 첫 화면 — ERC 싱글렛 기하학 패턴 시그니처 (라이트 기본 · 다크는 톤다운) */
+.auth-gate {
+  --gate-bg: #FAFAF8;
+  --gate-ink: #111111;
+  --gate-muted: #63635C;
+  --gate-fade: 250, 249, 246;
+  --gate-pattern-opacity: 0.55;
+  --gate-link: #C43A0E;
+  --gate-link-rule: rgba(17, 17, 17, 0.18);
+  --gate-frame: rgba(17, 17, 17, 0.07);
+  position: fixed; inset: 0; z-index: 40; display: none;
+  flex-direction: column; align-items: stretch; justify-content: flex-start;
+  padding: 0; background: var(--gate-bg); color: var(--gate-ink);
+  overflow-y: auto; text-align: center; -webkit-overflow-scrolling: touch;
+}
+body.logged-out .auth-gate { display: flex; }
+.auth-gate-pattern, .auth-gate-scrim { position: fixed; inset: 0; pointer-events: none; }
+.auth-gate-pattern {
+  background: url("assets/erc-jersey-pattern.jpg") center top / cover no-repeat;
+  opacity: var(--gate-pattern-opacity);
+  mix-blend-mode: multiply;
+}
+.auth-gate-scrim {
+  background:
+    radial-gradient(ellipse 86% 44% at 50% 40%, rgba(var(--gate-fade), 0.97) 0%, rgba(var(--gate-fade), 0.90) 38%, rgba(var(--gate-fade), 0.40) 74%, rgba(var(--gate-fade), 0) 100%),
+    linear-gradient(180deg, rgba(var(--gate-fade), 0.06) 0%, rgba(var(--gate-fade), 0) 46%, rgba(var(--gate-fade), 0.72) 78%, rgba(var(--gate-fade), 0.96) 100%);
+}
+.auth-gate .auth-gate-card {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 400px; margin: 0 auto;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: stretch;
+  padding: calc(env(safe-area-inset-top) + 14px) 24px calc(env(safe-area-inset-bottom) + 16px);
+}
+.auth-gate-hero { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 0 10px; min-height: 0; }
+.auth-gate .auth-gate-logo { height: 74px; width: auto; margin-bottom: 14px; }
+.auth-gate .auth-gate-title { margin: 0; font-size: 30px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.1; color: var(--gate-ink); }
+.auth-gate-bar { display: block; width: 38px; height: 4px; margin: 13px auto 11px; border-radius: 999px; background: #FF4D1C; transform: skewX(-24deg); }
+.auth-gate .auth-gate-en { margin: 0; font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--gate-muted); text-transform: uppercase; }
+.auth-gate .auth-gate-desc { margin: 18px 0 0; font-size: 13.5px; font-weight: 700; color: var(--gate-ink); line-height: 1.5; }
+.auth-gate-desc span { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--gate-muted); }
+.auth-gate-panel { flex: 0 0 auto; }
+.auth-gate .auth-stack { margin-top: 0; gap: 10px; }
+.auth-gate .auth-btn { min-height: 52px; font-size: 15px; border-radius: 14px; }
+.auth-gate .auth-btn:active { transform: scale(0.985); }
+.auth-gate .auth-btn.kakao { background: #FEE500; color: #191919; box-shadow: 0 12px 26px rgba(254, 229, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.08); }
+.auth-gate .auth-btn.apple { background: #111111; color: #FFFFFF; border: 1px solid #111111; box-shadow: 0 12px 24px rgba(17, 17, 17, 0.20); }
+.auth-gate .auth-btn.apple svg { fill: #FFFFFF; }
+.auth-gate .auth-btn.google { background: #FFFFFF; color: #1F1F1F; border: 1px solid #E3E1DB; box-shadow: 0 10px 22px rgba(17, 17, 17, 0.08); }
+.auth-gate-msg { text-align: left; }
+.auth-gate .auth-gate-legal { margin-top: 14px; font-size: 11px; font-weight: 600; color: var(--gate-muted); line-height: 1.55; }
+.auth-gate-legal p { margin: 0; }
+.auth-gate-links { margin-top: 5px; display: inline-flex; align-items: center; gap: 7px; }
+.auth-gate-links a, .auth-gate-legal a { color: var(--gate-link); text-decoration: none; font-weight: 800; border-bottom: 1px solid var(--gate-link-rule); padding-bottom: 1px; }
+.auth-gate-links span { opacity: 0.5; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .auth-gate {
+    --gate-bg: #0B0C0E; --gate-ink: #F7F5F2; --gate-muted: #A7A39C; --gate-fade: 11, 12, 14;
+    --gate-pattern-opacity: 0.17; --gate-link: #FF7A52; --gate-link-rule: rgba(255, 255, 255, 0.22); --gate-frame: rgba(255, 255, 255, 0.14);
+  }
+  :root:not([data-theme="light"]) .auth-gate-pattern { mix-blend-mode: normal; filter: saturate(0.85) brightness(1.02); }
+  :root:not([data-theme="light"]) .auth-gate-scrim {
+    background:
+      radial-gradient(ellipse 82% 46% at 50% 40%, rgba(var(--gate-fade), 0.95) 0%, rgba(var(--gate-fade), 0.88) 40%, rgba(var(--gate-fade), 0.42) 76%, rgba(var(--gate-fade), 0.10) 100%),
+      linear-gradient(180deg, rgba(var(--gate-fade), 0.10) 0%, rgba(var(--gate-fade), 0.06) 46%, rgba(var(--gate-fade), 0.80) 80%, rgba(var(--gate-fade), 0.98) 100%);
+  }
+  :root:not([data-theme="light"]) .auth-gate .auth-btn.apple { background: #FFFFFF; color: #111111; border-color: #FFFFFF; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45); }
+  :root:not([data-theme="light"]) .auth-gate .auth-btn.apple svg { fill: #111111; }
+  :root:not([data-theme="light"]) .auth-gate .auth-btn.google { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: none; }
+  :root:not([data-theme="light"]) .auth-gate .auth-btn.kakao { box-shadow: 0 12px 26px rgba(254, 229, 0, 0.16); }
+}
+:root[data-theme="dark"] .auth-gate {
+  --gate-bg: #0B0C0E; --gate-ink: #F7F5F2; --gate-muted: #A7A39C; --gate-fade: 11, 12, 14;
+  --gate-pattern-opacity: 0.17; --gate-link: #FF7A52; --gate-link-rule: rgba(255, 255, 255, 0.22); --gate-frame: rgba(255, 255, 255, 0.14);
+}
+:root[data-theme="dark"] .auth-gate-pattern { mix-blend-mode: normal; filter: saturate(0.85) brightness(1.02); }
+:root[data-theme="dark"] .auth-gate-scrim {
+  background:
+    radial-gradient(ellipse 82% 46% at 50% 40%, rgba(var(--gate-fade), 0.95) 0%, rgba(var(--gate-fade), 0.88) 40%, rgba(var(--gate-fade), 0.42) 76%, rgba(var(--gate-fade), 0.10) 100%),
+    linear-gradient(180deg, rgba(var(--gate-fade), 0.10) 0%, rgba(var(--gate-fade), 0.06) 46%, rgba(var(--gate-fade), 0.80) 80%, rgba(var(--gate-fade), 0.98) 100%);
+}
+:root[data-theme="dark"] .auth-gate .auth-btn.apple { background: #FFFFFF; color: #111111; border-color: #FFFFFF; box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45); }
+:root[data-theme="dark"] .auth-gate .auth-btn.apple svg { fill: #111111; }
+:root[data-theme="dark"] .auth-gate .auth-btn.google { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: none; }
+:root[data-theme="dark"] .auth-gate .auth-btn.kakao { box-shadow: 0 12px 26px rgba(254, 229, 0, 0.16); }
+
 </style>
 </head>
 <body class="auth-pending">
@@ -2582,21 +2757,28 @@ body { padding-bottom: 0; }
 </div>
 
 <div id="login-gate" class="auth-gate" role="main" aria-label="ERC 로그인">
+  <div class="auth-gate-pattern" aria-hidden="true"></div>
+  <div class="auth-gate-scrim" aria-hidden="true"></div>
   <div class="auth-gate-card">
-    <img class="erc-logo-cutout logo-for-dark auth-gate-logo" src="erc-logo-white.png" alt="ERC 에코러닝크루">
-    <img class="erc-logo-cutout logo-for-light auth-gate-logo" src="erc-logo-black.png" alt="ERC 에코러닝크루">
-    <h1 class="auth-gate-title">에코러닝크루</h1>
-    <p class="auth-gate-en">ERC Eco Running Crew</p>
-    <p class="auth-gate-desc">크루원 전용 · 로그인 후 이용할 수 있어요</p>
-    <div class="auth-stack">
-      <button id="gate-kakao-btn" class="auth-btn kakao" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>카카오로 1초 시작하기</button>
-      <button id="gate-apple-btn" class="auth-btn apple" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.43c.07.98-.29 1.94-.87 2.67-.59.74-1.55 1.31-2.49 1.24-.09-.98.34-1.98.92-2.64.66-.78 1.71-1.36 2.44-1.27zM19.6 17.01c-.55 1.27-.81 1.83-1.52 2.95-.99 1.56-2.38 3.5-4.11 3.51-1.54.02-1.93-1-4.02-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.04-3.33-2.76-4.36-3.05-9.48-.53-11.73 1.05-.93 2.38-1.48 3.62-1.48 1.64 0 2.68 1.01 4.04 1.01 1.32 0 2.12-1.01 4.02-1.01 1.44 0 2.96.78 4.05 2.13-3.55 1.95-2.98 7.04 1.56 7.95z"/></svg>Apple로 계속하기</button>
-      <button id="gate-google-btn" class="auth-btn google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google로 계속하기</button>
+    <div class="auth-gate-hero">
+      <img class="erc-logo-cutout logo-for-dark auth-gate-logo" src="erc-logo-white.png" alt="ERC 에코러닝크루">
+      <img class="erc-logo-cutout logo-for-light auth-gate-logo" src="erc-logo-black.png" alt="ERC 에코러닝크루">
+      <h1 class="auth-gate-title">에코러닝크루</h1>
+      <span class="auth-gate-bar" aria-hidden="true"></span>
+      <p class="auth-gate-en">BUSAN GANGSEO · ECO RUNNING CREW</p>
+      <p class="auth-gate-desc">함께 달리는 기록, 에코러닝크루<span>크루원 전용 · 로그인 후 이용할 수 있어요</span></p>
     </div>
-    <div id="gate-login-msg" class="notice auth-gate-msg" style="display:none;"></div>
-    <div class="auth-gate-legal">
-      카카오·Apple·Google 계정으로 로그인하면 에코러닝크루에 기록이 안전하게 저장돼요.<br>
-      <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a> · <a href="guide.html" target="_blank" rel="noopener">사용 설명</a>
+    <div class="auth-gate-panel">
+      <div class="auth-stack">
+        <button id="gate-kakao-btn" class="auth-btn kakao" type="button"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>카카오로 1초 시작하기</button>
+        <button id="gate-apple-btn" class="auth-btn apple" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 1.43c.07.98-.29 1.94-.87 2.67-.59.74-1.55 1.31-2.49 1.24-.09-.98.34-1.98.92-2.64.66-.78 1.71-1.36 2.44-1.27zM19.6 17.01c-.55 1.27-.81 1.83-1.52 2.95-.99 1.56-2.38 3.5-4.11 3.51-1.54.02-1.93-1-4.02-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.05-1.77-4.04-3.33-2.76-4.36-3.05-9.48-.53-11.73 1.05-.93 2.38-1.48 3.62-1.48 1.64 0 2.68 1.01 4.04 1.01 1.32 0 2.12-1.01 4.02-1.01 1.44 0 2.96.78 4.05 2.13-3.55 1.95-2.98 7.04 1.56 7.95z"/></svg>Apple로 계속하기</button>
+        <button id="gate-google-btn" class="auth-btn google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google로 계속하기</button>
+      </div>
+      <div id="gate-login-msg" class="notice auth-gate-msg" style="display:none;"></div>
+      <div class="auth-gate-legal">
+        <p>카카오·Apple·Google 계정으로 로그인하면 기록이 안전하게 저장돼요.</p>
+        <div class="auth-gate-links"><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a><span aria-hidden="true">·</span><a href="guide.html" target="_blank" rel="noopener">사용 설명</a></div>
+      </div>
     </div>
   </div>
 </div>
@@ -2808,49 +2990,70 @@ body { padding-bottom: 0; }
         <span class="plan-badge" id="plan-badge">예시 플랜</span>
         <span class="plan-badge" id="plan-gen-badge" hidden>내 플랜</span>
       </div>
-      <p class="desc">훈련법 · 목표 종목 · 남은 주 수 · 주당 훈련 일수를 고르고 <b>훈련 생성하기</b>를 누르면 주차별 실제 플랜을 만들어요. <span id="plan-caption-extra">기준 기록을 넣으면 내 페이스로 맞춰져요</span></p>
+      <p class="desc">훈련법과 목표 거리를 고르고 <b>훈련 생성하기</b>를 누르면 주차별 실제 플랜을 만들어요. <span id="plan-caption-extra">기준 기록을 넣으면 내 페이스로 맞춰져요</span></p>
       <div class="pg-form">
-        <div class="pg-row">
-          <div class="pg-label">훈련법</div>
-          <div class="plan-tabs" id="plan-tabs" role="tablist" aria-label="훈련법 선택">
+        <div class="pg-summary-bar" id="plan-summary-bar">
+          <div class="pg-sum-bar-text">
+            <span class="pg-sum-eyebrow">현재 설정</span>
+            <b class="pg-sum-text" id="plan-summary-text">다니엘스 · 10K · 12주 · 주 4회</b>
+          </div>
+          <button class="pg-sum-toggle" id="plan-options-toggle" type="button" aria-expanded="true" aria-controls="plan-options">설정 접기</button>
+        </div>
+        <div class="pg-options" id="plan-options">
+          <div class="pg-step" id="pg-step-1">
+            <div class="pg-step-head"><span class="pg-step-no">1</span><span class="pg-step-t">훈련법 · 목표 거리</span></div>
+            <div class="pg-row">
+              <div class="pg-label">훈련법</div>
+              <div class="plan-tabs" id="plan-tabs" role="tablist" aria-label="훈련법 선택">
             <button class="chip active" type="button" data-plan="daniels">다니엘스</button>
             <button class="chip" type="button" data-plan="8020">80/20</button>
             <button class="chip" type="button" data-plan="pfitz">피칭거</button>
             <button class="chip" type="button" data-plan="hansons">핸슨스</button>
             <button class="chip" type="button" data-plan="norwegian">노르웨이 싱글</button>
           </div>
-        </div>
-        <div class="pg-row">
-          <div class="pg-label">목표 종목</div>
-          <div class="seg-toggle pg-chips" id="plan-goal-tabs" role="tablist" aria-label="목표 종목">
+            </div>
+            <div class="pg-row">
+              <div class="pg-label">목표 거리</div>
+              <div class="seg-toggle pg-chips" id="plan-goal-tabs" role="tablist" aria-label="목표 종목">
             <button class="seg-btn" type="button" data-plan-goal="5k">5K</button>
             <button class="seg-btn active" type="button" data-plan-goal="10k">10K</button>
             <button class="seg-btn" type="button" data-plan-goal="half">하프</button>
             <button class="seg-btn" type="button" data-plan-goal="full">풀</button>
           </div>
-        </div>
-        <div class="pg-row">
-          <div class="pg-label">남은 주 수</div>
-          <div class="seg-toggle pg-chips" id="plan-weeks-tabs" role="tablist" aria-label="남은 주 수">
+            </div>
+          </div>
+          <div class="pg-step" id="pg-step-2">
+            <button class="pg-step-toggle" id="pg-step2-toggle" type="button" aria-expanded="false" aria-controls="pg-step2-body">
+              <span class="pg-step-head-in"><span class="pg-step-no">2</span><span class="pg-step-t">기간 · 주당 일수 · 대회일</span></span>
+              <span class="pg-step2-sum" id="pg-step2-sum">12주 · 주 4회</span>
+              <span class="pg-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="pg-step-body" id="pg-step2-body" hidden>
+              <div class="pg-row">
+                <div class="pg-label">남은 주 수</div>
+                <div class="seg-toggle pg-chips" id="plan-weeks-tabs" role="tablist" aria-label="남은 주 수">
             <button class="seg-btn" type="button" data-plan-weeks="4">4주</button>
             <button class="seg-btn" type="button" data-plan-weeks="8">8주</button>
             <button class="seg-btn active" type="button" data-plan-weeks="12">12주</button>
             <button class="seg-btn" type="button" data-plan-weeks="16">16주</button>
             <button class="seg-btn" type="button" data-plan-weeks="20">20주</button>
           </div>
-          <div class="pg-date-row">
+                <div class="pg-date-row">
             <label for="plan-race-date">또는 목표 대회 날짜</label>
             <input id="plan-race-date" type="date">
             <span id="plan-race-date-note" class="pg-date-note"></span>
           </div>
-        </div>
-        <div class="pg-row">
-          <div class="pg-label">주당 훈련 일수</div>
-          <div class="seg-toggle pg-chips" id="plan-days-tabs" role="tablist" aria-label="주당 훈련 일수">
+              </div>
+              <div class="pg-row">
+                <div class="pg-label">주당 훈련 일수</div>
+                <div class="seg-toggle pg-chips" id="plan-days-tabs" role="tablist" aria-label="주당 훈련 일수">
             <button class="seg-btn" type="button" data-plan-days="3">3일</button>
             <button class="seg-btn active" type="button" data-plan-days="4">4일</button>
             <button class="seg-btn" type="button" data-plan-days="5">5일</button>
             <button class="seg-btn" type="button" data-plan-days="6">6일</button>
+          </div>
+              </div>
+            </div>
           </div>
         </div>
         <button class="primary-btn" id="btn-generate-plan" type="button">훈련 생성하기</button>
@@ -3245,7 +3448,7 @@ body { padding-bottom: 0; }
     <div class="sheet-sec">도움말 · 정보</div>
     <div class="sheet-group">
       <div class="sheet-row" id="guide-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="lbl-wrap">사용 설명</span></span><span class="r">›</span></div>
-      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.17 ›</span></div>
+      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.18 ›</span></div>
       <div class="sheet-row" id="inquiry-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="lbl-wrap">문의하기<span class="row-sub">1:1 문의 · 답변은 카카오톡·알림으로</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="feedback-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></span><span class="lbl-wrap">수정 요청 / 버그 제보</span></span><span class="r">›</span></div>
       <div class="sheet-row" id="privacy-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="lbl-wrap">개인정보 처리방침</span></span><span class="r">›</span></div>
@@ -3256,7 +3459,7 @@ body { padding-bottom: 0; }
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lbl-wrap" id="auth-row-label">카카오 로그인</span></span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span><span class="lbl-wrap">로그아웃</span></span><span class="r" id="logout-row-status">›</span></div>
     </div>
-    <div class="settings-ver">ERC 에코러닝크루 · v1.17<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
+    <div class="settings-ver">ERC 에코러닝크루 · v1.18<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
     <button id="open-signup-btn" type="button" style="display:none;">가입 · 로그인 화면 미리보기</button>
   </div>
 </div>
@@ -4750,7 +4953,9 @@ function renderGear() {
   box.innerHTML = shoes.map(s => {
     const km = s.db ? (Number(s.base) || 0) : Number(lsGet("erc_shoe_km_" + s.id, String(s.base || 0)));
     const pct = Math.min(100, Math.round((km / s.goal) * 100));
-    const fillCls = pct >= 95 ? "danger" : pct >= 75 ? "warn" : "";
+    // v1.18) 80% 이상 교체 임박(앰버/오렌지) · 100% 이상 교체 권장(진한 오렌지)
+    const fillCls = pct >= 100 ? "danger" : pct >= 80 ? "warn" : "";
+    const shoeChip = pct >= 100 ? `<span class="shoe-chip danger">교체 권장</span>` : pct >= 80 ? `<span class="shoe-chip warn">교체 임박</span>` : "";
     const photo = gearPhotoSrc(s.photoUrl);
     const thumbInner = photo
       ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(s.name)}" loading="lazy" onerror="window.__shoeImgFail&&window.__shoeImgFail(this)">`
@@ -4775,7 +4980,7 @@ function renderGear() {
           </div>
           <div class="bar-track"><div class="bar-fill ${fillCls}" style="width:${pct}%"></div></div>
           <div class="shoe-foot">
-            <span class="shoe-left">${pct >= 100 ? "교체 권장 시점 도달" : `${(s.goal - km).toFixed(1)}km 남음 (${pct}%)`}</span>
+            <span class="shoe-left"><span class="shoe-left-txt">${pct >= 100 ? "교체 권장 시점 도달" : `${(s.goal - km).toFixed(1)}km 남음 (${pct}%)`}</span>${shoeChip}</span>
             <div class="shoe-actions">
               <span class="shoe-quick-add"><button class="mini-btn primary" data-shoe="${s.id}" data-add="1" type="button">+1km</button><button class="mini-btn primary" data-shoe="${s.id}" data-add="5" type="button">+5km</button></span>
             </div>
@@ -6362,6 +6567,28 @@ const DESTINATIONS = [
   { id: "bangkok", from: "부산", to: "방콕", km: 3550 }
 ];
 let selDestId = lsGet("erc_dest_id", "bangkok");
+function routePointAt(p) {
+  // v1.18) 노선도 곡선(큐빅 베지어) 위 진행률 위치 — DOM 길이 측정 없이도 계산 (숨은 탭에서도 동일)
+  const P0 = [42, 134], P1 = [132, 146], P2 = [190, 30], P3 = [298, 70];
+  const N = 120, pts = [];
+  let total = 0;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, u = 1 - t;
+    const x = u * u * u * P0[0] + 3 * u * u * t * P1[0] + 3 * u * t * t * P2[0] + t * t * t * P3[0];
+    const y = u * u * u * P0[1] + 3 * u * u * t * P1[1] + 3 * u * t * t * P2[1] + t * t * t * P3[1];
+    if (i > 0) total += Math.hypot(x - pts[i - 1][0], y - pts[i - 1][1]);
+    pts.push([x, y, total]);
+  }
+  const target = total * Math.max(0, Math.min(1, p));
+  for (let i = 1; i <= N; i++) {
+    if (pts[i][2] >= target) {
+      const a = pts[i - 1], b = pts[i];
+      const k = (target - a[2]) / ((b[2] - a[2]) || 1);
+      return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+    }
+  }
+  return [P3[0], P3[1]];
+}
 function renderDestinationViz() {
   const filters = document.getElementById("dest-filters");
   const wrap = document.getElementById("route-viz");
@@ -6381,27 +6608,46 @@ function renderDestinationViz() {
   const multiSum = getMultiTotalEq();
   const totalKm = crewSum + multiSum;
   const pct = Math.min(100, (totalKm / d.km) * 100);
+  const arrived = totalKm >= d.km;
   const remain = Math.max(0, d.km - totalKm);
-  const xPos = 24 + (pct / 100) * 272;
-  const yPos = 42 - Math.sin((pct / 100) * Math.PI) * 20;
+  const dTxt = Number(d.km).toLocaleString();
+  const fromTxt = escapeHtml(d.from), toTxt = escapeHtml(d.to);
+  const mp = routePointAt(pct / 100);
+  const ROUTE_D = "M 42 134 C 132 146 190 30 298 70";
   wrap.innerHTML = `
-    <div class="route-endpoints">
-      <span class="city">${d.from} 출발</span>
-      <span class="dist">${d.km.toLocaleString()} km 코스</span>
-      <span class="city">${d.to} 도착</span>
-    </div>
-    <svg viewBox="0 0 320 64" width="100%" height="64" role="img" aria-label="${d.from}에서 ${d.to} 도달률 ${pct.toFixed(1)}%">
-      <path d="M 24 42 Q 160 2 296 42" fill="none" stroke="rgba(142,142,147,0.4)" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
-      <path d="M 24 42 Q 160 2 296 42" fill="none" stroke="#FF4D1C" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(pct / 100) * 290} 400"/>
-      <circle cx="24" cy="42" r="5" fill="#8E8E93"/>
-      <circle cx="296" cy="42" r="5" fill="rgba(142,142,147,0.55)" stroke="#FF4D1C" stroke-width="1.5"/>
-      <circle cx="${xPos.toFixed(1)}" cy="${yPos.toFixed(1)}" r="8" fill="#FF4D1C"/>
-      <circle cx="${xPos.toFixed(1)}" cy="${yPos.toFixed(1)}" r="13" fill="rgba(255,77,28,0.22)"/>
+    <svg class="route-map" viewBox="0 0 340 172" role="img" aria-label="${fromTxt}에서 ${toTxt}까지 도달률 ${pct.toFixed(1)}%">
+      <defs>
+        <pattern id="routeDotGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="1.4" cy="1.4" r="1.1" class="route-grid-dot"/>
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="340" height="172" rx="12" fill="url(#routeDotGrid)"/>
+      <path class="route-base" d="${ROUTE_D}" pathLength="100"/>
+      <path class="route-progress" id="route-progress" d="${ROUTE_D}" pathLength="100" style="stroke-dasharray:${pct.toFixed(1)} 100;opacity:${pct <= 0 ? 0 : 1}"/>
+      <rect class="route-dist-bg" x="128" y="7" width="84" height="22" rx="11"/>
+      <text class="route-dist-txt" x="170" y="21.5" text-anchor="middle">${dTxt} km 코스</text>
+      <g class="route-pin" transform="translate(42 134)">
+        <path class="route-pin-body is-start" d="M0 0C-3-8-12-13-12-23a12 12 0 1 1 24 0C12-13 3-8 0 0Z"/>
+        <circle class="route-pin-hole" cx="0" cy="-23" r="4.2"/>
+      </g>
+      <text class="route-pin-label" x="42" y="156" text-anchor="middle">${fromTxt}</text>
+      <text class="route-pin-sub" x="42" y="168" text-anchor="middle">출발</text>
+      <g class="route-pin" transform="translate(298 70)">
+        <path class="route-pin-body is-end" d="M0 0C-3-8-12-13-12-23a12 12 0 1 1 24 0C12-13 3-8 0 0Z"/>
+        <circle class="route-pin-hole" cx="0" cy="-23" r="4.2"/>
+      </g>
+      <text class="route-pin-label" x="298" y="20" text-anchor="middle">${toTxt}</text>
+      <text class="route-pin-sub" x="298" y="32" text-anchor="middle">도착</text>
+      <g class="route-marker" id="route-marker" transform="translate(${mp[0].toFixed(1)} ${mp[1].toFixed(1)})">
+        <circle class="route-marker-halo" r="12"/>
+        <circle class="route-marker-dot" r="7"/>
+        <circle class="route-marker-core" r="2.4"/>
+      </g>
     </svg>
     <div class="route-stats">
-      <div class="route-stat"><div class="v num">${totalKm.toFixed(0)} km</div><div class="l">크루 누적${multiSum > 0 ? "(+" + multiSum.toFixed(0) + ")" : ""}</div></div>
-      <div class="route-stat"><div class="v num">${pct.toFixed(1)}%</div><div class="l">${totalKm >= d.km ? "도착 완료" : "도달률"}</div></div>
-      <div class="route-stat"><div class="v num">${totalKm >= d.km ? "0 km" : remain.toFixed(0) + " km"}</div><div class="l">남은 거리</div></div>
+      <div class="route-stat is-accent"><div class="v num">${pct.toFixed(1)}%</div><div class="l">${arrived ? "도착 완료" : "도달률"}</div></div>
+      <div class="route-stat"><div class="v num">${arrived ? "0 km" : remain.toFixed(0) + " km"}</div><div class="l">남은 거리</div></div>
+      <div class="route-stat"><div class="v num">${totalKm.toFixed(0)} km</div><div class="l">크루 누적${multiSum > 0 ? " (+" + multiSum.toFixed(0) + ")" : ""}</div></div>
     </div>`;
 }
 
@@ -6937,6 +7183,35 @@ const planState = {
   auto: { enabled: true, last_auto_month: "" },
   autoRunning: false, lastAutoStatus: ""
 };
+// v1.18) 단계형/접이식 UI 상태 — 플랜이 이미 있으면 기본 접힘, 없으면 1단계만 펼침
+const planUi = { optionsOpen: true, step2Open: false };
+function planOptsSummary() {
+  const m = (typeof PLANS_5 !== "undefined" && PLANS_5[planState.method]) || { name: "다니엘스" };
+  const g = GOAL_DEFS[planState.goal] || GOAL_DEFS["10k"];
+  const raceTxt = planState.raceDate && dateStrParts(planState.raceDate) ? ` · 대회 ${planState.raceDate.slice(5).replace("-", ".")}` : "";
+  return `${m.name} · ${g.label} · ${planState.weeks}주 · 주 ${planState.days}회${raceTxt}`;
+}
+function syncPlanOptionsUi() {
+  if (typeof document === "undefined") return;
+  const opts = document.getElementById("plan-options");
+  const toggle = document.getElementById("plan-options-toggle");
+  const step2 = document.getElementById("pg-step2-body");
+  const step2Toggle = document.getElementById("pg-step2-toggle");
+  if (opts) opts.hidden = !planUi.optionsOpen;
+  if (toggle) {
+    toggle.textContent = planUi.optionsOpen ? "설정 접기" : "설정 열기";
+    toggle.setAttribute("aria-expanded", planUi.optionsOpen ? "true" : "false");
+  }
+  if (step2) step2.hidden = !planUi.step2Open;
+  if (step2Toggle) step2Toggle.setAttribute("aria-expanded", planUi.step2Open ? "true" : "false");
+  const sum = document.getElementById("plan-summary-text");
+  if (sum) sum.textContent = planOptsSummary();
+  const s2 = document.getElementById("pg-step2-sum");
+  if (s2) {
+    const raceTxt = planState.raceDate && dateStrParts(planState.raceDate) ? ` · 대회 ${planState.raceDate.slice(5).replace("-", ".")}` : "";
+    s2.textContent = `${planState.weeks}주 · 주 ${planState.days}회${raceTxt}`;
+  }
+}
 
 function saveMonthlyAutoState() { try { lsSet(MONTHLY_AUTO_KEY, JSON.stringify(planState.auto)); } catch (e) {} }
 function savePlanState() { try { lsSet(PLAN_KEY, JSON.stringify(planState.plan)); } catch (e) {} }
@@ -7451,6 +7726,7 @@ function syncPlanInputsUi() {
   if (rd && planState.raceDate && rd.value !== planState.raceDate) rd.value = planState.raceDate;
   const note = document.getElementById("plan-race-date-note");
   if (note) note.textContent = planState.raceDate ? `대회일까지 ${planState.weeks}주 플랜` : "";
+  syncPlanOptionsUi();
 }
 
 function renderPlanAutoStatus() {
@@ -7704,6 +7980,9 @@ function maybeAutoMonthlyPlanRefresh() {
 
 function initPlanGenerator() {
   loadPlanState();
+  // v1.18) 이미 생성된 플랜이 있으면 옵션 영역 기본 접힘 · 없으면 1단계만 펼침
+  planUi.optionsOpen = !(planState.plan && Array.isArray(planState.plan.weekList));
+  planUi.step2Open = false;
   document.querySelectorAll("#plan-tabs .chip").forEach(btn => {
     btn.addEventListener("click", () => {
       planState.method = btn.dataset.plan;
@@ -7741,8 +8020,16 @@ function initPlanGenerator() {
   const genBtn = document.getElementById("btn-generate-plan");
   if (genBtn) genBtn.addEventListener("click", () => {
     const plan = generatePlanFromInputs({});
+    // v1.18) 생성 직후 옵션 영역을 접어 새 플랜 카드가 바로 보이게
+    planUi.optionsOpen = false; planUi.step2Open = false;
+    syncPlanOptionsUi();
     showToast(`훈련 플랜을 생성했어요 · ${plan.weeks}주 · 주 ${plan.days}일`, 2600);
   });
+  // v1.18) 요약 바 '설정 열기/접기' + 2단계(기간·일수·대회일) 접이식 토글
+  const optToggle = document.getElementById("plan-options-toggle");
+  if (optToggle) optToggle.addEventListener("click", () => { planUi.optionsOpen = !planUi.optionsOpen; syncPlanOptionsUi(); });
+  const step2Toggle = document.getElementById("pg-step2-toggle");
+  if (step2Toggle) step2Toggle.addEventListener("click", () => { planUi.step2Open = !planUi.step2Open; syncPlanOptionsUi(); });
   const autoSw = document.getElementById("plan-auto-switch");
   if (autoSw) {
     autoSw.addEventListener("click", togglePlanAutoSwitch);
@@ -9102,7 +9389,7 @@ async function initSupabase() {
 // =====================================================================
 // ERC 웹앱 정보 · 도움말·정보(사용 설명/문의/버그 제보/약관) · 알림 설정(Web Push 준비)
 // =====================================================================
-const ERC_APP_VERSION = "1.17";
+const ERC_APP_VERSION = "1.18";
 const ERC_SUPPORT_EMAIL = "polo0966@naver.com";
 // 웹 푸시 VAPID 공개키 (2026-12-25 발급 · Supabase Edge Function Secrets의 VAPID_PUBLIC_KEY와 같은 값)
 const ERC_VAPID_PUBLIC_KEY = "BEsomETCC2yN4tHbEHGuz2lIxLJrYXJIlytoymkH3n53JVglAKWQ-IyIFOjvAXbahP-12-hSe7YxTOUZh2QU5_g";
@@ -9835,7 +10122,15 @@ function closeProofViewer() {
 
 // ---------- 업데이트 기록 (설정 → 도움말 · 정보) · 최신이 맨 위 ----------
 const CHANGELOG = [
-  { ver: "v1.17", tag: "최신 · 17차", date: "2026.12.26", title: "예상 완주 기록 현실 보정 · 체력 지표 설명 줄바꿈 수정",
+  { ver: "v1.18", tag: "최신 · 18차", date: "2026.12.26", title: "빈 상태 · 훈련 플랜 접이식 · 여행지 노선도 · 로그인 첫 화면",
+    items: [
+      "오늘운동 빈 상태 — '아직 이날 러닝 기록이 없어요' + 첫 기록 응원 안내, 그 아래 최근 크루 러닝 최대 3건(날짜·이름·거리·페이스 · 탭하면 그 날짜로 이동) 미리보기",
+      "5대 훈련 플랜 생성기 — 현재 설정 요약 바 + '설정 열기/접기' · 1단계(훈련법·목표 거리) / 2단계(기간·주당 일수·대회일) 단계형 정리 · 플랜이 있으면 기본 접힘 · 훈련 생성하기 버튼은 항상 표시",
+      "인사이트 → 목표 여행지 — 부산 출발 핀에서 도착 핀까지 곡선 노선도(SVG) · 진행률만큼 오렌지 실선 · 이동 중 마커 · 아래 3칸(도달률 · 남은 거리 · 크루 누적)",
+      "러닝화 마일리지 80% 이상 '교체 임박' · 100% 이상 '교체 권장' 칩과 주황 진행률 바 강조",
+      "로그인 첫 화면 리디자인 (ERC 싱글렛 기하학 패턴 배경) — 크루 단체 사진 없이 싱글렛 패턴 위 검정 ERC 로고 · 버튼 3개 · 하단 안내 정돈"
+    ] },
+  { ver: "v1.17", tag: "17차", date: "2026.12.26", title: "예상 완주 기록 현실 보정 · 체력 지표 설명 줄바꿈 수정",
     items: [
       "예상 완주 기록(5K · 10K · 하프 · 풀)을 현실 보정 — 입력한 거리의 기록은 그대로 표시(10km 대회 기록이 있으면 대회 우선), 기록이 없는 거리는 가장 가까운 거리 기록에서 리겔(Riegel)로 환산",
       "풀로 올릴 때 지구력 감쇄 반영: 하프 → 풀 1.07 · 10km 이하 → 풀 1.08 · 그 외 1.06 (예: 하프 1:53:56 → 풀 3:59:12 · 5:40/km)",
@@ -10421,7 +10716,7 @@ async function saveRunEdit() {
 })();
 
 // === 오늘운동 — 날짜별 크루 러닝 피드 (기기명 · 운동 유형 · 시작 시각 · ↑ 공유 메뉴) ===
-const todayFeedState = { date: kstTodayStr(), rows: [], cross: [], loading: false, error: "", loadedFor: "", seq: 0, comments: {}, cheers: {}, cheerBusy: {}, calOpen: false };
+const todayFeedState = { date: kstTodayStr(), rows: [], cross: [], recent: [], loading: false, error: "", loadedFor: "", seq: 0, comments: {}, cheers: {}, cheerBusy: {}, calOpen: false };
 // v1.16) 다종목(비러닝) 기록 — cross_training_logs sport_id 메타 (Edge Function garmin-webhook 의 CROSS_SPORTS · SPORTS_14 계수와 일치)
 const CROSS_SPORT_META = {
   walk: { name: "걷기", spId: "walk", unit: "km", factor: 0.5 },
@@ -10709,7 +11004,35 @@ function renderTodayFeed() {
   } else if (todayFeedState.error) {
     list.innerHTML = `<div class="tf-state">기록을 불러오지 못했어요: ${escapeHtml(todayFeedState.error)}</div>`;
   } else if (!items.length && todayFeedState.loadedFor === d) {
-    list.innerHTML = `<div class="tf-empty"><div class="tf-empty-title">아직 이날 올라온 기록이 없어요</div><div class="tf-quick-start"><button class="tf-empty-cta" type="button" id="tf-empty-garmin">가민 연결</button><button class="tf-empty-cta is-ghost" type="button" id="tf-empty-cta">기록 직접 추가</button></div></div>`;
+    // v1.18) 빈 상태 — 짧은 안내 + 빠른 시작 버튼 + 최근 크루 러닝 최대 3건 미리보기 (0건이면 소섹션 숨김)
+    const recent = (todayFeedState.recent || []).slice(0, 3);
+    const recentHtml = recent.length ? `<div class="tf-recent" aria-label="최근 크루 러닝">
+      <div class="tf-recent-head"><span class="tf-recent-title">최근 크루 러닝</span><span class="tf-recent-hint">탭하면 그 날짜로 이동</span></div>
+      ${recent.map(r => {
+        const rd = String(r.run_date || "").slice(0, 10);
+        const rdp = dateStrParts(rd);
+        const dateTxt = rdp ? `${rdp.m}.${rdp.d}` : rd;
+        const nm = todayFeedRowName(r);
+        const av = todayFeedRowAvatar(r);
+        const km = Number(r.distance_km) || 0;
+        const pace = todayFeedPaceSec(r);
+        const avInner = `<span class="av-mono">${escapeHtml(nm.slice(0, 1))}</span>${av ? `<img src="${escapeHtml(av)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}`;
+        return `<button class="tf-recent-row" type="button" data-tf-recent="${escapeHtml(rd)}" aria-label="${escapeHtml(dateTxt + " " + nm + " " + km.toFixed(2) + "km 기록으로 이동")}">
+          <span class="tf-recent-date num">${escapeHtml(dateTxt)}</span>
+          <span class="tf-recent-av" aria-hidden="true">${avInner}</span>
+          <span class="tf-recent-name">${escapeHtml(nm)}</span>
+          <span class="tf-recent-km num">${km.toFixed(2)}<small>km</small></span>
+          <span class="tf-recent-pace num">${pace > 0 ? fmtPace(pace) + "/km" : ""}</span>
+          <span class="tf-recent-go" aria-hidden="true">›</span>
+        </button>`;
+      }).join("")}
+    </div>` : "";
+    list.innerHTML = `<div class="tf-empty">
+      <div class="tf-empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="tf-empty-title">아직 이날 러닝 기록이 없어요</div>
+      <div class="tf-empty-sub">첫 기록을 올리면 크루원들이 🔥 응원할 수 있어요</div>
+      <div class="tf-quick-start"><button class="tf-empty-cta" type="button" id="tf-empty-garmin">가민 연결</button><button class="tf-empty-cta is-ghost" type="button" id="tf-empty-cta">기록 직접 추가</button></div>
+    </div>${recentHtml}`;
   } else if (!items.length) {
     list.innerHTML = "";
   } else {
@@ -10739,6 +11062,11 @@ function renderTodayFeed() {
     if (lc) lc.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
+  // v1.18) 빈 상태 '최근 크루 러닝' 미리보기 — 탭하면 그 날짜로 이동
+  list.querySelectorAll("[data-tf-recent]").forEach(btn => {
+    btn.addEventListener("click", () => { const rd = btn.dataset.tfRecent; if (rd) setTodayFeedDate(rd); });
+  });
+
   // v1.16) 접이식 달력이 열려 있으면 선택 날짜 표시를 피드 날짜와 동기화
   if (todayFeedState.calOpen && typeof renderWorkoutCal === "function") {
     const dpc = dateStrParts(d);
@@ -10750,7 +11078,7 @@ async function loadTodayFeed(dateStr) {
   const d = dateStr || todayFeedState.date;
   todayFeedState.date = d;
   if (!sb) {
-    todayFeedState.rows = []; todayFeedState.cross = []; todayFeedState.cheers = {}; todayFeedState.loadedFor = d; todayFeedState.error = "";
+    todayFeedState.rows = []; todayFeedState.cross = []; todayFeedState.recent = []; todayFeedState.cheers = {}; todayFeedState.loadedFor = d; todayFeedState.error = "";
     renderTodayFeed();
     return;
   }
@@ -10771,6 +11099,19 @@ async function loadTodayFeed(dateStr) {
       const tb = Date.parse(b.started_at || b.created_at || "") || 0;
       return ta - tb;
     });
+    // v1.18) 빈 상태 '최근 크루 러닝' 미리보기용 — 선택 날짜 이전 크루 러닝 최대 3건 (가벼운 SELECT 1회)
+    let recentRows = [];
+    try {
+      const { data: rdata, error: rerror } = await sb.from("runs")
+        .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,verify_status,profiles!user_id(display_name,nickname,avatar_url)")
+        .lte("run_date", d)
+        .order("run_date", { ascending: false })
+        .order("created_at", { ascending: false })
+        .limit(3);
+      if (seq !== todayFeedState.seq) return;
+      recentRows = rerror ? [] : (rdata || []).filter(r => r.verify_status !== "rejected").slice(0, 3);
+    } catch (re) { recentRows = []; }
+    todayFeedState.recent = recentRows;
     // v1.16) 같은 날짜의 다종목(비러닝) 기록도 함께 불러온다 — 실패해도 러닝 피드는 그대로 표시
     try {
       const { data: cdata, error: cerror } = await sb.from("cross_training_logs")
@@ -10793,6 +11134,7 @@ async function loadTodayFeed(dateStr) {
     if (seq !== todayFeedState.seq) return;
     todayFeedState.rows = [];
     todayFeedState.cross = [];
+    todayFeedState.recent = [];
     todayFeedState.comments = {};
     todayFeedState.cheers = {};
     todayFeedState.loadedFor = d;
