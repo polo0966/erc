@@ -517,6 +517,9 @@ body.logged-out .hero, body.logged-out main.wrap, body.logged-out .bottom-nav {
 .pred-box .d { font-size: 12px; color: var(--muted); font-weight: 600; }
 .pred-box .t { font-size: 22px; font-weight: 800; margin-top: 2px; }
 .pred-box .p { font-size: 11px; color: var(--accent); margin-top: 2px; }
+/* v1.17) 예상 기록 현실 보정 안내 한 줄 + 출처 소라벨 */
+.pred-note { margin: 12px 2px -2px; font-size: 11.5px; line-height: 1.5; font-weight: 600; color: var(--muted); word-break: keep-all; overflow-wrap: break-word; }
+.pred-src { display: inline-block; margin-left: 4px; padding: 0 5px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 9.5px; font-weight: 800; line-height: 1.6; vertical-align: 1px; white-space: nowrap; }
 
 .vdot-hero {
   background: linear-gradient(135deg, var(--accent-soft), var(--surface-2));
@@ -2793,7 +2796,7 @@ body { padding-bottom: 0; }
         <span class="plan-badge pmc-est-tag" id="pmc-est-tag">추정치</span>
         <span class="plan-badge" id="pmc-est-badge" hidden>기준 기록 입력 시 더 정확해요</span>
       </div>
-      <p class="desc">내 최근 러닝 기록(최근 84일)과 평균 VDOT의 역치(T) 페이스로 자동 계산해요. (rTSS · 42일 체력 · 7일 피로)</p>
+      <p class="desc">내 최근 러닝 기록(최근 84일)과 평균 VDOT의 역치(T) 페이스로 자동 계산해요. <span style="white-space:nowrap">(rTSS · 42일 체력 · 7일 피로)</span></p>
       <div class="pmc-row" id="pmc-row"></div>
       <div class="race-note" id="pmc-note"></div>
       <p class="pmc-est-note">거리·VDOT 기준 간이 추정치예요 (심박·수면 미반영)</p>
@@ -3242,7 +3245,7 @@ body { padding-bottom: 0; }
     <div class="sheet-sec">도움말 · 정보</div>
     <div class="sheet-group">
       <div class="sheet-row" id="guide-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="lbl-wrap">사용 설명</span></span><span class="r">›</span></div>
-      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.16 ›</span></div>
+      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.17 ›</span></div>
       <div class="sheet-row" id="inquiry-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="lbl-wrap">문의하기<span class="row-sub">1:1 문의 · 답변은 카카오톡·알림으로</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="feedback-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></span><span class="lbl-wrap">수정 요청 / 버그 제보</span></span><span class="r">›</span></div>
       <div class="sheet-row" id="privacy-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="lbl-wrap">개인정보 처리방침</span></span><span class="r">›</span></div>
@@ -3253,7 +3256,7 @@ body { padding-bottom: 0; }
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lbl-wrap" id="auth-row-label">카카오 로그인</span></span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span><span class="lbl-wrap">로그아웃</span></span><span class="r" id="logout-row-status">›</span></div>
     </div>
-    <div class="settings-ver">ERC 에코러닝크루 · v1.16<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
+    <div class="settings-ver">ERC 에코러닝크루 · v1.17<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
     <button id="open-signup-btn" type="button" style="display:none;">가입 · 로그인 화면 미리보기</button>
   </div>
 </div>
@@ -5387,6 +5390,49 @@ function secPerKmForIntensity(vdot, intensity) {
 function predictRiegel(distKm, timeSec, targetKm) {
   return timeSec * Math.pow(targetKm / distKm, 1.06);
 }
+// ===== v1.17 현실 보정 예상 완주 기록 — 입력 기록 우선 · 가장 가까운 거리 기록 기준 리겔 환산 =====
+const PRED_TARGETS = [
+  { label: "5K", km: 5 },
+  { label: "10K", km: 10 },
+  { label: "하프", km: 21.0975 },
+  { label: "풀", km: 42.195 }
+];
+// 같은 거리 기록이 둘 다 있으면 대회 기록 우선 (10km 대회 > 10km TT)
+const PRED_RACE_PREF = { r5tt: 0, r10tt: 0, r10r: 1, rhalf: 1, rfull: 1 };
+const PRED_NOTE_TEXT = "현실 보정 기준 · 가까운 기록 + 지구력 감쇄(Riegel) 반영";
+function predSrcLabel(label) {
+  return String(label || "").replace(/\s*(TT|대회)\s*$/, "").trim() || String(label || "");
+}
+// 풀로 올릴 때만 지구력 감쇄를 더 반영한다 — 10km 이하 → 1.08 · 하프 → 1.07 · 그 외 1.06
+function riegelExponent(targetKm, baseKm) {
+  if (targetKm >= 42 && baseKm < 42) return baseKm <= 10 + 1e-6 ? 1.08 : 1.07;
+  return 1.06;
+}
+// entries: [{ key, label, distKm, sec, ... }] (getRefEntries 결과)
+// → [{ label, km, sec, src, own, baseKey, baseLabel, exp }] · 입력 기록이 0개면 null
+function computeRealisticPreds(entries) {
+  const list = (entries || []).filter(e => e && e.sec > 0 && e.distKm > 0);
+  if (!list.length) return null;
+  return PRED_TARGETS.map(t => {
+    // 1) 같은 거리에 입력 기록이 있으면 본인 기록 그대로
+    const same = list.filter(e => Math.abs(e.distKm - t.km) < 0.01);
+    if (same.length) {
+      const own = same.slice().sort((a, b) => (PRED_RACE_PREF[b.key] || 0) - (PRED_RACE_PREF[a.key] || 0) || a.sec - b.sec)[0];
+      return { label: t.label, km: t.km, sec: own.sec, src: "입력 기록", own: true, baseKey: own.key, baseLabel: own.label, exp: null };
+    }
+    // 2) 없으면 가장 가까운 거리 기록(로그 거리비 최소)에서 리겔 환산 — 동률이면 대회 기록 → 더 긴 거리
+    let base = null, best = Infinity;
+    list.forEach(e => {
+      const d = Math.abs(Math.log(t.km / e.distKm));
+      const ep = PRED_RACE_PREF[e.key] || 0, bp = base ? (PRED_RACE_PREF[base.key] || 0) : 0;
+      const better = !base || d < best - 1e-9 || (Math.abs(d - best) <= 1e-9 && (ep > bp || (ep === bp && e.distKm > base.distKm)));
+      if (better) { best = d; base = e; }
+    });
+    const exp = riegelExponent(t.km, base.distKm);
+    return { label: t.label, km: t.km, sec: base.sec * Math.pow(t.km / base.distKm, exp), src: predSrcLabel(base.label) + " 기준", own: false, baseKey: base.key, baseLabel: base.label, exp };
+  });
+}
+// ===== end v1.17 현실 보정 예상 완주 기록 =====
 let vdotCurrent = null;
 let avgVdotState = { vdot: null, count: 0, entries: [] };
 let autoMonthVdot = null;   // { month:'2026-11', monthNum:11, totalKm, weeklyAvgKm, runCount, bestVdot, bestRunDate, source }
@@ -5593,12 +5639,10 @@ function renderVDOT(skipPlanRefresh) {
   ];
   vdotCurrent = { vdot, paces: { E: paces.E, M: paces.M, T: paces.T, I: paces.I, R: paces.R }, full: paces, tPaceSec: paces.Tsec };
   updatePlanContext();
-  const preds = [
-    { label: "5K", km: 5 },
-    { label: "10K", km: 10 },
-    { label: "하프", km: 21.0975 },
-    { label: "풀", km: 42.195 }
-  ];
+  // v1.17) 예상 완주 기록은 현실 보정 — 입력 기록이 있는 거리는 본인 기록, 없는 거리는 가장 가까운 기록에서 리겔 환산
+  // (입력 기록이 없고 월간 자동 VDOT만 있을 때는 기존 VDOT 예상 그대로)
+  const realistic = computeRealisticPreds(avg.entries);
+  vdotCurrent.preds = realistic;
   out.innerHTML = `
     <div class="vdot-hero">
       <div style="min-width:0;">
@@ -5607,10 +5651,19 @@ function renderVDOT(skipPlanRefresh) {
       </div>
       <div class="big num">${vdot.toFixed(1)}</div>
     </div>
+    ${realistic ? `<div class="pred-note" id="pred-note">${PRED_NOTE_TEXT}</div>` : ""}
     <div class="pred-grid">
-      ${preds.map(p => {
+      ${PRED_TARGETS.map((p, i) => {
+        if (realistic) {
+          const r = realistic[i];
+          return `<div class="pred-box" data-pred="${p.label}">
+          <div class="d">${p.label} 예상<span class="pred-src">${escapeHtml(r.src)}</span></div>
+          <div class="t num">${fmtTime(r.sec)}</div>
+          <div class="p num">${fmtPace(r.sec / p.km)}/km</div>
+        </div>`;
+        }
         const pt = timeForVdot(p.km, vdot);
-        return `<div class="pred-box">
+        return `<div class="pred-box" data-pred="${p.label}">
           <div class="d">${p.label} 예상</div>
           <div class="t num">${fmtTime(pt)}</div>
           <div class="p num">${fmtPace(pt / p.km)}/km</div>
@@ -9049,7 +9102,7 @@ async function initSupabase() {
 // =====================================================================
 // ERC 웹앱 정보 · 도움말·정보(사용 설명/문의/버그 제보/약관) · 알림 설정(Web Push 준비)
 // =====================================================================
-const ERC_APP_VERSION = "1.16";
+const ERC_APP_VERSION = "1.17";
 const ERC_SUPPORT_EMAIL = "polo0966@naver.com";
 // 웹 푸시 VAPID 공개키 (2026-12-25 발급 · Supabase Edge Function Secrets의 VAPID_PUBLIC_KEY와 같은 값)
 const ERC_VAPID_PUBLIC_KEY = "BEsomETCC2yN4tHbEHGuz2lIxLJrYXJIlytoymkH3n53JVglAKWQ-IyIFOjvAXbahP-12-hSe7YxTOUZh2QU5_g";
@@ -9782,7 +9835,15 @@ function closeProofViewer() {
 
 // ---------- 업데이트 기록 (설정 → 도움말 · 정보) · 최신이 맨 위 ----------
 const CHANGELOG = [
-  { ver: "v1.16", tag: "최신 · 16차", date: "2026.12.26", title: "가민 다종목 자동 수집 · 별도 집계 · UX 마무리",
+  { ver: "v1.17", tag: "최신 · 17차", date: "2026.12.26", title: "예상 완주 기록 현실 보정 · 체력 지표 설명 줄바꿈 수정",
+    items: [
+      "예상 완주 기록(5K · 10K · 하프 · 풀)을 현실 보정 — 입력한 거리의 기록은 그대로 표시(10km 대회 기록이 있으면 대회 우선), 기록이 없는 거리는 가장 가까운 거리 기록에서 리겔(Riegel)로 환산",
+      "풀로 올릴 때 지구력 감쇄 반영: 하프 → 풀 1.07 · 10km 이하 → 풀 1.08 · 그 외 1.06 (예: 하프 1:53:56 → 풀 3:59:12 · 5:40/km)",
+      "예상 기록 위에 '현실 보정 기준 · 가까운 기록 + 지구력 감쇄(Riegel) 반영' 안내 한 줄 + 각 칸에 출처 소라벨(입력 기록 · 10km 기준 · 하프 기준)",
+      "평균 VDOT 숫자와 E/M/T/I/R 훈련 페이스는 기존 그대로",
+      "체력·피로·컨디션(CTL/ATL/TSB) 설명 줄의 '(rTSS · 42일 체력 · 7일 피로)' 괄호가 줄 끝에서 끊기던 문제 수정"
+    ] },
+  { ver: "v1.16", tag: "16차", date: "2026.12.26", title: "가민 다종목 자동 수집 · 별도 집계 · UX 마무리",
     items: [
       "가민의 걷기·등산·사이클·수영·계단(층)·근력·요가 등 비러닝 활동 자동 수집 → '오늘운동' 피드에 함께 표시 (다종목 배지 · 거리/층수/시간 · 러닝 환산 +X.Xkm · 기기명)",
       "다종목은 러닝과 완전 분리 집계 — 순수 러닝 순위표(월간·주간)에는 합산하지 않고 '기어 → 다종목 환산 마일리지'에만 자동 누적 (러닝 순위표와 별도 집계)",
