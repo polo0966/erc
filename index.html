@@ -2400,6 +2400,116 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 .cl-list-ul li { position: relative; padding-left: 13px; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.5; word-break: keep-all; }
 .cl-item.is-latest .cl-list-ul li { color: var(--text); }
 .cl-list-ul li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.8; }
+/* =====================================================================
+   ERC v1.15 — 평균 VDOT(기준 기록 5칸) · 실제 훈련 플랜 생성기 · 자동 CTL/ATL/TSB ·
+   운영진 관리 → 크루원 탭 (2026-12-26q)
+   ===================================================================== */
+/* 1) 내 현실 기준 기록 5칸 · 자동 ':' 입력 */
+.ref-reset-btn { margin-left: auto; min-height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.ref-reset-btn:active { transform: scale(0.96); }
+.ref-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 8px; margin-top: 4px; }
+.ref-field label { display: flex; align-items: baseline; gap: 4px; }
+.ref-time { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; font-weight: 800; }
+.ref-vdot { display: block; min-height: 15px; margin-top: 3px; font-size: 11px; font-weight: 700; color: var(--muted); opacity: 0.75; }
+.ref-vdot.on { color: var(--accent-text); opacity: 1; }
+.vdot-auto-badge { display: inline-flex; align-items: center; margin-left: 4px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font-size: 10.5px; font-weight: 800; vertical-align: 1px; white-space: nowrap; }
+
+/* 2) 훈련 플랜 생성기 — 입력 컨트롤 */
+.pg-form { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 12px; }
+.pg-row { display: flex; flex-direction: column; gap: 6px; }
+.pg-label { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: -0.01em; }
+.pg-chips { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; margin: 0; padding: 3px; gap: 3px; }
+.pg-chips .seg-btn { padding: 0 4px; min-height: 38px; font-size: 13px; font-weight: 800; }
+#plan-tabs { padding: 2px 0 4px; }
+.pg-date-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pg-date-row label { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.pg-date-row input[type="date"] { flex: 0 1 170px; min-width: 0; min-height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 13px; padding: 0 10px; }
+.pg-date-note { font-size: 11.5px; font-weight: 800; color: var(--accent-text); }
+#btn-generate-plan { margin-top: 2px; }
+
+/* 3) 생성된 플랜 — 요약 · 진행률 · 주차 탐색 */
+.pg-summary { margin: 12px 0 10px; padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+.pg-sum-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13.5px; }
+.pg-sum-top b { font-weight: 800; letter-spacing: -0.01em; }
+.pg-badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+.pg-badge.is-auto { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.pg-sum-sub { margin-top: 5px; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.pg-stale { margin-top: 7px; padding: 7px 9px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-text); font-size: 11.5px; font-weight: 700; line-height: 1.45; }
+.pg-prog { margin-top: 10px; height: 8px; border-radius: 999px; background: var(--rule); overflow: hidden; }
+.pg-prog > i { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
+.pg-prog-text { display: flex; justify-content: space-between; gap: 8px; margin-top: 5px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.pg-prog-text #pg-prog-label { color: var(--text); }
+.pg-week-chips { display: flex; gap: 5px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; }
+.pg-week-chips::-webkit-scrollbar { display: none; }
+.pg-wchip { flex: 0 0 auto; min-width: 44px; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.pg-wchip.is-on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pg-wchip.is-race { border-color: var(--closed); }
+.pg-wchip.is-race.is-on { background: var(--closed); border-color: var(--closed); color: #fff; }
+.pg-wchip.is-rec { border-style: dashed; }
+.pg-weeks { display: flex; flex-direction: column; gap: 8px; }
+.pg-week { border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); overflow: hidden; }
+.pg-week.is-open { border-color: var(--border-strong); }
+.pg-week.is-race { border-color: var(--closed); }
+.pg-week-head { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; padding: 0 12px; border: none; background: transparent; color: var(--text); font-family: inherit; cursor: pointer; text-align: left; }
+.pg-wk-no { font-family: "Barlow Condensed", Pretendard, sans-serif; font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 800; min-width: 34px; }
+.pg-wk-phase { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 800; color: var(--accent-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-week.ph-base .pg-wk-phase { color: var(--open); }
+.pg-week.ph-build .pg-wk-phase { color: var(--accent-text); }
+.pg-week.ph-peak .pg-wk-phase { color: var(--soon); }
+.pg-week.ph-taper .pg-wk-phase { color: var(--tentative); }
+.pg-week.ph-race .pg-wk-phase { color: var(--closed); }
+.pg-wk-km { font-size: 12px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.pg-wk-check { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.pg-caret { font-size: 11px; color: var(--muted); transition: transform 0.15s ease; }
+.pg-week.is-open .pg-caret { transform: rotate(180deg); }
+.pg-sessions { display: flex; flex-direction: column; gap: 6px; padding: 0 8px 10px; }
+.pg-sess { display: flex; align-items: flex-start; gap: 9px; padding: 9px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); cursor: pointer; }
+.pg-sess.is-race { border-color: var(--closed); }
+.pg-sess.is-done { opacity: 0.62; }
+.pg-sess.is-done .pg-sess-title { text-decoration: line-through; }
+.pg-check { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); }
+.pg-sess-body { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; }
+.pg-sess-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.pg-sess-day { font-size: 13px; font-weight: 800; color: var(--accent-text); }
+.pg-sess-date { font-size: 11px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pg-sess-km { font-size: 11.5px; font-weight: 800; color: var(--text); }
+.pg-sess-pace { margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--accent-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pg-sess-title { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; word-break: keep-all; }
+.pg-sess-detail { font-size: 11.5px; font-weight: 500; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+
+/* 4) 매월 1일 자동 반영 · 지금 정리 버튼 */
+.plan-auto { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 11px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; }
+.plan-auto-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.plan-auto-text b { font-size: 13px; font-weight: 800; }
+.plan-auto-text span { font-size: 11px; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+.plan-auto-now { min-height: 38px; margin-top: 6px; color: var(--accent-text); font-size: 12.5px; font-weight: 800; }
+.plan-auto-status { margin-top: 2px; font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.5; text-align: center; word-break: keep-all; }
+.plan-auto-status:empty { display: none; }
+
+/* 5) 운영진 관리 → 크루원 탭 (가입자 목록 · 운영진 지정/해제) */
+.mem-lead { margin: 0 2px 10px; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.mem-lead b { color: var(--text); font-weight: 800; }
+.mem-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.mem-card.is-owner { border-color: var(--accent); }
+.mem-card.is-admin { border-color: var(--border-strong); }
+.mem-av { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; font-weight: 800; }
+.mem-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mem-body { min-width: 0; flex: 1 1 auto; }
+.mem-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mem-name { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mem-role { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.mem-role.is-owner { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+.mem-role.is-admin { border-color: var(--open); background: var(--open-soft); color: var(--open); }
+.mem-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 4px; font-size: 11px; font-weight: 600; color: var(--muted); }
+.mem-garmin { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 10px; font-weight: 800; }
+.mem-garmin.on { border-color: var(--open); color: var(--open); background: var(--open-soft); }
+.mem-act { flex: 0 0 auto; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.mem-act.is-off { border-color: var(--border-strong); background: transparent; color: var(--muted); }
+.mem-act:disabled { opacity: 0.5; cursor: default; }
+.mem-count { margin: 0 2px 10px; font-size: 12px; font-weight: 800; color: var(--text); }
+.mem-count span { color: var(--muted); font-weight: 700; }
+.pg-sessions[hidden] { display: none !important; }
+
 </style>
 </head>
 <body class="auth-pending">
@@ -2583,62 +2693,120 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 
   <!-- TAB 4: VDOT PACE CALCULATOR -->
   <section id="panel-pace" class="panel">
-    <div class="card">
-      <h2>VDOT 훈련 페이스 계산기</h2>
-      <p class="desc">최근 대회 기록이나 전력주 기록을 넣으면 예상 완주 기록과 E/M/T/I/R 훈련 페이스를 바로 계산해요.</p>
-      <div class="form-grid">
-        <div class="field">
-          <label for="vdot-dist">종목</label>
-          <select id="vdot-dist">
-            <option value="5">5K</option>
-            <option value="10" selected>10K</option>
-            <option value="21.0975">하프 (21.1K)</option>
-            <option value="42.195">풀 (42.2K)</option>
-          </select>
+    <div class="card" id="ref-records-card">
+      <div class="plan-head">
+        <h2>내 현실 기준 기록</h2>
+        <button class="ref-reset-btn" id="ref-reset-btn" type="button">초기화</button>
+      </div>
+      <p class="desc">아는 기록만 입력해 주세요 (비워 둔 칸은 제외). 숫자만 치면 <b>:</b> 가 자동으로 들어가요. <b>1개면 그 VDOT, 2개 이상이면 평균 VDOT</b>으로 훈련 페이스와 예상 완주 기록을 계산해요.</p>
+      <div class="ref-grid">
+        <div class="field ref-field">
+          <label for="ref-r5tt">5km TT</label>
+          <input id="ref-r5tt" class="ref-time" data-ref="r5tt" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 19:55" aria-label="5km TT 기록">
+          <span class="ref-vdot" id="ref-vdot-r5tt"></span>
         </div>
-        <div class="field">
-          <label for="vdot-time">기록 (시:분:초 또는 분:초)</label>
-          <input id="vdot-time" type="text" value="" placeholder="예: 44:30 또는 1:38:00">
+        <div class="field ref-field">
+          <label for="ref-r10tt">10km TT</label>
+          <input id="ref-r10tt" class="ref-time" data-ref="r10tt" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 44:30" aria-label="10km TT 기록">
+          <span class="ref-vdot" id="ref-vdot-r10tt"></span>
+        </div>
+        <div class="field ref-field">
+          <label for="ref-r10r">10km 대회</label>
+          <input id="ref-r10r" class="ref-time" data-ref="r10r" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 46:30" aria-label="10km 대회 기록">
+          <span class="ref-vdot" id="ref-vdot-r10r"></span>
+        </div>
+        <div class="field ref-field">
+          <label for="ref-rhalf">하프 대회</label>
+          <input id="ref-rhalf" class="ref-time" data-ref="rhalf" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 1:38:00" aria-label="하프 대회 기록">
+          <span class="ref-vdot" id="ref-vdot-rhalf"></span>
+        </div>
+        <div class="field ref-field">
+          <label for="ref-rfull">풀 대회</label>
+          <input id="ref-rfull" class="ref-time" data-ref="rfull" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 3:45:12" aria-label="풀 대회 기록">
+          <span class="ref-vdot" id="ref-vdot-rfull"></span>
         </div>
       </div>
-      <button class="primary-btn" id="btn-calc-vdot" type="button">페이스 계산하기</button>
-
       <div id="vdot-result"></div>
     </div>
 
-    <div class="card">
-      <h2>체력 · 피로 · 컨디션 (CTL / ATL / TSB)</h2>
-      <p class="desc">최근 주간 거리와 6주 평균 거리를 입력하면 42일 체력·7일 피로·컨디션 지표와 회색 지대 주의 여부를 계산해요. (자동 워치 연동 전 추정 계산)</p>
-      <div class="form-grid">
-        <div class="field">
-          <label for="pmc-wk-km">최근 주간 거리 (km)</label>
-          <input id="pmc-wk-km" type="number" min="0" max="200" step="1" value="" placeholder="입력">
-        </div>
-        <div class="field">
-          <label for="pmc-base-km">6주 평균 거리 (km/주)</label>
-          <input id="pmc-base-km" type="number" min="0" max="200" step="1" value="" placeholder="입력">
-        </div>
+    <div class="card" id="pmc-card">
+      <div class="plan-head">
+        <h2>체력 · 피로 · 컨디션 (CTL / ATL / TSB)</h2>
+        <span class="plan-badge" id="pmc-est-badge" hidden>기준 기록 입력 시 더 정확해요</span>
       </div>
+      <p class="desc">내 최근 러닝 기록(최근 84일)과 평균 VDOT의 역치(T) 페이스로 자동 계산해요. (rTSS · 42일 체력 · 7일 피로)</p>
       <div class="pmc-row" id="pmc-row"></div>
       <div class="race-note" id="pmc-note"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="plan-card">
       <div class="plan-head">
         <h2>5대 훈련 플랜 생성기</h2>
         <span class="plan-badge" id="plan-badge">예시 플랜</span>
+        <span class="plan-badge" id="plan-gen-badge" hidden>내 플랜</span>
       </div>
-      <p class="desc">대표 마라톤 훈련법 5가지의 주간 핵심 세션을 보여줘요. <span id="plan-caption-extra">페이스를 계산하면 내 기록에 맞춰져요</span></p>
-      <div class="plan-tabs" id="plan-tabs">
-        <button class="chip active" type="button" data-plan="daniels">다니엘스</button>
-        <button class="chip" type="button" data-plan="8020">80/20</button>
-        <button class="chip" type="button" data-plan="pfitz">피칭거</button>
-        <button class="chip" type="button" data-plan="hansons">핸슨스</button>
-        <button class="chip" type="button" data-plan="norwegian">노르웨이 싱글</button>
+      <p class="desc">훈련법 · 목표 종목 · 남은 주 수 · 주당 훈련 일수를 고르고 <b>훈련 생성하기</b>를 누르면 주차별 실제 플랜을 만들어요. <span id="plan-caption-extra">기준 기록을 넣으면 내 페이스로 맞춰져요</span></p>
+      <div class="pg-form">
+        <div class="pg-row">
+          <div class="pg-label">훈련법</div>
+          <div class="plan-tabs" id="plan-tabs" role="tablist" aria-label="훈련법 선택">
+            <button class="chip active" type="button" data-plan="daniels">다니엘스</button>
+            <button class="chip" type="button" data-plan="8020">80/20</button>
+            <button class="chip" type="button" data-plan="pfitz">피칭거</button>
+            <button class="chip" type="button" data-plan="hansons">핸슨스</button>
+            <button class="chip" type="button" data-plan="norwegian">노르웨이 싱글</button>
+          </div>
+        </div>
+        <div class="pg-row">
+          <div class="pg-label">목표 종목</div>
+          <div class="seg-toggle pg-chips" id="plan-goal-tabs" role="tablist" aria-label="목표 종목">
+            <button class="seg-btn" type="button" data-plan-goal="5k">5K</button>
+            <button class="seg-btn active" type="button" data-plan-goal="10k">10K</button>
+            <button class="seg-btn" type="button" data-plan-goal="half">하프</button>
+            <button class="seg-btn" type="button" data-plan-goal="full">풀</button>
+          </div>
+        </div>
+        <div class="pg-row">
+          <div class="pg-label">남은 주 수</div>
+          <div class="seg-toggle pg-chips" id="plan-weeks-tabs" role="tablist" aria-label="남은 주 수">
+            <button class="seg-btn" type="button" data-plan-weeks="4">4주</button>
+            <button class="seg-btn" type="button" data-plan-weeks="8">8주</button>
+            <button class="seg-btn active" type="button" data-plan-weeks="12">12주</button>
+            <button class="seg-btn" type="button" data-plan-weeks="16">16주</button>
+            <button class="seg-btn" type="button" data-plan-weeks="20">20주</button>
+          </div>
+          <div class="pg-date-row">
+            <label for="plan-race-date">또는 목표 대회 날짜</label>
+            <input id="plan-race-date" type="date">
+            <span id="plan-race-date-note" class="pg-date-note"></span>
+          </div>
+        </div>
+        <div class="pg-row">
+          <div class="pg-label">주당 훈련 일수</div>
+          <div class="seg-toggle pg-chips" id="plan-days-tabs" role="tablist" aria-label="주당 훈련 일수">
+            <button class="seg-btn" type="button" data-plan-days="3">3일</button>
+            <button class="seg-btn active" type="button" data-plan-days="4">4일</button>
+            <button class="seg-btn" type="button" data-plan-days="5">5일</button>
+            <button class="seg-btn" type="button" data-plan-days="6">6일</button>
+          </div>
+        </div>
+        <button class="primary-btn" id="btn-generate-plan" type="button">훈련 생성하기</button>
       </div>
       <div id="plan-pace-legend" class="plan-pace-legend" hidden></div>
       <div id="plan-desc" class="race-note"></div>
-      <div id="plan-list"></div>
+      <div id="plan-example-wrap">
+        <div id="plan-list"></div>
+      </div>
+      <div id="plan-generated" hidden></div>
+      <div class="plan-auto" id="plan-auto-box" role="button" tabindex="0">
+        <span class="pill-switch on" id="plan-auto-switch" role="switch" aria-checked="true" aria-label="매월 1일 자동 반영"></span>
+        <span class="plan-auto-text">
+          <b>매월 1일 자동 반영</b>
+          <span>매달 1일에 전달 러닝 기록으로 이번 달 훈련 일정을 자동 정리해요</span>
+        </span>
+      </div>
+      <button class="text-btn plan-auto-now" id="plan-auto-now" type="button">지금 전달 기록으로 자동 정리</button>
+      <div id="plan-auto-status" class="plan-auto-status"></div>
     </div>
   </section>
   <!-- TAB 5: CREW RANKINGS & DASHBOARD -->
@@ -3010,12 +3178,12 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
     </div>
     <div class="sheet-sec" id="admin-manage-sec" hidden>운영진</div>
     <div class="sheet-group" id="admin-manage-group" hidden>
-      <div class="sheet-row" id="admin-manage-row" role="button" tabindex="0" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span><span class="lbl-wrap">운영진 관리<span class="row-sub">인증 사진 검토 · 승인 / 반려</span></span></span><span class="r" id="admin-manage-badge" hidden><span class="adm-badge">확인 필요 0</span></span></div>
+      <div class="sheet-row" id="admin-manage-row" role="button" tabindex="0" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg></span><span class="lbl-wrap">운영진 관리<span class="row-sub">인증 사진 검토 · 크루원 목록 · 운영진 지정</span></span></span><span class="r" id="admin-manage-badge" hidden><span class="adm-badge">확인 필요 0</span></span></div>
     </div>
     <div class="sheet-sec">도움말 · 정보</div>
     <div class="sheet-group">
       <div class="sheet-row" id="guide-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="lbl-wrap">사용 설명</span></span><span class="r">›</span></div>
-      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.14 ›</span></div>
+      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.15 ›</span></div>
       <div class="sheet-row" id="inquiry-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="lbl-wrap">문의하기<span class="row-sub">1:1 문의 · 답변은 카카오톡·알림으로</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="feedback-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></span><span class="lbl-wrap">수정 요청 / 버그 제보</span></span><span class="r">›</span></div>
       <div class="sheet-row" id="privacy-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="lbl-wrap">개인정보 처리방침</span></span><span class="r">›</span></div>
@@ -3026,7 +3194,7 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lbl-wrap" id="auth-row-label">카카오 로그인</span></span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span><span class="lbl-wrap">로그아웃</span></span><span class="r" id="logout-row-status">›</span></div>
     </div>
-    <div class="settings-ver">ERC 에코러닝크루 · v1.14<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
+    <div class="settings-ver">ERC 에코러닝크루 · v1.15<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
     <button id="open-signup-btn" type="button" style="display:none;">가입 · 로그인 화면 미리보기</button>
   </div>
 </div>
@@ -3269,11 +3437,12 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
       <h2>운영진 관리</h2>
       <button id="admin-manage-close" class="sheet-close" type="button" aria-label="닫기">×</button>
     </div>
-    <div class="seg-toggle adm-tabs" role="tablist" aria-label="검토 목록 구분">
+    <div class="seg-toggle adm-tabs" role="tablist" aria-label="운영진 관리 구분">
       <button class="seg-btn active" type="button" role="tab" data-adm-tab="flagged" id="adm-tab-flagged">확인 필요 <span id="adm-count-flagged">0</span></button>
       <button class="seg-btn" type="button" role="tab" data-adm-tab="pending" id="adm-tab-pending">검토 대기 <span id="adm-count-pending">0</span></button>
+      <button class="seg-btn" type="button" role="tab" data-adm-tab="members" id="adm-tab-members">크루원 <span id="adm-count-members">0</span></button>
     </div>
-    <p class="adm-lead">인증 사진과 입력 기록이 다르거나 확인이 필요한 기록만 모았어요. 이 화면은 크루장·운영진에게만 보여요.</p>
+    <p class="adm-lead" id="adm-lead">인증 사진과 입력 기록이 다르거나 확인이 필요한 기록만 모았어요. 이 화면은 크루장·운영진에게만 보여요.</p>
     <div id="adm-list" class="adm-list"></div>
   </div>
 </div>
@@ -5090,13 +5259,165 @@ function predictRiegel(distKm, timeSec, targetKm) {
   return timeSec * Math.pow(targetKm / distKm, 1.06);
 }
 let vdotCurrent = null;
+let avgVdotState = { vdot: null, count: 0, entries: [] };
+let autoMonthVdot = null;   // { month:'2026-11', monthNum:11, totalKm, weeklyAvgKm, runCount, bestVdot, bestRunDate, source }
+const REF_KEY = "erc_ref_records_v1";
+const AUTO_VDOT_KEY = "erc_auto_vdot_v1";
+const DEFAULT_VDOT = 41;    // 기준 기록이 없을 때 표준 기본값 (T 5:00/km)
+const REF_DEFS = [
+  { key: "r5tt",  label: "5km TT",   distKm: 5,       isLong: false },
+  { key: "r10tt", label: "10km TT",  distKm: 10,      isLong: false },
+  { key: "r10r",  label: "10km 대회", distKm: 10,      isLong: false },
+  { key: "rhalf", label: "하프 대회", distKm: 21.0975, isLong: true },
+  { key: "rfull", label: "풀 대회",   distKm: 42.195,  isLong: true }
+];
+let refRecords = {};
+
+// ---------- 기록 시간 자동 ':' 입력 (inputmode=numeric 기반) ----------
+// 숫자만 쳐도 오른쪽 기준 두 자리씩 : 를 넣는다. 4430 → 44:30 · 1955 → 19:55 · 13800 → 1:38:00 · 34512 → 3:45:12
+function groupTimeDigits(digits) {
+  let d = String(digits || "").replace(/\D/g, "");
+  if (d.length > 6) d = d.slice(0, 6);
+  if (!d) return "";
+  const parts = [];
+  for (let i = d.length; i > 0; i -= 2) parts.unshift(d.slice(Math.max(0, i - 2), i));
+  return parts.join(":");
+}
+function formatTimeInput(el) {
+  if (!el) return;
+  const raw = el.value || "";
+  let caret = el.selectionStart == null ? raw.length : el.selectionStart;
+  if (caret > raw.length) caret = raw.length;
+  let digitsBefore = 0;
+  for (let i = 0; i < caret; i++) if (/\d/.test(raw[i])) digitsBefore++;
+  const out = groupTimeDigits(raw);
+  if (el.value !== out) el.value = out;
+  const totalDigits = (out.match(/\d/g) || []).length;
+  let pos = out.length;
+  if (digitsBefore < totalDigits) {
+    let seen = 0; pos = 0;
+    for (let i = 0; i < out.length; i++) {
+      if (/\d/.test(out[i])) { seen++; if (seen === digitsBefore) { pos = i + 1; break; } }
+    }
+  }
+  try { if (document.activeElement === el && el.setSelectionRange) el.setSelectionRange(pos, pos); } catch (e) {}
+}
+function attachTimeAutoFormat(el) {
+  if (!el || el.dataset.timeMask === "1") return;
+  el.dataset.timeMask = "1";
+  el.setAttribute("inputmode", "numeric");
+  el.setAttribute("autocomplete", "off");
+  el.setAttribute("autocapitalize", "off");
+  el.setAttribute("spellcheck", "false");
+  el.addEventListener("input", () => formatTimeInput(el));
+  el.addEventListener("keydown", (e) => {
+    if (e.key !== "Backspace" && e.key !== "Delete") return;
+    const v = el.value || "";
+    const s = el.selectionStart, t = el.selectionEnd;
+    if (s == null || s !== t) return;
+    if (e.key === "Backspace" && s > 0 && !/\d/.test(v[s - 1])) {
+      // 콜론 바로 뒤에서 백스페이스 → 콜론 앞 숫자까지 함께 지운다 (막히지 않게)
+      e.preventDefault();
+      const start = (s >= 2 && /\d/.test(v[s - 2])) ? s - 2 : s - 1;
+      el.value = v.slice(0, start) + v.slice(s);
+      try { el.setSelectionRange(start, start); } catch (err) {}
+      formatTimeInput(el);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    } else if (e.key === "Delete" && s < v.length && !/\d/.test(v[s])) {
+      e.preventDefault();
+      let end = s + 1;
+      if (end < v.length && /\d/.test(v[end])) end++;
+      el.value = v.slice(0, s) + v.slice(end);
+      try { el.setSelectionRange(s, s); } catch (err) {}
+      formatTimeInput(el);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+}
+
+function loadRefRecords() {
+  let obj = {};
+  try { obj = JSON.parse(lsGet(REF_KEY, "{}")) || {}; } catch (e) { obj = {}; }
+  const out = {};
+  REF_DEFS.forEach(def => {
+    const v = obj && typeof obj[def.key] === "string" ? obj[def.key] : "";
+    if (v) out[def.key] = groupTimeDigits(v);
+  });
+  return out;
+}
+function saveRefRecords() { try { lsSet(REF_KEY, JSON.stringify(refRecords)); } catch (e) {} }
+function loadAutoMonthVdot() {
+  try {
+    const j = JSON.parse(lsGet(AUTO_VDOT_KEY, "null"));
+    if (j && typeof j === "object" && Number(j.bestVdot) > 0) return j;
+  } catch (e) {}
+  return null;
+}
+function saveAutoMonthVdot() { try { lsSet(AUTO_VDOT_KEY, JSON.stringify(autoMonthVdot || null)); } catch (e) {} }
+
+// "44:30" 또는 "1:38:00" → 초 (분·초가 60 이상이면 잘못된 입력으로 0)
+function parseRaceTimeSec(str) {
+  const parts = String(str || "").trim().split(":").map(Number);
+  if (parts.length < 2) return 0;
+  if (parts.some(n => !Number.isFinite(n) || n < 0)) return 0;
+  if (parts.slice(1).some(n => n >= 60)) return 0;
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return 0;
+}
+function getRefEntries() {
+  const out = [];
+  REF_DEFS.forEach(def => {
+    const raw = refRecords[def.key] || "";
+    const sec = parseRaceTimeSec(raw);
+    if (!(sec > 0)) return;
+    const rawVdot = calcVDOT(def.distKm, sec);
+    if (!Number.isFinite(rawVdot) || rawVdot < 15 || rawVdot > 90) return;
+    out.push({ key: def.key, label: def.label, distKm: def.distKm, raw, sec, vdot: Math.max(20, Math.min(85, rawVdot)) });
+  });
+  return out;
+}
+function computeAvgVdot() {
+  const entries = getRefEntries();
+  const vdot = entries.length ? entries.reduce((a, e) => a + e.vdot, 0) / entries.length : null;
+  avgVdotState = { vdot, count: entries.length, entries };
+  return avgVdotState;
+}
+function computePaces(vdot) {
+  const eFast = fmtPace(secPerKmForIntensity(vdot, 0.72));
+  const eSlow = fmtPace(secPerKmForIntensity(vdot, 0.62));
+  const tSec = secPerKmForIntensity(vdot, 0.88);
+  return {
+    vdot,
+    E: eFast,
+    Efull: `${eFast}~${eSlow}`,
+    M: fmtPace(secPerKmForIntensity(vdot, 0.80)),
+    T: fmtPace(tSec),
+    I: fmtPace(secPerKmForIntensity(vdot, 0.98)),
+    R: fmtPace(secPerKmForIntensity(vdot, 1.05)),
+    Lt2: fmtPace(tSec + 8),
+    Tsec: tSec
+  };
+}
+function timeForVdot(distKm, vdot) {
+  // calcVDOT(dist, t) = vdot → t (시간에 대해 단조 감소 → 이분 탐색)
+  let lo = 60, hi = 24 * 3600;
+  for (let i = 0; i < 70; i++) {
+    const mid = (lo + hi) / 2;
+    if (calcVDOT(distKm, mid) > vdot) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
 function updatePlanContext() {
   const badge = document.getElementById("plan-badge");
+  const genBadge = document.getElementById("plan-gen-badge");
   const extra = document.getElementById("plan-caption-extra");
   const legend = document.getElementById("plan-pace-legend");
   const on = !!(vdotCurrent && vdotCurrent.paces);
-  if (badge) badge.hidden = on;
-  if (extra) extra.textContent = on ? "내 VDOT 기준 페이스로 맞춰져요" : "페이스를 계산하면 내 기록에 맞춰져요";
+  const hasPlan = !!(planState && planState.plan);
+  if (genBadge) genBadge.hidden = !hasPlan;
+  if (badge) badge.hidden = on || hasPlan;
+  if (extra) extra.textContent = on ? "내 VDOT 기준 페이스로 맞춰져요" : "기준 기록을 넣으면 내 페이스로 맞춰져요";
   if (legend) {
     legend.hidden = !on;
     legend.textContent = on
@@ -5104,25 +5425,44 @@ function updatePlanContext() {
       : "";
   }
 }
-function renderVDOT() {
-  const distKm = Number(document.getElementById("vdot-dist").value);
-  const sec = parseTimeSec(document.getElementById("vdot-time").value);
+function renderVDOT(skipPlanRefresh) {
   const out = document.getElementById("vdot-result");
-  if (sec < 600) {
+  if (!out) return;
+  const avg = computeAvgVdot();
+  REF_DEFS.forEach(def => {
+    const el = document.getElementById("ref-vdot-" + def.key);
+    if (!el) return;
+    const e = avg.entries.find(x => x.key === def.key);
+    el.textContent = e ? `VDOT ${e.vdot.toFixed(1)}` : "";
+    el.classList.toggle("on", !!e);
+  });
+  let vdot = null, sub = "", monthBadge = "";
+  if (avg.count > 0) {
+    vdot = avg.vdot;
+    const parts = avg.entries.map(e => `${e.label} ${fmtTime(e.sec)}`);
+    sub = (avg.count === 1 ? "입력 1개 · " : `기준 기록 ${avg.count}개 평균 · `) + parts.join(" · ");
+  } else if (autoMonthVdot && Number(autoMonthVdot.bestVdot) > 0) {
+    vdot = Number(autoMonthVdot.bestVdot);
+    sub = `${autoMonthVdot.monthNum}월 실제 기록 반영 · 러닝 ${Number(autoMonthVdot.totalKm).toFixed(1)}km`;
+    monthBadge = `${autoMonthVdot.monthNum}월 실제 기록 반영됨`;
+  }
+  if (vdot == null) {
     vdotCurrent = null;
     updatePlanContext();
-    out.innerHTML = `<div class="empty">정확한 기록(예: 44:30, 1:38:00)을 입력해 주세요.</div>`;
+    out.innerHTML = `<div class="empty">아는 기록 1개만 넣어도 VDOT과 훈련 페이스가 바로 계산돼요. 2개 이상이면 평균 VDOT을 써요.</div>`;
+    try { renderPMC(); } catch (e) {}
+    if (!skipPlanRefresh && typeof renderPlanSection === "function") { try { renderPlanSection(); } catch (e) {} }
     return;
   }
-  const vdot = Math.max(20, Math.min(85, calcVDOT(distKm, sec)));
+  const paces = computePaces(vdot);
   const zones = [
-    { code: "E", name: "이지런 (Easy)", desc: "유산소 기반 · 대화 가능 강도", pace: `${fmtPace(secPerKmForIntensity(vdot, 0.72))}~${fmtPace(secPerKmForIntensity(vdot, 0.62))}` },
-    { code: "M", name: "마라톤 (Marathon)", desc: "풀코스 목표 레이스 페이스", pace: fmtPace(secPerKmForIntensity(vdot, 0.80)) },
-    { code: "T", name: "역치 (Threshold)", desc: "템포런 · 약 1시간 유지 강도", pace: fmtPace(secPerKmForIntensity(vdot, 0.88)) },
-    { code: "I", name: "인터벌 (Interval)", desc: "3~5분 고강도 반복 (VO2max)", pace: fmtPace(secPerKmForIntensity(vdot, 0.98)) },
-    { code: "R", name: "반복 (Repetition)", desc: "200~400m 스피드·폼 훈련", pace: fmtPace(secPerKmForIntensity(vdot, 1.05)) }
+    { code: "E", name: "이지런 (Easy)", desc: "유산소 기반 · 대화 가능 강도", pace: paces.Efull },
+    { code: "M", name: "마라톤 (Marathon)", desc: "풀코스 목표 레이스 페이스", pace: paces.M },
+    { code: "T", name: "역치 (Threshold)", desc: "템포런 · 약 1시간 유지 강도", pace: paces.T },
+    { code: "I", name: "인터벌 (Interval)", desc: "3~5분 고강도 반복 (VO2max)", pace: paces.I },
+    { code: "R", name: "반복 (Repetition)", desc: "200~400m 스피드·폼 훈련", pace: paces.R }
   ];
-  vdotCurrent = { vdot, paces: { E: zones[0].pace, M: zones[1].pace, T: zones[2].pace, I: zones[3].pace, R: zones[4].pace } };
+  vdotCurrent = { vdot, paces: { E: paces.E, M: paces.M, T: paces.T, I: paces.I, R: paces.R }, full: paces, tPaceSec: paces.Tsec };
   updatePlanContext();
   const preds = [
     { label: "5K", km: 5 },
@@ -5132,15 +5472,15 @@ function renderVDOT() {
   ];
   out.innerHTML = `
     <div class="vdot-hero">
-      <div>
-        <div style="font-size:13px;font-weight:700;">내 체력 지수 (VDOT)</div>
-        <div class="sub">입력: ${distKm === 21.0975 ? "하프" : distKm === 42.195 ? "풀" : distKm + "K"} · ${fmtTime(sec)}</div>
+      <div style="min-width:0;">
+        <div style="font-size:13px;font-weight:700;">${avg.count > 0 ? (avg.count === 1 ? "내 체력 지수 (VDOT)" : "평균 체력 지수 (VDOT)") : "내 체력 지수 (VDOT)"}${monthBadge ? ` <span class="vdot-auto-badge">${escapeHtml(monthBadge)}</span>` : ""}</div>
+        <div class="sub">${escapeHtml(sub)}</div>
       </div>
       <div class="big num">${vdot.toFixed(1)}</div>
     </div>
     <div class="pred-grid">
       ${preds.map(p => {
-        const pt = predictRiegel(distKm, sec, p.km);
+        const pt = timeForVdot(p.km, vdot);
         return `<div class="pred-box">
           <div class="d">${p.label} 예상</div>
           <div class="t num">${fmtTime(pt)}</div>
@@ -5160,9 +5500,33 @@ function renderVDOT() {
         <div class="zone-pace num">${z.pace}</div>
       </div>`).join("")}
     </div>`;
+  try { renderPMC(); } catch (e) {}
+  if (!skipPlanRefresh && typeof renderPlanSection === "function") { try { renderPlanSection(); } catch (e) {} }
 }
-
-document.getElementById("btn-calc-vdot").addEventListener("click", renderVDOT);
+function initRefRecordInputs() {
+  refRecords = loadRefRecords();
+  autoMonthVdot = loadAutoMonthVdot();
+  REF_DEFS.forEach(def => {
+    const el = document.getElementById("ref-" + def.key);
+    if (!el) return;
+    el.value = refRecords[def.key] || "";
+    attachTimeAutoFormat(el);
+    el.addEventListener("input", () => {
+      formatTimeInput(el);
+      refRecords[def.key] = el.value;
+      saveRefRecords();
+      renderVDOT();
+    });
+  });
+  const reset = document.getElementById("ref-reset-btn");
+  if (reset) reset.addEventListener("click", () => {
+    refRecords = {};
+    saveRefRecords();
+    REF_DEFS.forEach(def => { const el = document.getElementById("ref-" + def.key); if (el) el.value = ""; });
+    renderVDOT();
+    showToast("기준 기록을 초기화했어요.", 2000);
+  });
+}
 
 // Filters & Tabs
 document.querySelectorAll("#region-filters .chip").forEach(btn => {
@@ -6023,39 +6387,147 @@ document.getElementById("sp-save-btn").addEventListener("click", () => {
   }, "image/png");
 });
 
-// 6. CTL / ATL / TSB & 5 Training Plans
+// 6. CTL / ATL / TSB — 내 실제 러닝 기록 자동 계산 (rTSS · EMA) & 5 Training Plans
+const pmcState = { runs: [], loaded: false, loading: false, error: "", forUser: "", promise: null };
+const PMC_WINDOW_DAYS = 84;
+
+function myBest5kPlusVdot(runs) {
+  let best = null;
+  (runs || []).forEach(r => {
+    const d = Number(r.distance_km) || 0;
+    const t = Number(r.duration_sec) || 0;
+    if (d < 5 || t <= 0 || r.verify_status === "rejected") return;
+    const v = calcVDOT(d, t);
+    if (!Number.isFinite(v)) return;
+    if (best == null || v > best) best = v;
+  });
+  return best == null ? null : Math.max(20, Math.min(85, best));
+}
+function getPmcBasis() {
+  if (vdotCurrent && vdotCurrent.vdot) {
+    const manual = !!(avgVdotState && avgVdotState.count > 0);
+    return {
+      tPace: secPerKmForIntensity(vdotCurrent.vdot, 0.88),
+      vdot: vdotCurrent.vdot,
+      estimated: !manual,
+      source: manual ? "manual" : "monthly"
+    };
+  }
+  const est = myBest5kPlusVdot(pmcState.runs);
+  if (est != null) return { tPace: secPerKmForIntensity(est, 0.88), vdot: est, estimated: true, source: "runs" };
+  return { tPace: 300, vdot: DEFAULT_VDOT, estimated: true, source: "default" };
+}
+function computePmcFromRuns(runs, tPaceSec) {
+  const byDay = {};
+  (runs || []).forEach(r => {
+    const d = String(r.run_date || "").slice(0, 10);
+    const dur = Number(r.duration_sec) || 0;
+    const km = Number(r.distance_km) || 0;
+    let pace = Number(r.pace_sec_per_km) || 0;
+    if (!(pace > 0) && km > 0 && dur > 0) pace = dur / km;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || dur <= 0 || !(pace > 0) || r.verify_status === "rejected") return;
+    let IF = tPaceSec / pace;
+    IF = Math.max(0.5, Math.min(1.35, IF));
+    const rtss = (dur / 3600) * IF * IF * 100;
+    byDay[d] = (byDay[d] || 0) + rtss;
+  });
+  const days = Object.keys(byDay).sort();
+  if (!days.length) return null;
+  const today = kstTodayStr();
+  let ctl = 0, atl = 0;
+  const k42 = 1 - Math.exp(-1 / 42);
+  const k7 = 1 - Math.exp(-1 / 7);
+  let d = days[0];
+  let guard = 0;
+  while (d <= today && guard < 400) {
+    const tss = byDay[d] || 0;
+    ctl += (tss - ctl) * k42;
+    atl += (tss - atl) * k7;
+    d = shiftDateStr(d, 1);
+    guard++;
+  }
+  const totalTss = Object.keys(byDay).reduce((a, k) => a + byDay[k], 0);
+  return { ctl, atl, tsb: ctl - atl, activeDays: days.length, totalTss };
+}
 function renderPMC() {
-  const wkRaw = document.getElementById("pmc-wk-km").value.trim();
-  const baseRaw = document.getElementById("pmc-base-km").value.trim();
-  const wk = Number(wkRaw) || 0;
-  const base = Number(baseRaw) || 0;
-  if (wkRaw === "" && baseRaw === "") {
-    document.getElementById("pmc-row").innerHTML = `
-      <div class="pmc-box ctl is-empty"><div class="v num">-</div><div class="l">체력 (CTL 42일)</div><div class="e">입력하면 계산</div></div>
-      <div class="pmc-box atl is-empty"><div class="v num">-</div><div class="l">피로 (ATL 7일)</div><div class="e">입력하면 계산</div></div>
-      <div class="pmc-box tsb is-empty"><div class="v num">-</div><div class="l">컨디션 (TSB)</div><div class="e">입력하면 계산</div></div>`;
-    document.getElementById("pmc-note").textContent = "주간 거리와 6주 평균 거리를 입력하면 체력·피로·컨디션을 계산해요.";
+  const rowEl = document.getElementById("pmc-row");
+  const noteEl = document.getElementById("pmc-note");
+  const estBadge = document.getElementById("pmc-est-badge");
+  if (!rowEl || !noteEl) return;
+  const emptyHtml = `
+      <div class="pmc-box ctl is-empty"><div class="v num">-</div><div class="l">체력 (CTL 42일)</div></div>
+      <div class="pmc-box atl is-empty"><div class="v num">-</div><div class="l">피로 (ATL 7일)</div></div>
+      <div class="pmc-box tsb is-empty"><div class="v num">-</div><div class="l">컨디션 (TSB)</div></div>`;
+  const runs = (pmcState.runs || []).filter(r => r && r.verify_status !== "rejected");
+  if (!runs.length) {
+    rowEl.innerHTML = emptyHtml;
+    noteEl.textContent = "러닝 기록이 쌓이면 자동으로 계산돼요";
+    if (estBadge) estBadge.hidden = true;
     return;
   }
-  const ctl = Math.round(base * 1.45);
-  const atl = Math.round(wk * 1.55);
-  const tsb = ctl - atl;
+  const basis = getPmcBasis();
+  const res = computePmcFromRuns(runs, basis.tPace);
+  if (!res) {
+    rowEl.innerHTML = emptyHtml;
+    noteEl.textContent = "러닝 기록이 쌓이면 자동으로 계산돼요";
+    if (estBadge) estBadge.hidden = true;
+    return;
+  }
+  const ctl = Math.round(res.ctl), atl = Math.round(res.atl), tsb = Math.round(res.ctl - res.atl);
   const status = tsb >= 5 ? "대회·신기록 최적 컨디션 (신선함)"
     : tsb >= -10 ? "적정 훈련 구간 (유지·성장)"
     : tsb >= -25 ? "피로 누적 구간 (강도 조절·수면 확보)"
     : "과부하 주의! 회복주 또는 하루 휴식 권장";
-  const grayWarn = wk > 0 && wk === base ? " · 회색 지대(항상 비슷한 강도) 탈출을 위해 이지런과 인터벌을 분리해 보세요." : "";
-  document.getElementById("pmc-row").innerHTML = `
+  rowEl.innerHTML = `
     <div class="pmc-box ctl"><div class="v num">${ctl}</div><div class="l">체력 (CTL 42일)</div></div>
     <div class="pmc-box atl"><div class="v num">${atl}</div><div class="l">피로 (ATL 7일)</div></div>
     <div class="pmc-box tsb"><div class="v num">${tsb > 0 ? "+" + tsb : tsb}</div><div class="l">컨디션 (TSB)</div></div>`;
-  document.getElementById("pmc-note").textContent = `${status}${grayWarn}`;
+  const srcTxt = basis.source === "manual" ? `평균 VDOT ${basis.vdot.toFixed(1)}`
+    : basis.source === "monthly" ? `지난달 기록 VDOT ${basis.vdot.toFixed(1)}`
+    : basis.source === "runs" ? `최근 기록 추정 VDOT ${basis.vdot.toFixed(1)}`
+    : "기본 T 5:00/km";
+  if (estBadge) estBadge.hidden = !basis.estimated;
+  noteEl.textContent = `${status} · 최근 84일 ${runs.length}회 · rTSS ${Math.round(res.totalTss)} · T ${fmtPace(basis.tPace)}/km (${srcTxt})`;
 }
-document.getElementById("pmc-wk-km").addEventListener("input", renderPMC);
-document.getElementById("pmc-base-km").addEventListener("input", renderPMC);
+function loadMyAnalysisRuns() {
+  const uid = authState.user && authState.user.id;
+  if (!sb || !uid) {
+    pmcState.runs = []; pmcState.loaded = false; pmcState.loading = false; pmcState.forUser = ""; pmcState.error = "";
+    renderPMC();
+    return Promise.resolve();
+  }
+  if (pmcState.loading && pmcState.promise) return pmcState.promise;
+  pmcState.loading = true;
+  const since = shiftDateStr(kstTodayStr(), -(PMC_WINDOW_DAYS - 1));
+  const p = (async () => {
+    try {
+      const { data, error } = await sb.from("runs")
+        .select("id,run_date,distance_km,duration_sec,pace_sec_per_km,source,verify_status")
+        .eq("user_id", uid)
+        .gte("run_date", since)
+        .order("run_date", { ascending: true })
+        .limit(2000);
+      if (error) throw error;
+      pmcState.runs = (data || []).filter(r => r && r.verify_status !== "rejected");
+      pmcState.error = "";
+      pmcState.loaded = true;
+      pmcState.forUser = uid;
+    } catch (e) {
+      pmcState.runs = [];
+      pmcState.error = e && e.message ? e.message : String(e);
+      pmcState.loaded = false;
+    }
+    pmcState.loading = false;
+    renderPMC();
+    try { if (typeof maybeAutoMonthlyPlanRefresh === "function") maybeAutoMonthlyPlanRefresh(); } catch (e) {}
+  })();
+  pmcState.promise = p;
+  return p;
+}
 
 const PLANS_5 = {
   daniels: {
+    name: "다니엘스",
     desc: "잭 다니엘스: VDOT 기반 E/M/T/I/R 존을 정확히 나눠 효율적으로 기록을 끌어올리는 정석 플랜.",
     days: [
       ["화", "T 역치 크루즈 인터벌 20분", "T 페이스"],
@@ -6065,6 +6537,7 @@ const PLANS_5 = {
     ]
   },
   "8020": {
+    name: "80/20",
     desc: "80/20 러닝: 전체 거리의 80%를 편한 저강도, 20%만 고강도로 채워 부상 위험을 크게 줄여요.",
     days: [
       ["화", "저강도 회복런 6~8km (심박 2존)", "E 페이스"],
@@ -6074,6 +6547,7 @@ const PLANS_5 = {
     ]
   },
   pfitz: {
+    name: "피칭거",
     desc: "피칭거: 중장거리·풀코스 지구력을 키우기 위해 미드위크 중거리(MLR)를 강조하는 플랜.",
     days: [
       ["화", "제너럴 에어로빅 + 스트라이드", "E+100m×6"],
@@ -6083,6 +6557,7 @@ const PLANS_5 = {
     ]
   },
   hansons: {
+    name: "핸슨스",
     desc: "핸슨스: 누적 피로 적응 방식. 주말 롱런은 26km로 제한하고 평일 MP(마라톤 페이스)로 단련.",
     days: [
       ["화", "스피드·스트렝스 800m~1.6km 반복", "I/T 페이스"],
@@ -6092,6 +6567,7 @@ const PLANS_5 = {
     ]
   },
   norwegian: {
+    name: "노르웨이 싱글",
     desc: "노르웨이 싱글: 젖산 역치(LT2) 바로 아래에서 무리 없이 볼륨을 쌓는 최신 트렌드 훈련법.",
     days: [
       ["화", "섭스레숄드 6분 × 5회 (휴식 1분)", "T+5~10초"],
@@ -6102,20 +6578,890 @@ const PLANS_5 = {
   }
 };
 let selPlan = "daniels";
-function renderPlans5() {
-  const p = PLANS_5[selPlan] || PLANS_5.daniels;
-  document.getElementById("plan-desc").textContent = p.desc;
-  document.getElementById("plan-list").innerHTML = p.days.map(d =>
-    `<div class="plan-row"><span class="dy">${d[0]}</span><span class="wk">${d[1]}</span><span class="pc">${d[2]}</span></div>`
-  ).join("");
+
+// =====================================================================
+// 5대 훈련 플랜 생성기 — 주차별 실제 플랜 (v1.15)
+//   · 훈련법 5 · 목표 종목 4 · 남은 주 수 4/8/12/16/20(또는 대회일) · 주당 훈련 일수 3/4/5/6
+//   · 평균 VDOT 기준 실제 페이스(E/M/T/I/R) 대입 · 4주마다 회복주 · 대회 주 레이스 데이
+//   · 완료 체크(localStorage erc_generated_plan_v1) · 진행률 요약
+// =====================================================================
+const PLAN_KEY = "erc_generated_plan_v1";
+const MONTHLY_AUTO_KEY = "erc_monthly_auto_refresh_v1";
+const GOAL_DEFS = {
+  "5k":   { key: "5k",   label: "5K",   km: 5,       baseKm: 24, longShare: 0.25 },
+  "10k":  { key: "10k",  label: "10K",  km: 10,      baseKm: 28, longShare: 0.27 },
+  "half": { key: "half", label: "하프", km: 21.0975, baseKm: 36, longShare: 0.30 },
+  "full": { key: "full", label: "풀",   km: 42.195,  baseKm: 46, longShare: 0.32 }
+};
+const PLAN_DOW = ["월", "화", "수", "목", "금", "토", "일"];
+const PLAN_DAY_SLOTS = {
+  3: [1, 3, 5],
+  4: [0, 1, 3, 5],
+  5: [0, 1, 2, 3, 5],
+  6: [0, 1, 2, 3, 4, 5]
+};
+const PLAN_ROLE_MAP = {
+  3: ["Q1", "E", "L"],
+  4: ["E", "Q1", "Q2", "L"],
+  5: ["E", "Q1", "E", "Q2", "L"],
+  6: ["E", "Q1", "E", "Q2", "E", "L"]
+};
+const PLAN_PHASE_CLASS = { "기초": "base", "강화": "build", "피크": "peak", "테이퍼": "taper", "레이스": "race" };
+const planState = {
+  method: "daniels", goal: "10k", weeks: 12, days: 4, raceDate: "",
+  plan: null, openWeek: 1,
+  auto: { enabled: true, last_auto_month: "" },
+  autoRunning: false, lastAutoStatus: ""
+};
+
+function saveMonthlyAutoState() { try { lsSet(MONTHLY_AUTO_KEY, JSON.stringify(planState.auto)); } catch (e) {} }
+function savePlanState() { try { lsSet(PLAN_KEY, JSON.stringify(planState.plan)); } catch (e) {} }
+function planSessionId(week, idx) { return "w" + week + "-s" + idx; }
+function kstMondayOf(dateStr) {
+  const p = dateStrParts(dateStr);
+  if (!p) return kstTodayStr();
+  return shiftDateStr(dateStr, -((p.dow + 6) % 7));
 }
-document.querySelectorAll("#plan-tabs .chip").forEach(btn => {
-  btn.addEventListener("click", () => {
-    selPlan = btn.dataset.plan;
-    document.querySelectorAll("#plan-tabs .chip").forEach(b => b.classList.toggle("active", b === btn));
-    renderPlans5();
+function dowIdxOf(dateStr) {
+  const p = dateStrParts(dateStr);
+  return p ? (p.dow + 6) % 7 : 6;
+}
+function currentPlanWeek(plan) {
+  if (!plan || !plan.startDate) return 1;
+  const s = dateStrParts(plan.startDate);
+  const t = dateStrParts(kstTodayStr());
+  if (!s || !t) return 1;
+  const days = Math.floor((Date.UTC(t.y, t.m - 1, t.d) - Date.UTC(s.y, s.m - 1, s.d)) / 86400000);
+  if (days < 0) return 1;
+  return Math.max(1, Math.min(Number(plan.weeks) || 1, Math.floor(days / 7) + 1));
+}
+
+// ---------- 단계 배분 (기초 → 강화 → 피크 → 테이퍼 → 레이스) · 4주마다 회복주 ----------
+function planPhases(total) {
+  const taperPre = total >= 12 ? 2 : total >= 8 ? 1 : 0;
+  const peakWeeks = Math.max(1, Math.round(total * 0.15));
+  const taperStart = total - taperPre;
+  const peakStart = Math.max(2, taperStart - peakWeeks);
+  const baseEnd = Math.max(1, Math.min(peakStart - 1, Math.round(total * 0.35)));
+  const out = [];
+  for (let w = 1; w <= total; w++) {
+    let phase;
+    if (w === total) phase = "레이스";
+    else if (w >= taperStart) phase = "테이퍼";
+    else if (w >= peakStart) phase = "피크";
+    else if (w <= baseEnd) phase = "기초";
+    else phase = "강화";
+    const isRecovery = w % 4 === 0 && w !== total && phase !== "테이퍼" && phase !== "레이스";
+    out.push({ week: w, phase, isRecovery });
+  }
+  return out;
+}
+function planPhaseLevel(phases, idx) {
+  const ph = phases[idx];
+  let lv = 0;
+  for (let i = idx - 1; i >= 0 && phases[i] === ph; i--) lv++;
+  return Math.min(2, lv);
+}
+function planWeekVolumes(total, startKm) {
+  const phases = planPhases(total);
+  let running = startKm, peakRef = startKm;
+  let taperSeen = 0;
+  return phases.map(pw => {
+    let v;
+    if (pw.phase === "기초") { if (pw.week > 1) running *= 1.04; v = running; }
+    else if (pw.phase === "강화") { running *= 1.055; v = running; }
+    else if (pw.phase === "피크") { running *= 1.02; peakRef = running; v = running; }
+    else if (pw.phase === "테이퍼") { taperSeen++; v = peakRef * (taperSeen >= 2 ? 0.62 : 0.76); }
+    else { v = peakRef * 0.42; }
+    if (pw.isRecovery) v = running * 0.70;
+    return Object.assign({}, pw, { km: Math.max(8, Math.round(v)) });
   });
-});
+}
+function estimateStartWeeklyKm(goalDef, days) {
+  const factor = days <= 3 ? 0.78 : days === 4 ? 1 : days === 5 ? 1.18 : 1.3;
+  let base = goalDef.baseKm * factor;
+  const runs = (pmcState.runs || []).filter(r => r.verify_status !== "rejected");
+  if (runs.length) {
+    const since = shiftDateStr(kstTodayStr(), -27);
+    const km = runs.filter(r => String(r.run_date || "").slice(0, 10) >= since).reduce((a, r) => a + (Number(r.distance_km) || 0), 0);
+    const recentAvg = km / 4;
+    if (recentAvg >= 8) base = Math.max(goalDef.baseKm * factor * 0.55, Math.min(goalDef.baseKm * factor * 1.6, recentAvg * 1.05));
+  }
+  return Math.max(10, Math.round(base));
+}
+
+// ---------- 훈련법별 핵심 퀄리티 세션 (실제 페이스 숫자 대입) ----------
+function buildQualitySession(method, goal, phase, lv, p, weekNo, slot) {
+  const short = goal === "5k" || goal === "10k";
+  const lvUp = Math.min(2, lv);
+  const alt = (weekNo + (slot === 2 ? 1 : 0)) % 2;
+  const T = p.T, M = p.M, I = p.I, R = p.R, LT2 = p.Lt2;
+
+  if (method === "daniels") {
+    if (phase === "테이퍼") {
+      return short
+        ? { title: "T 템포 12분 + 스트라이드 6×20초", detail: `워밍업 2km E + T 템포 12분 @ T ${T}/km + 스트라이드 6×20초`, pace: `T ${T}/km`, kind: "T" }
+        : { title: "T 템포 15분 + M 페이스 3km", detail: `워밍업 2km E + T 템포 15분 @ T ${T}/km + M ${M}/km 3km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+    }
+    if (short) {
+      if (phase === "기초") {
+        const min = 20 + lvUp * 5;
+        return slot === 2
+          ? { title: "T 템포 15분 + 스트라이드 4×20초", detail: `워밍업 2km E + T 템포 15분 @ T ${T}/km + 스트라이드 4×20초 @ R ${R}/km`, pace: `T ${T}/km`, kind: "T" }
+          : { title: `T 템포 ${min}분 지속`, detail: `워밍업 2km E + T 템포 ${min}분 @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+      }
+      if (phase === "피크") {
+        return alt
+          ? { title: "I 인터벌 1,000m × 6회", detail: `워밍업 2km E + 1,000m × 6회 @ I ${I}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" }
+          : { title: "T 크루즈 인터벌 1,600m × 4회", detail: `워밍업 2km E + 1,600m × 4회 @ T ${T}/km (휴식 1분) + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+      }
+      return alt
+        ? { title: "I 인터벌 1,000m × 5회", detail: `워밍업 2km E + 1,000m × 5회 @ I ${I}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" }
+        : { title: "T 템포 25분 지속", detail: `워밍업 2km E + T 템포 25분 @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+    }
+    if (goal === "half") {
+      if (phase === "기초") {
+        return alt
+          ? { title: "T 템포 25분 지속", detail: `워밍업 2km E + T 템포 25분 @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" }
+          : { title: "M 페이스 8km", detail: `워밍업 2km E + M 페이스 8km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" };
+      }
+      if (phase === "피크") {
+        return alt
+          ? { title: "T 템포 2×20분 (휴식 2분)", detail: `워밍업 2km E + T 템포 20분 × 2회 @ T ${T}/km (휴식 2분 조깅) + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" }
+          : { title: "M 페이스 14km", detail: `워밍업 2km E + M 페이스 14km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" };
+      }
+      return alt
+        ? { title: "T 크루즈 인터벌 1,600m × 4회", detail: `워밍업 2km E + 1,600m × 4회 @ T ${T}/km (휴식 1분) + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" }
+        : { title: "I 인터벌 1,000m × 5회", detail: `워밍업 2km E + 1,000m × 5회 @ I ${I}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" };
+    }
+    // full
+    if (phase === "기초") {
+      return alt
+        ? { title: "T 템포 25분 지속", detail: `워밍업 2km E + T 템포 25분 @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" }
+        : { title: "M 페이스 10km", detail: `워밍업 2km E + M 페이스 10km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" };
+    }
+    if (phase === "피크") {
+      return alt
+        ? { title: "M 페이스 16km", detail: `워밍업 2km E + M 페이스 16km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" }
+        : { title: "T 템포 2×20분 (휴식 2분)", detail: `워밍업 2km E + T 템포 20분 × 2회 @ T ${T}/km (휴식 2분 조깅) + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+    }
+    return alt
+      ? { title: "M 페이스 14km", detail: `워밍업 2km E + M 페이스 14km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" }
+      : { title: "I 인터벌 1,000m × 5회", detail: `워밍업 2km E + 1,000m × 5회 @ I ${I}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" };
+  }
+
+  if (method === "8020") {
+    if (phase === "테이퍼") {
+      return short
+        ? { title: "T 템포 12분 + 스트라이드 4×20초", detail: `워밍업 2km E + T 템포 12분 @ T ${T}/km + 스트라이드 4×20초`, pace: `T ${T}/km`, kind: "T" }
+        : { title: "T 템포 15분 + M 페이스 3km", detail: `워밍업 2km E + T 템포 15분 @ T ${T}/km + M ${M}/km 3km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+    }
+    if (short) {
+      if (phase === "기초") {
+        const min = 18 + lvUp * 4;
+        return { title: `T 템포 ${min}분 (고강도 20%)`, detail: `워밍업 2km E + T 템포 ${min}분 @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+      }
+      if (phase === "피크") {
+        return alt
+          ? { title: "I 인터벌 1,000m × 5회 (휴식 2분 조깅)", detail: `워밍업 2km E + 1,000m × 5회 @ I ${I}/km (휴식 2분 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" }
+          : { title: "T 템포 30분", detail: `워밍업 2km E + T 템포 30분 @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+      }
+      return alt
+        ? { title: "I 인터벌 800m × 6회 (휴식 2분 조깅)", detail: `워밍업 2km E + 800m × 6회 @ I ${I}/km (휴식 2분 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" }
+        : { title: "T 템포 25분", detail: `워밍업 2km E + T 템포 25분 @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+    }
+    if (goal === "half") {
+      if (phase === "기초") return { title: "T 템포 30분", detail: `워밍업 2km E + T 템포 30분 @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+      if (phase === "피크") {
+        return alt
+          ? { title: "T 템포 40분", detail: `워밍업 2km E + T 템포 40분 @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" }
+          : { title: "M 페이스 12km", detail: `워밍업 2km E + M 페이스 12km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" };
+      }
+      return alt
+        ? { title: "T 템포 2×15분 (휴식 2분)", detail: `워밍업 2km E + T 템포 15분 × 2회 @ T ${T}/km (휴식 2분) + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" }
+        : { title: "I 인터벌 1,000m × 4회", detail: `워밍업 2km E + 1,000m × 4회 @ I ${I}/km (휴식 2분 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" };
+    }
+    // full
+    if (phase === "기초") {
+      return alt
+        ? { title: "T 템포 25분", detail: `워밍업 2km E + T 템포 25분 @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" }
+        : { title: "M 페이스 10km", detail: `워밍업 2km E + M 페이스 10km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" };
+    }
+    if (phase === "피크") {
+      return alt
+        ? { title: "M 페이스 16km", detail: `워밍업 2km E + M 페이스 16km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" }
+        : { title: "T 템포 30분", detail: `워밍업 2km E + T 템포 30분 @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+    }
+    return alt
+      ? { title: "M 페이스 14km", detail: `워밍업 2km E + M 페이스 14km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" }
+      : { title: "T 템포 30분", detail: `워밍업 2km E + T 템포 30분 @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+  }
+
+  if (method === "pfitz") {
+    if (phase === "테이퍼") {
+      return short
+        ? { title: "LT 템포 3km + 스트라이드 4×20초", detail: `워밍업 2km E + LT 템포 3km @ T ${T}/km + 스트라이드 4×20초`, pace: `T ${T}/km`, kind: "T" }
+        : { title: "LT 템포 5km + M 페이스 3km", detail: `워밍업 2km E + LT 템포 5km @ T ${T}/km + M ${M}/km 3km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+    }
+    if (short) {
+      if (phase === "기초") return { title: "LT 템포 5km", detail: `워밍업 2km E + LT 템포 5km @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+      if (phase === "피크") {
+        return alt
+          ? { title: "VO2max 1,200m × 4회 (휴식 2분 조깅)", detail: `워밍업 2km E + 1,200m × 4회 @ I ${I}/km (휴식 2분 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" }
+          : { title: "LT 템포 8km", detail: `워밍업 2km E + LT 템포 8km @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+      }
+      return alt
+        ? { title: "VO2max 1,000m × 5회 (휴식 2분 조깅)", detail: `워밍업 2km E + 1,000m × 5회 @ I ${I}/km (휴식 2분 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" }
+        : { title: "LT 템포 6km", detail: `워밍업 2km E + LT 템포 6km @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+    }
+    if (goal === "half") {
+      if (phase === "기초") return { title: "LT 템포 6km", detail: `워밍업 2km E + LT 템포 6km @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+      if (phase === "피크") {
+        return alt
+          ? { title: "LT 템포 10km", detail: `워밍업 2km E + LT 템포 10km @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" }
+          : { title: "M 페이스 12km", detail: `워밍업 2km E + M 페이스 12km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" };
+      }
+      return alt
+        ? { title: "VO2max 1,000m × 5회 (휴식 2분 조깅)", detail: `워밍업 2km E + 1,000m × 5회 @ I ${I}/km (휴식 2분 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" }
+        : { title: "LT 템포 8km", detail: `워밍업 2km E + LT 템포 8km @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+    }
+    // full
+    if (phase === "기초") return { title: "LT 템포 6km", detail: `워밍업 2km E + LT 템포 6km @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+    if (phase === "피크") {
+      return alt
+        ? { title: "M 페이스 18km", detail: `워밍업 2km E + M 페이스 18km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" }
+        : { title: "LT 템포 10km", detail: `워밍업 2km E + LT 템포 10km @ T ${T}/km + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+    }
+    return alt
+      ? { title: "M 페이스 14km", detail: `워밍업 2km E + M 페이스 14km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" }
+      : { title: "VO2max 1,000m × 5회 (휴식 2분 조깅)", detail: `워밍업 2km E + 1,000m × 5회 @ I ${I}/km (휴식 2분 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" };
+  }
+
+  if (method === "hansons") {
+    if (phase === "테이퍼") {
+      return short
+        ? { title: "스피드 400m × 4회 + 스트라이드 4×20초", detail: `워밍업 2km E + 400m × 4회 @ I ${I}/km (휴식 400m 조깅) + 스트라이드 4×20초`, pace: `I ${I}/km`, kind: "I" }
+        : { title: "템포 4km (목표 마라톤 페이스)", detail: `워밍업 2km E + 템포 4km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" };
+    }
+    if (short) {
+      if (phase === "기초") return { title: "스피드 400m × 8회 (휴식 400m 조깅)", detail: `워밍업 2km E + 400m × 8회 @ I ${I}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" };
+      if (phase === "피크") {
+        return alt
+          ? { title: "스트렝스 1,600m × 3회 (휴식 400m 조깅)", detail: `워밍업 2km E + 1,600m × 3회 @ T ${T}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" }
+          : { title: "스피드 800m × 6회 (휴식 400m 조깅)", detail: `워밍업 2km E + 800m × 6회 @ I ${I}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" };
+      }
+      return alt
+        ? { title: "스트렝스 800m × 6회 (휴식 400m 조깅)", detail: `워밍업 2km E + 800m × 6회 @ I ${I}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" }
+        : { title: "템포 800m × 6회 (휴식 400m 조깅)", detail: `워밍업 2km E + 800m × 6회 @ T ${T}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+    }
+    if (goal === "half") {
+      if (phase === "기초") return { title: "템포 6km (목표 마라톤 페이스)", detail: `워밍업 2km E + 템포 6km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" };
+      if (phase === "피크") {
+        return alt
+          ? { title: "템포 12km (목표 마라톤 페이스)", detail: `워밍업 2km E + 템포 12km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" }
+          : { title: "스트렝스 1,600m × 4회 (휴식 400m 조깅)", detail: `워밍업 2km E + 1,600m × 4회 @ T ${T}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `T ${T}/km`, kind: "T" };
+      }
+      return alt
+        ? { title: "스트렝스 800m × 6회 (휴식 400m 조깅)", detail: `워밍업 2km E + 800m × 6회 @ I ${I}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" }
+        : { title: "템포 10km (목표 마라톤 페이스)", detail: `워밍업 2km E + 템포 10km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" };
+    }
+    // full
+    if (phase === "기초") return { title: "템포 8km (목표 마라톤 페이스)", detail: `워밍업 2km E + 템포 8km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" };
+    if (phase === "피크") {
+      return slot === 2
+        ? { title: "스트렝스 800m × 6회 (휴식 400m 조깅)", detail: `워밍업 2km E + 800m × 6회 @ I ${I}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" }
+        : { title: "템포 14km (목표 마라톤 페이스)", detail: `워밍업 2km E + 템포 14km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" };
+    }
+    return alt
+      ? { title: "템포 12km (목표 마라톤 페이스)", detail: `워밍업 2km E + 템포 12km @ M ${M}/km + 쿨다운 1.5km E`, pace: `M ${M}/km`, kind: "M" }
+      : { title: "스트렝스 800m × 6회 (휴식 400m 조깅)", detail: `워밍업 2km E + 800m × 6회 @ I ${I}/km (휴식 400m 조깅) + 쿨다운 1.5km E`, pace: `I ${I}/km`, kind: "I" };
+  }
+
+  // norwegian — 섭스레숄드 (젖산 역치 LT2 바로 아래 · T + 8초)
+  const lt2pace = `LT2 ${LT2}/km`;
+  if (phase === "테이퍼") {
+    return short
+      ? { title: "섭스레숄드 5분 × 3회 (휴식 1분)", detail: `워밍업 2km E + 5분 × 3회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" }
+      : { title: "섭스레숄드 5분 × 4회 (휴식 1분)", detail: `워밍업 2km E + 5분 × 4회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+  }
+  if (slot === 2) {
+    // 노르웨이 싱글 두 번째 섭스레숄드 세션 — 짧게 한 번 더
+    if (short) return { title: "섭스레숄드 5분 × 4회 (휴식 1분)", detail: `워밍업 2km E + 5분 × 4회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+    if (goal === "half") return { title: "섭스레숄드 8분 × 3회 (휴식 1분)", detail: `워밍업 2km E + 8분 × 3회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+    return { title: "섭스레숄드 10분 × 3회 (휴식 1분)", detail: `워밍업 2km E + 10분 × 3회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+  }
+  if (short) {
+    if (phase === "기초") return { title: "섭스레숄드 5분 × 4회 (휴식 1분)", detail: `워밍업 2km E + 5분 × 4회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+    if (phase === "피크") {
+      return alt
+        ? { title: "섭스레숄드 6분 × 5회 (휴식 1분)", detail: `워밍업 2km E + 6분 × 5회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" }
+        : { title: "섭스레숄드 8분 × 4회 (휴식 1분)", detail: `워밍업 2km E + 8분 × 4회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+    }
+    return alt
+      ? { title: "섭스레숄드 6분 × 4회 (휴식 1분)", detail: `워밍업 2km E + 6분 × 4회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" }
+      : { title: "섭스레숄드 5분 × 5회 (휴식 1분)", detail: `워밍업 2km E + 5분 × 5회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+  }
+  if (goal === "half") {
+    if (phase === "기초") return { title: "섭스레숄드 8분 × 3회 (휴식 1분)", detail: `워밍업 2km E + 8분 × 3회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+    if (phase === "피크") {
+      return alt
+        ? { title: "섭스레숄드 10분 × 4회 (휴식 1분)", detail: `워밍업 2km E + 10분 × 4회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" }
+        : { title: "섭스레숄드 15분 × 3회 (휴식 1분)", detail: `워밍업 2km E + 15분 × 3회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+    }
+    return alt
+      ? { title: "섭스레숄드 10분 × 3회 (휴식 1분)", detail: `워밍업 2km E + 10분 × 3회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" }
+      : { title: "섭스레숄드 8분 × 4회 (휴식 1분)", detail: `워밍업 2km E + 8분 × 4회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+  }
+  // full
+  if (phase === "기초") return { title: "섭스레숄드 10분 × 3회 (휴식 1분)", detail: `워밍업 2km E + 10분 × 3회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+  if (phase === "피크") {
+    return alt
+      ? { title: "섭스레숄드 15분 × 4회 (휴식 1분)", detail: `워밍업 2km E + 15분 × 4회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" }
+      : { title: "섭스레숄드 20분 × 3회 (휴식 1분)", detail: `워밍업 2km E + 20분 × 3회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+  }
+  return alt
+    ? { title: "섭스레숄드 15분 × 3회 (휴식 1분)", detail: `워밍업 2km E + 15분 × 3회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" }
+    : { title: "섭스레숄드 10분 × 4회 (휴식 1분)", detail: `워밍업 2km E + 10분 × 4회 @ LT2 ${LT2}/km (휴식 1분 조깅) + 쿨다운 1.5km E`, pace: lt2pace, kind: "T" };
+}
+
+function buildLongSession(o, method, goal, km, dayName, date, id, phase, isRecovery) {
+  const p = o.p, E = p.E, M = p.M, T = p.T;
+  const short = goal === "5k" || goal === "10k";
+  const isTaper = phase === "테이퍼";
+  let dist = Math.max(6, Math.round(km * (isTaper ? 0.72 : (isRecovery ? 0.82 : 1)) * 2) / 2);
+  if (method === "hansons") dist = Math.min(26, dist);
+  if (method === "pfitz") {
+    const prog = Math.max(2, Math.round(dist * 0.25));
+    return { id, day: dayName, date, kind: "L", km: dist, title: `프로그레시브 롱런 ${dist}km`,
+      detail: isTaper ? `E ${E}/km ${dist}km · 가볍게` : `전반 E ${E}/km → 후반 ${prog}km M ${M}/km (피칭거 롱런)`, pace: `E ${E}/km` };
+  }
+  if (method === "hansons") {
+    return { id, day: dayName, date, kind: "L", km: dist, title: `누적 피로 롱런 ${dist}km`,
+      detail: `E ${E}/km · 핸슨스 룰 — 롱런은 최대 26km (누적 피로 적응)`, pace: `E ${E}/km` };
+  }
+  if (method === "norwegian") {
+    return { id, day: dayName, date, kind: "L", km: dist, title: `모닝 LSD ${dist}km`,
+      detail: `E ${E}/km 편하게 오래 (대화 가능 강도)`, pace: `E ${E}/km` };
+  }
+  if (method === "8020") {
+    return { id, day: dayName, date, kind: "L", km: dist, title: `장거리 이지 LSD ${dist}km`,
+      detail: isTaper ? `E ${E}/km · 짧게 회복` : `E ${E}/km · 80% 저강도 (심박 2존)${phase === "피크" ? ` · 후반 10분 T ${T}/km` : ""}`, pace: `E ${E}/km` };
+  }
+  // daniels
+  if (short || isTaper) {
+    return { id, day: dayName, date, kind: "L", km: dist, title: `주말 롱런 ${dist}km`,
+      detail: `E ${E}/km 페이스로 편하게 (대화 가능 강도)${short ? " + 마지막 스트라이드 4×20초" : ""}`, pace: `E ${E}/km` };
+  }
+  const finishKm = Math.max(2, Math.round(dist * (goal === "full" ? 0.25 : 0.2)));
+  return { id, day: dayName, date, kind: "L", km: dist, title: `롱런 ${dist}km`,
+    detail: `E ${E}/km ${dist - finishKm}km → 후반 ${finishKm}km M ${M}/km`, pace: `E ${E}/km` };
+}
+
+function buildWeekSessions(wv, o) {
+  const { method, goal, days, p, goalDef, startMonday, raceDate, raceDow, lv, weekNo } = o;
+  const phase = wv.phase;
+  const slots = (PLAN_DAY_SLOTS[days] || PLAN_DAY_SLOTS[4]).slice();
+  const n = slots.length;
+  const dateOfIdx = (dowIdx) => shiftDateStr(startMonday, (weekNo - 1) * 7 + dowIdx);
+  const sessions = [];
+  const short = goal === "5k" || goal === "10k";
+  const E = p.E;
+  const push = (s) => { s.id = planSessionId(weekNo, sessions.length); sessions.push(s); };
+
+  if (phase === "레이스") {
+    const raceDayDate = (raceDate && dateStrParts(raceDate)) ? raceDate : shiftDateStr(startMonday, (weekNo - 1) * 7 + raceDow);
+    let easyIdx = slots.filter(i => i < raceDow).slice(0, Math.max(0, n - 1));
+    for (let cand = raceDow - 1; easyIdx.length < n - 1 && cand >= 0; cand--) { if (easyIdx.indexOf(cand) < 0) easyIdx.push(cand); }
+    easyIdx.sort((a, b) => a - b);
+    const easyKms = [5, 4, 3, 3, 2, 2];
+    easyIdx.forEach((di, k) => {
+      const km = easyKms[Math.min(k, easyKms.length - 1)];
+      push({
+        day: PLAN_DOW[di], date: dateOfIdx(di), kind: "E", km,
+        title: k === 0 ? "레이스 주 이지런 + 스트라이드 4×20초" : "가벼운 이지런 (다리 풀기)",
+        detail: k === 0 ? `E ${E}/km ${km}km + 스트라이드 4×20초 @ R ${p.R}/km` : `E ${E}/km ${km}km · 대회 전 컨디션 유지, 피로 남기지 않기`,
+        pace: `E ${E}/km`
+      });
+    });
+    const vdotNow = (vdotCurrent && vdotCurrent.vdot) || DEFAULT_VDOT;
+    const raceTime = timeForVdot(goalDef.km, vdotNow);
+    push({
+      day: PLAN_DOW[raceDow], date: raceDayDate, kind: "race", km: Math.round(goalDef.km * 10) / 10,
+      title: `레이스 데이 · ${goalDef.label} 대회`,
+      detail: `목표 ${fmtTime(raceTime)} (${fmtPace(raceTime / goalDef.km)}/km) · 워밍업 1.5km E + 전략적 페이싱 + 쿨다운 1km`,
+      pace: `${fmtPace(raceTime / goalDef.km)}/km`
+    });
+    return sessions;
+  }
+
+  const roles = (PLAN_ROLE_MAP[days] || PLAN_ROLE_MAP[4]).slice();
+  let q2Kind = null;
+  if (roles.indexOf("Q2") >= 0) {
+    if (phase === "테이퍼") q2Kind = null;
+    else if (method === "pfitz") q2Kind = "MLR";
+    else if (phase === "강화" || phase === "피크") q2Kind = "Q2";
+    else q2Kind = null;
+  }
+  const weights = roles.map(r => {
+    if (r === "L") return goalDef.longShare + (days <= 3 ? 0.05 : 0);
+    if (r === "Q1") return 0.21;
+    if (r === "Q2") return q2Kind ? (q2Kind === "MLR" ? 0.18 : 0.17) : 0.24;
+    return 0.26;
+  });
+  const wSum = weights.reduce((a, b) => a + b, 0);
+  const kms = weights.map(w => Math.max(2.5, Math.round((wv.km * w / wSum) * 2) / 2));
+  let ePos = 0;
+
+  roles.forEach((r, i) => {
+    const di = slots[i];
+    const dayName = PLAN_DOW[di];
+    const date = dateOfIdx(di);
+    const km = kms[i];
+    if (r === "L") {
+      push(buildLongSession(o, method, goal, km, dayName, date, "", phase, !!wv.isRecovery));
+      return;
+    }
+    if (r === "Q1") {
+      const q = buildQualitySession(method, goal, phase, lv, p, weekNo, 1);
+      if (q) push({ day: dayName, date, kind: q.kind, km, title: q.title, detail: q.detail, pace: q.pace });
+      return;
+    }
+    if (r === "Q2" && q2Kind === "Q2") {
+      const q = buildQualitySession(method, goal, phase, lv, p, weekNo, 2);
+      if (q) push({ day: dayName, date, kind: q.kind, km, title: q.title, detail: q.detail, pace: q.pace });
+      return;
+    }
+    if (r === "Q2" && q2Kind === "MLR") {
+      push({
+        day: dayName, date, kind: "E", km,
+        title: `미드위크 중거리 ${km}km`,
+        detail: phase === "기초" ? `E ${E}/km · 피칭거 MLR (중거리로 지구력 쌓기)` : `E ${E}/km 중심 · 후반 3km M ${p.M}/km (피칭거 MLR)`,
+        pace: `E ${E}/km`
+      });
+      return;
+    }
+    // 이지런 (Q2 자리 포함)
+    const strides = phase !== "테이퍼" && ePos === 0;
+    push({
+      day: dayName, date, kind: "E", km,
+      title: strides ? `이지런 ${km}km + 스트라이드 6×20초` : (phase === "테이퍼" ? `회복 이지런 ${km}km` : `이지런 ${km}km`),
+      detail: strides ? `E ${E}/km ${km}km + 스트라이드 6×20초 @ R ${p.R}/km` : (phase === "테이퍼" ? `E ${E}/km ${km}km · 짧고 가볍게` : `E ${E}/km 편안한 이지런 (대화 가능 강도)`),
+      pace: `E ${E}/km`
+    });
+    ePos++;
+  });
+  // 레이스 주가 아닌데 days=6 이고 Q2가 기초라 이지런이 3개인 경우 위에서 처리됨
+  return sessions;
+}
+
+function getEffectiveVdot() {
+  const avg = computeAvgVdot();
+  if (avg.count > 0 && avg.vdot) return { vdot: avg.vdot, source: "manual" };
+  if (autoMonthVdot && Number(autoMonthVdot.bestVdot) > 0) return { vdot: Number(autoMonthVdot.bestVdot), source: "monthly" };
+  const est = myBest5kPlusVdot(pmcState.runs);
+  if (est != null) return { vdot: est, source: "runs" };
+  return { vdot: DEFAULT_VDOT, source: "default" };
+}
+
+function generatePlanFromInputs(opts) {
+  opts = opts || {};
+  const eff = getEffectiveVdot();
+  const vdot = Math.max(20, Math.min(85, eff.vdot));
+  const paces = computePaces(vdot);
+  const goalDef = GOAL_DEFS[planState.goal] || GOAL_DEFS["10k"];
+  const method = PLANS_5[planState.method] ? planState.method : "daniels";
+  const total = Math.max(1, Math.min(24, Number(planState.weeks) || 12));
+  const days = PLAN_DAY_SLOTS[planState.days] ? Number(planState.days) : 4;
+  const today = kstTodayStr();
+  const raceDate = planState.raceDate || "";
+  let startMonday, raceDow = 6;
+  if (raceDate && dateStrParts(raceDate)) {
+    raceDow = dowIdxOf(raceDate);
+    startMonday = shiftDateStr(shiftDateStr(raceDate, -raceDow), -(total - 1) * 7);
+  } else {
+    startMonday = kstMondayOf(today);
+  }
+  const startKm = estimateStartWeeklyKm(goalDef, days);
+  const vols = planWeekVolumes(total, startKm);
+  const phases = vols.map(v => v.phase);
+  const weekList = vols.map((wv, idx) => {
+    const lv = planPhaseLevel(phases, idx);
+    const wk = Object.assign({}, wv, { isRaceWeek: wv.phase === "레이스", sessions: [] });
+    wk.sessions = buildWeekSessions(wk, { method, goal: goalDef.key, days, total, p: paces, goalDef, startMonday, raceDate, raceDow, lv, weekNo: wv.week, phase: wv.phase });
+    return wk;
+  });
+  const plan = {
+    version: 1,
+    createdAt: new Date().toISOString(),
+    method, goal: goalDef.key, weeks: total, days,
+    raceDate: raceDate || "",
+    startDate: startMonday,
+    vdot: Math.round(vdot * 10) / 10,
+    vdotSource: eff.source,
+    paces: { E: paces.E, M: paces.M, T: paces.T, I: paces.I, R: paces.R },
+    weekList,
+    done: {},
+    monthly: opts.monthly || null
+  };
+  planState.plan = plan;
+  savePlanState();
+  planState.openWeek = currentPlanWeek(plan);
+  syncPlanInputsUi();
+  renderPlanSection();
+  updatePlanContext();
+  return plan;
+}
+
+function syncPlanInputsUi() {
+  if (typeof document === "undefined") return;
+  document.querySelectorAll("#plan-tabs .chip").forEach(b => b.classList.toggle("active", b.dataset.plan === planState.method));
+  document.querySelectorAll("#plan-goal-tabs .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.planGoal === planState.goal));
+  document.querySelectorAll("#plan-weeks-tabs .seg-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.planWeeks) === Number(planState.weeks)));
+  document.querySelectorAll("#plan-days-tabs .seg-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.planDays) === Number(planState.days)));
+  const sw = document.getElementById("plan-auto-switch");
+  if (sw) {
+    sw.classList.toggle("on", !!planState.auto.enabled);
+    sw.setAttribute("aria-checked", planState.auto.enabled ? "true" : "false");
+  }
+  const rd = document.getElementById("plan-race-date");
+  if (rd && planState.raceDate && rd.value !== planState.raceDate) rd.value = planState.raceDate;
+  const note = document.getElementById("plan-race-date-note");
+  if (note) note.textContent = planState.raceDate ? `대회일까지 ${planState.weeks}주 플랜` : "";
+}
+
+function renderPlanAutoStatus() {
+  const el = document.getElementById("plan-auto-status");
+  if (!el) return;
+  el.textContent = planState.lastAutoStatus || "";
+}
+
+function renderGeneratedPlan() {
+  const el = document.getElementById("plan-generated");
+  if (!el) return;
+  const plan = planState.plan;
+  if (!plan || !Array.isArray(plan.weekList)) { el.innerHTML = ""; return; }
+  if (!plan.done || typeof plan.done !== "object") plan.done = {};
+  let total = 0, done = 0;
+  plan.weekList.forEach(w => { (w.sessions || []).forEach(s => { total++; if (plan.done[s.id]) done++; }); });
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const mName = (PLANS_5[plan.method] && PLANS_5[plan.method].name) || plan.method;
+  const gLabel = (GOAL_DEFS[plan.goal] && GOAL_DEFS[plan.goal].label) || plan.goal;
+  const openW = planState.openWeek || currentPlanWeek(plan) || 1;
+  const stale = !!(vdotCurrent && Math.abs((Number(vdotCurrent.vdot) || 0) - (Number(plan.vdot) || 0)) > 0.05);
+  const monthlyBadge = plan.monthly ? `<span class="pg-badge is-auto">${escapeHtml(plan.monthly.monthNum)}월 실제 기록 반영됨</span>` : "";
+  const p = plan.paces || {};
+  el.innerHTML = `
+    <div class="pg-summary">
+      <div class="pg-sum-top">
+        <b>${escapeHtml(mName)} · ${escapeHtml(gLabel)} · ${plan.weeks}주 · 주 ${plan.days}일</b>
+        ${monthlyBadge}
+      </div>
+      <div class="pg-sum-sub">평균 VDOT ${Number(plan.vdot).toFixed(1)} 기준 · E ${escapeHtml(p.E || "-")} · M ${escapeHtml(p.M || "-")} · T ${escapeHtml(p.T || "-")} · I ${escapeHtml(p.I || "-")} · R ${escapeHtml(p.R || "-")} /km${plan.raceDate ? " · 대회 " + escapeHtml(plan.raceDate) : ""}</div>
+      ${stale ? `<div class="pg-stale">기준 VDOT이 바뀌었어요 · <b>훈련 생성하기</b>를 누르면 새 페이스로 다시 만들어요</div>` : ""}
+      <div class="pg-prog" role="progressbar" aria-label="훈련 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i id="pg-prog-fill" style="width:${pct}%"></i></div>
+      <div class="pg-prog-text"><span id="pg-prog-label">완료 ${done} / ${total}세션 · ${pct}%</span><span>시작 ${escapeHtml(plan.startDate || "")}</span></div>
+    </div>
+    <div class="pg-week-chips" role="tablist" aria-label="주차 선택">
+      ${plan.weekList.map(w => `<button class="pg-wchip${w.week === openW ? " is-on" : ""}${w.isRaceWeek ? " is-race" : ""}${w.isRecovery ? " is-rec" : ""}" type="button" data-pg-week="${w.week}" role="tab" aria-selected="${w.week === openW ? "true" : "false"}">${w.week}주</button>`).join("")}
+    </div>
+    <div class="pg-weeks">
+      ${plan.weekList.map(w => {
+        const ws = w.sessions || [];
+        const wDone = ws.filter(s => plan.done[s.id]).length;
+        const open = w.week === openW;
+        return `<section class="pg-week ph-${PLAN_PHASE_CLASS[w.phase] || "base"}${open ? " is-open" : ""}${w.isRaceWeek ? " is-race" : ""}" data-pg-sec="${w.week}">
+          <button class="pg-week-head" type="button" data-pg-toggle="${w.week}" aria-expanded="${open ? "true" : "false"}">
+            <span class="pg-wk-no">${w.week}주</span>
+            <span class="pg-wk-phase">${escapeHtml(w.phase)}${w.isRecovery ? " · 회복주" : ""}</span>
+            <span class="pg-wk-km">${w.km}km</span>
+            <span class="pg-wk-check">${wDone}/${ws.length}</span>
+            <span class="pg-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="pg-sessions"${open ? "" : " hidden"}>
+            ${ws.map(s => {
+              const isDone = !!plan.done[s.id];
+              return `<label class="pg-sess${isDone ? " is-done" : ""}${s.kind === "race" ? " is-race" : ""}">
+                <input type="checkbox" class="pg-check" data-pg-check="${escapeHtml(s.id)}"${isDone ? " checked" : ""} aria-label="${escapeHtml(s.day + " " + s.title + " 완료")}">
+                <span class="pg-sess-body">
+                  <span class="pg-sess-top">
+                    <b class="pg-sess-day">${escapeHtml(s.day)}</b>
+                    <span class="pg-sess-date">${escapeHtml(s.date ? s.date.slice(5).replace("-", "/") : "")}</span>
+                    ${s.km ? `<span class="pg-sess-km">${s.km}km</span>` : ""}
+                    <span class="pg-sess-pace">${escapeHtml(s.pace || "")}</span>
+                  </span>
+                  <span class="pg-sess-title">${escapeHtml(s.title)}</span>
+                  <span class="pg-sess-detail">${escapeHtml(s.detail || "")}</span>
+                </span>
+              </label>`;
+            }).join("")}
+          </div>
+        </section>`;
+      }).join("")}
+    </div>`;
+}
+
+function renderPlanSection() {
+  const descEl = document.getElementById("plan-desc");
+  const exampleWrap = document.getElementById("plan-example-wrap");
+  const genEl = document.getElementById("plan-generated");
+  const exampleList = document.getElementById("plan-list");
+  if (!descEl && !genEl) return;
+  const m = PLANS_5[planState.method] || PLANS_5.daniels;
+  if (descEl) descEl.textContent = m.desc;
+  const hasPlan = !!(planState.plan && Array.isArray(planState.plan.weekList));
+  if (exampleWrap) exampleWrap.hidden = hasPlan;
+  if (genEl) genEl.hidden = !hasPlan;
+  if (!hasPlan) {
+    if (exampleList) exampleList.innerHTML = m.days.map(d => `<div class="plan-row"><span class="dy">${d[0]}</span><span class="wk">${d[1]}</span><span class="pc">${d[2]}</span></div>`).join("");
+  } else {
+    renderGeneratedPlan();
+  }
+  updatePlanContext();
+  renderPlanAutoStatus();
+}
+function renderPlans5() { renderPlanSection(); }
+
+function loadPlanState() {
+  let saved = null;
+  try { saved = JSON.parse(lsGet(PLAN_KEY, "null")); } catch (e) { saved = null; }
+  if (saved && typeof saved === "object" && Array.isArray(saved.weekList) && saved.weekList.length) {
+    planState.plan = saved;
+    if (PLANS_5[saved.method]) planState.method = saved.method;
+    if (GOAL_DEFS[saved.goal]) planState.goal = saved.goal;
+    if (Number(saved.weeks) >= 1) planState.weeks = Number(saved.weeks);
+    if (PLAN_DAY_SLOTS[Number(saved.days)]) planState.days = Number(saved.days);
+    planState.raceDate = saved.raceDate || "";
+    planState.openWeek = currentPlanWeek(saved) || 1;
+  }
+  let a = null;
+  try { a = JSON.parse(lsGet(MONTHLY_AUTO_KEY, "null")); } catch (e) { a = null; }
+  if (a && typeof a === "object") {
+    planState.auto.enabled = a.enabled !== false;
+    planState.auto.last_auto_month = typeof a.last_auto_month === "string" ? a.last_auto_month : "";
+  }
+  if (!planState.auto.last_auto_month) {
+    // 첫 실행: 이번 달로 초기화 — 기존 사용자에게 예고 없이 자동 정리하지 않는다 (다음 달 1일부터 자동 반영)
+    planState.auto.last_auto_month = kstTodayStr().slice(0, 7);
+    saveMonthlyAutoState();
+  }
+  selPlan = planState.method;
+}
+
+function togglePlanAutoSwitch() {
+  planState.auto.enabled = !planState.auto.enabled;
+  saveMonthlyAutoState();
+  syncPlanInputsUi();
+  renderPlanAutoStatus();
+  showToast(planState.auto.enabled ? "매월 1일 자동 반영을 켰어요." : "매월 1일 자동 반영을 껐어요.", 2200);
+}
+
+// ---------- 매월 1일 전달 러닝 기록 자동 반영 · 이번 달 훈련 일정 자동 정리 ----------
+function prevMonthInfo() {
+  const today = kstTodayStr();
+  const p = dateStrParts(today);
+  if (!p) return null;
+  const y = p.m === 1 ? p.y - 1 : p.y;
+  const m = p.m === 1 ? 12 : p.m - 1;
+  const month = `${y}-${pad2(m)}`;
+  const start = `${month}-01`;
+  const curMonthStart = `${p.y}-${pad2(p.m)}-01`;
+  const end = shiftDateStr(curMonthStart, -1);
+  const days = Number(String(end).slice(8, 10)) || 30;
+  return { month, monthNum: m, start, end, days, weeks: days / 7 };
+}
+function summarizeMonthRuns(runs, start, end) {
+  const list = (runs || []).filter(r => {
+    const d = String(r.run_date || "").slice(0, 10);
+    return d >= start && d <= end && r.verify_status !== "rejected";
+  });
+  let totalKm = 0, bestV = null, bestRun = null;
+  list.forEach(r => {
+    const km = Number(r.distance_km) || 0;
+    const sec = Number(r.duration_sec) || 0;
+    totalKm += km;
+    if (km >= 3 && sec > 0) {
+      const v = calcVDOT(km, sec);
+      if (Number.isFinite(v) && (bestV == null || v > bestV)) { bestV = v; bestRun = r; }
+    }
+  });
+  return {
+    month: String(start).slice(0, 7),
+    totalKm: Math.round(totalKm * 100) / 100,
+    runCount: list.length,
+    bestVdot: bestV == null ? null : Math.round(Math.max(20, Math.min(85, bestV)) * 10) / 10,
+    bestRunDate: bestRun ? String(bestRun.run_date).slice(0, 10) : null
+  };
+}
+async function fetchPrevMonthSnapshot(month) {
+  if (!sb || !authState.user) return null;
+  try {
+    const { data, error } = await sb.from("monthly_training_snapshots")
+      .select("month,total_km,run_count,weekly_avg_km,best_vdot,best_run_date")
+      .eq("month", month)
+      .maybeSingle();
+    if (error || !data) return null;
+    if (!(Number(data.run_count) > 0)) return null;
+    return data;
+  } catch (e) { return null; }
+}
+async function applyMonthlyRefresh(trigger) {
+  if (planState.autoRunning) return;
+  if (!authState.user) { showToast("로그인하면 전달 러닝 기록으로 훈련 일정을 정리할 수 있어요.", 2800); return; }
+  const prev = prevMonthInfo();
+  if (!prev) return;
+  planState.autoRunning = true;
+  const statusEl = document.getElementById("plan-auto-status");
+  if (statusEl) statusEl.textContent = `${prev.monthNum}월 러닝 기록을 정리하는 중…`;
+  const curMonth = kstTodayStr().slice(0, 7);
+  try {
+    if (!pmcState.loaded) { try { await loadMyAnalysisRuns(); } catch (e) {} }
+    let snap = await fetchPrevMonthSnapshot(prev.month);
+    let totalKm, runCount, weeklyAvg, bestVdot, bestRunDate, via;
+    if (snap) {
+      totalKm = Number(snap.total_km) || 0;
+      runCount = Number(snap.run_count) || 0;
+      weeklyAvg = Number(snap.weekly_avg_km) || (totalKm / prev.weeks);
+      bestVdot = snap.best_vdot == null ? null : Number(snap.best_vdot);
+      bestRunDate = snap.best_run_date || null;
+      via = "snapshot";
+    } else {
+      const sum = summarizeMonthRuns(pmcState.runs, prev.start, prev.end);
+      totalKm = sum.totalKm; runCount = sum.runCount;
+      weeklyAvg = totalKm > 0 ? totalKm / prev.weeks : 0;
+      bestVdot = sum.bestVdot; bestRunDate = sum.bestRunDate;
+      via = "runs";
+    }
+    if (!(runCount > 0) || !(totalKm > 0)) {
+      planState.lastAutoStatus = `전달(${prev.monthNum}월) 러닝 기록이 없어 자동 정리를 건너뛰었어요`;
+      renderPlanAutoStatus();
+      if (trigger === "manual") showToast(`전달(${prev.monthNum}월) 러닝 기록이 없어 자동 정리를 건너뛰었어요.`, 3200);
+      if (trigger === "auto") { planState.auto.last_auto_month = curMonth; saveMonthlyAutoState(); }
+      return;
+    }
+    const roundedWeekly = Math.round(weeklyAvg * 10) / 10;
+    autoMonthVdot = {
+      month: prev.month, monthNum: prev.monthNum,
+      totalKm: Math.round(totalKm * 100) / 100,
+      weeklyAvgKm: roundedWeekly,
+      runCount, bestVdot, bestRunDate, via,
+      updatedAt: new Date().toISOString()
+    };
+    saveAutoMonthVdot();
+    // 수동 기준 기록이 없으면 전달 최선 VDOT를 기준 VDOT로 자동 대입
+    renderVDOT(true);
+    // 이번 달 훈련 일정 자동 정리 (현재 선택된 훈련법·목표·주 수·일수로 다시 생성)
+    generatePlanFromInputs({
+      monthly: { month: prev.month, monthNum: prev.monthNum, totalKm: autoMonthVdot.totalKm, bestVdot, via }
+    });
+    planState.auto.last_auto_month = curMonth;
+    saveMonthlyAutoState();
+    const vTxt = bestVdot != null ? ` · 추정 VDOT ${Number(bestVdot).toFixed(1)}` : "";
+    planState.lastAutoStatus = `${prev.monthNum}월 러닝 ${totalKm.toFixed(1)}km · 주 평균 ${roundedWeekly.toFixed(1)}km${vTxt} · ${via === "snapshot" ? "서버 스냅샷" : "러닝 기록"} 반영 · 이번 달 훈련 일정 정리됨`;
+    renderPlanAutoStatus();
+    renderVDOT(true);
+    showToast(`전달(${prev.monthNum}월) 러닝 ${totalKm.toFixed(1)}km 기록을 반영해 이번 달 훈련 일정을 자동 정리했어요`, 4200);
+  } catch (e) {
+    planState.lastAutoStatus = `자동 정리 실패: ${e && e.message ? e.message : e}`;
+    renderPlanAutoStatus();
+    showToast(planState.lastAutoStatus, 3600);
+  } finally {
+    planState.autoRunning = false;
+  }
+}
+function maybeAutoMonthlyPlanRefresh() {
+  if (!authState.user || !pmcState.loaded) return;
+  const cur = kstTodayStr().slice(0, 7);
+  if (!planState.auto.last_auto_month) { planState.auto.last_auto_month = cur; saveMonthlyAutoState(); return; }
+  if (planState.auto.last_auto_month === cur) return;
+  if (!planState.auto.enabled) return;
+  if (planState.autoRunning) return;
+  applyMonthlyRefresh("auto");
+}
+
+function initPlanGenerator() {
+  loadPlanState();
+  document.querySelectorAll("#plan-tabs .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      planState.method = btn.dataset.plan;
+      selPlan = planState.method;
+      syncPlanInputsUi();
+      renderPlanSection();
+    });
+  });
+  document.querySelectorAll("#plan-goal-tabs .seg-btn").forEach(btn => btn.addEventListener("click", () => {
+    planState.goal = btn.dataset.planGoal;
+    syncPlanInputsUi();
+  }));
+  document.querySelectorAll("#plan-weeks-tabs .seg-btn").forEach(btn => btn.addEventListener("click", () => {
+    planState.weeks = Number(btn.dataset.planWeeks);
+    planState.raceDate = "";
+    const rd = document.getElementById("plan-race-date"); if (rd) rd.value = "";
+    syncPlanInputsUi();
+  }));
+  document.querySelectorAll("#plan-days-tabs .seg-btn").forEach(btn => btn.addEventListener("click", () => {
+    planState.days = Number(btn.dataset.planDays);
+    syncPlanInputsUi();
+  }));
+  const rd = document.getElementById("plan-race-date");
+  if (rd) rd.addEventListener("change", () => {
+    const v = rd.value;
+    if (!dateStrParts(v)) { planState.raceDate = ""; syncPlanInputsUi(); return; }
+    const today = kstTodayStr();
+    const t = dateStrParts(today), r = dateStrParts(v);
+    const days = Math.round((Date.UTC(r.y, r.m - 1, r.d) - Date.UTC(t.y, t.m - 1, t.d)) / 86400000);
+    if (days <= 0) { showToast("오늘 이후 날짜를 골라 주세요.", 2600); rd.value = ""; planState.raceDate = ""; syncPlanInputsUi(); return; }
+    planState.raceDate = v;
+    planState.weeks = Math.max(1, Math.min(24, Math.ceil(days / 7)));
+    syncPlanInputsUi();
+  });
+  const genBtn = document.getElementById("btn-generate-plan");
+  if (genBtn) genBtn.addEventListener("click", () => {
+    const plan = generatePlanFromInputs({});
+    showToast(`훈련 플랜을 생성했어요 · ${plan.weeks}주 · 주 ${plan.days}일`, 2600);
+  });
+  const autoSw = document.getElementById("plan-auto-switch");
+  if (autoSw) {
+    autoSw.addEventListener("click", togglePlanAutoSwitch);
+    autoSw.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); togglePlanAutoSwitch(); } });
+  }
+  const autoBox = document.getElementById("plan-auto-box");
+  if (autoBox) {
+    autoBox.addEventListener("click", (e) => { if (e.target && e.target.id === "plan-auto-switch") return; togglePlanAutoSwitch(); });
+    autoBox.addEventListener("keydown", (e) => { if (e.target === autoBox && (e.key === " " || e.key === "Enter")) { e.preventDefault(); togglePlanAutoSwitch(); } });
+  }
+  const autoNow = document.getElementById("plan-auto-now");
+  if (autoNow) autoNow.addEventListener("click", () => applyMonthlyRefresh("manual"));
+  const genEl = document.getElementById("plan-generated");
+  if (genEl) {
+    genEl.addEventListener("click", (e) => {
+      const chip = e.target && e.target.closest ? e.target.closest("[data-pg-week]") : null;
+      if (chip) {
+        planState.openWeek = Number(chip.dataset.pgWeek);
+        renderGeneratedPlan();
+        const sec = genEl.querySelector(`[data-pg-sec="${planState.openWeek}"]`);
+        if (sec && sec.scrollIntoView) { try { sec.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (err) {} }
+        return;
+      }
+      const head = e.target && e.target.closest ? e.target.closest("[data-pg-toggle]") : null;
+      if (head) {
+        const w = Number(head.dataset.pgToggle);
+        planState.openWeek = (planState.openWeek === w) ? 0 : w;
+        renderGeneratedPlan();
+      }
+    });
+    genEl.addEventListener("change", (e) => {
+      const cb = e.target && e.target.matches && e.target.matches("[data-pg-check]") ? e.target : null;
+      if (!cb || !planState.plan) return;
+      const id = cb.dataset.pgCheck;
+      if (!planState.plan.done || typeof planState.plan.done !== "object") planState.plan.done = {};
+      if (cb.checked) planState.plan.done[id] = true; else delete planState.plan.done[id];
+      savePlanState();
+      renderGeneratedPlan();
+    });
+  }
+  syncPlanInputsUi();
+  renderPlanSection();
+}
 
 // Rank sub-tabs (순위 / 달력 / 인사이트)
 // Signup preview sheet
@@ -6356,6 +7702,7 @@ async function signOutNow() {
   liveState.monthly = []; liveState.weekly = []; liveState.feed = []; liveState.loaded = false; liveState.error = "";
   liveState.run = null; liveState.runLoaded = false; liveState.lsdRun = null; liveState.lsdRsvps = []; liveState.gears = []; liveState.gearsLoaded = false;
   liveState.shoeCatalog = []; liveState.shoeCatalogLoaded = false;
+  pmcState.runs = []; pmcState.loaded = false; pmcState.loading = false; pmcState.promise = null; pmcState.forUser = ""; pmcState.error = "";
   crewBirthdays = []; onboardingState.mode = "onboarding";
   noticeState.rows = []; noticeState.comments = {}; noticeState.loaded = false; noticeState.error = ""; noticeState.openThread = null;
   renderNotice();
@@ -6453,7 +7800,8 @@ function renderAuthUI() {
     if (u && avatarUrl) av.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
     else av.textContent = u ? (name || "?").slice(0, 1) : "?";
   }
-  setT("prof-name", u ? `${name || "크루원"} (크루원)` : "로그인 전");
+  const roleLabel = (p && p.role === "owner") ? "크루장" : (p && p.role === "admin") ? "운영진" : "크루원";
+  setT("prof-name", u ? `${name || "크루원"} (${roleLabel})` : "로그인 전");
   setT("prof-sub", u ? (email || "소셜 계정으로 로그인됨") : "카카오 · Apple · Google 로그인");
   setT("prof-status", u ? "로그인됨" : "미로그인");
   setT("auth-row-label", u ? "계정 연결됨" : "로그인");
@@ -6725,6 +8073,7 @@ async function saveRunFromForm() {
     clearProofPhoto();
     await loadRankings();
     renderRank();
+    try { await loadMyAnalysisRuns(); } catch (e) {}
     try { if (typeof todayFeedState !== "undefined" && todayFeedState.loadedFor) loadTodayFeed(todayFeedState.date); } catch (e) {}
     syncAdminManageEntry();
     const savedRun = {
@@ -6742,7 +8091,7 @@ async function saveRunFromForm() {
 }
 
 async function refreshAllLiveData() {
-  await Promise.all([loadRankings(), loadRegularRun(), loadRaceInterests(), loadCrewCount(), loadCrewBirthdays(), loadGears(), loadAnnouncements()]);
+  await Promise.all([loadRankings(), loadRegularRun(), loadRaceInterests(), loadCrewCount(), loadCrewBirthdays(), loadGears(), loadAnnouncements(), loadMyAnalysisRuns()]);
   renderRank(); renderRun(); renderCalendar(); renderRecap(); renderDestinationViz(); renderMyMonthSummary(); renderGear();
 }
 
@@ -7325,6 +8674,7 @@ async function initSupabase() {
       authState.user = next;
       if (event === "SIGNED_OUT" || !next) {
         authState.profile = null; liveState.raceMap = {}; liveState.rsvps = []; liveState.run = null; liveState.runLoaded = false; liveState.lsdRun = null; liveState.lsdRsvps = []; liveState.gears = []; liveState.gearsLoaded = false; liveState.shoeCatalog = []; liveState.shoeCatalogLoaded = false;
+        pmcState.runs = []; pmcState.loaded = false; pmcState.loading = false; pmcState.promise = null; pmcState.forUser = ""; pmcState.error = "";
         garminState.connected = false;
         stravaState.connected = false; stravaState.reconnectRequired = false;
         resetNotificationState();
@@ -7404,7 +8754,7 @@ async function initSupabase() {
 // =====================================================================
 // ERC 웹앱 정보 · 도움말·정보(사용 설명/문의/버그 제보/약관) · 알림 설정(Web Push 준비)
 // =====================================================================
-const ERC_APP_VERSION = "1.14";
+const ERC_APP_VERSION = "1.15";
 const ERC_SUPPORT_EMAIL = "polo0966@naver.com";
 // 웹 푸시 VAPID 공개키 (2026-12-25 발급 · Supabase Edge Function Secrets의 VAPID_PUBLIC_KEY와 같은 값)
 const ERC_VAPID_PUBLIC_KEY = "BEsomETCC2yN4tHbEHGuz2lIxLJrYXJIlytoymkH3n53JVglAKWQ-IyIFOjvAXbahP-12-hSe7YxTOUZh2QU5_g";
@@ -7827,7 +9177,8 @@ const DOC_PAGES = {
 //   · 일반 크루원(member)에게는 설정 탭에 아예 보이지 않는다
 //   · 목록·처리는 DB RPC(admin_flagged_runs · admin_review_run)가 is_admin()으로 다시 잠근다
 // =====================================================================
-const adminState = { tab: "flagged", rows: [], signed: {}, loading: false, error: "", busyId: null, rejectedArmed: null, loaded: false, lastAt: 0 };
+const adminState = { tab: "flagged", rows: [], signed: {}, loading: false, error: "", busyId: null, rejectedArmed: null, loaded: false, lastAt: 0,
+  members: [], membersLoaded: false, membersLoading: false, membersError: "", memberBusyId: null };
 function canManageProofReview() {
   return typeof canEditRegularRun === "function" && canEditRegularRun();
 }
@@ -7850,6 +9201,8 @@ function updateAdminManageBadge() {
   const cp = document.getElementById("adm-count-pending");
   if (cf) cf.textContent = String(c.flagged);
   if (cp) cp.textContent = String(c.pending);
+  const cm = document.getElementById("adm-count-members");
+  if (cm) cm.textContent = adminState.membersLoaded ? String((adminState.members || []).length) : (adminState.membersLoading ? "…" : "0");
 }
 function syncAdminManageEntry() {
   const can = canManageProofReview();
@@ -7859,6 +9212,7 @@ function syncAdminManageEntry() {
   if (grp) grp.hidden = !can;
   if (!can) {
     adminState.rows = []; adminState.signed = {}; adminState.loaded = false;
+    adminState.members = []; adminState.membersLoaded = false; adminState.membersLoading = false; adminState.membersError = ""; adminState.memberBusyId = null;
     const badge = document.getElementById("admin-manage-badge");
     if (badge) badge.hidden = true;
     const list = document.getElementById("adm-list");
@@ -7912,12 +9266,110 @@ function openAdminManageSheet() {
   adminState.loaded = adminState.loaded && (adminState.rows || []).length > 0;
   renderAdminManageSheet();
   refreshAdminQueue(true);
+  loadAdminMembers(false);
+}
+function roleLabelKo(role) { return role === "owner" ? "크루장" : role === "admin" ? "운영진" : "크루원"; }
+function isoToKstDateStr(iso) {
+  const p = kstParts(iso);
+  return p ? `${p.y}-${pad2(p.m)}-${pad2(p.d)}` : "";
+}
+async function loadAdminMembers(render) {
+  if (!sb || !authState.user || !canManageProofReview()) return;
+  if (adminState.membersLoading) return;
+  adminState.membersLoading = true;
+  adminState.membersError = "";
+  updateAdminManageBadge();
+  if (render) renderAdminManageSheet();
+  try {
+    const { data, error } = await sb.rpc("admin_list_members");
+    if (error) throw error;
+    adminState.members = Array.isArray(data) ? data : [];
+    adminState.membersLoaded = true;
+  } catch (e) {
+    adminState.membersError = e && e.message ? e.message : String(e);
+  }
+  adminState.membersLoading = false;
+  updateAdminManageBadge();
+  if (render) renderAdminManageSheet();
+}
+function renderAdminMembers() {
+  const list = document.getElementById("adm-list");
+  if (!list) return;
+  const isOwner = !!(authState.profile && authState.profile.role === "owner");
+  const rows = adminState.members || [];
+  if (!adminState.membersLoaded && adminState.membersLoading) { list.innerHTML = `<div class="adm-loading">불러오는 중…</div>`; return; }
+  if (adminState.membersError) {
+    list.innerHTML = `<div class="adm-error">크루원 목록을 불러오지 못했어요: ${escapeHtml(adminState.membersError)}</div>`;
+    return;
+  }
+  if (!rows.length) { list.innerHTML = `<div class="adm-empty">가입한 크루원이 없어요.</div>`; return; }
+  const head = `<div class="mem-count">전체 가입자 ${rows.length}명 <span>· ${isOwner ? "운영진을 지정하거나 해제할 수 있어요" : "크루장만 운영진을 지정·해제할 수 있어요"}</span></div>`;
+  list.innerHTML = head + rows.map(m => {
+    const uid = String(m.user_id || "");
+    const role = m.role || "member";
+    const nm = m.nickname || m.display_name || "크루원";
+    const av = m.avatar_url || "";
+    const avInner = av ? `<img src="${escapeHtml(av)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : escapeHtml(nm.slice(0, 1));
+    const joined = isoToKstDateStr(m.created_at);
+    const lastRun = m.last_run_date ? fmtRunDateDot(String(m.last_run_date).slice(0, 10)) : "";
+    const busy = adminState.memberBusyId === uid;
+    const actBtn = (isOwner && role !== "owner")
+      ? `<button class="mem-act${role === "admin" ? " is-off" : ""}" type="button" data-mem-role="${escapeHtml(uid)}" data-mem-next="${role === "admin" ? "member" : "admin"}" data-mem-name="${escapeHtml(nm)}" ${busy ? "disabled" : ""}>${role === "admin" ? "운영진 해제" : "운영진 지정"}</button>`
+      : "";
+    return `<article class="mem-card${role === "owner" ? " is-owner" : role === "admin" ? " is-admin" : ""}" data-mem-card="${escapeHtml(uid)}">
+      <span class="mem-av" aria-hidden="true">${avInner}</span>
+      <span class="mem-body">
+        <span class="mem-top"><span class="mem-name">${escapeHtml(nm)}</span><span class="mem-role is-${escapeHtml(role)}">${roleLabelKo(role)}</span></span>
+        <span class="mem-meta">
+          <span>가입 ${escapeHtml(joined ? fmtRunDateDot(joined) : "-")}</span>
+          <span class="mem-garmin${m.garmin_connected ? " on" : ""}">${m.garmin_connected ? "가민 연동" : "가민 미연동"}</span>
+          <span>러닝 ${Number(m.run_count) || 0}회${lastRun ? " · 최근 " + escapeHtml(lastRun) : ""}</span>
+        </span>
+      </span>
+      ${actBtn}
+    </article>`;
+  }).join("");
+  list.querySelectorAll("[data-mem-role]").forEach(btn => btn.addEventListener("click", () => {
+    setMemberRole(btn.dataset.memRole, btn.dataset.memNext, btn.dataset.memName);
+  }));
+}
+async function setMemberRole(userId, newRole, nameHint) {
+  if (!(authState.profile && authState.profile.role === "owner")) { showToast("크루장만 운영진을 지정·해제할 수 있어요.", 2800); return; }
+  if (adminState.memberBusyId) return;
+  const m = (adminState.members || []).find(x => String(x.user_id) === String(userId));
+  const nm = (m && (m.nickname || m.display_name)) || nameHint || "크루원";
+  const making = newRole === "admin";
+  const ok = window.confirm(making
+    ? `${nm}님을 운영진으로 지정할까요?\n운영진은 인증 사진 검토와 공지 작성, 정기런 일정 수정을 할 수 있어요.`
+    : `${nm}님의 운영진 권한을 해제하고 크루원으로 바꿀까요?`);
+  if (!ok) return;
+  adminState.memberBusyId = String(userId);
+  renderAdminManageSheet();
+  try {
+    const { error } = await sb.rpc("admin_set_member_role", { target_user_id: userId, new_role: newRole });
+    if (error) throw error;
+    showToast(making ? `${nm}님을 운영진으로 지정했어요` : `${nm}님을 크루원으로 해제했어요`, 2800);
+    adminState.memberBusyId = null;
+    await loadAdminMembers(true);
+  } catch (e) {
+    showToast("역할 변경 실패: " + (e && e.message ? e.message : e), 3400);
+  } finally {
+    adminState.memberBusyId = null;
+    renderAdminManageSheet();
+  }
 }
 function renderAdminManageSheet() {
   const list = document.getElementById("adm-list");
   if (!list) return;
   document.querySelectorAll("[data-adm-tab]").forEach(b => b.classList.toggle("active", b.dataset.admTab === adminState.tab));
   updateAdminManageBadge();
+  const lead = document.getElementById("adm-lead");
+  if (adminState.tab === "members") {
+    if (lead) lead.textContent = "가입한 크루원 전체와 역할을 볼 수 있어요. 이 화면은 크루장·운영진에게만 보여요.";
+    renderAdminMembers();
+    return;
+  }
+  if (lead) lead.textContent = "인증 사진과 입력 기록이 다르거나 확인이 필요한 기록만 모았어요. 이 화면은 크루장·운영진에게만 보여요.";
   const all = adminState.rows || [];
   const want = adminState.tab === "pending" ? "pending" : "flagged";
   const rows = all.filter(r => r.verify_status === want);
@@ -8015,7 +9467,13 @@ function closeProofViewer() {
   const row = document.getElementById("admin-manage-row");
   if (row) row.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openAdminManageSheet(); } });
   on("admin-manage-close", () => { adminState.rejectedArmed = null; closeSubSheet("admin-manage-sheet"); });
-  document.querySelectorAll("[data-adm-tab]").forEach(b => b.addEventListener("click", () => { adminState.tab = b.dataset.admTab === "pending" ? "pending" : "flagged"; adminState.rejectedArmed = null; renderAdminManageSheet(); }));
+  document.querySelectorAll("[data-adm-tab]").forEach(b => b.addEventListener("click", () => {
+    const t = b.dataset.admTab;
+    adminState.tab = (t === "pending" || t === "members") ? t : "flagged";
+    adminState.rejectedArmed = null;
+    renderAdminManageSheet();
+    if (adminState.tab === "members" && !adminState.membersLoaded && !adminState.membersLoading) loadAdminMembers(true);
+  }));
   const sheet = document.getElementById("admin-manage-sheet");
   if (sheet) sheet.addEventListener("click", e => { if (e.target === sheet) { adminState.rejectedArmed = null; closeSubSheet("admin-manage-sheet"); } });
   on("proof-viewer-close", closeProofViewer);
@@ -8026,7 +9484,16 @@ function closeProofViewer() {
 
 // ---------- 업데이트 기록 (설정 → 도움말 · 정보) · 최신이 맨 위 ----------
 const CHANGELOG = [
-  { ver: "v1.14", tag: "최신 · 14차", date: "2026.12.26", title: "아침 8시 날씨 알림 오픈 · 베타 메뉴 정리",
+  { ver: "v1.15", tag: "최신 · 15차", date: "2026.12.26", title: "평균 VDOT · 실제 훈련 플랜 · 크루원 관리",
+    items: [
+      "내 현실 기준 기록 5칸(5km TT · 10km TT · 10km 대회 · 하프 · 풀) → 1개면 그 VDOT, 2개 이상이면 평균 VDOT으로 E/M/T/I/R 페이스와 예상 완주 기록 계산",
+      "기록 시간 입력칸 숫자만 치면 ':' 자동 입력 (4430 → 44:30 · 13800 → 1:38:00)",
+      "체력·피로·컨디션(CTL/ATL/TSB) 수동 입력 제거 — 최근 84일 실제 러닝 기록(rTSS)으로 자동 계산",
+      "5대 훈련 플랜 생성기 — 훈련법·목표·주 수·주당 일수 선택 → 훈련 생성하기 → 주차별 실제 플랜(기초→강화→피크→테이퍼·회복주·레이스 데이) · 내 페이스 숫자 대입 · 완료 체크·진행률",
+      "매월 1일 전달 러닝 기록으로 이번 달 훈련 일정 자동 정리 (매월 1일 자동 반영 토글 · 지금 전달 기록으로 자동 정리)",
+      "운영진 관리 → 크루원 탭 (가입자 목록 · 크루장만 운영진 지정/해제) · 프로필 역할 표시(크루장·운영진·크루원)"
+    ] },
+  { ver: "v1.14", tag: "14차", date: "2026.12.26", title: "아침 8시 날씨 알림 오픈 · 베타 메뉴 정리",
     items: [
       "'아침 날씨 알림' 매일 오전 8시 실작동 푸시 연결 (ON 선택자만 · 기본 OFF)",
       "설정 '베타 기능 신청하기' 빈 메뉴 제거"
@@ -9575,6 +11042,8 @@ renderDestinationViz();
 renderMoM();
 renderRecap();
 updateShareCard();
+initRefRecordInputs();
+initPlanGenerator();
 renderPMC();
 renderPlans5();
 renderRank();
