@@ -1,8 +1,13 @@
 // ERC — 러닝화 웹 사진 검색 (Brave Image Search API 프록시 · verify_jwt = true)
 //
 //  · 호출자: 로그인한 크루원(본인 JWT 필수 · verify_jwt=true 가 먼저 걸러내고, 함수 안에서도 getUser 검증)
-//  · 요청:   POST { query: string }  (예: "슈블3", "노바블라스트 5", "asics superblast 3")
-//  · 응답:   { results: [{ title, thumbnail_url, image_url, source_domain }] }  최대 6건
+//  · 요청:   POST { query: string, offset?: number }  (예: "슈블3", "노바블라스트 5", "asics superblast 3")
+//  · 응답:   { results: [{ title, thumbnail_url, image_url, source_domain }], offset, has_more }
+//      - v1.16: RESULT_COUNT 6 → 18 (호출 1회당 과금이라 18장 받아도 추가 비용 0원)
+//      - offset(기본 0 · 정수 0~180 클램프)으로 다음 18장 구간을 돌려준다.
+//        Brave Image Search API에는 pagination(offset) 파라미터가 없어서
+//        count = offset + 18 (최대 72장 = MAX_TOTAL) 로 한 번에 받아 offset 구간만 잘라 반환한다.
+//      - has_more: 이번 구간에서 18장을 다 채웠고 상한(72장) 전이면 true
 //  · Brave ToS 준수: 검색 결과를 DB·파일·서버 캐시에 저장하지 않는다.
 //      - 응답 헤더 Cache-Control: no-store
 //      - 서버 메모리에도 결과를 남기지 않는다(요청 제한 카운트만 잠시 보관)
@@ -15,7 +20,9 @@ const CORS = {
 };
 
 const BRAVE_ENDPOINT = "https://api.search.brave.com/res/v1/images/search";
-const RESULT_COUNT = 6;
+const RESULT_COUNT = 18;
+const MAX_OFFSET = 180;   // 요청 offset 안전 상한
+const MAX_TOTAL = 72;     // 화면에서 최대로 보여 주는 사진 수 (18 × 4)
 const MAX_QUERY_LEN = 80;
 
 // 간단한 요청 제한(같은 엣지 인스턴스 안에서만 적용) — 무료 크레딧(월 $5 ≈ 1,000건) 보호
@@ -59,6 +66,12 @@ function buildQuery(raw: unknown): string {
   return hasShoeWord ? q : `${q} running shoe`;
 }
 
+function parseOffset(raw: unknown): number {
+  const n = Math.floor(Number(raw));
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return Math.min(MAX_OFFSET, n);
+}
+
 function domainOf(r: Record<string, unknown>): string {
   const src = typeof r.source === "string" ? r.source.trim() : "";
   if (src) return src.toLowerCase().replace(/^www\./, "");
@@ -97,12 +110,19 @@ Deno.serve(async (req) => {
     }
     const q = buildQuery(body.query);
     if (!q) return json({ error: "missing_query" }, 400);
+    const offset = parseOffset(body.offset);
 
     if (!allowRate(user.id)) return json({ error: "rate_limited", retry_after_s: 600 }, 429);
 
+    if (offset >= MAX_TOTAL) {
+      return json({ results: [], offset, has_more: false });
+    }
+    // Brave Image Search 에는 offset 파라미터가 없다 → offset 구간까지 한 번에 받아 잘라 낸다 (최대 72장)
+    const fetchCount = Math.min(MAX_TOTAL, Math.max(RESULT_COUNT, offset + RESULT_COUNT));
+
     const url = new URL(BRAVE_ENDPOINT);
     url.searchParams.set("q", q);
-    url.searchParams.set("count", String(RESULT_COUNT));
+    url.searchParams.set("count", String(fetchCount));
     url.searchParams.set("safesearch", "strict");
 
     const res = await fetch(url.toString(), {
@@ -120,7 +140,7 @@ Deno.serve(async (req) => {
     }
     const data = await res.json().catch(() => null);
     const rows = Array.isArray(data?.results) ? data.results : [];
-    const results = rows
+    const all = rows
       .map((r: Record<string, unknown>) => {
         const th = (r.thumbnail || {}) as Record<string, unknown>;
         const props = (r.properties || {}) as Record<string, unknown>;
@@ -134,9 +154,11 @@ Deno.serve(async (req) => {
         };
       })
       .filter((x: { thumbnail_url: string }) => /^https?:\/\//i.test(x.thumbnail_url))
-      .slice(0, RESULT_COUNT);
+      .slice(0, fetchCount);
+    const results = all.slice(offset, offset + RESULT_COUNT);
+    const has_more = results.length >= RESULT_COUNT && offset + RESULT_COUNT < MAX_TOTAL && all.length >= offset + RESULT_COUNT;
 
-    return json({ results });
+    return json({ results, offset, has_more });
   } catch (e) {
     console.error("shoe-image-search:", e instanceof Error ? e.message : String(e));
     return json({ error: "unexpected_error" }, 500);

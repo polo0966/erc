@@ -275,6 +275,148 @@ export function cleanDeviceName(raw: unknown): string | null {
   return s || null;
 }
 
+// ---------------------------------------------------------------------
+// v1.16) 다종목(비러닝) 활동 → public.cross_training_logs
+//   · RUNNING 계열은 위 toRunRow 가 그대로 public.runs 로 보낸다(기존 로직 불변).
+//   · 비러닝 활동은 버리지 않고 cross_training_logs 에 external_id='garmin:<activityId>' 로 멱등 upsert.
+//   · 환산 계수는 erc-site/web/index.html 의 SPORTS_14 와 정확히 일치:
+//       거리 종목(km): eq_km = distance_km × factor
+//       시간 종목(분): eq_km = (duration_min × factor) / 10   (10분 기준)
+//   · 비러닝 활동에는 신발 선택 푸시(assign_gear)를 절대 보내지 않는다.
+// ---------------------------------------------------------------------
+export type CrossSportDef = { id: string; label: string; factor: number; unit: "km" | "min" };
+export const CROSS_SPORTS: Record<string, CrossSportDef> = {
+  walk: { id: "walk", label: "걷기", factor: 0.5, unit: "km" },
+  hike: { id: "hike", label: "등산", factor: 0.8, unit: "km" },
+  cycle: { id: "cycle", label: "사이클", factor: 0.35, unit: "km" },
+  indoor_cycle: { id: "indoor_cycle", label: "실내 사이클", factor: 0.3, unit: "km" },
+  swim: { id: "swim", label: "수영", factor: 4.0, unit: "km" },
+  stairs: { id: "stairs", label: "계단", factor: 0.6, unit: "min" },
+  elliptical: { id: "elliptical", label: "일립티컬", factor: 0.5, unit: "km" },
+  row: { id: "row", label: "로잉", factor: 0.4, unit: "km" },
+  strength: { id: "strength", label: "근력", factor: 0.15, unit: "min" },
+  yoga: { id: "yoga", label: "요가·필라테스", factor: 0.15, unit: "min" },
+  racket: { id: "racket", label: "테니스·배드민턴", factor: 0.4, unit: "min" },
+  ball: { id: "ball", label: "축구·농구", factor: 0.7, unit: "min" },
+  hiit: { id: "hiit", label: "크로스핏·HIIT", factor: 0.25, unit: "min" },
+  other: { id: "other", label: "기타 유산소", factor: 0.25, unit: "min" },
+};
+
+// 가민 activityType → 다종목 sport_id. 러닝(contains RUNNING)·빈 값은 null(러닝 상세 푸시 오분류 방지).
+export function mapCrossSport(type: string): CrossSportDef | null {
+  const t = String(type || "").toUpperCase().trim();
+  if (!t || t.includes("RUNNING")) return null;
+  const has = (...ks: string[]) => ks.some((k) => t.includes(k));
+  if (has("WALK")) return CROSS_SPORTS.walk;
+  if (has("HIK")) return CROSS_SPORTS.hike;
+  if (has("SWIM")) return CROSS_SPORTS.swim;
+  if (has("STAIR", "FLOOR_CLIMB", "CLIMB")) return CROSS_SPORTS.stairs;
+  if (has("ROW")) return CROSS_SPORTS.row;
+  if (has("ELLIPTICAL", "CROSS_TRAINER")) return CROSS_SPORTS.elliptical;
+  if (has("YOGA", "PILATES")) return CROSS_SPORTS.yoga;
+  if (has("STRENGTH", "WEIGHT")) return CROSS_SPORTS.strength;
+  if (has("TENNIS", "BADMINTON", "PICKLEBALL", "SQUASH", "RACQUET", "RACKET")) return CROSS_SPORTS.racket;
+  if (has("SOCCER", "BASKETBALL", "FOOTBALL", "BASEBALL", "VOLLEYBALL", "RUGBY", "HOCKEY", "HANDBALL")) return CROSS_SPORTS.ball;
+  if (has("HIIT", "CROSSFIT")) return CROSS_SPORTS.hiit;
+  if (has("CYCLE", "CYCLING", "CYCLO", "BIKE", "BIKING", "VIRTUAL_RIDE", "SPIN")) {
+    if (has("INDOOR", "VIRTUAL", "SPIN")) return CROSS_SPORTS.indoor_cycle;
+    return CROSS_SPORTS.cycle;
+  }
+  return CROSS_SPORTS.other; // 알 수 없는 비러닝 활동도 버리지 않고 기타 유산소로
+}
+
+export function crossEqKm(sp: CrossSportDef, distanceKm: number, durationSec: number): number {
+  const raw = sp.unit === "min" ? ((durationSec / 60) * sp.factor) / 10 : distanceKm * sp.factor;
+  return Math.round(Math.max(0, Number.isFinite(raw) ? raw : 0) * 10) / 10;
+}
+
+export type GarminCrossRow = {
+  user_id: string;
+  activity_date: string;
+  sport_id: string;
+  sport_label: string;
+  distance_km: number;
+  duration_sec: number;
+  eq_km: number;
+  source: string;
+  external_id: string;
+  notes: string;
+  started_at?: string;
+  device_name?: string;
+  floors?: number;
+};
+
+function floorsOf(summary: AnyObj, a: AnyObj): number {
+  for (const v of [summary.floorsClimbed, a.floorsClimbed, summary.totalFloorsClimbed, a.totalFloorsClimbed, summary.floorsClimbedInSteps, a.floorsClimbedInSteps, summary.floors]) {
+    const n = Math.round(num(v));
+    if (n > 0) return n;
+  }
+  return 0;
+}
+
+export function toCrossRow(a: AnyObj, userId: string): GarminCrossRow | null {
+  const summary = (a.summary && typeof a.summary === "object") ? (a.summary as AnyObj) : a;
+  const type = activityTypeOf(a);
+  if (type.includes("RUNNING")) return null; // 러닝 계열은 runs 담당
+  const sp = mapCrossSport(type);
+  if (!sp) return null;
+
+  const distanceMeters = num(summary.distanceInMeters ?? a.distanceInMeters);
+  let durationSec = Math.round(num(summary.durationInSeconds ?? a.durationInSeconds));
+  const floors = floorsOf(summary, a);
+  if (!(durationSec > 0) && sp.id === "stairs" && floors > 0) durationSec = floors * 15; // 층수만 있으면 층당 15초로 추정
+  if (!(durationSec > 0)) return null;
+
+  const rawId = a.activityId ?? summary.activityId ?? a.summaryId ?? summary.summaryId;
+  const activityId = rawId == null ? "" : String(rawId).replace(/-detail$/i, "");
+  const startSec = num(summary.startTimeInSeconds ?? a.startTimeInSeconds);
+  const offsetSec = num(summary.startTimeOffsetInSeconds ?? a.startTimeOffsetInSeconds);
+  const dateStr = startSec > 0
+    ? new Date((startSec + offsetSec) * 1000).toISOString().slice(0, 10)
+    : new Date().toISOString().slice(0, 10);
+
+  const distanceKm = Math.round(distanceMeters / 10) / 100;
+  const title = String(a.activityName ?? summary.activityName ?? "").trim();
+  const hr = Math.round(num(summary.averageHeartRateInBeatsPerMinute ?? a.averageHeartRateInBeatsPerMinute));
+  const notes = [title || `가민 ${sp.label}`, hr > 0 ? `평균 심박 ${hr}bpm` : ""]
+    .filter(Boolean).join(" · ").slice(0, 300);
+
+  const row: GarminCrossRow = {
+    user_id: userId,
+    activity_date: dateStr,
+    sport_id: sp.id,
+    sport_label: sp.label,
+    distance_km: distanceKm,
+    duration_sec: durationSec,
+    eq_km: crossEqKm(sp, distanceKm, durationSec),
+    source: "garmin",
+    external_id: `garmin:${activityId || `${startSec}:${distanceMeters}`}`,
+    notes,
+  };
+  if (floors > 0) row.floors = floors;
+  const deviceName = cleanDeviceName(summary.deviceName ?? a.deviceName ?? "");
+  if (deviceName) row.device_name = deviceName;
+  if (startSec > 0) row.started_at = new Date(startSec * 1000).toISOString();
+  return row;
+}
+
+const hasCrossDevice = (r: GarminCrossRow) => typeof r.device_name === "string" && r.device_name.length > 0;
+const hasCrossStarted = (r: GarminCrossRow) => typeof r.started_at === "string" && r.started_at.length > 0;
+const hasCrossFloors = (r: GarminCrossRow) => typeof r.floors === "number" && r.floors > 0;
+function mergeCrossRow(a: GarminCrossRow, b: GarminCrossRow): GarminCrossRow {
+  const primary = (hasCrossFloors(b) && !hasCrossFloors(a)) ? b : a;
+  const other = primary === a ? b : a;
+  const out: GarminCrossRow = { ...primary };
+  if (!hasCrossFloors(out) && hasCrossFloors(other)) out.floors = other.floors;
+  if (!hasCrossDevice(out) && hasCrossDevice(other)) out.device_name = other.device_name;
+  if (!hasCrossStarted(out) && hasCrossStarted(other)) out.started_at = other.started_at;
+  if (other.distance_km > out.distance_km) out.distance_km = other.distance_km;
+  if (other.duration_sec > out.duration_sec) out.duration_sec = other.duration_sec;
+  const sp = CROSS_SPORTS[out.sport_id] ?? CROSS_SPORTS.other;
+  out.eq_km = Math.max(out.eq_km, other.eq_km, crossEqKm(sp, out.distance_km, out.duration_sec));
+  return out;
+}
+
 export type GarminRunRow = {
   user_id: string;
   run_date: string;
@@ -525,6 +667,43 @@ Deno.serve(async (req) => {
         }));
       }
     }
+    // 3-2) v1.16) 비러닝 활동 → cross_training_logs 멱등 upsert (러닝 순위표·러닝화 선택 푸시와 무관)
+    const crossByExt = new Map<string, GarminCrossRow>();
+    for (const a of items) {
+      const gid = String(a.userId ?? "");
+      const userId = map.get(gid);
+      if (!userId) continue;
+      const row = toCrossRow(a, userId);
+      if (!row) continue;
+      const prev = crossByExt.get(row.external_id);
+      crossByExt.set(row.external_id, prev ? mergeCrossRow(prev, row) : row);
+    }
+    const crossRows = [...crossByExt.values()];
+    if (crossRows.length) {
+      // 키 유무가 다른 행(요약 푸시 ↔ 상세 푸시)은 배열을 나눠 upsert — 빠진 키가 null 로 덮어쓰지 않게
+      const crossBuckets = new Map<string, GarminCrossRow[]>();
+      for (const r of crossRows) {
+        const sig = `${hasCrossFloors(r) ? 1 : 0}${hasCrossDevice(r) ? 1 : 0}${hasCrossStarted(r) ? 1 : 0}`;
+        const arr = crossBuckets.get(sig) ?? [];
+        arr.push(r);
+        crossBuckets.set(sig, arr);
+      }
+      for (const batch of crossBuckets.values()) {
+        const { error } = await admin.from("cross_training_logs").upsert(batch, { onConflict: "external_id" });
+        if (error) console.error("garmin-webhook cross_training_logs upsert:", error.message);
+      }
+      const noDevCross = crossRows.filter((r) => !hasCrossDevice(r)).map((r) => r.external_id);
+      if (noDevCross.length) {
+        const { error: cdevErr } = await admin.from("cross_training_logs")
+          .update({ device_name: "Garmin" })
+          .in("external_id", noDevCross)
+          .eq("source", "garmin")
+          .is("device_name", null);
+        if (cdevErr) console.error("garmin-webhook cross device fallback:", cdevErr.message);
+      }
+      console.log(`garmin-webhook cross: rows=${crossRows.length} sports=${crossRows.map((r) => r.sport_id).join(",")}`);
+    }
+
     if (matchedGids.size) {
       await admin.from("garmin_connections").update({ last_synced_at: new Date().toISOString() })
         .in("garmin_user_id", [...matchedGids]);
@@ -562,7 +741,7 @@ Deno.serve(async (req) => {
     if (er && typeof er.waitUntil === "function") er.waitUntil(followUp);
     else await followUp;
 
-    console.log(`garmin-webhook: items=${items.length} matched=${map.size} runs=${rows.length} new=${newRows.length} route=${rows.filter((r) => r.route_polyline).length} coords=${rows.filter((r) => r.route_coords).length} device=${rows.filter((r) => r.device_name).length} started=${rows.filter((r) => r.started_at).length}`);
+    console.log(`garmin-webhook: items=${items.length} matched=${map.size} runs=${rows.length} new=${newRows.length} cross=${crossRows.length} route=${rows.filter((r) => r.route_polyline).length} coords=${rows.filter((r) => r.route_coords).length} device=${rows.filter((r) => r.device_name).length} started=${rows.filter((r) => r.started_at).length}`);
   } catch (e) {
     console.error("garmin-webhook:", e instanceof Error ? e.message : String(e));
   }
