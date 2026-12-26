@@ -2037,6 +2037,13 @@ body.auth-pending .bottom-fade, body.logged-out .bottom-fade { display: none !im
 .ga-km em { font-style: normal; opacity: 0.8; }
 .ga-check { flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border-strong); display: grid; place-items: center; font-size: 13px; font-weight: 900; color: transparent; }
 .ga-item.selected .ga-check { background: var(--accent); border-color: var(--accent); color: #0B0B0D; }
+/* v1.21) 신발 선택 시트 — 카카오톡으로 공유 버튼 · 공유 카드 신발 등록 안내 */
+.ga-share-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; margin: 0 0 12px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font-family: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease; }
+.ga-share-btn svg { width: 17px; height: 17px; flex: 0 0 17px; }
+.ga-share-btn:active { background: var(--accent); color: var(--accent-ink); transform: scale(0.98); }
+#stk-gear-reminder { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.4; word-break: keep-all; }
+#stk-gear-reminder[hidden] { display: none; }
+#stk-gear-reminder .stk-gr-ico { flex: 0 0 auto; font-size: 15px; line-height: 1; }
 
 /* 7) 헤더 브랜드 — ERC 로고를 2줄 텍스트(에코러닝크루 + 크루원 N명) 높이에 맞게 키우고 클릭 시 랭킹 홈 */
 .hero .brand { gap: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -2758,6 +2765,24 @@ html:has(.sheet-backdrop.open), body:has(.sheet-backdrop.open),
 html:has(.onboarding-overlay.open), body:has(.onboarding-overlay.open),
 html:has(#proof-viewer.open), body:has(#proof-viewer.open) { overflow: hidden; overscroll-behavior: none; }
 
+/* v1.21 (21차, 2026-12-26w) — PC(≥640px) 로그인 대문 배경 520px 중앙 프레임 비율 복원 */
+@media (min-width: 640px) {
+  .auth-gate {
+    background: linear-gradient(90deg, var(--pc-outer, #F0F0EE) 0, var(--pc-outer, #F0F0EE) calc(50% - 260px), var(--gate-bg) calc(50% - 260px), var(--gate-bg) calc(50% + 260px), var(--pc-outer, #F0F0EE) calc(50% + 260px), var(--pc-outer, #F0F0EE) 100%);
+  }
+  .auth-gate .auth-gate-pattern, .auth-gate .auth-gate-scrim {
+    left: 50%; right: auto; width: 520px; max-width: 100%;
+    transform: translateX(-50%);
+  }
+  .auth-gate .auth-gate-pattern { background-size: 100% 100%; background-position: center center; }
+  .auth-gate::before {
+    content: ""; position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 520px; max-width: 100%; z-index: 0; pointer-events: none;
+    border-left: 1px solid var(--gate-frame); border-right: 1px solid var(--gate-frame);
+    box-shadow: 0 0 42px rgba(0, 0, 0, 0.10);
+  }
+}
+
 </style>
 </head>
 <body class="auth-pending">
@@ -3461,7 +3486,7 @@ html:has(#proof-viewer.open), body:has(#proof-viewer.open) { overflow: hidden; o
     <div class="sheet-sec">도움말 · 정보</div>
     <div class="sheet-group">
       <div class="sheet-row" id="guide-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="lbl-wrap">사용 설명</span></span><span class="r">›</span></div>
-      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.20 ›</span></div>
+      <div class="sheet-row" id="changelog-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="lbl-wrap">업데이트 기록</span></span><span class="r" id="changelog-row-ver">v1.21 ›</span></div>
       <div class="sheet-row" id="inquiry-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span class="lbl-wrap">문의하기<span class="row-sub">1:1 문의 · 답변은 카카오톡·알림으로</span></span></span><span class="r">›</span></div>
       <div class="sheet-row" id="feedback-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg></span><span class="lbl-wrap">수정 요청 / 버그 제보</span></span><span class="r">›</span></div>
       <div class="sheet-row" id="privacy-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span><span class="lbl-wrap">개인정보 처리방침</span></span><span class="r">›</span></div>
@@ -3472,7 +3497,7 @@ html:has(#proof-viewer.open), body:has(#proof-viewer.open) { overflow: hidden; o
       <div class="sheet-row" id="auth-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lbl-wrap" id="auth-row-label">카카오 로그인</span></span><span class="r ok" id="auth-row-status">1초 시작 ›</span></div>
       <div class="sheet-row" id="logout-row" style="cursor:pointer;"><span class="l"><span class="rico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span><span class="lbl-wrap">로그아웃</span></span><span class="r" id="logout-row-status">›</span></div>
     </div>
-    <div class="settings-ver">ERC 에코러닝크루 · v1.20<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
+    <div class="settings-ver">ERC 에코러닝크루 · v1.21<br>운영: 에코러닝크루 운영진 (대표 이현준) · polo0966@naver.com</div>
     <button id="open-signup-btn" type="button" style="display:none;">가입 · 로그인 화면 미리보기</button>
   </div>
 </div>
@@ -3491,6 +3516,7 @@ html:has(#proof-viewer.open), body:has(#proof-viewer.open) { overflow: hidden; o
       <h2>인증 카드 · 공유</h2>
       <button id="sticker-close" class="sheet-close" type="button" aria-label="닫기">×</button>
     </div>
+    <div id="stk-gear-reminder" role="status" aria-live="polite" hidden><span class="stk-gr-ico" aria-hidden="true">👟</span><span>아직 신발이 등록되지 않았어요 — 공유 후 신발 등록 잊지 마세요!</span></div>
     <div id="stk-preview">
       <canvas id="sticker-canvas" width="720" height="900"></canvas>
     </div>
@@ -3887,6 +3913,7 @@ html:has(#proof-viewer.open), body:has(#proof-viewer.open) { overflow: hidden; o
       <div class="ga-title" id="ga-title">방금 뛴 러닝, 어떤 신발에 추가할까요?</div>
       <div class="ga-sub" id="ga-sub"></div>
     </div>
+    <button id="ga-share" class="ga-share-btn" type="button" aria-label="이 러닝 인증 카드로 카카오톡에 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>카카오톡으로 공유</button>
     <div id="ga-list" class="ga-list"></div>
     <button id="ga-apply" class="primary-btn" type="button" disabled>신발을 선택해 주세요</button>
     <button id="ga-skip" class="text-btn" type="button">건너뛰기 · 나중에</button>
@@ -4227,7 +4254,7 @@ async function maybeHandleShareDeepLink() {
     if (!run) {
       try {
         const { data } = await sb.from("runs")
-          .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,route_polyline,route_coords,created_at,profiles!user_id(display_name)")
+          .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,gear_id,route_polyline,route_coords,created_at,profiles!user_id(display_name)")
           .eq("id", req.runId).maybeSingle();
         if (data) run = data;
       } catch (e) {}
@@ -8482,7 +8509,7 @@ async function loadRankings() {
       .select("user_id,display_name,avatar_url,week_start,total_km,run_count,avg_pace_sec_per_km,last_run_at")
       .eq("week_start", weekStartStr(now)).order("total_km", { ascending: false }).limit(100);
     const f = await sb.from("runs")
-      .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,route_polyline,route_coords,created_at,profiles!user_id(display_name)")
+      .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,gear_id,route_polyline,route_coords,created_at,profiles!user_id(display_name)")
       .order("created_at", { ascending: false }).limit(10);
     liveState.monthly = m.data || [];
     liveState.weekly = w.error ? [] : (w.data || []);
@@ -8717,7 +8744,7 @@ async function saveRunFromForm() {
     const savedRun = {
       id: runId, run_date: runDate,
       distance_km: dist, duration_sec: duration,
-      pace_sec_per_km: Math.round(duration / km), notes: notes || null, source: "manual"
+      pace_sec_per_km: Math.round(duration / km), notes: notes || null, source: "manual", gear_id: null
     };
     if (isAutoShareAfterRunEnabled() && typeof window.openShareSheetForRun === "function") window.openShareSheetForRun(savedRun, { fromSave: true });
   } catch (e) {
@@ -9407,7 +9434,7 @@ async function initSupabase() {
 // =====================================================================
 // ERC 웹앱 정보 · 도움말·정보(사용 설명/문의/버그 제보/약관) · 알림 설정(Web Push 준비)
 // =====================================================================
-const ERC_APP_VERSION = "1.20";
+const ERC_APP_VERSION = "1.21";
 const ERC_SUPPORT_EMAIL = "polo0966@naver.com";
 // 웹 푸시 VAPID 공개키 (2026-12-25 발급 · Supabase Edge Function Secrets의 VAPID_PUBLIC_KEY와 같은 값)
 const ERC_VAPID_PUBLIC_KEY = "BEsomETCC2yN4tHbEHGuz2lIxLJrYXJIlytoymkH3n53JVglAKWQ-IyIFOjvAXbahP-12-hSe7YxTOUZh2QU5_g";
@@ -10140,7 +10167,14 @@ function closeProofViewer() {
 
 // ---------- 업데이트 기록 (설정 → 도움말 · 정보) · 최신이 맨 위 ----------
 const CHANGELOG = [
-  { ver: "v1.20", tag: "최신 · 20차", date: "2026.12.26", title: "카카오 프로필 사진 http:// 주소 https:// 자동 변환",
+  { ver: "v1.21", tag: "최신 · 21차", date: "2026.12.26", title: "러닝 후 신발 선택 시트에 '카카오톡으로 공유' 버튼 추가(반영 전 바로 공유)",
+    items: [
+      "러닝 후 신발 선택 시트에 '카카오톡으로 공유' 버튼 추가 — 신발을 고르고 반영하기 전에 바로 인증 카드 공유 화면으로 이동",
+      "공유 화면을 닫거나 톡방에 공유한 뒤 돌아오면 신발 선택 시트가 그대로 이어 열려 신발 선택 → 반영하기 계속 진행(시트 상태·선택 유지)",
+      "인증 카드 공유 화면 상단에 '아직 신발이 등록되지 않았어요 — 공유 후 신발 등록 잊지 마세요!' 안내 한 줄 표시(신발이 이미 등록된 기록·다른 크루원 기록은 숨김)",
+      "PC 로그인 대문 배경 520px 중앙 프레임 비율 복원 — PC(≥640px)에서 패턴이 화면 전체로 확대되던 문제 수정(모바일은 그대로)"
+    ] },
+  { ver: "v1.20", tag: "20차", date: "2026.12.26", title: "카카오 프로필 사진 http:// 주소 https:// 자동 변환",
     items: [
       "카카오 프로필 사진 http:// 주소 https:// 자동 변환 — 로그인·저장 시와 화면 표시 시 모두 적용(이니셜 폴백 유지)"
     ] },
@@ -11116,7 +11150,7 @@ async function loadTodayFeed(dateStr) {
   renderTodayFeed();
   try {
     const { data, error } = await sb.from("runs")
-      .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,device_name,activity_type,started_at,created_at,verify_status,profiles!user_id(display_name,nickname,avatar_url)")
+      .select("id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,source,notes,gear_id,device_name,activity_type,started_at,created_at,verify_status,profiles!user_id(display_name,nickname,avatar_url)")
       .eq("run_date", d)
       .order("created_at", { ascending: true })
       .limit(200);
@@ -11730,7 +11764,36 @@ function ercHandleOpenParam() {
 })();
 
 // === 러닝 후 신발 선택 (?assign_gear=<run_id> | latest) — garmin_sync 푸시 딥링크 (2026-12-26c) ===
-const gearAssignState = { run: null, runId: null, gears: [], selectedId: null, busy: false };
+const gearAssignState = { run: null, runId: null, gears: [], selectedId: null, busy: false, sharing: false };
+function gearAssignShare() {
+  const run = gearAssignState.run;
+  if (!run || typeof window.openShareSheetForRun !== "function") { showToast("공유 화면을 열 수 없어요.", 2600); return; }
+  const ga = document.getElementById("gear-assign-sheet");
+  gearAssignState.sharing = true;
+  if (ga) ga.classList.remove("open"); // 시트 상태(run·gears·선택)는 그대로 유지한 채 공유 화면에 자리만 내어 줌
+  try { window.openShareSheetForRun(run, { fromGearAssign: true }); }
+  catch (e) { gearAssignState.sharing = false; if (ga) ga.classList.add("open"); showToast("공유 화면을 열지 못했어요.", 2600); }
+}
+function gearAssignReturnFromShare() {
+  if (!gearAssignState.sharing) return;
+  gearAssignState.sharing = false;
+  if (!gearAssignState.run) return;
+  if (document.body.classList.contains("logged-out") || document.body.classList.contains("auth-pending")) return;
+  const ga = document.getElementById("gear-assign-sheet");
+  if (!ga) return;
+  renderGearAssignSheet();
+  ga.classList.add("open");
+  const applyBtn = document.getElementById("ga-apply");
+  const target = (applyBtn && !applyBtn.disabled) ? applyBtn : ga.querySelector(".ga-item");
+  if (target) { try { target.focus({ preventScroll: true }); } catch (e) {} }
+}
+// 인증 카드 '톡방에 공유'가 끝난 뒤 — 신발 선택에서 넘어온 경우에만 공유 시트를 닫아 신발 선택 시트로 복귀
+window.ercAfterShareFromGear = function() {
+  if (!gearAssignState.sharing) return;
+  const ss = document.getElementById("sticker-sheet");
+  if (!ss || !ss.classList.contains("open")) return;
+  try { closeSubSheet("sticker-sheet"); } catch (e) { ss.classList.remove("open"); }
+};
 function gearDisplayName(g) { return [g.brand, g.model].filter(Boolean).join(" ").replace(/\s+/g, " ").trim() || "러닝화"; }
 function clearGearAssignParam() {
   try {
@@ -11745,7 +11808,7 @@ async function openGearAssignSheet(runIdParam) {
   if (!sb || !authState.user) return false;
   try {
     let run = null;
-    const cols = "id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,started_at,created_at,gear_id,activity_type";
+    const cols = "id,user_id,run_date,distance_km,duration_sec,pace_sec_per_km,started_at,created_at,gear_id,activity_type,source,notes,device_name,route_polyline,route_coords";
     if (!runIdParam || runIdParam === "latest") {
       const { data, error } = await sb.from("runs").select(cols)
         .eq("user_id", authState.user.id).is("gear_id", null)
@@ -11864,8 +11927,20 @@ function ercHandleStartupParams() {
   on("gear-assign-close", () => closeGearAssignSheet());
   on("ga-skip", () => closeGearAssignSheet());
   on("ga-apply", applyGearAssign);
+  on("ga-share", gearAssignShare);
   const sheet = document.getElementById("gear-assign-sheet");
   if (sheet) sheet.addEventListener("click", e => { if (e.target === sheet) closeGearAssignSheet(); });
+  // 공유 시트(인증 카드)가 어떤 경로로든 닫히면 — 신발 선택에서 넘어온 경우 신발 선택 시트를 다시 올림
+  const stickerSheet = document.getElementById("sticker-sheet");
+  if (stickerSheet && typeof MutationObserver !== "undefined") {
+    try {
+      new MutationObserver(() => {
+        if (!gearAssignState.sharing) return;
+        if (stickerSheet.classList.contains("open")) return;
+        gearAssignReturnFromShare();
+      }).observe(stickerSheet, { attributes: true, attributeFilter: ["class"] });
+    } catch (e) {}
+  }
   document.addEventListener("click", e => {
     const item = (e.target && e.target.closest) ? e.target.closest("[data-ga-gear]") : null;
     if (!item) return;
@@ -11951,6 +12026,29 @@ initSupabase();
   const primaryBtn = document.getElementById("share-primary-btn");
   const copyBtn = document.getElementById("share-copy-btn");
   const saveBtn = document.getElementById("share-save-btn");
+  const gearRemindEl = document.getElementById("stk-gear-reminder");
+
+  // v1.21) 공유 카드 상단 신발 등록 안내 — 내 러닝 기록인데 아직 신발(gear_id)이 없을 때만 표시
+  let gearRemindSeq = 0;
+  function setGearReminder(run, opts) {
+    if (!gearRemindEl) return;
+    opts = opts || {};
+    const seq = ++gearRemindSeq;
+    const apply = (show) => { if (seq === gearRemindSeq) gearRemindEl.hidden = !show; };
+    const myId = authState.user && authState.user.id;
+    if (!run || !myId) { apply(false); return; }
+    const looksMine = (run.user_id != null && String(run.user_id) === String(myId)) || !!opts.fromSave || !!opts.fromGearAssign;
+    if (!looksMine) { apply(false); return; }
+    if (Object.prototype.hasOwnProperty.call(run, "gear_id")) { apply(!run.gear_id); return; }
+    if (!run.id || typeof sb === "undefined" || !sb) { apply(false); return; }
+    apply(false);
+    try {
+      sb.from("runs").select("gear_id").eq("id", run.id).maybeSingle().then(({ data, error }) => {
+        if (error) { apply(false); return; }
+        apply(!(data && data.gear_id));
+      }).catch(() => apply(false));
+    } catch (e) { apply(false); }
+  }
 
   let mode = "dark";            // photo | sticker | dark
   let shareOwnerName = "";      // 오늘운동에서 다른 크루원 기록을 공유할 때 주인 이름 (없으면 내 이름)
@@ -12512,6 +12610,7 @@ initSupabase();
       else targetMode = photoImg ? "photo" : "dark";
     }
     setMode(targetMode);
+    try { setGearReminder(run, opts); } catch (e) {}
     if (typeof openSubSheet === "function") openSubSheet("sticker-sheet"); else sheet.classList.add("open");
     draw();
     if (opts.deepLink && !run) showToast("최근 기록을 불러오지 못해 오늘 기록으로 열었어요.", 3200);
@@ -12763,15 +12862,25 @@ initSupabase();
       let canFiles = false;
       try { canFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canFiles = false; }
       if (canFiles) {
-        navigator.share({ files: [file], text }).catch(err => {
-          if (err && err.name === "AbortError") return;
-          downloadCanvas();
-          copyText(text).then(ok => showToast(ok ? "이미지를 저장하고 문구를 복사했어요. 톡방에 붙여넣어 주세요." : "이미지를 저장했어요. 문구는 '오운완 문구 복사'로 복사해 주세요.", 4200));
-        });
-        return;
+        let shared = null;
+        try { shared = navigator.share({ files: [file], text }); } catch (e) { shared = null; }
+        if (shared && typeof shared.then === "function") {
+          shared.then(() => {
+            // v1.21) 신발 선택 시트에서 넘어온 공유면 — 공유를 마치고 돌아왔을 때 신발 선택 시트로 복귀
+            if (typeof window.ercAfterShareFromGear === "function") window.ercAfterShareFromGear();
+          }).catch(err => {
+            if (err && err.name === "AbortError") return;
+            downloadCanvas();
+            copyText(text).then(ok => showToast(ok ? "이미지를 저장하고 문구를 복사했어요. 톡방에 붙여넣어 주세요." : "이미지를 저장했어요. 문구는 '오운완 문구 복사'로 복사해 주세요.", 4200));
+          });
+          return;
+        }
       }
       downloadCanvas();
-      copyText(text).then(ok => showToast(ok ? "이미지를 저장하고 문구를 복사했어요. 톡방에 붙여넣어 주세요." : "이미지를 저장했어요. 문구는 '오운완 문구 복사'로 복사해 주세요.", 4200));
+      copyText(text).then(ok => {
+        showToast(ok ? "이미지를 저장하고 문구를 복사했어요. 톡방에 붙여넣어 주세요." : "이미지를 저장했어요. 문구는 '오운완 문구 복사'로 복사해 주세요.", 4200);
+        if (typeof window.ercAfterShareFromGear === "function") window.ercAfterShareFromGear();
+      });
     };
     // 지도 타일이 아직 로딩 중일 때만 최대 0.4초 기다렸다가 공유(타일이 더 늦으면 지금 캔버스 그대로)
     if (mapTilesPending()) waitForMapTiles(400).then(doShare); else doShare();
